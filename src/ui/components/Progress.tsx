@@ -15,7 +15,7 @@ function StatusGlyph(props: { status: ProgressStatus }) {
         <circle cx="8" cy="8" r="7" fill="currentColor" />
         <path
           d="M4.6 8.3l2.2 2.2 4.5-5"
-          stroke="var(--ant-color-bg-container)"
+          stroke="var(--ui-card)"
           stroke-width="1.6"
           stroke-linecap="round"
           stroke-linejoin="round"
@@ -29,7 +29,7 @@ function StatusGlyph(props: { status: ProgressStatus }) {
         <circle cx="8" cy="8" r="7" fill="currentColor" />
         <path
           d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8"
-          stroke="var(--ant-color-bg-container)"
+          stroke="var(--ui-card)"
           stroke-width="1.6"
           stroke-linecap="round"
         />

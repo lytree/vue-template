@@ -3,7 +3,7 @@
 .separator {
   flex: none;
   border: 0;
-  background: var(--ant-color-split);
+  background: var(--ui-border);
 }
 
 .horizontal {
@@ -29,7 +29,7 @@
   width: 100%;
   margin: var(--space-4) 0;
   border: 0;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.5715;
@@ -44,18 +44,18 @@
   flex: 1 1 auto;
   height: 1px;
   min-width: 0;
-  background: var(--ant-color-split);
+  background: var(--ui-border);
 }
 
 .dashed .line {
   height: 0;
-  border-top: 1px dashed var(--ant-color-split);
+  border-top: 1px dashed var(--ui-border);
   background: transparent;
 }
 
 .text {
   flex: none;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 14px;
   font-weight: 500;
 }
@@ -63,7 +63,7 @@
 .plain .text {
   font-size: 12px;
   font-weight: 400;
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
 }
 
 /* 文字位置：left / right 只给对应一侧留 5% 的短线段 */
@@ -78,7 +78,7 @@
   height: 1em;
   margin: 0 var(--space-2);
   vertical-align: middle;
-  border-left: 1px solid var(--ant-color-split);
+  border-left: 1px solid var(--ui-border);
 }
 
 .divider.vertical {

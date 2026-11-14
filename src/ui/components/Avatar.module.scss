@@ -6,11 +6,11 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: var(--ant-control-height);
-  height: var(--ant-control-height);
+  width: var(--ui-control);
+  height: var(--ui-control);
   overflow: hidden;
-  background: var(--ant-color-fill-secondary);
-  color: var(--ant-color-text-secondary);
+  background: var(--ui-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 14px;
   font-weight: 500;
   line-height: 1;
@@ -21,19 +21,19 @@
 }
 
 .size-sm {
-  width: var(--ant-control-height-sm);
-  height: var(--ant-control-height-sm);
+  width: var(--ui-control-sm);
+  height: var(--ui-control-sm);
   font-size: 12px;
 }
 
 .size-md {
-  width: var(--ant-control-height);
-  height: var(--ant-control-height);
+  width: var(--ui-control);
+  height: var(--ui-control);
 }
 
 .size-lg {
-  width: var(--ant-control-height-lg);
-  height: var(--ant-control-height-lg);
+  width: var(--ui-control-lg);
+  height: var(--ui-control-lg);
   font-size: 18px;
 }
 
@@ -42,7 +42,7 @@
 }
 
 .shape-square {
-  border-radius: var(--ant-border-radius);
+  border-radius: var(--ui-radius);
 }
 
 /* ---------------- Image ---------------- */
@@ -73,8 +73,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  background: var(--ant-color-fill-secondary);
-  color: var(--ant-color-text-secondary);
+  background: var(--ui-secondary);
+  color: var(--ui-muted-foreground);
   overflow: hidden;
 
   & > svg {
@@ -97,7 +97,7 @@
   position: relative;
   display: inline-flex;
   border-radius: inherit;
-  box-shadow: 0 0 0 2px var(--ant-color-bg-container);
+  box-shadow: 0 0 0 2px var(--ui-card);
   transition: z-index 0s;
 
   &:hover {
@@ -112,24 +112,24 @@
 .groupRest {
   align-items: center;
   justify-content: center;
-  width: var(--ant-control-height);
-  height: var(--ant-control-height);
+  width: var(--ui-control);
+  height: var(--ui-control);
   border-radius: inherit;
-  background: var(--ant-color-fill-secondary);
-  color: var(--ant-color-text-secondary);
+  background: var(--ui-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 12px;
   font-weight: 500;
 }
 
 .size-sm .groupRest {
-  width: var(--ant-control-height-sm);
-  height: var(--ant-control-height-sm);
+  width: var(--ui-control-sm);
+  height: var(--ui-control-sm);
   font-size: 11px;
 }
 
 .size-lg .groupRest {
-  width: var(--ant-control-height-lg);
-  height: var(--ant-control-height-lg);
+  width: var(--ui-control-lg);
+  height: var(--ui-control-lg);
   font-size: 14px;
 }
 
@@ -140,5 +140,5 @@
 
 .shape-square .groupItem,
 .shape-square .groupRest {
-  border-radius: var(--ant-border-radius);
+  border-radius: var(--ui-radius);
 }

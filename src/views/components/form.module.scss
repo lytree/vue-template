@@ -1,7 +1,6 @@
 /* Components Form 私有样式 */
 
-/* 表单 Select 全宽压过 Element Plus 默认 */
-.formSelectFull .el-select {
+.formSelectFull {
   width: 100%;
 }
 
@@ -11,24 +10,80 @@
   gap: 12px;
 }
 
+.tagInput {
+  display: flex;
+  width: 100%;
+  max-width: 448px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .colorDisplay {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
 }
 
 .colorSwatch {
   display: inline-block;
   width: 16px;
   height: 16px;
-  border-radius: var(--ant-border-radius-sm);
-  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: var(--ui-radius-sm);
+  border: 1px solid var(--ui-border);
 }
 
 .colorCode {
   font-family: 'SFMono-Regular', Consolas, monospace;
+}
+
+.nativeColor {
+  width: 48px;
+  height: var(--ui-control);
+  padding: 2px;
+  cursor: pointer;
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-background);
+}
+
+.nativeField {
+  height: var(--ui-control);
+  padding: 0 10px;
+  font-size: 14px;
+  color: var(--ui-foreground);
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-background);
+  outline: none;
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: var(--ui-ring);
+  }
+
+  &:focus-visible {
+    border-color: var(--ui-ring);
+  }
+}
+
+.nativeRange {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rangeSeparator {
+  font-size: 14px;
+  color: var(--ui-muted-foreground);
 }
 
 .sliderStack {
@@ -37,6 +92,18 @@
   max-width: 448px;
   flex-direction: column;
   gap: 16px;
+}
+
+.sliderItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sliderValue {
+  font-size: 13px;
+  color: var(--ui-muted-foreground);
+  font-variant-numeric: tabular-nums;
 }
 
 .checkRow {
@@ -65,6 +132,40 @@
   gap: 12px;
 }
 
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.switchLabel {
+  font-size: 14px;
+  color: var(--ui-muted-foreground);
+}
+
+.rateRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rateScore {
+  font-size: 13px;
+  color: var(--ui-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.uploadBlock {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.uploadInput {
+  display: none;
+}
+
 .uploadDrop {
   display: flex;
   width: 100%;
@@ -72,14 +173,69 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  border-radius: var(--ant-border-radius);
-  border: 1px dashed var(--ant-color-border);
+  border-radius: var(--ui-radius);
+  border: 1px dashed var(--ui-border);
   padding: 24px 32px;
   font-size: 14px;
-  color: var(--ant-color-text-secondary);
-  transition: border-color 0.15s;
+  color: var(--ui-muted-foreground);
+  transition: border-color 0.15s, background-color 0.15s;
 
   &:hover {
-    border-color: var(--ant-color-primary);
+    border-color: var(--ui-primary);
+  }
+}
+
+.uploadDropActive {
+  border-color: var(--ui-primary);
+  background: var(--ui-accent);
+}
+
+.uploadHint {
+  font-size: 12px;
+  color: var(--ui-muted-foreground);
+}
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--ui-foreground);
+  border-radius: var(--ui-radius-sm);
+  border: 1px solid var(--ui-border);
+}
+
+.fileName {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  cursor: pointer;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: var(--ui-muted-foreground);
+  transition: color 0.15s, background-color 0.15s;
+
+  &:hover {
+    color: var(--ui-destructive);
+    background: var(--ui-muted);
   }
 }

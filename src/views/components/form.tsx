@@ -1,48 +1,42 @@
-import { defineComponent, reactive, ref } from 'vue'
+import { computed, defineComponent, h, ref } from 'vue'
+import { FileText, Upload, X } from '@lucide/vue'
 import {
-  ElAutocomplete,
-  ElButton,
-  ElCascader,
-  ElCascaderPanel,
-  ElCheckTag,
-  ElCheckbox,
-  ElCheckboxButton,
-  ElCheckboxGroup,
-  ElColorPicker,
-  ElDatePicker,
-  ElForm,
-  ElFormItem,
-  ElIcon,
-  ElInput,
-  ElInputNumber,
-  ElInputOtp,
-  ElInputTag,
-  ElMention,
-  ElMessage,
-  ElOption,
-  ElOptionGroup,
-  ElRadio,
-  ElRadioButton,
-  ElRadioGroup,
-  ElRate,
-  ElSegmented,
-  ElSelect,
-  ElSelectV2,
-  ElSlider,
-  ElSwitch,
-  ElTimePicker,
-  ElTimeSelect,
-  ElTransfer,
-  ElTreeSelect,
-  ElUpload,
-} from 'element-plus'
-import { UploadFilled } from '@element-plus/icons-vue'
-import type { FormInstance, FormRules } from 'element-plus'
+  Button,
+  CheckableTag,
+  Checkbox,
+  CheckboxButton,
+  CheckboxGroup,
+  Form,
+  FormItem,
+  Input,
+  NumberField,
+  OTPField,
+  Radio,
+  RadioButton,
+  RadioGroup,
+  Rate,
+  Segmented,
+  Select,
+  Slider,
+  Switch,
+  Tag,
+  Textarea,
+  Transfer,
+  Tree,
+  message,
+  useFormValidation,
+} from '@/ui'
 
 import PageContainer from '@/components/PageContainer'
 import DemoBlock from '@/components/DemoBlock'
 import * as u from '@/styles/utility'
 import s from './form.module.scss'
+
+interface FormModel extends Record<string, unknown> {
+  name: string
+  region: string
+  agree: boolean
+}
 
 const CASCADER_OPTIONS = [
   {
@@ -63,21 +57,27 @@ const CASCADER_OPTIONS = [
   },
 ]
 
+const CASCADER_TREE = CASCADER_OPTIONS.map((province) => ({
+  key: province.value,
+  title: province.label,
+  children: province.children.map((city) => ({ key: city.value, title: city.label })),
+}))
+
 const TREE_DATA = [
   {
-    value: 'frontend',
-    label: '前端',
+    key: 'frontend',
+    title: '前端',
     children: [
-      { value: 'vue', label: 'Vue' },
-      { value: 'react', label: 'React' },
+      { key: 'vue', title: 'Vue' },
+      { key: 'react', title: 'React' },
     ],
   },
   {
-    value: 'backend',
-    label: '后端',
+    key: 'backend',
+    title: '后端',
     children: [
-      { value: 'node', label: 'Node.js' },
-      { value: 'go', label: 'Go' },
+      { key: 'node', title: 'Node.js' },
+      { key: 'go', title: 'Go' },
     ],
   },
 ]
@@ -94,21 +94,38 @@ const SELECT_V2_OPTIONS = Array.from({ length: 200 }, (_, index) => ({
 
 const AUTOCOMPLETE_POOL = ['Vue', 'Vite', 'Vitest', 'Vue Router', 'VueUse', 'Volar']
 
-/** 表单页：Element Plus 表单族在 TSX 里的调用约定 */
+const MENTION_POOL = ['林晚', '周予安', '许知遥', '陈墨']
+
+const TIME_OPTIONS = (() => {
+  const out: Array<{ label: string; value: string }> = []
+  for (let minutes = 8 * 60 + 30; minutes <= 18 * 60 + 30; minutes += 30) {
+    const hh = String(Math.floor(minutes / 60)).padStart(2, '0')
+    const mm = String(minutes % 60).padStart(2, '0')
+    const text = `${hh}:${mm}`
+    out.push({ label: text, value: text })
+  }
+  return out
+})()
+
+const MAX_UPLOAD_FILES = 3
+
+/** 表单页：自建 UI 表单族在 TSX 里的调用约定 */
 export default defineComponent({
   name: 'ComponentsFormPage',
   setup() {
     /* ---------------- 表单校验 ---------------- */
-    const formRef = ref<FormInstance>()
-    const form = reactive({ name: '', region: '', agree: false })
-    const rules: FormRules = {
-      name: [{ required: true, message: '请输入名称', trigger: 'blur' }],
-      region: [{ required: true, message: '请选择归属地区', trigger: 'change' }],
-    }
+    const form = useFormValidation<FormModel>({
+      initialValues: { name: '', region: '', agree: false },
+      rules: {
+        name: [{ required: true, message: '请输入名称' }],
+        region: [{ required: true, message: '请选择归属地区' }],
+      },
+    })
 
     async function handleSubmit() {
-      const valid = await formRef.value?.validate().catch(() => false)
-      if (valid) ElMessage.success('校验通过，已提交')
+      const ok = await form.validate()
+      if (ok) message.success('校验通过，已提交')
+      else message.error('请先修正表单中的错误')
     }
 
     /* ---------------- 受控值 ---------------- */
@@ -116,14 +133,17 @@ export default defineComponent({
     const textarea = ref('')
     const number = ref(3)
     const tags = ref<string[]>(['Vue', 'Vite'])
+    const tagDraft = ref('')
     const otp = ref('')
     const mention = ref('')
     const autocomplete = ref('')
     const select = ref('')
     const selectMulti = ref<string[]>([])
     const selectV2 = ref('')
-    const cascader = ref<string[]>([])
-    const cascaderPanel = ref<string[]>(['zhejiang', 'hangzhou'])
+    const province = ref('')
+    const city = ref('')
+    const cascaderCities = ref<string[]>([])
+    const cascaderPath = ref<string[]>(['zhejiang', 'hangzhou'])
     const checks = ref<string[]>(['vue'])
     const radio = ref('vue')
     const toggle = ref(true)
@@ -131,452 +151,594 @@ export default defineComponent({
     const sliderRange = ref<number[]>([20, 70])
     const rate = ref(3)
     const date = ref('')
-    const dateRange = ref<string[]>([])
+    const dateRange = ref<string[]>(['', ''])
     const time = ref('')
+    const timeRange = ref<string[]>(['', ''])
     const timeSelect = ref('')
     const color = ref('#1677ff')
     const transfer = ref<number[]>([1, 2])
-    const treeValue = ref('')
+    const treeValue = ref<string[]>([])
     const segmented = ref('日')
     const checkTag = ref(false)
 
-    const setText = (value?: unknown) => (text.value = String(value ?? ''))
-    const setNumber = (value?: unknown) => (number.value = Number(value ?? 0))
+    const cityOptions = computed(
+      () => CASCADER_OPTIONS.find((item) => item.value === province.value)?.children ?? [],
+    )
 
-    function fetchSuggestions(query: string, cb: (data: any) => void) {
-      const list = query
-        ? AUTOCOMPLETE_POOL.filter((item) => item.toLowerCase().includes(query.toLowerCase()))
-        : AUTOCOMPLETE_POOL
-      cb(list.map((item) => ({ value: item })))
+    const setText = (value?: unknown) => (text.value = String(value ?? ''))
+
+    function addTag() {
+      const next = tagDraft.value.trim()
+      if (!next) return
+      if (!tags.value.includes(next)) tags.value = [...tags.value, next]
+      tagDraft.value = ''
+    }
+
+    function removeTag(tag: string) {
+      tags.value = tags.value.filter((item) => item !== tag)
+    }
+
+    /* ---------------- 上传（不引入额外依赖的原生实现） ---------------- */
+    const uploadInput = ref<HTMLInputElement | null>(null)
+    const uploadFiles = ref<File[]>([])
+    const dragOver = ref(false)
+
+    function appendFiles(files: FileList | null) {
+      if (!files) return
+      const next = [...uploadFiles.value]
+      for (const file of Array.from(files)) {
+        if (next.length >= MAX_UPLOAD_FILES) break
+        if (next.some((item) => item.name === file.name && item.size === file.size)) continue
+        next.push(file)
+      }
+      uploadFiles.value = next
+    }
+
+    function removeFile(index: number) {
+      uploadFiles.value = uploadFiles.value.filter((_, offset) => offset !== index)
     }
 
     return () => (
       <PageContainer
         title="表单组件"
-        subtitle="Element Plus 表单族的 TSX 调用。核心约定：v-model 要拆成 modelValue + onUpdate:modelValue。"
+        subtitle="自建 UI 表单族的 TSX 调用。核心约定：受控值拆成 value / modelValue 与对应的更新事件。"
       >
         {{
           default: () => (
             <div class={u.stackCol}>
               <DemoBlock
-                title="ElForm / ElFormItem · 校验"
-                desc="用 ref 拿到表单实例调用 validate()；rules 支持 required / type / 自定义 validator。"
+                title="Form / FormItem · 校验"
+                desc="用 useFormValidation 管理 values / errors；提交时统一校验，错误通过 FormItem 的 error 回填。"
                 block
               >
-                <ElForm
-                  ref={formRef}
-                  model={form}
-                  rules={rules}
-                  labelWidth="88px"
+                <Form
                   class={u.maxWmd}
+                  errors={form.errors}
+                  onClearErrors={(name) => form.clearErrors(name as keyof FormModel)}
+                  onSubmit={handleSubmit}
                 >
-                  <ElFormItem label="名称" prop="name">
-                    <ElInput
-                      modelValue={form.name}
-                      onUpdate:modelValue={(value?: unknown) => (form.name = String(value ?? ''))}
-                      placeholder="请输入名称"
+                  <FormItem label="名称" name="name" required error={form.errors.name}>
+                    <Input
+                      modelValue={form.values.name}
+                      {...{ placeholder: '请输入名称' }}
                       clearable
+                      onUpdate:modelValue={(value: string) => form.setFieldValue('name', value)}
                     />
-                  </ElFormItem>
-                  <ElFormItem label="归属地区" prop="region">
-                    <ElSelect
-                      modelValue={form.region}
-                      onUpdate:modelValue={(value?: unknown) =>
-                        (form.region = String(value ?? ''))
+                  </FormItem>
+
+                  <FormItem label="归属地区" name="region" required error={form.errors.region}>
+                    <Select.Root
+                      value={form.values.region || undefined}
+                      onValueChange={(value) =>
+                        form.setFieldValue('region', value ? String(value) : '')
                       }
-                      placeholder="请选择"
-                      class={s.formSelectFull}
                     >
-                      {['浙江', '江苏', '广东'].map((item) => (
-                        <ElOption key={item} label={item} value={item} />
-                      ))}
-                    </ElSelect>
-                  </ElFormItem>
-                  <ElFormItem label="同意协议" prop="agree">
-                    <ElCheckbox
-                      modelValue={form.agree}
-                      onUpdate:modelValue={(value?: unknown) => (form.agree = Boolean(value))}
+                      <Select.Trigger placeholder="请选择" class={s.formSelectFull} />
+                      <Select.Portal>
+                        <Select.Positioner>
+                          <Select.Popup>
+                            {['浙江', '江苏', '广东'].map((item) => (
+                              <Select.Item key={item} value={item} label={item}>
+                                {item}
+                              </Select.Item>
+                            ))}
+                          </Select.Popup>
+                        </Select.Positioner>
+                      </Select.Portal>
+                    </Select.Root>
+                  </FormItem>
+
+                  <FormItem label="同意协议" name="agree">
+                    <Checkbox
+                      checked={form.values.agree}
+                      onCheckedChange={(checked) => form.setFieldValue('agree', checked)}
                     >
                       我已阅读并同意
-                    </ElCheckbox>
-                  </ElFormItem>
-                  <ElFormItem>
-                    <ElButton type="primary" onClick={handleSubmit}>
+                    </Checkbox>
+                  </FormItem>
+
+                  <FormItem>
+                    <Button type="submit" variant="solid" tone="primary">
                       提交校验
-                    </ElButton>
-                  </ElFormItem>
-                </ElForm>
+                    </Button>
+                  </FormItem>
+                </Form>
               </DemoBlock>
 
               <DemoBlock
-                title="ElInput"
+                title="Input"
                 desc="文本 / 多行 / 密码 / 前后缀 / 尺寸；前后缀是具名插槽，用对象字面量传入。"
                 block
               >
                 <div class={s.inputStack}>
-                  <ElInput
+                  <Input
                     modelValue={text.value}
                     onUpdate:modelValue={setText}
-                    placeholder="基础输入框"
+                    {...{ placeholder: '基础输入框' }}
                     clearable
                     class={u.maxWmd}
                   />
-                  <ElInput
+                  <Input
                     modelValue={text.value}
                     onUpdate:modelValue={setText}
-                    placeholder="带前后缀"
+                    {...{ placeholder: '带前后缀' }}
                     class={u.maxWmd}
                   >
                     {{
                       prefix: () => <span class={u.textTextTertiary}>@</span>,
                       suffix: () => <span class={u.textTextTertiary}>.com</span>,
                     }}
-                  </ElInput>
-                  <ElInput
+                  </Input>
+                  <Textarea
                     modelValue={textarea.value}
-                    onUpdate:modelValue={(value?: unknown) =>
-                      (textarea.value = String(value ?? ''))
-                    }
-                    type="textarea"
+                    onUpdate:modelValue={(value?: string) => (textarea.value = value ?? '')}
                     rows={3}
-                    placeholder="多行文本"
+                    {...{ placeholder: '多行文本' }}
                     class={u.maxWmd}
                   />
-                  <ElInput
+                  <Input
                     modelValue={text.value}
                     onUpdate:modelValue={setText}
                     type="password"
-                    placeholder="密码"
-                    showPassword
+                    {...{ placeholder: '密码' }}
                     class={u.maxWmd}
                   />
-                  <ElInput
+                  <Input
                     modelValue={text.value}
                     onUpdate:modelValue={setText}
-                    size="small"
-                    placeholder="小尺寸"
+                    size="sm"
+                    {...{ placeholder: '小尺寸' }}
                     class={u.maxWmd}
                   />
                 </div>
               </DemoBlock>
 
               <DemoBlock
-                title="ElInputNumber"
+                title="NumberField"
                 desc="数字输入，min / max / step / precision 控制范围与精度。"
               >
-                <ElInputNumber
-                  modelValue={number.value}
-                  onUpdate:modelValue={setNumber}
+                <NumberField.Root
+                  value={number.value}
                   min={0}
                   max={10}
-                />
-                <ElInputNumber
-                  modelValue={number.value}
-                  onUpdate:modelValue={setNumber}
+                  onValueChange={(value) => (number.value = value ?? 0)}
+                >
+                  <NumberField.Decrement />
+                  <NumberField.Input />
+                  <NumberField.Increment />
+                </NumberField.Root>
+                <NumberField.Root
+                  value={number.value}
                   step={0.5}
                   precision={1}
-                />
-                <ElInputNumber
-                  modelValue={number.value}
-                  onUpdate:modelValue={setNumber}
-                  disabled
-                />
+                  onValueChange={(value) => (number.value = value ?? 0)}
+                >
+                  <NumberField.Decrement />
+                  <NumberField.Input />
+                  <NumberField.Increment />
+                </NumberField.Root>
+                <NumberField.Root value={number.value} disabled>
+                  <NumberField.Decrement />
+                  <NumberField.Input />
+                  <NumberField.Increment />
+                </NumberField.Root>
               </DemoBlock>
 
               <DemoBlock
-                title="ElInputTag"
-                desc="标签式输入，modelValue 是字符串数组，回车生成新标签。"
+                title="标签输入 · Input + Tag"
+                desc="在输入框内回车生成标签，点击标签的关闭按钮移除；值仍是字符串数组。"
                 block
               >
-                <ElInputTag
-                  modelValue={tags.value}
-                  onUpdate:modelValue={(value?: unknown) => (tags.value = (value ?? []) as string[])}
-                  class={u.maxWmd}
-                />
-              </DemoBlock>
-
-              <DemoBlock
-                title="ElInputOtp"
-                desc="一次性验证码输入框，length 控制位数；type 是外观变体（outlined / filled / underlined）。"
-              >
-                <ElInputOtp
-                  modelValue={otp.value}
-                  onUpdate:modelValue={(value?: unknown) => (otp.value = String(value ?? ''))}
-                  length={6}
-                />
-                <ElInputOtp
-                  modelValue={otp.value}
-                  onUpdate:modelValue={(value?: unknown) => (otp.value = String(value ?? ''))}
-                  length={4}
-                  type="filled"
-                />
-              </DemoBlock>
-
-              <DemoBlock
-                title="ElMention"
-                desc="支持 @ 提及的输入框，options 提供候选项。"
-                block
-              >
-                <ElMention
-                  modelValue={mention.value}
-                  onUpdate:modelValue={(value?: unknown) => (mention.value = String(value ?? ''))}
-                  options={[
-                    { value: 'vue', label: 'Vue' },
-                    { value: 'vite', label: 'Vite' },
-                    { value: 'pinia', label: 'Pinia' },
-                  ]}
-                  placeholder="输入 @ 触发提及"
-                  class={u.maxWmd}
-                />
-              </DemoBlock>
-
-              <DemoBlock
-                title="ElAutocomplete"
-                desc="带输入建议的输入框；fetchSuggestions 按关键字回填候选。"
-                block
-              >
-                <ElAutocomplete
-                  modelValue={autocomplete.value}
-                  onUpdate:modelValue={(value?: unknown) =>
-                    (autocomplete.value = String(value ?? ''))
-                  }
-                  fetchSuggestions={fetchSuggestions}
-                  placeholder="输入 Vue / Vite 试试"
-                  class={u.maxWmd}
-                />
-              </DemoBlock>
-
-              <DemoBlock
-                title="ElSelect / ElOption / ElOptionGroup"
-                desc="选项作为子节点传入；分组用 ElOptionGroup；多选时 modelValue 是数组。"
-                block
-              >
-                <div class={s.selectGroupRow}>
-                  <ElSelect
-                    modelValue={select.value}
-                    onUpdate:modelValue={(value?: unknown) => (select.value = String(value ?? ''))}
-                    placeholder="单选"
-                    class={u.importantW52}
-                  >
-                    <ElOption label="Vue" value="vue" />
-                    <ElOption label="React" value="react" />
-                    <ElOption label="Svelte" value="svelte" />
-                    <ElOption label="Angular" value="angular" disabled />
-                  </ElSelect>
-
-                  <ElSelect
-                    modelValue={select.value}
-                    onUpdate:modelValue={(value?: unknown) => (select.value = String(value ?? ''))}
-                    placeholder="带分组"
-                    class={u.importantW52}
-                  >
-                    <ElOptionGroup label="前端框架">
-                      <ElOption label="Vue" value="vue" />
-                      <ElOption label="React" value="react" />
-                    </ElOptionGroup>
-                    <ElOptionGroup label="构建工具">
-                      <ElOption label="Vite" value="vite" />
-                      <ElOption label="Webpack" value="webpack" />
-                    </ElOptionGroup>
-                  </ElSelect>
-
-                  <ElSelect
-                    modelValue={selectMulti.value}
-                    onUpdate:modelValue={(value?: unknown) =>
-                      (selectMulti.value = (value ?? []) as string[])
-                    }
-                    multiple
-                    clearable
-                    collapseTags
-                    placeholder="多选"
-                    class={u.importantW64}
-                  >
-                    {['Vue', 'React', 'Svelte', 'Solid'].map((item) => (
-                      <ElOption key={item} label={item} value={item} />
+                <div class={s.tagInput}>
+                  <div class={s.tagList}>
+                    {tags.value.map((tag) => (
+                      <Tag key={tag} closable onClose={() => removeTag(tag)}>
+                        {tag}
+                      </Tag>
                     ))}
-                  </ElSelect>
+                  </div>
+                  <Input
+                    modelValue={tagDraft.value}
+                    onUpdate:modelValue={(value: string) => (tagDraft.value = value)}
+                    {...{
+                      placeholder: '回车添加标签',
+                      onKeydown: (event: KeyboardEvent) => {
+                        if (event.key === 'Enter') {
+                          event.preventDefault()
+                          addTag()
+                        }
+                      },
+                    }}
+                  />
                 </div>
               </DemoBlock>
 
               <DemoBlock
-                title="ElSelectV2"
-                desc="虚拟滚动下拉，适合海量选项；用 options 数组而非子节点。"
-                block
+                title="OTPField"
+                desc="一次性验证码输入框，length 控制位数；支持逐格输入与整段粘贴。"
               >
-                <ElSelectV2
-                  modelValue={selectV2.value}
-                  onUpdate:modelValue={(value?: unknown) => (selectV2.value = String(value ?? ''))}
-                  options={SELECT_V2_OPTIONS}
-                  placeholder="200 条虚拟滚动选项"
-                  class={u.importantW72}
+                <OTPField
+                  value={otp.value}
+                  length={6}
+                  onValueChange={(value) => (otp.value = value)}
+                />
+                <OTPField
+                  value={otp.value}
+                  length={4}
+                  onValueChange={(value) => (otp.value = value)}
                 />
               </DemoBlock>
 
               <DemoBlock
-                title="ElCascader"
-                desc="级联选择，modelValue 是各级 value 组成的数组；props 可自定义字段名或开启多选。"
+                title="Input · 提及"
+                desc="自建 UI 暂无 Mention，用带 @ 前缀和原生候选项的输入框模拟提及。"
+                block
+              >
+                <Input
+                  modelValue={mention.value}
+                  onUpdate:modelValue={(value: string) => (mention.value = value)}
+                  {...{ placeholder: '输入 @ 触发提及', list: 'mention-pool' }}
+                  class={u.maxWmd}
+                >
+                  {{ prefix: () => <span class={u.textTextTertiary}>@</span> }}
+                </Input>
+                <datalist id="mention-pool">
+                  {MENTION_POOL.map((item) => (
+                    <option key={item} value={item} />
+                  ))}
+                </datalist>
+              </DemoBlock>
+
+              <DemoBlock
+                title="Input · 自动补全"
+                desc="用原生 datalist 提供候选；输入 Vue / Vite 试试。"
+                block
+              >
+                <Input
+                  modelValue={autocomplete.value}
+                  onUpdate:modelValue={(value: string) => (autocomplete.value = value)}
+                  {...{ placeholder: '输入 Vue / Vite 试试', list: 'autocomplete-pool' }}
+                  class={u.maxWmd}
+                />
+                <datalist id="autocomplete-pool">
+                  {AUTOCOMPLETE_POOL.map((item) => (
+                    <option key={item} value={item} />
+                  ))}
+                </datalist>
+              </DemoBlock>
+
+              <DemoBlock
+                title="Select / Select.Item / Select.Group"
+                desc="选项通过 Select.Item 传入；分组用 Select.Group + Select.GroupLabel；多选时 value 是数组。"
                 block
               >
                 <div class={s.selectGroupRow}>
-                  <ElCascader
-                    modelValue={cascader.value}
-                    onUpdate:modelValue={(value?: unknown) =>
-                      (cascader.value = (value ?? []) as string[])
+                  <Select.Root
+                    value={select.value || undefined}
+                    onValueChange={(value) => (select.value = value ? String(value) : '')}
+                  >
+                    <Select.Trigger placeholder="单选" class={u.importantW52} />
+                    <Select.Portal>
+                      <Select.Positioner>
+                        <Select.Popup>
+                          <Select.Item value="vue" label="Vue">
+                            Vue
+                          </Select.Item>
+                          <Select.Item value="react" label="React">
+                            React
+                          </Select.Item>
+                          <Select.Item value="svelte" label="Svelte">
+                            Svelte
+                          </Select.Item>
+                          <Select.Item value="angular" label="Angular" disabled>
+                            Angular
+                          </Select.Item>
+                        </Select.Popup>
+                      </Select.Positioner>
+                    </Select.Portal>
+                  </Select.Root>
+
+                  <Select.Root
+                    value={select.value || undefined}
+                    onValueChange={(value) => (select.value = value ? String(value) : '')}
+                  >
+                    <Select.Trigger placeholder="带分组" class={u.importantW52} />
+                    <Select.Portal>
+                      <Select.Positioner>
+                        <Select.Popup>
+                          <Select.Group>
+                            <Select.GroupLabel>前端框架</Select.GroupLabel>
+                            <Select.Item value="vue" label="Vue">
+                              Vue
+                            </Select.Item>
+                            <Select.Item value="react" label="React">
+                              React
+                            </Select.Item>
+                          </Select.Group>
+                          <Select.Group>
+                            <Select.GroupLabel>构建工具</Select.GroupLabel>
+                            <Select.Item value="vite" label="Vite">
+                              Vite
+                            </Select.Item>
+                            <Select.Item value="webpack" label="Webpack">
+                              Webpack
+                            </Select.Item>
+                          </Select.Group>
+                        </Select.Popup>
+                      </Select.Positioner>
+                    </Select.Portal>
+                  </Select.Root>
+
+                  <Select.Root
+                    multiple
+                    value={selectMulti.value}
+                    onValueChange={(value) =>
+                      (selectMulti.value = (Array.isArray(value) ? value : [value]).map(String))
                     }
-                    options={CASCADER_OPTIONS}
-                    placeholder="请选择省市"
-                    class={u.importantW72}
-                  />
-                  <ElCascader
-                    modelValue={cascader.value}
-                    onUpdate:modelValue={(value?: unknown) =>
-                      (cascader.value = (value ?? []) as string[])
-                    }
-                    options={CASCADER_OPTIONS}
-                    props={{ multiple: true }}
-                    placeholder="多选级联"
-                    class={u.importantW72}
-                  />
+                  >
+                    <Select.Trigger placeholder="多选" class={u.importantW64} />
+                    <Select.Portal>
+                      <Select.Positioner>
+                        <Select.Popup>
+                          {['Vue', 'React', 'Svelte', 'Solid'].map((item) => (
+                            <Select.Item key={item} value={item} label={item}>
+                              {item}
+                            </Select.Item>
+                          ))}
+                        </Select.Popup>
+                      </Select.Positioner>
+                    </Select.Portal>
+                  </Select.Root>
                 </div>
               </DemoBlock>
 
               <DemoBlock
-                title="ElCascaderPanel"
-                desc="级联面板本体，不带弹出层，适合内嵌到自定义容器里。"
+                title="Select · 海量选项"
+                desc="同一套 Select 用 200 条选项演示大列表；自建 UI 暂未内置虚拟滚动。"
                 block
               >
-                <ElCascaderPanel
-                  modelValue={cascaderPanel.value}
-                  onUpdate:modelValue={(value?: unknown) =>
-                    (cascaderPanel.value = (value ?? []) as string[])
-                  }
-                  options={CASCADER_OPTIONS}
+                <Select.Root
+                  value={selectV2.value || undefined}
+                  onValueChange={(value) => (selectV2.value = value ? String(value) : '')}
+                >
+                  <Select.Trigger placeholder="200 条选项" class={u.importantW72} />
+                  <Select.Portal>
+                    <Select.Positioner>
+                      <Select.Popup>
+                        {SELECT_V2_OPTIONS.map((option) => (
+                          <Select.Item key={option.value} value={option.value} label={option.label}>
+                            {option.label}
+                          </Select.Item>
+                        ))}
+                      </Select.Popup>
+                    </Select.Positioner>
+                  </Select.Portal>
+                </Select.Root>
+              </DemoBlock>
+
+              <DemoBlock
+                title="级联选择 · 联动 Select"
+                desc="自建 UI 暂无 Cascader，用「省份 → 城市」两个联动 Select 表达级联语义。"
+                block
+              >
+                <div class={s.selectGroupRow}>
+                  <Select.Root
+                    value={province.value || undefined}
+                    onValueChange={(value) => {
+                      province.value = value ? String(value) : ''
+                      city.value = ''
+                    }}
+                  >
+                    <Select.Trigger placeholder="请选择省份" class={u.importantW52} />
+                    <Select.Portal>
+                      <Select.Positioner>
+                        <Select.Popup>
+                          {CASCADER_OPTIONS.map((option) => (
+                            <Select.Item key={option.value} value={option.value} label={option.label}>
+                              {option.label}
+                            </Select.Item>
+                          ))}
+                        </Select.Popup>
+                      </Select.Positioner>
+                    </Select.Portal>
+                  </Select.Root>
+
+                  <Select.Root
+                    value={city.value || undefined}
+                    disabled={!province.value}
+                    onValueChange={(value) => (city.value = value ? String(value) : '')}
+                  >
+                    <Select.Trigger placeholder="请选择城市" class={u.importantW52} />
+                    <Select.Portal>
+                      <Select.Positioner>
+                        <Select.Popup>
+                          {cityOptions.value.map((option) => (
+                            <Select.Item key={option.value} value={option.value} label={option.label}>
+                              {option.label}
+                            </Select.Item>
+                          ))}
+                        </Select.Popup>
+                      </Select.Positioner>
+                    </Select.Portal>
+                  </Select.Root>
+
+                  <Select.Root
+                    multiple
+                    value={cascaderCities.value}
+                    onValueChange={(value) =>
+                      (cascaderCities.value = (Array.isArray(value) ? value : [value]).map(String))
+                    }
+                  >
+                    <Select.Trigger placeholder="多选城市" class={u.importantW64} />
+                    <Select.Portal>
+                      <Select.Positioner>
+                        <Select.Popup>
+                          {CASCADER_OPTIONS.flatMap((option) =>
+                            option.children.map((child) => (
+                              <Select.Item
+                                key={child.value}
+                                value={child.value}
+                                label={`${option.label} / ${child.label}`}
+                              >
+                                {`${option.label} / ${child.label}`}
+                              </Select.Item>
+                            )),
+                          )}
+                        </Select.Popup>
+                      </Select.Positioner>
+                    </Select.Portal>
+                  </Select.Root>
+                </div>
+              </DemoBlock>
+
+              <DemoBlock
+                title="级联面板 · 内嵌 Tree"
+                desc="不带弹出层的级联结果，用内嵌 Tree 展示同一份省市数据。"
+                block
+              >
+                <Tree
+                  nodes={CASCADER_TREE}
+                  selectedKeys={cascaderPath.value}
+                  onSelect={(keys) => (cascaderPath.value = keys.map(String))}
+                  class={u.maxWmd}
                 />
               </DemoBlock>
 
               <DemoBlock
-                title="ElCheckbox / ElCheckboxButton / ElCheckboxGroup"
-                desc="单个复选用 modelValue:boolean；成组交给 ElCheckboxGroup，modelValue 是数组。"
+                title="Checkbox / CheckboxButton / CheckboxGroup"
+                desc="单个复选用 checked:boolean；成组交给 CheckboxGroup，值是一个数组。"
                 block
               >
                 <div class={s.inputStack}>
                   <div class={s.checkRow}>
-                    <ElCheckbox
-                      modelValue={checkTag.value}
-                      onUpdate:modelValue={(value?: unknown) => (checkTag.value = Boolean(value))}
+                    <Checkbox
+                      checked={checkTag.value}
+                      onCheckedChange={(checked) => (checkTag.value = checked)}
                     >
                       单个复选
-                    </ElCheckbox>
-                    <ElCheckbox indeterminate>半选态</ElCheckbox>
+                    </Checkbox>
+                    <Checkbox indeterminate>半选态</Checkbox>
                   </div>
-                  <ElCheckboxGroup
-                    modelValue={checks.value}
-                    onUpdate:modelValue={(value?: unknown) =>
-                      (checks.value = ((value ?? []) as unknown[]).map(String))
-                    }
+                  <CheckboxGroup
+                    value={checks.value}
+                    onValueChange={(value) => (checks.value = value.map(String))}
                   >
-                    <ElCheckbox value="vue" label="Vue" />
-                    <ElCheckbox value="react" label="React" />
-                    <ElCheckbox value="svelte" label="Svelte" />
-                  </ElCheckboxGroup>
-                  <ElCheckboxGroup
-                    modelValue={checks.value}
-                    onUpdate:modelValue={(value?: unknown) =>
-                      (checks.value = ((value ?? []) as unknown[]).map(String))
-                    }
+                    <Checkbox value="vue">Vue</Checkbox>
+                    <Checkbox value="react">React</Checkbox>
+                    <Checkbox value="svelte">Svelte</Checkbox>
+                  </CheckboxGroup>
+                  <CheckboxGroup
+                    value={checks.value}
+                    onValueChange={(value) => (checks.value = value.map(String))}
                   >
-                    <ElCheckboxButton value="vue" label="Vue" />
-                    <ElCheckboxButton value="react" label="React" />
-                    <ElCheckboxButton value="svelte" label="Svelte" />
-                  </ElCheckboxGroup>
+                    <CheckboxButton value="vue">Vue</CheckboxButton>
+                    <CheckboxButton value="react">React</CheckboxButton>
+                    <CheckboxButton value="svelte">Svelte</CheckboxButton>
+                  </CheckboxGroup>
                 </div>
               </DemoBlock>
 
               <DemoBlock
-                title="ElRadio / ElRadioButton / ElRadioGroup"
-                desc="单选用 ElRadioGroup 包一层，值写在 ElRadio 的 value 上。"
+                title="Radio / RadioButton / RadioGroup"
+                desc="单选用 RadioGroup 包一层，值写在 Radio 的 value 上。"
                 block
               >
                 <div class={s.radioStack}>
-                  <ElRadioGroup
-                    modelValue={radio.value}
-                    onUpdate:modelValue={(value?: unknown) => (radio.value = String(value ?? ''))}
+                  <RadioGroup
+                    value={radio.value}
+                    onValueChange={(value) => (radio.value = String(value))}
                   >
-                    <ElRadio value="vue">Vue</ElRadio>
-                    <ElRadio value="react">React</ElRadio>
-                    <ElRadio value="svelte">Svelte</ElRadio>
-                  </ElRadioGroup>
-                  <ElRadioGroup
-                    modelValue={radio.value}
-                    onUpdate:modelValue={(value?: unknown) => (radio.value = String(value ?? ''))}
+                    <Radio value="vue">Vue</Radio>
+                    <Radio value="react">React</Radio>
+                    <Radio value="svelte">Svelte</Radio>
+                  </RadioGroup>
+                  <RadioGroup
+                    value={radio.value}
+                    onValueChange={(value) => (radio.value = String(value))}
                   >
-                    <ElRadioButton value="vue">Vue</ElRadioButton>
-                    <ElRadioButton value="react">React</ElRadioButton>
-                    <ElRadioButton value="svelte">Svelte</ElRadioButton>
-                  </ElRadioGroup>
+                    <RadioButton value="vue">Vue</RadioButton>
+                    <RadioButton value="react">React</RadioButton>
+                    <RadioButton value="svelte">Svelte</RadioButton>
+                  </RadioGroup>
                 </div>
               </DemoBlock>
 
-              <DemoBlock title="ElSwitch" desc="开关；activeValue / inactiveValue 可自定义取值。">
-                <ElSwitch
-                  modelValue={toggle.value}
-                  onUpdate:modelValue={(value?: unknown) => (toggle.value = Boolean(value))}
-                />
-                <ElSwitch
-                  modelValue={radio.value}
-                  onUpdate:modelValue={(value?: unknown) => (radio.value = String(value ?? ''))}
-                  activeValue="vue"
-                  inactiveValue="react"
-                  activeText="Vue"
-                  inactiveText="React"
-                />
-                <ElSwitch
-                  modelValue={toggle.value}
-                  onUpdate:modelValue={(value?: unknown) => (toggle.value = Boolean(value))}
-                  disabled
-                />
+              <DemoBlock
+                title="Switch"
+                desc="布尔开关；需要自定义取值时在业务侧把 boolean 映射成目标值。"
+              >
+                <Switch checked={toggle.value} onCheckedChange={(checked) => (toggle.value = checked)} />
+                <div class={s.switchRow}>
+                  <Switch checked={toggle.value} onCheckedChange={(checked) => (toggle.value = checked)} />
+                  <span class={s.switchLabel}>{toggle.value ? 'Vue' : 'React'}</span>
+                </div>
+                <Switch checked={toggle.value} disabled />
               </DemoBlock>
 
-              <DemoBlock title="ElSlider" desc="滑块；传数组即为范围模式，showInput 附带输入框。">
+              <DemoBlock title="Slider" desc="滑块；传数组即为范围模式。">
                 <div class={s.sliderStack}>
-                  <ElSlider
-                    modelValue={slider.value}
-                    onUpdate:modelValue={(value?: unknown) => (slider.value = Number(value ?? 0))}
-                  />
-                  <ElSlider
-                    modelValue={sliderRange.value}
-                    onUpdate:modelValue={(value?: unknown) =>
-                      (sliderRange.value = (value ?? []) as number[])
-                    }
-                    range
-                    showInput
-                  />
-                  <ElSlider
-                    modelValue={slider.value}
-                    onUpdate:modelValue={(value?: unknown) => (slider.value = Number(value ?? 0))}
-                    disabled
-                  />
+                  <div class={s.sliderItem}>
+                    <Slider
+                      value={slider.value}
+                      onValueChange={(value) => (slider.value = Number(value))}
+                    />
+                    <span class={s.sliderValue}>当前值：{slider.value}</span>
+                  </div>
+                  <div class={s.sliderItem}>
+                    <Slider
+                      value={sliderRange.value}
+                      onValueChange={(value) =>
+                        (sliderRange.value = Array.isArray(value) ? value : [value])
+                      }
+                    />
+                    <span class={s.sliderValue}>当前区间：{sliderRange.value.join(' - ')}</span>
+                  </div>
+                  <Slider value={slider.value} disabled />
                 </div>
               </DemoBlock>
 
-              <DemoBlock title="ElRate" desc="评分；allowHalf 支持半星，showScore 显示分数。">
-                <ElRate
-                  modelValue={rate.value}
-                  onUpdate:modelValue={(value?: unknown) => (rate.value = Number(value ?? 0))}
-                />
-                <ElRate
-                  modelValue={rate.value}
-                  onUpdate:modelValue={(value?: unknown) => (rate.value = Number(value ?? 0))}
-                  allowHalf
-                  showScore
-                />
-                <ElRate modelValue={rate.value} disabled />
+              <DemoBlock title="Rate" desc="评分；allowHalf 支持半星。">
+                <Rate value={rate.value} onChange={(value) => (rate.value = value)} />
+                <div class={s.rateRow}>
+                  <Rate
+                    value={rate.value}
+                    allowHalf
+                    onChange={(value) => (rate.value = value)}
+                  />
+                  <span class={s.rateScore}>{rate.value} 分</span>
+                </div>
+                <Rate value={rate.value} disabled />
               </DemoBlock>
 
-              <DemoBlock title="ElColorPicker" desc="取色器，modelValue 为颜色字符串。">
-                <ElColorPicker
-                  modelValue={color.value}
-                  onUpdate:modelValue={(value?: unknown) => (color.value = String(value ?? ''))}
+              <DemoBlock
+                title="取色器 · 原生 input"
+                desc="自建 UI 暂无 ColorPicker，用原生 input[type=color] 加色值展示。"
+              >
+                <input
+                  type="color"
+                  class={s.nativeColor}
+                  value={color.value}
+                  onInput={(event: Event) => (color.value = (event.target as HTMLInputElement).value)}
                 />
                 <div class={s.colorDisplay}>
                   当前：
@@ -586,159 +748,236 @@ export default defineComponent({
               </DemoBlock>
 
               <DemoBlock
-                title="ElDatePicker"
-                desc="日期选择；配 valueFormat 后 modelValue 直接是格式化字符串，TSX 里最省事。"
+                title="日期选择 · 原生 input"
+                desc="自建 UI 暂无 DatePicker，用原生 date / month 输入，值直接是格式化字符串。"
                 block
               >
                 <div class={s.dateRow}>
-                  <ElDatePicker
-                    modelValue={date.value}
-                    onUpdate:modelValue={(value?: unknown) => (date.value = String(value ?? ''))}
+                  <input
                     type="date"
-                    valueFormat="YYYY-MM-DD"
-                    placeholder="选择日期"
+                    class={s.nativeField}
+                    value={date.value}
+                    onInput={(event: Event) => (date.value = (event.target as HTMLInputElement).value)}
                   />
-                  <ElDatePicker
-                    modelValue={dateRange.value}
-                    onUpdate:modelValue={(value?: unknown) =>
-                      (dateRange.value = (value ?? []) as string[])
-                    }
-                    type="daterange"
-                    valueFormat="YYYY-MM-DD"
-                    startPlaceholder="开始"
-                    endPlaceholder="结束"
-                  />
-                  <ElDatePicker
-                    modelValue={date.value}
-                    onUpdate:modelValue={(value?: unknown) => (date.value = String(value ?? ''))}
+                  <div class={s.nativeRange}>
+                    <input
+                      type="date"
+                      class={s.nativeField}
+                      value={dateRange.value[0]}
+                      onInput={(event: Event) =>
+                        (dateRange.value = [
+                          (event.target as HTMLInputElement).value,
+                          dateRange.value[1] ?? '',
+                        ])
+                      }
+                    />
+                    <span class={s.rangeSeparator}>至</span>
+                    <input
+                      type="date"
+                      class={s.nativeField}
+                      value={dateRange.value[1]}
+                      onInput={(event: Event) =>
+                        (dateRange.value = [
+                          dateRange.value[0] ?? '',
+                          (event.target as HTMLInputElement).value,
+                        ])
+                      }
+                    />
+                  </div>
+                  <input
                     type="month"
-                    valueFormat="YYYY-MM"
-                    placeholder="选择月份"
+                    class={s.nativeField}
+                    value={date.value}
+                    onInput={(event: Event) => (date.value = (event.target as HTMLInputElement).value)}
                   />
                 </div>
               </DemoBlock>
 
-              <DemoBlock title="ElTimePicker" desc="时间选择，支持单点与时间区间。">
-                <ElTimePicker
-                  modelValue={time.value}
-                  onUpdate:modelValue={(value?: unknown) => (time.value = String(value ?? ''))}
-                  valueFormat="HH:mm:ss"
-                  placeholder="选择时间"
-                />
-                <ElTimePicker
-                  modelValue={time.value}
-                  onUpdate:modelValue={(value?: unknown) => (time.value = String(value ?? ''))}
-                  isRange
-                  rangeSeparator="至"
-                  valueFormat="HH:mm:ss"
-                />
+              <DemoBlock title="时间选择 · 原生 input" desc="自建 UI 暂无 TimePicker，用原生 time 输入。">
+                <div class={s.dateRow}>
+                  <input
+                    type="time"
+                    step="1"
+                    class={s.nativeField}
+                    value={time.value}
+                    onInput={(event: Event) => (time.value = (event.target as HTMLInputElement).value)}
+                  />
+                  <div class={s.nativeRange}>
+                    <input
+                      type="time"
+                      step="1"
+                      class={s.nativeField}
+                      value={timeRange.value[0]}
+                      onInput={(event: Event) =>
+                        (timeRange.value = [
+                          (event.target as HTMLInputElement).value,
+                          timeRange.value[1] ?? '',
+                        ])
+                      }
+                    />
+                    <span class={s.rangeSeparator}>至</span>
+                    <input
+                      type="time"
+                      step="1"
+                      class={s.nativeField}
+                      value={timeRange.value[1]}
+                      onInput={(event: Event) =>
+                        (timeRange.value = [
+                          timeRange.value[0] ?? '',
+                          (event.target as HTMLInputElement).value,
+                        ])
+                      }
+                    />
+                  </div>
+                </div>
               </DemoBlock>
 
               <DemoBlock
-                title="ElTimeSelect"
-                desc="从下拉列表里选时间，start / end / step 控制区间与步长。"
+                title="时间下拉 · Select"
+                desc="从下拉列表里选时间，选项由 08:30 到 18:30 每 30 分钟生成。"
               >
-                <ElTimeSelect
-                  modelValue={timeSelect.value}
-                  onUpdate:modelValue={(value?: unknown) =>
-                    (timeSelect.value = String(value ?? ''))
-                  }
-                  start="08:30"
-                  step="00:30"
-                  end="18:30"
-                  placeholder="选择时间"
-                />
+                <Select.Root
+                  value={timeSelect.value || undefined}
+                  onValueChange={(value) => (timeSelect.value = value ? String(value) : '')}
+                >
+                  <Select.Trigger placeholder="选择时间" class={u.importantW52} />
+                  <Select.Portal>
+                    <Select.Positioner>
+                      <Select.Popup>
+                        {TIME_OPTIONS.map((option) => (
+                          <Select.Item key={option.value} value={option.value} label={option.label}>
+                            {option.label}
+                          </Select.Item>
+                        ))}
+                      </Select.Popup>
+                    </Select.Positioner>
+                  </Select.Portal>
+                </Select.Root>
               </DemoBlock>
 
               <DemoBlock
-                title="ElTransfer"
-                desc="穿梭框；data 是数据源，modelValue 是右侧已选项的 key 数组。"
+                title="Transfer"
+                desc="穿梭框；dataSource 是数据源，targetKeys 是右侧已选项的 key 数组。"
                 block
               >
-                <ElTransfer
-                  modelValue={transfer.value}
-                  onUpdate:modelValue={(value?: unknown) =>
-                    (transfer.value = (value ?? []) as number[])
-                  }
-                  data={TRANSFER_DATA}
+                <Transfer
+                  dataSource={TRANSFER_DATA}
+                  targetKeys={transfer.value}
+                  onChange={(keys) => (transfer.value = keys.map(Number))}
                 />
               </DemoBlock>
 
               <DemoBlock
-                title="ElTreeSelect"
-                desc="树形下拉，data 传树结构；nodeKey 指定唯一字段，checkStrictly 允许选中父节点。"
+                title="Tree · 树形选择"
+                desc="树形选择用内嵌 Tree 表达；nodes 传树结构，selectedKeys 保存选中路径。"
                 block
               >
-                <ElTreeSelect
-                  modelValue={treeValue.value}
-                  {...{
-                    'onUpdate:modelValue': (value?: unknown) =>
-                      (treeValue.value = String(value ?? '')),
-                  }}
-                  data={TREE_DATA}
-                  nodeKey="value"
-                  checkStrictly
-                  placeholder="请选择"
-                  class={u.importantW72}
+                <Tree
+                  nodes={TREE_DATA}
+                  selectedKeys={treeValue.value}
+                  defaultExpandAll
+                  onSelect={(keys) => (treeValue.value = keys.map(String))}
+                  class={u.maxWmd}
                 />
               </DemoBlock>
 
               <DemoBlock
-                title="ElUpload"
-                desc="上传；autoUpload={false} 时只收集文件不发请求，适合本地校验后再统一提交。"
+                title="文件选择 · 原生 input"
+                desc="自建 UI 暂无 Upload，用原生 input[type=file] 收集文件，只在本地展示、不发请求。"
                 block
               >
-                <ElUpload autoUpload={false} multiple limit={3} class={u.maxWmd}>
-                  {{
-                    default: () => (
-                      <div class={s.uploadDrop}>
-                        <ElIcon size={32} class={u.textTextTertiary}>
-                          <UploadFilled />
-                        </ElIcon>
-                        点击或拖拽文件到此处
-                      </div>
-                    ),
-                  }}
-                </ElUpload>
+                <div class={s.uploadBlock}>
+                  <div
+                    class={[s.uploadDrop, dragOver.value && s.uploadDropActive]}
+                    role="button"
+                    tabindex={0}
+                    onClick={() => uploadInput.value?.click()}
+                    onKeydown={(event: KeyboardEvent) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault()
+                        uploadInput.value?.click()
+                      }
+                    }}
+                    onDragover={(event: DragEvent) => {
+                      event.preventDefault()
+                      dragOver.value = true
+                    }}
+                    onDragleave={() => (dragOver.value = false)}
+                    onDrop={(event: DragEvent) => {
+                      event.preventDefault()
+                      dragOver.value = false
+                      appendFiles(event.dataTransfer?.files ?? null)
+                    }}
+                  >
+                    <Upload size={32} class={u.textTextTertiary} />
+                    <span>点击或拖拽文件到此处</span>
+                    <span class={s.uploadHint}>最多 {MAX_UPLOAD_FILES} 个文件，仅本地演示</span>
+                  </div>
+                  <input
+                    ref={uploadInput}
+                    type="file"
+                    multiple
+                    class={s.uploadInput}
+                    onChange={(event: Event) => {
+                      const input = event.target as HTMLInputElement
+                      appendFiles(input.files)
+                      input.value = ''
+                    }}
+                  />
+                  {uploadFiles.value.length ? (
+                    <ul class={s.fileList}>
+                      {uploadFiles.value.map((file, index) => (
+                        <li key={`${file.name}-${index}`} class={s.fileItem}>
+                          {h(FileText, { size: 16 })}
+                          <span class={s.fileName}>{file.name}</span>
+                          <button
+                            type="button"
+                            class={s.fileRemove}
+                            aria-label={`移除 ${file.name}`}
+                            onClick={() => removeFile(index)}
+                          >
+                            {h(X, { size: 16 })}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
               </DemoBlock>
 
-              <DemoBlock title="ElSegmented" desc="分段控制器，options 支持字符串或 {label,value}。">
-                <ElSegmented
-                  modelValue={segmented.value}
-                  onUpdate:modelValue={(value?: unknown) =>
-                    (segmented.value = String(value ?? ''))
-                  }
+              <DemoBlock title="Segmented" desc="分段控制器，options 支持字符串或 { label, value }。">
+                <Segmented
+                  value={segmented.value}
                   options={['日', '周', '月']}
+                  onChange={(value) => (segmented.value = String(value))}
                 />
-                <ElSegmented
-                  modelValue={segmented.value}
-                  onUpdate:modelValue={(value?: unknown) =>
-                    (segmented.value = String(value ?? ''))
-                  }
+                <Segmented
+                  value={segmented.value}
                   options={[
                     { label: '按天', value: '日' },
                     { label: '按周', value: '周' },
                     { label: '按月', value: '月' },
                   ]}
+                  onChange={(value) => (segmented.value = String(value))}
                 />
               </DemoBlock>
 
               <DemoBlock
-                title="ElCheckTag"
-                desc="标签式复选。注意它的 props 是 checked / onUpdate:checked，不是 modelValue。"
+                title="CheckableTag"
+                desc="标签式复选。受控值是 checked / onCheckedChange。"
               >
-                <ElCheckTag
+                <CheckableTag
                   checked={checkTag.value}
-                  onUpdate:checked={(value?: boolean) => (checkTag.value = Boolean(value))}
+                  onCheckedChange={(checked) => (checkTag.value = checked)}
                 >
                   可点击标签
-                </ElCheckTag>
-                <ElCheckTag checked type="primary">
+                </CheckableTag>
+                <CheckableTag checked tone="primary">
                   选中态
-                </ElCheckTag>
-                <ElCheckTag checked disabled>
+                </CheckableTag>
+                <CheckableTag checked disabled>
                   禁用
-                </ElCheckTag>
+                </CheckableTag>
               </DemoBlock>
             </div>
           ),

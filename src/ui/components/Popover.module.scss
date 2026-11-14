@@ -15,10 +15,10 @@
   min-width: 160px;
   max-width: 320px;
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--ant-border-radius-lg);
-  background: var(--ant-color-bg-elevated);
-  box-shadow: var(--ant-box-shadow-secondary);
-  color: var(--ant-color-text);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-popover);
+  box-shadow: var(--ui-shadow-lg);
+  color: var(--ui-foreground);
   font-size: 14px;
   line-height: 1.6;
   outline: none;
@@ -58,12 +58,12 @@
 
 .arrow {
   /* 与 popup 同色，靠 box-shadow 的裁切视觉上「连着」气泡 */
-  background: var(--ant-color-bg-elevated);
+  background: var(--ui-popover);
 }
 
 .title {
   margin: 0 0 var(--space-1);
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
@@ -71,7 +71,7 @@
 
 .description {
   margin: 0;
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -81,13 +81,13 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--ant-color-primary);
+  color: var(--ui-primary);
   font-size: 13px;
   line-height: 1.6;
   cursor: pointer;
 
   &:hover {
-    color: var(--ant-color-primary-hover);
+    color: var(--ui-primary-hover);
   }
 }
 
@@ -95,7 +95,7 @@
   position: fixed;
   inset: 0;
   z-index: calc(var(--ui-z-popup) - 1);
-  background: var(--ant-color-bg-mask);
+  background: var(--ui-overlay);
   transition: opacity var(--ui-duration) var(--ui-ease-out);
 
   &[data-starting-style],

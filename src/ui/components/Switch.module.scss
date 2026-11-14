@@ -16,7 +16,7 @@
   user-select: none;
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 2px;
     border-radius: 999px;
   }
@@ -33,7 +33,7 @@
   width: var(--switch-track-w);
   height: var(--switch-track-h);
   border-radius: 999px;
-  background: var(--ant-color-fill);
+  background: var(--ui-muted);
   transition: background-color var(--ui-duration-fast) ease;
 }
 
@@ -47,14 +47,14 @@
   width: var(--switch-thumb);
   height: var(--switch-thumb);
   border-radius: 50%;
-  background: var(--ant-color-bg-container);
-  box-shadow: var(--ant-box-shadow);
+  background: var(--ui-card);
+  box-shadow: var(--ui-shadow);
   transition: transform var(--ui-duration-fast) var(--ui-ease-out);
 }
 
 .checked {
   .track {
-    background: var(--ant-color-primary);
+    background: var(--ui-primary);
   }
 
   .thumb {
@@ -65,7 +65,7 @@
 .spinner {
   width: 8px;
   height: 8px;
-  border: 1.5px solid var(--ant-color-primary);
+  border: 1.5px solid var(--ui-primary);
   border-top-color: transparent;
   border-radius: 50%;
   animation: ui-spin 0.7s linear infinite;

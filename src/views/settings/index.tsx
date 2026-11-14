@@ -1,27 +1,32 @@
 import { defineComponent } from 'vue'
-import { ElSwitch } from 'element-plus'
+import { Switch } from '@/ui'
 import PageContainer from '@/components/PageContainer'
 import { useAppStore } from '@/stores'
 import * as u from '@/styles/utility'
 import s from './index.module.scss'
 
 const TOKENS = [
-  { name: '--ant-color-primary', value: '#1677ff', note: '品牌主色 / 链接 / 选中态' },
-  { name: '--ant-color-success', value: '#52c41a', note: '成功' },
-  { name: '--ant-color-warning', value: '#faad14', note: '警告' },
-  { name: '--ant-color-error', value: '#ff4d4f', note: '错误 / 危险操作' },
-  { name: '--ant-color-text', value: 'rgba(0,0,0,.88)', note: '主文本' },
-  { name: '--ant-color-text-tertiary', value: 'rgba(0,0,0,.45)', note: '次要文本' },
-  { name: '--ant-color-bg-layout', value: '#f5f5f5', note: '页面底色' },
-  { name: '--ant-border-radius', value: '6px', note: '控件圆角' },
+  { name: '--background', value: 'hsl(var(--background))', note: '页面底色' },
+  { name: '--foreground', value: 'hsl(var(--foreground))', note: '主文本' },
+  { name: '--primary', value: 'hsl(var(--primary))', note: '主色 / 主按钮' },
+  { name: '--primary-foreground', value: 'hsl(var(--primary-foreground))', note: '主色上的文字' },
+  { name: '--secondary', value: 'hsl(var(--secondary))', note: '次级背景' },
+  { name: '--muted-foreground', value: 'hsl(var(--muted-foreground))', note: '次要文本' },
+  { name: '--accent', value: 'hsl(var(--accent))', note: 'hover / 选中态' },
+  { name: '--destructive', value: 'hsl(var(--destructive))', note: '危险操作' },
+  { name: '--border', value: 'hsl(var(--border))', note: '描边' },
+  { name: '--input', value: 'hsl(var(--input))', note: '输入框描边' },
+  { name: '--ring', value: 'hsl(var(--ring))', note: '焦点环' },
+  { name: '--radius', value: '0.5rem', note: '圆角基准' },
 ]
 
 const STACK = [
-  { label: '框架', value: 'Vue 3.6.0-rc.7（Composition API）' },
+  { label: '框架', value: 'Vue 3.6（Composition API）' },
   { label: '语言', value: 'TypeScript + TSX（无 .vue 单文件组件）' },
   { label: '构建', value: 'Vite 8 + vue-jsx（Oxc 编译器，虚拟 DOM 模式）' },
-  { label: 'UI 组件', value: 'Element Plus（主题映射为 Ant Design 5）' },
-  { label: '样式', value: 'vanilla-extract（CSS-in-TS，零运行时，编译时生成真 CSS）' },
+  { label: 'UI 组件', value: 'Base UI 契约转译层（自建 TSX）+ vxe-table' },
+  { label: '样式', value: 'shadcn/ui 令牌 + SCSS Modules（无 Tailwind）' },
+  { label: '图标', value: 'Lucide（shadcn/ui 默认图标集）' },
   { label: '状态', value: 'Pinia 4（Setup Store）' },
   { label: '路由', value: 'Vue Router 5' },
 ]
@@ -44,12 +49,12 @@ export default defineComponent({
                     <div>
                       <div class={u.textBase}>暗色模式</div>
                       <div class={`${u.mt0_5} ${u.textSm} ${u.textTextTertiary}`}>
-                        在 &lt;html&gt; 上切换 .dark，antd 令牌与 Element Plus 会同步变化
+                        在 &lt;html&gt; 上切换 .dark，shadcn 原始令牌会整体切换
                       </div>
                     </div>
-                    <ElSwitch
-                      modelValue={appStore.dark}
-                      onUpdate:modelValue={() => appStore.toggleDark()}
+                    <Switch
+                      checked={appStore.dark}
+                      onCheckedChange={() => appStore.toggleDark()}
                     />
                   </div>
 
@@ -60,11 +65,9 @@ export default defineComponent({
                         仅保留图标，便于在窄屏下浏览
                       </div>
                     </div>
-                    <ElSwitch
-                      modelValue={appStore.collapsed}
-                      onUpdate:modelValue={(value: string | number | boolean) =>
-                        appStore.setCollapsed(Boolean(value))
-                      }
+                    <Switch
+                      checked={appStore.collapsed}
+                      onCheckedChange={(checked) => appStore.setCollapsed(checked)}
                     />
                   </div>
                 </div>
@@ -74,8 +77,8 @@ export default defineComponent({
               <div class={`${u.appCard} ${u.p5}`}>
                 <h3 class={`${u.textBase} ${u.fontSemibold}`}>设计令牌</h3>
                 <p class={`${u.mt1} ${u.textSm} ${u.textTextTertiary}`}>
-                  定义在 src/styles/tokens.css 的 :root 中，通过 vanilla-extract 的
-                  globalStyle 与 utility 工具类引用。
+                  定义在 src/styles/tokens.scss 的 :root 中（shadcn/ui 标准 HSL 令牌），
+                  组件统一通过 --ui-* 语义变量消费。
                 </p>
                 <div
                   class={`${u.mt4} ${u.grid} ${u.gridCols1} ${u.gap3} ${u.smGridCols2} ${u.xlGridCols4}`}

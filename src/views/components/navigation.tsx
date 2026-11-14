@@ -1,28 +1,6 @@
-import { defineComponent, ref } from 'vue'
-import {
-  ElAnchor,
-  ElAnchorLink,
-  ElBacktop,
-  ElBreadcrumb,
-  ElBreadcrumbItem,
-  ElButton,
-  ElDropdown,
-  ElDropdownItem,
-  ElDropdownMenu,
-  ElIcon,
-  ElMenu,
-  ElMenuItem,
-  ElMenuItemGroup,
-  ElMessage,
-  ElPageHeader,
-  ElStep,
-  ElSteps,
-  ElSubMenu,
-  ElTabPane,
-  ElTabs,
-} from 'element-plus'
-import { ArrowDown, Setting } from '@element-plus/icons-vue'
-
+import { defineComponent, h, ref } from 'vue'
+import { Breadcrumb, Button, Collapsible, Dropdown, Steps, Tabs, message } from '@/ui'
+import { ArrowLeft, ArrowUp, ChevronDown, Settings } from '@lucide/vue'
 
 import PageContainer from '@/components/PageContainer'
 import DemoBlock from '@/components/DemoBlock'
@@ -31,234 +9,249 @@ import s from './navigation.module.scss'
 
 const ANCHOR_SECTIONS = ['锚点一', '锚点二', '锚点三']
 
-
 export default defineComponent({
   name: 'ComponentsNavigationPage',
   setup() {
     const tabActive = ref('first')
     const tabCardActive = ref('first')
+    const backtopRef = ref<HTMLElement | null>(null)
+    const backtopVisible = ref(false)
+    const anchorRef = ref<HTMLElement | null>(null)
+
+    function onBacktopScroll(event: Event): void {
+      backtopVisible.value = (event.target as HTMLElement).scrollTop > 80
+    }
+
+    function scrollBacktop(): void {
+      backtopRef.value?.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+
+    function scrollToAnchor(index: number): void {
+      const container = anchorRef.value
+      const target = container?.querySelector<HTMLElement>(`#nav-anchor-${index + 1}`)
+      if (!container || !target) return
+      container.scrollTo({ top: target.offsetTop - 12, behavior: 'smooth' })
+    }
 
     return () => (
       <PageContainer
         title="导航组件"
-        subtitle="菜单、标签页、面包屑、步骤条等导航类组件。带具名插槽的组件（如 ElSubMenu、ElDropdown）必须用对象字面量写法。"
+        subtitle="菜单、标签页、面包屑、步骤条等导航类组件。带具名插槽的组件（如 Collapsible、Dropdown）必须用对象字面量写法。"
       >
         {{
           default: () => (
             <div class={u.stackCol}>
               <DemoBlock
-                title="ElMenu / ElMenuItem / ElMenuItemGroup / ElSubMenu"
-                desc="菜单；ElMenuItemGroup 分组，ElSubMenu 二级菜单的标题走 title 具名插槽。"
+                title="Menu"
+                desc="菜单；分组标题区分区域，子菜单用 Collapsible 实现二级展开。"
                 block
               >
-                <ElMenu defaultActive="1" class={s.menuBox}>
-                  <ElMenuItem index="1">
-                    <ElIcon>
-                      <Setting />
-                    </ElIcon>
+                <div class={s.menuBox}>
+                  <div class={s.menuItem}>
+                    <Settings size={16} />
                     <span>导航一</span>
-                  </ElMenuItem>
-                  <ElMenuItem index="2">
-                    <ElIcon>
-                      <Setting />
-                    </ElIcon>
+                  </div>
+                  <div class={s.menuItem}>
+                    <Settings size={16} />
                     <span>导航二</span>
-                  </ElMenuItem>
-                  <ElMenuItemGroup title="分组标题">
-                    <ElMenuItem index="3">
-                      <span>分组项一</span>
-                    </ElMenuItem>
-                    <ElMenuItem index="4">
-                      <span>分组项二</span>
-                    </ElMenuItem>
-                  </ElMenuItemGroup>
-                  <ElSubMenu index="5">
-                    {{
-                      title: () => (
-                        <>
-                          <ElIcon>
-                            <Setting />
-                          </ElIcon>
-                          <span>子菜单</span>
-                        </>
-                      ),
-                      default: () => (
-                        <>
-                          <ElMenuItem index="5-1">
-                            <span>子项一</span>
-                          </ElMenuItem>
-                          <ElMenuItem index="5-2">
-                            <span>子项二</span>
-                          </ElMenuItem>
-                        </>
-                      ),
-                    }}
-                  </ElSubMenu>
-                </ElMenu>
+                  </div>
+                  <div class={s.menuGroupTitle}>分组标题</div>
+                  <div class={s.menuItem}>
+                    <span>分组项一</span>
+                  </div>
+                  <div class={s.menuItem}>
+                    <span>分组项二</span>
+                  </div>
+                  <Collapsible.Root defaultOpen>
+                    <Collapsible.Trigger class={s.menuItem}>
+                      <Settings size={16} />
+                      <span class={s.menuLabel}>子菜单</span>
+                      <ChevronDown size={14} class={s.menuArrow} />
+                    </Collapsible.Trigger>
+                    <Collapsible.Panel>
+                      <div class={s.submenu}>
+                        <div class={s.submenuItem}>子项一</div>
+                        <div class={s.submenuItem}>子项二</div>
+                      </div>
+                    </Collapsible.Panel>
+                  </Collapsible.Root>
+                </div>
               </DemoBlock>
 
               <DemoBlock
-                title="ElTabs / ElTabPane"
-                desc="标签页；modelValue 绑定激活项的 name，label 用属性或 label 具名插槽。"
+                title="Tabs"
+                desc="标签页；activeKey 绑定激活项，label 可以是字符串或带图标的节点。"
                 block
               >
                 <div class={s.tabStack}>
-                  <ElTabs
-                    modelValue={tabActive.value}
-                    onUpdate:modelValue={(value?: unknown) => (tabActive.value = String(value ?? ''))}
+                  <Tabs
+                    activeKey={tabActive.value}
+                    onChange={(key) => (tabActive.value = String(key))}
+                    items={[
+                      {
+                        key: 'first',
+                        label: '用户管理',
+                        children: h('div', { class: s.tabPaneText }, '用户管理的内容面板。'),
+                      },
+                      {
+                        key: 'second',
+                        label: '配置管理',
+                        children: h('div', { class: s.tabPaneText }, '配置管理的内容面板。'),
+                      },
+                      {
+                        key: 'third',
+                        label: '角色管理（禁用）',
+                        disabled: true,
+                        children: h('div', { class: s.tabPaneText }, '禁用项不可切换。'),
+                      },
+                    ]}
                     class={s.tabsBox}
-                  >
-                    <ElTabPane label="用户管理" name="first">
-                      <div class={s.tabPaneText}>用户管理的内容面板。</div>
-                    </ElTabPane>
-                    <ElTabPane label="配置管理" name="second">
-                      <div class={s.tabPaneText}>配置管理的内容面板。</div>
-                    </ElTabPane>
-                    <ElTabPane label="角色管理（禁用）" name="third" disabled>
-                      <div class={s.tabPaneText}>禁用项不可切换。</div>
-                    </ElTabPane>
-                  </ElTabs>
+                  />
 
-                  <ElTabs
-                    modelValue={tabCardActive.value}
-                    onUpdate:modelValue={(value?: unknown) =>
-                      (tabCardActive.value = String(value ?? ''))
-                    }
-                    type="border-card"
+                  <Tabs
+                    activeKey={tabCardActive.value}
+                    onChange={(key) => (tabCardActive.value = String(key))}
+                    type="card"
+                    items={[
+                      {
+                        key: 'first',
+                        label: '具名插槽标签',
+                        icon: h(Settings, { size: 14 }),
+                        children: h(
+                          'div',
+                          { class: s.tabPaneText },
+                          'label 用对象字面量插槽，可放图标与自定义结构。',
+                        ),
+                      },
+                      {
+                        key: 'second',
+                        label: '普通标签',
+                        children: h('div', { class: s.tabPaneText }, '卡片风格。'),
+                      },
+                    ]}
                     class={s.tabsBox}
-                  >
-                    <ElTabPane name="first">
-                      {{
-                        label: () => (
-                          <span>
-                            <ElIcon class={u.importantMr1}>
-                              <Setting />
-                            </ElIcon>
-                            具名插槽标签
-                          </span>
-                        ),
-                        default: () => (
-                          <div class={s.tabPaneText}>
-                            label 用对象字面量插槽，可放图标与自定义结构。
-                          </div>
-                        ),
-                      }}
-                    </ElTabPane>
-                    <ElTabPane label="普通标签" name="second">
-                      <div class={s.tabPaneText}>border-card 风格。</div>
-                    </ElTabPane>
-                  </ElTabs>
+                  />
                 </div>
               </DemoBlock>
 
               <DemoBlock
-                title="ElBreadcrumb / ElBreadcrumbItem"
-                desc="面包屑；separator 自定义分隔符，to 让某一级可点击跳转。"
+                title="Breadcrumb"
+                desc="面包屑；separator 自定义分隔符，path 让某一级可点击跳转。"
                 block
               >
                 <div class={s.breadcrumbStack}>
-                  <ElBreadcrumb separator="/">
-                    <ElBreadcrumbItem to="/dashboard">首页</ElBreadcrumbItem>
-                    <ElBreadcrumbItem>组件示例</ElBreadcrumbItem>
-                    <ElBreadcrumbItem>导航组件</ElBreadcrumbItem>
-                  </ElBreadcrumb>
-                  <ElBreadcrumb separator=">">
-                    <ElBreadcrumbItem to="/dashboard">首页</ElBreadcrumbItem>
-                    <ElBreadcrumbItem>自定义分隔符</ElBreadcrumbItem>
-                  </ElBreadcrumb>
+                  <Breadcrumb
+                    separator="/"
+                    items={[
+                      { title: '首页', path: '/dashboard' },
+                      { title: '组件示例' },
+                      { title: '导航组件' },
+                    ]}
+                  />
+                  <Breadcrumb
+                    separator=">"
+                    items={[{ title: '首页', path: '/dashboard' }, { title: '自定义分隔符' }]}
+                  />
                 </div>
               </DemoBlock>
 
               <DemoBlock
-                title="ElDropdown / ElDropdownMenu / ElDropdownItem"
-                desc="下拉菜单；触发元素放 default 插槽，菜单放 dropdown 插槽，点击项通过 onCommand 回传 command。"
+                title="Dropdown"
+                desc="下拉菜单；trigger 放触发元素，items 描述菜单项，点击项通过 onCommand 回传 key。"
               >
-                <ElDropdown
-                  onCommand={(command: string | number | object) =>
-                    ElMessage.success(`点击了 ${String(command)}`)
-                  }
-                >
-                  {{
-                    default: () => (
-                      <ElButton>
-                        下拉菜单
-                        <ElIcon class={s.dropdownArrow}>
-                          <ArrowDown />
-                        </ElIcon>
-                      </ElButton>
-                    ),
-                    dropdown: () => (
-                      <ElDropdownMenu>
-                        <ElDropdownItem command="a">选项 A</ElDropdownItem>
-                        <ElDropdownItem command="b">选项 B</ElDropdownItem>
-                        <ElDropdownItem command="c" divided>
-                          选项 C（上方有分隔线）
-                        </ElDropdownItem>
-                        <ElDropdownItem command="d" disabled>
-                          禁用项
-                        </ElDropdownItem>
-                      </ElDropdownMenu>
-                    ),
-                  }}
-                </ElDropdown>
+                <Dropdown
+                  trigger={h(Button, null, [
+                    '下拉菜单',
+                    h(ChevronDown, { size: 16, class: s.dropdownArrow }),
+                  ])}
+                  items={[
+                    { key: 'a', label: '选项 A' },
+                    { key: 'b', label: '选项 B' },
+                    { key: 'c', label: '选项 C（上方有分隔线）', divided: true },
+                    { key: 'd', label: '禁用项', disabled: true },
+                  ]}
+                  onCommand={(key) => message.success(`点击了 ${key}`)}
+                />
               </DemoBlock>
 
               <DemoBlock
-                title="ElSteps / ElStep"
-                desc="步骤条；active 指定当前步骤下标，status 可单独覆盖某一步的状态。"
+                title="Steps"
+                desc="步骤条；current 指定当前步骤下标，size 控制紧凑程度。"
                 block
               >
                 <div class={s.stepsStack}>
-                  <ElSteps active={1} class={s.stepsBox}>
-                    <ElStep title="已完成" description="创建项目模板" />
-                    <ElStep title="进行中" description="补充组件示例" />
-                    <ElStep title="待开始" description="接入后端接口" />
-                  </ElSteps>
-                  <ElSteps active={1} simple class={s.stepsBox}>
-                    <ElStep title="已完成" />
-                    <ElStep title="进行中" />
-                    <ElStep title="待开始" />
-                  </ElSteps>
+                  <Steps
+                    current={1}
+                    items={[
+                      { title: '已完成', description: '创建项目模板' },
+                      { title: '进行中', description: '补充组件示例' },
+                      { title: '待开始', description: '接入后端接口' },
+                    ]}
+                    class={s.stepsBox}
+                  />
+                  <Steps
+                    current={1}
+                    size="sm"
+                    items={[{ title: '已完成' }, { title: '进行中' }, { title: '待开始' }]}
+                    class={s.stepsBox}
+                  />
                 </div>
               </DemoBlock>
 
               <DemoBlock
-                title="ElPageHeader"
-                desc="页头；title / content 控制文案，onBack 处理返回。注意该组件在 Element Plus 中已标记废弃，新项目建议自行组合。"
+                title="PageHeader"
+                desc="页头；返回按钮 + 标题 + 描述，用原生结构与 Button 组合实现。"
                 block
               >
-                <ElPageHeader
-                  title="页面标题"
-                  content="这是一段页面描述"
-                  onBack={() => ElMessage.info('点击了返回')}
-                >
-                  <div class={s.tabPaneText}>正文内容走默认插槽。</div>
-                </ElPageHeader>
-              </DemoBlock>
-
-              <DemoBlock
-                title="ElBacktop"
-                desc="回到顶部；target 指定滚动容器，visibilityHeight 控制出现时机。"
-                block
-              >
-                <div class={s.backtopScope}>
-                  <div class={s.backtopList}>
-                    {Array.from({ length: 20 }, (_, index) => (
-                      <div key={index} class={s.backtopItem}>
-                        滚动内容 {index + 1}
-                      </div>
-                    ))}
+                <div class={s.pageHeader}>
+                  <Button size="sm" onClick={() => message.info('点击了返回')}>
+                    {{
+                      icon: () => <ArrowLeft size={16} />,
+                      default: () => '返回',
+                    }}
+                  </Button>
+                  <div>
+                    <div class={s.pageHeaderTitle}>页面标题</div>
+                    <div class={s.pageHeaderContent}>这是一段页面描述</div>
                   </div>
-                  <ElBacktop target=".backtop-scope" visibilityHeight={80} />
+                </div>
+                <div class={s.tabPaneText}>正文内容走默认插槽。</div>
+              </DemoBlock>
+
+              <DemoBlock
+                title="Backtop"
+                desc="回到顶部；监听滚动容器，滚动超过 80px 后显示按钮。"
+                block
+              >
+                <div class={s.backtopWrap}>
+                  <div class={s.backtopScope} ref={backtopRef} onScroll={onBacktopScroll}>
+                    <div class={s.backtopList}>
+                      {Array.from({ length: 20 }, (_, index) => (
+                        <div key={index} class={s.backtopItem}>
+                          滚动内容 {index + 1}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  {backtopVisible.value ? (
+                    <Button
+                      size="sm"
+                      shape="circle"
+                      class={s.backtopButton}
+                      onClick={scrollBacktop}
+                    >
+                      <ArrowUp size={16} />
+                    </Button>
+                  ) : null}
                 </div>
               </DemoBlock>
 
               <DemoBlock
-                title="ElAnchor / ElAnchorLink"
-                desc="锚点导航；container 指定滚动容器，点击 ElAnchorLink 平滑滚动到对应 id。"
+                title="Anchor"
+                desc="锚点导航；点击链接平滑滚动到容器内的对应区块。"
                 block
               >
-                <div class={s.anchorScope}>
+                <div class={s.anchorScope} ref={anchorRef}>
                   <div class={s.anchorLayout}>
                     <div class={s.anchorMain}>
                       {ANCHOR_SECTIONS.map((label, index) => (
@@ -271,15 +264,21 @@ export default defineComponent({
                         </div>
                       ))}
                     </div>
-                    <ElAnchor container=".anchor-scope" offset={12}>
+                    <div class={s.anchorNav}>
                       {ANCHOR_SECTIONS.map((label, index) => (
-                        <ElAnchorLink
+                        <a
                           key={label}
                           href={`#nav-anchor-${index + 1}`}
-                          title={label}
-                        />
+                          class={s.anchorLink}
+                          onClick={(event: MouseEvent) => {
+                            event.preventDefault()
+                            scrollToAnchor(index)
+                          }}
+                        >
+                          {label}
+                        </a>
                       ))}
-                    </ElAnchor>
+                    </div>
                   </div>
                 </div>
               </DemoBlock>

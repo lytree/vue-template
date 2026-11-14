@@ -1,13 +1,17 @@
 /* Components Data 私有样式 */
 
+.tagRound {
+  border-radius: var(--ui-radius-full);
+}
+
 .badgeSlot {
   display: flex;
   width: 40px;
   height: 40px;
   align-items: center;
   justify-content: center;
-  border-radius: var(--ant-border-radius);
-  background-color: var(--ant-color-fill-tertiary);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-accent);
   font-size: 14px;
 }
 
@@ -47,7 +51,8 @@
 .carousel {
   width: 100%;
   max-width: 576px;
-  border-radius: var(--ant-border-radius);
+  overflow: hidden;
+  border-radius: var(--ui-radius);
 }
 
 .carouselSlide {
@@ -76,9 +81,11 @@
 
 .treeV2Box {
   max-width: 448px;
+  height: 220px;
+  padding: 8px;
   overflow: hidden;
-  border-radius: var(--ant-border-radius);
-  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
 }
 
 .cardRow {
@@ -93,7 +100,7 @@
 
 .cardBody {
   font-size: 14px;
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
 }
 
 .cardHeader {
@@ -101,18 +108,18 @@
 }
 
 .avatarPrimary {
-  background-color: var(--ant-color-primary);
-  color: #fff;
+  background-color: var(--ui-primary);
+  color: var(--ui-primary-foreground);
 }
 
 .avatarSuccess {
-  background-color: var(--ant-color-success);
-  color: #fff;
+  background-color: var(--ui-success);
+  color: var(--ui-success-foreground);
 }
 
 .textSmSecondary {
   font-size: 14px;
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
 }
 
 .countdown {
@@ -122,11 +129,65 @@
 
 .calendarBox {
   max-width: 768px;
+  overflow: hidden;
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
+  background-color: var(--ui-card);
 }
 
-.calendarDay {
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ui-border);
+  padding: 8px 12px;
+}
+
+.calendarTitle {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px 8px;
+}
+
+.calendarGrid:last-child {
+  padding-bottom: 12px;
+}
+
+.calendarWeekday {
+  padding: 6px 0;
   text-align: center;
   font-size: 12px;
+  color: var(--ui-muted-foreground);
+}
+
+.calendarCell {
+  height: 36px;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background-color: transparent;
+  font-size: 13px;
+  color: var(--ui-foreground);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.calendarCell:hover {
+  background-color: var(--ui-accent);
+}
+
+.calendarCell[data-outside='true'] {
+  color: var(--ui-muted-foreground-70);
+}
+
+.calendarCell[data-selected='true'] {
+  background-color: var(--ui-primary);
+  color: var(--ui-primary-foreground);
 }
 
 .infiniteBox {
@@ -135,14 +196,14 @@
   flex-direction: column;
   gap: 8px;
   overflow-y: auto;
-  border-radius: var(--ant-border-radius);
-  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
   padding: 12px;
 }
 
 .infiniteItem {
-  border-radius: var(--ant-border-radius-sm);
-  background-color: var(--ant-color-fill-quaternary);
+  border-radius: var(--ui-radius-sm);
+  background-color: var(--ui-muted);
   padding: 6px 12px;
   font-size: 14px;
 }
@@ -150,5 +211,5 @@
 .infiniteTip {
   text-align: center;
   font-size: 13px;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
 }

@@ -5,8 +5,8 @@
   height: 48px;
   align-items: center;
   justify-content: center;
-  border-radius: var(--ant-border-radius);
-  background-color: var(--ant-color-fill-tertiary);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-muted);
   font-size: 14px;
 }
 
@@ -15,67 +15,115 @@
   height: 48px;
   align-items: center;
   justify-content: center;
-  border-radius: var(--ant-border-radius);
-  background-color: var(--ant-color-fill-tertiary);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-muted);
   font-size: 14px;
   width: 160px;
 }
 
+.gridRow {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.col24 {
+  grid-column: span 24;
+}
+
+.col12 {
+  grid-column: span 12;
+}
+
+.col6 {
+  grid-column: span 6;
+}
+
 .containerBox {
+  display: flex;
   height: 176px;
+  flex-direction: column;
   overflow: hidden;
-  border-radius: var(--ant-border-radius);
-  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
 }
 
 .containerHeader {
-  background-color: var(--ant-color-fill-tertiary);
+  flex: none;
+  background-color: var(--ui-muted);
+  padding: 10px 0;
   text-align: center;
   font-size: 14px;
-  line-height: 60px;
+}
+
+.containerMiddle {
+  display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
 .containerAside {
-  background-color: var(--ant-color-fill-secondary);
+  display: flex;
+  width: 120px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ui-accent);
   text-align: center;
   font-size: 14px;
-  line-height: 116px;
 }
 
 .containerMain {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   font-size: 14px;
 }
 
 .containerFooter {
-  background-color: var(--ant-color-fill-tertiary);
+  flex: none;
+  background-color: var(--ui-muted);
+  padding: 10px 0;
   text-align: center;
   font-size: 14px;
-  line-height: 60px;
 }
 
 .splitterBox {
+  display: flex;
   height: 160px;
-  border-radius: var(--ant-border-radius);
-  border: 1px solid var(--ant-color-border-secondary);
+  overflow: hidden;
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
 }
 
 .splitterPanelA {
   display: flex;
-  height: 100%;
+  width: 50%;
+  min-width: 120px;
+  max-width: 70%;
   align-items: center;
   justify-content: center;
-  background-color: var(--ant-color-fill-tertiary);
+  overflow: auto;
+  resize: horizontal;
+  background-color: var(--ui-muted);
   font-size: 14px;
 }
 
 .splitterPanelB {
   display: flex;
-  height: 100%;
+  flex: 1;
   align-items: center;
   justify-content: center;
-  background-color: var(--ant-color-fill-quaternary);
+  background-color: var(--ui-accent);
   font-size: 14px;
+}
+
+.scrollBox {
+  height: 140px;
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
+  padding: 12px;
 }
 
 .scrollList {
@@ -86,34 +134,28 @@
 }
 
 .scrollItem {
-  border-radius: var(--ant-border-radius-sm);
-  background-color: var(--ant-color-fill-quaternary);
+  border-radius: var(--ui-radius-sm);
+  background-color: var(--ui-muted);
   padding: 6px 12px;
-}
-
-.watermarkBox {
-  height: 128px;
-  border-radius: var(--ant-border-radius);
-  border: 1px solid var(--ant-color-border-secondary);
-  padding: 16px;
-  font-size: 14px;
-  color: var(--ant-color-text-secondary);
 }
 
 .affixContainer {
   height: 160px;
   overflow-y: auto;
-  border-radius: var(--ant-border-radius);
-  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
 }
 
 .affixBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   width: 100%;
-  background-color: var(--ant-color-primary);
+  background-color: var(--ui-primary);
   padding: 8px 12px;
   text-align: center;
   font-size: 14px;
-  color: #fff;
+  color: var(--ui-primary-foreground);
 }
 
 .affixList {
@@ -125,29 +167,9 @@
 }
 
 .affixListItem {
-  border-radius: var(--ant-border-radius-sm);
-  background-color: var(--ant-color-fill-quaternary);
+  border-radius: var(--ui-radius-sm);
+  background-color: var(--ui-muted);
   padding: 6px 12px;
-}
-
-.configRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.configLabel {
-  width: 144px;
-  flex-shrink: 0;
-  font-size: 14px;
-  color: var(--ant-color-text-tertiary);
-}
-
-.rowGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
 }
 
 .dividerRow {
@@ -157,14 +179,6 @@
   font-size: 14px;
 }
 
-.truncatedText {
-  width: 150px;
-  display: inline-block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .collapseWrap {
   display: flex;
   flex-direction: column;
@@ -172,10 +186,25 @@
 }
 
 .collapsePanel {
-  border-radius: var(--ant-border-radius);
-  border: 1px solid var(--ant-color-border-secondary);
-  background-color: var(--ant-color-fill-tertiary);
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
+  background-color: var(--ui-muted);
   padding: 12px 16px;
   font-size: 14px;
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
+}
+
+.link {
+  color: var(--ui-foreground);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.linkIcon {
+  margin-right: 4px;
+  vertical-align: -2px;
 }

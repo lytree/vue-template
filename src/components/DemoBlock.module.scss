@@ -13,14 +13,14 @@
 }
 
 .headerBorder {
-  border-bottom: 1px solid var(--ant-color-border-secondary);
+  border-bottom: 1px solid var(--ui-border);
   padding: 12px 20px;
 }
 
 .footerBorder {
-  border-top: 1px solid var(--ant-color-border-secondary);
-  background-color: var(--ant-color-fill-quaternary);
+  border-top: 1px solid var(--ui-border);
+  background-color: var(--ui-muted-60);
   padding: 12px 20px;
   font-size: 14px;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
 }

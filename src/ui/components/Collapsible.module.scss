@@ -2,7 +2,7 @@
 
 .root {
   min-width: 0;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
 }
 
 .trigger {
@@ -19,13 +19,13 @@
   cursor: pointer;
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 2px;
-    border-radius: var(--ant-border-radius-sm);
+    border-radius: var(--ui-radius-sm);
   }
 
   &[data-disabled] {
-    color: var(--ant-color-text-quaternary);
+    color: var(--ui-muted-foreground-70);
     cursor: not-allowed;
   }
 }
@@ -47,5 +47,5 @@
 
 .panelContent {
   padding-top: var(--space-2);
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
 }

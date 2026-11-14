@@ -1,9 +1,9 @@
 /* Alert —— 提示条：四种语义色 + banner 通栏 */
 
 .alert {
-  --alert-color: var(--ant-color-info);
-  --alert-bg: color-mix(in srgb, var(--ant-color-info) 8%, var(--ant-color-bg-container));
-  --alert-border: color-mix(in srgb, var(--ant-color-info) 35%, var(--ant-color-bg-container));
+  --alert-color: var(--ui-info);
+  --alert-bg: color-mix(in srgb, var(--ui-info) 8%, var(--ui-card));
+  --alert-border: color-mix(in srgb, var(--ui-info) 35%, var(--ui-card));
 
   display: flex;
   align-items: flex-start;
@@ -11,35 +11,35 @@
   box-sizing: border-box;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--alert-border);
-  border-radius: var(--ant-border-radius-lg);
+  border-radius: var(--ui-radius-lg);
   background: var(--alert-bg);
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 14px;
   line-height: 1.5715;
 }
 
 .tone-success {
-  --alert-color: var(--ant-color-success);
-  --alert-bg: color-mix(in srgb, var(--ant-color-success) 8%, var(--ant-color-bg-container));
-  --alert-border: color-mix(in srgb, var(--ant-color-success) 35%, var(--ant-color-bg-container));
+  --alert-color: var(--ui-success);
+  --alert-bg: color-mix(in srgb, var(--ui-success) 8%, var(--ui-card));
+  --alert-border: color-mix(in srgb, var(--ui-success) 35%, var(--ui-card));
 }
 
 .tone-info {
-  --alert-color: var(--ant-color-info);
-  --alert-bg: color-mix(in srgb, var(--ant-color-info) 8%, var(--ant-color-bg-container));
-  --alert-border: color-mix(in srgb, var(--ant-color-info) 35%, var(--ant-color-bg-container));
+  --alert-color: var(--ui-info);
+  --alert-bg: color-mix(in srgb, var(--ui-info) 8%, var(--ui-card));
+  --alert-border: color-mix(in srgb, var(--ui-info) 35%, var(--ui-card));
 }
 
 .tone-warning {
-  --alert-color: var(--ant-color-warning);
-  --alert-bg: color-mix(in srgb, var(--ant-color-warning) 10%, var(--ant-color-bg-container));
-  --alert-border: color-mix(in srgb, var(--ant-color-warning) 35%, var(--ant-color-bg-container));
+  --alert-color: var(--ui-warning);
+  --alert-bg: color-mix(in srgb, var(--ui-warning) 10%, var(--ui-card));
+  --alert-border: color-mix(in srgb, var(--ui-warning) 35%, var(--ui-card));
 }
 
 .tone-error {
-  --alert-color: var(--ant-color-error);
-  --alert-bg: color-mix(in srgb, var(--ant-color-error) 8%, var(--ant-color-bg-container));
-  --alert-border: color-mix(in srgb, var(--ant-color-error) 35%, var(--ant-color-bg-container));
+  --alert-color: var(--ui-destructive);
+  --alert-bg: color-mix(in srgb, var(--ui-destructive) 8%, var(--ui-card));
+  --alert-border: color-mix(in srgb, var(--ui-destructive) 35%, var(--ui-card));
 }
 
 /* banner：通栏、无圆角、无边框 */
@@ -64,7 +64,7 @@
 }
 
 .title {
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5715;
@@ -72,14 +72,14 @@
 }
 
 .description {
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 14px;
   line-height: 1.5715;
   word-break: break-word;
 
   .title + & {
     margin-top: var(--space-1);
-    color: var(--ant-color-text-secondary);
+    color: var(--ui-muted-foreground);
   }
 }
 
@@ -98,17 +98,17 @@
   margin-left: var(--space-1);
   padding: 0;
   border: 0;
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
   background: transparent;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
   cursor: pointer;
   transition:
     color var(--ui-duration-fast) ease,
     background-color var(--ui-duration-fast) ease;
 
   &:hover {
-    color: var(--ant-color-text);
-    background: var(--ant-color-fill-secondary);
+    color: var(--ui-foreground);
+    background: var(--ui-secondary);
   }
 
   &:focus-visible {

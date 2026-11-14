@@ -7,11 +7,11 @@
   box-sizing: border-box;
   max-width: 100%;
   padding: var(--space-1);
-  border: 1px solid var(--ant-color-border-secondary);
-  border-radius: var(--ant-border-radius-lg);
-  background: var(--ant-color-bg-container);
-  box-shadow: var(--ant-box-shadow);
-  color: var(--ant-color-text);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-card);
+  box-shadow: var(--ui-shadow);
+  color: var(--ui-foreground);
 }
 
 .vertical {
@@ -25,13 +25,13 @@
   justify-content: center;
   gap: var(--space-1);
   box-sizing: border-box;
-  min-width: var(--ant-control-height-sm);
-  height: var(--ant-control-height-sm);
+  min-width: var(--ui-control-sm);
+  height: var(--ui-control-sm);
   padding: 0 var(--space-2);
   border: 1px solid transparent;
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
   background: transparent;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-family: inherit;
   font-size: 13px;
   line-height: 1;
@@ -43,15 +43,15 @@
     color var(--ui-duration-fast) ease;
 
   &:hover:not([data-disabled]) {
-    background: var(--ant-color-fill-tertiary);
+    background: var(--ui-accent);
   }
 
   &:active:not([data-disabled]) {
-    background: var(--ant-color-fill-secondary);
+    background: var(--ui-secondary);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 1px;
   }
 
@@ -65,10 +65,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  height: var(--ant-control-height-sm);
+  height: var(--ui-control-sm);
   padding: 0 var(--space-2);
-  border-radius: var(--ant-border-radius-sm);
-  color: var(--ant-color-primary);
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-primary);
   font-size: 13px;
   line-height: 1;
   text-decoration: none;
@@ -76,17 +76,17 @@
   cursor: pointer;
 
   &:hover:not([aria-disabled]) {
-    background: var(--ant-color-fill-tertiary);
-    color: var(--ant-color-primary-hover);
+    background: var(--ui-accent);
+    color: var(--ui-primary-hover);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 1px;
   }
 
   &[aria-disabled] {
-    color: var(--ant-color-text-quaternary);
+    color: var(--ui-muted-foreground-70);
     cursor: not-allowed;
   }
 }
@@ -107,7 +107,7 @@
   align-self: stretch;
   width: 1px;
   margin: var(--space-0_5) var(--space-1);
-  background: var(--ant-color-split);
+  background: var(--ui-border);
 }
 
 .separatorVertical {

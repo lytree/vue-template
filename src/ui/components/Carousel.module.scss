@@ -7,14 +7,14 @@
   /* 默认高度；可用 height prop 或外部 style 覆盖 */
   height: 240px;
   overflow: hidden;
-  border-radius: var(--ant-border-radius);
-  background: var(--ant-color-fill-tertiary);
-  color: var(--ant-color-text-inverse);
+  border-radius: var(--ui-radius);
+  background: var(--ui-accent);
+  color: var(--ui-primary-foreground);
   touch-action: pan-y;
   outline: none;
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 2px;
   }
 }
@@ -91,14 +91,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--ant-control-height);
-  height: var(--ant-control-height);
+  width: var(--ui-control);
+  height: var(--ui-control);
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--ant-color-bg-container);
-  color: var(--ant-color-text);
-  box-shadow: var(--ant-box-shadow);
+  background: var(--ui-card);
+  color: var(--ui-foreground);
+  box-shadow: var(--ui-shadow);
   cursor: pointer;
   transform: translateY(-50%);
   transition: opacity var(--ui-duration-fast) ease;
@@ -109,7 +109,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 2px;
     opacity: 1;
   }
@@ -163,7 +163,7 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--ant-color-bg-container);
+  background: var(--ui-card);
   opacity: 0.45;
   cursor: pointer;
   transition:
@@ -175,7 +175,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 2px;
     opacity: 1;
   }

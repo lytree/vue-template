@@ -6,7 +6,7 @@ export interface MenuItem {
   label: string
   icon?: Component
   order: number
-  /** 有子项时渲染为 <ElSubMenu>，否则渲染为 <ElMenuItem> */
+  /** 有子项时渲染为分组，否则渲染为普通导航项 */
   children?: MenuItem[]
 }
 
@@ -24,7 +24,7 @@ function sortByOrder(items: MenuItem[]): MenuItem[] {
  * 由路由表推导**菜单树**：
  *
  * - 只收集「有 meta.title、未被 hideInMenu 标记、路径不含动态参数」的路由。
- * - 带 `children` 且**自身有 title** 的路由 → 生成分组节点（渲染为 `<ElSubMenu>`）。
+ * - 带 `children` 且**自身有 title** 的路由 → 生成分组节点。
  *   没有 title 的容器路由（如根路由 `/`）→ 其子项直接上浮到当前层级。
  * - 叶子路由要求有 `component`，且不能是纯 `redirect`。
  */

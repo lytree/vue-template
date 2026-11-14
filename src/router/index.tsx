@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
-import { Brush, Collection, DataLine, EditPen, Grid, Setting } from '@element-plus/icons-vue'
+import { Boxes, LayoutDashboard, Palette, Settings, SquarePen, Table2 } from '@lucide/vue'
 
 import BasicLayout from '@/layouts/BasicLayout'
 
@@ -15,32 +15,32 @@ export const routes: RouteRecordRaw[] = [
         path: 'dashboard',
         name: 'Dashboard',
         component: () => import('@/views/dashboard/index'),
-        meta: { title: '工作台', icon: DataLine, order: 1 },
+        meta: { title: '工作台', icon: LayoutDashboard, order: 1 },
       },
       {
         path: 'list/table',
         name: 'TableList',
         component: () => import('@/views/list/table'),
-        meta: { title: '查询表格', icon: Grid, order: 2 },
+        meta: { title: '查询表格', icon: Table2, order: 2 },
       },
       {
         path: 'form',
         name: 'BasicForm',
         component: () => import('@/views/form/basic'),
-        meta: { title: '表单页', icon: EditPen, order: 3 },
+        meta: { title: '表单页', icon: SquarePen, order: 3 },
       },
       {
         path: 'settings',
         name: 'Settings',
         component: () => import('@/views/settings/index'),
-        meta: { title: '系统设置', icon: Setting, order: 4 },
+        meta: { title: '系统设置', icon: Settings, order: 4 },
       },
       {
         // 分组路由：自身没有 component，子路由直接渲染进 BasicLayout 的 RouterView
         path: 'components',
         name: 'Components',
         redirect: '/components/basic',
-        meta: { title: '组件示例', icon: Collection, order: 5 },
+        meta: { title: '组件示例', icon: Boxes, order: 5 },
         children: [
           {
             path: 'basic',
@@ -76,7 +76,7 @@ export const routes: RouteRecordRaw[] = [
             path: 'theme',
             name: 'ComponentsTheme',
             component: () => import('@/views/theme/index'),
-            meta: { title: '主题动画演示', icon: Brush, order: 6 },
+            meta: { title: '主题动画演示', icon: Palette, order: 6 },
           },
         ],
       },
@@ -98,7 +98,7 @@ const router = createRouter({
 
 router.afterEach((to) => {
   const title = to.meta.title
-  document.title = title ? `${title} · Vue Antd Template` : 'Vue Antd Template'
+  document.title = title ? `${title} · Vue shadcn Template` : 'Vue shadcn Template'
 })
 
 export default router

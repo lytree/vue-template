@@ -7,7 +7,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
 }
 
 .sizeSm {
@@ -46,7 +46,7 @@
 /* 连接线 */
 .tail {
   position: absolute;
-  background: var(--ant-color-split);
+  background: var(--ui-border);
 }
 
 .horizontal .tail {
@@ -68,7 +68,7 @@
 }
 
 .finish > .tail {
-  background: var(--ant-color-primary);
+  background: var(--ui-primary);
 }
 
 /* 图标 */
@@ -82,10 +82,10 @@
   box-sizing: border-box;
   width: var(--step-icon-size);
   height: var(--step-icon-size);
-  border: 1px solid var(--ant-color-border);
+  border: 1px solid var(--ui-border);
   border-radius: 50%;
-  background: var(--ant-color-bg-container);
-  color: var(--ant-color-text-tertiary);
+  background: var(--ui-card);
+  color: var(--ui-muted-foreground);
   font-size: 14px;
   line-height: 1;
   transition:
@@ -99,21 +99,21 @@
 }
 
 .process .head {
-  border-color: var(--ant-color-primary);
-  background: var(--ant-color-primary-bg);
-  color: var(--ant-color-primary);
+  border-color: var(--ui-primary);
+  background: var(--ui-accent);
+  color: var(--ui-primary);
 }
 
 .finish .head {
-  border-color: var(--ant-color-primary);
-  background: var(--ant-color-primary);
-  color: var(--ant-color-text-inverse);
+  border-color: var(--ui-primary);
+  background: var(--ui-primary);
+  color: var(--ui-primary-foreground);
 }
 
 .error .head {
-  border-color: var(--ant-color-error);
-  background: var(--ant-color-error);
-  color: var(--ant-color-text-inverse);
+  border-color: var(--ui-destructive);
+  background: var(--ui-destructive);
+  color: var(--ui-primary-foreground);
 }
 
 .icon {
@@ -136,7 +136,7 @@
 }
 
 .title {
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 14px;
   line-height: 1.5715;
   overflow-wrap: anywhere;
@@ -144,21 +144,21 @@
 
 .description {
   margin-top: 2px;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
   font-size: 12px;
   line-height: 1.5715;
 }
 
 .wait .title {
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
 }
 
 .process .title {
-  color: var(--ant-color-primary);
+  color: var(--ui-primary);
 }
 
 .error .title {
-  color: var(--ant-color-error);
+  color: var(--ui-destructive);
 }
 
 .sizeSm .title {
@@ -171,11 +171,11 @@
   outline: none;
 
   &:hover .title {
-    color: var(--ant-color-primary-hover);
+    color: var(--ui-primary-hover);
   }
 
   &:focus-visible .head {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 2px;
   }
 
@@ -188,16 +188,16 @@
 .steps[data-dot] .head {
   border: 0;
   background: transparent;
-  color: var(--ant-color-text-quaternary);
+  color: var(--ui-muted-foreground-70);
 }
 
 .steps[data-dot] .finish .head,
 .steps[data-dot] .process .head {
-  color: var(--ant-color-primary);
+  color: var(--ui-primary);
 }
 
 .steps[data-dot] .error .head {
-  color: var(--ant-color-error);
+  color: var(--ui-destructive);
 }
 
 .dot {
@@ -209,7 +209,7 @@
 }
 
 .steps[data-dot] .process .dot {
-  box-shadow: 0 0 0 4px var(--ant-color-primary-bg);
+  box-shadow: 0 0 0 4px var(--ui-accent);
 }
 
 .steps[data-dot] .tail {

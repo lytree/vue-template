@@ -8,7 +8,7 @@
   max-width: 100%;
   vertical-align: middle;
   line-height: 0;
-  background: var(--ant-color-fill-tertiary);
+  background: var(--ui-accent);
 }
 
 .previewable {
@@ -53,7 +53,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: var(--ant-color-fill-secondary);
+  background: var(--ui-secondary);
 }
 
 .placeholder::after {
@@ -64,7 +64,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    var(--ant-color-fill),
+    var(--ui-muted),
     transparent
   );
   animation: image-shimmer 1.4s var(--ui-ease-out) infinite;
@@ -98,8 +98,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  background: var(--ant-color-fill-tertiary);
-  color: var(--ant-color-text-quaternary);
+  background: var(--ui-accent);
+  color: var(--ui-muted-foreground-70);
   font-size: 24px;
   line-height: 0;
 }
@@ -118,7 +118,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--ant-color-bg-mask);
+  background: var(--ui-overlay);
   opacity: 1;
   transition: opacity var(--ui-duration) var(--ui-ease-out);
 }
@@ -176,23 +176,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--ant-control-height-lg);
-  height: var(--ant-control-height-lg);
+  width: var(--ui-control-lg);
+  height: var(--ui-control-lg);
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--ant-color-bg-elevated);
-  color: var(--ant-color-text);
-  box-shadow: var(--ant-box-shadow-secondary);
+  background: var(--ui-popover);
+  color: var(--ui-foreground);
+  box-shadow: var(--ui-shadow-lg);
   cursor: pointer;
   transform: translateY(-50%);
 
   &:hover {
-    color: var(--ant-color-primary);
+    color: var(--ui-primary);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 2px;
   }
 }
@@ -214,15 +214,15 @@
   gap: var(--space-1);
   padding: var(--space-1) var(--space-2);
   border-radius: 999px;
-  background: var(--ant-color-bg-elevated);
-  color: var(--ant-color-text);
-  box-shadow: var(--ant-box-shadow-secondary);
+  background: var(--ui-popover);
+  color: var(--ui-foreground);
+  box-shadow: var(--ui-shadow-lg);
   transform: translateX(-50%);
 }
 
 .counter {
   padding: 0 var(--space-2);
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 12px;
   line-height: 1;
   white-space: nowrap;
@@ -232,8 +232,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--ant-control-height);
-  height: var(--ant-control-height);
+  width: var(--ui-control);
+  height: var(--ui-control);
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -244,11 +244,11 @@
   cursor: pointer;
 
   &:hover {
-    background: var(--ant-color-fill-tertiary);
+    background: var(--ui-accent);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 1px;
   }
 }

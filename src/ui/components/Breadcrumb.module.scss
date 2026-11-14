@@ -1,7 +1,7 @@
 /* Breadcrumb —— AntD 5 面包屑 */
 
 .breadcrumb {
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
   font-size: 14px;
   line-height: 1.5715;
 }
@@ -25,7 +25,7 @@
   display: inline-flex;
   align-items: center;
   margin: 0 var(--space-2);
-  color: var(--ant-color-text-quaternary);
+  color: var(--ui-muted-foreground-70);
   user-select: none;
 }
 
@@ -34,22 +34,22 @@
   align-items: center;
   gap: var(--space-1);
   padding: 0 2px;
-  border-radius: var(--ant-border-radius-sm);
-  color: var(--ant-color-text-tertiary);
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-muted-foreground);
   text-decoration: none;
   cursor: pointer;
   transition: color var(--ui-duration-fast) ease;
 
   &:hover {
-    color: var(--ant-color-primary-hover);
+    color: var(--ui-primary-hover);
   }
 
   &:active {
-    color: var(--ant-color-primary-active);
+    color: var(--ui-primary-active);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 1px;
   }
 }
@@ -58,7 +58,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
 }
 
 .icon {

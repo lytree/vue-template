@@ -1,18 +1,18 @@
 .arrowIcon {
   flex-shrink: 0;
-  color: var(--ant-color-text-quaternary);
+  color: var(--ui-muted-foreground-70);
   transition: color 0.15s;
 }
 
 :global(.group:hover) .arrowIcon {
-  color: var(--ant-color-primary);
+  color: var(--ui-primary);
 }
 
 .trendHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid var(--ant-color-border-secondary);
+  border-top: 1px solid var(--ui-border);
   padding-top: 16px;
   margin-top: 24px;
 }
@@ -22,7 +22,7 @@
   align-items: center;
   gap: 12px;
   font-size: 14px;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
 }
 
 .trendLegendItem {

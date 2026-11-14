@@ -3,13 +3,13 @@
 .rate {
   display: inline-flex;
   align-items: center;
-  border-radius: var(--ant-border-radius-sm);
-  color: var(--ant-color-text-quaternary);
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-muted-foreground-70);
   cursor: pointer;
   outline: none;
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 2px;
   }
 
@@ -52,7 +52,7 @@
   display: inline-flex;
   height: 100%;
   overflow: hidden;
-  color: var(--ant-color-warning);
+  color: var(--ui-warning);
   white-space: nowrap;
   pointer-events: none;
 }

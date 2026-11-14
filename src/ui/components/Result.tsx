@@ -18,7 +18,7 @@ function StatusIcon(props: { status: ResultStatus }) {
         <circle cx="32" cy="32" r="30" fill="currentColor" />
         <path
           d="M19.5 33.2l8.4 8.4 17-18.2"
-          stroke="var(--ant-color-bg-container)"
+          stroke="var(--ui-card)"
           stroke-width="5"
           stroke-linecap="round"
           stroke-linejoin="round"
@@ -33,7 +33,7 @@ function StatusIcon(props: { status: ResultStatus }) {
         <circle cx="32" cy="32" r="30" fill="currentColor" />
         <path
           d="M22 22l20 20M42 22L22 42"
-          stroke="var(--ant-color-bg-container)"
+          stroke="var(--ui-card)"
           stroke-width="5"
           stroke-linecap="round"
         />
@@ -50,11 +50,11 @@ function StatusIcon(props: { status: ResultStatus }) {
         />
         <path
           d="M32 23v13"
-          stroke="var(--ant-color-bg-container)"
+          stroke="var(--ui-card)"
           stroke-width="5"
           stroke-linecap="round"
         />
-        <circle cx="32" cy="45.5" r="3" fill="var(--ant-color-bg-container)" />
+        <circle cx="32" cy="45.5" r="3" fill="var(--ui-card)" />
       </svg>
     )
   }
@@ -63,14 +63,14 @@ function StatusIcon(props: { status: ResultStatus }) {
     return (
       <svg viewBox="0 0 64 64" width="1em" height="1em" fill="none" aria-hidden="true">
         <circle cx="32" cy="32" r="30" fill="currentColor" />
-        <circle cx="32" cy="19" r="3.5" fill="var(--ant-color-bg-container)" />
+        <circle cx="32" cy="19" r="3.5" fill="var(--ui-card)" />
         <rect
           x="28.5"
           y="27"
           width="7"
           height="20"
           rx="3.5"
-          fill="var(--ant-color-bg-container)"
+          fill="var(--ui-card)"
         />
       </svg>
     )

@@ -22,12 +22,12 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  height: var(--ant-control-height);
+  height: var(--ui-control);
   padding: 0 15px;
-  border: 1px solid var(--ant-color-border);
-  border-radius: var(--ant-border-radius);
-  background: var(--ant-color-bg-container);
-  color: var(--ant-color-text);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-card);
+  color: var(--ui-foreground);
   font-size: 14px;
   line-height: 1;
   white-space: nowrap;
@@ -39,39 +39,39 @@
     color var(--ui-duration-fast) ease;
 
   &:hover:not(:disabled) {
-    color: var(--ant-color-primary);
-    border-color: var(--ant-color-primary);
+    color: var(--ui-primary);
+    border-color: var(--ui-primary);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 1px;
   }
 }
 
 /* 尺寸 */
 .buttonSm {
-  height: var(--ant-control-height-sm);
+  height: var(--ui-control-sm);
   padding: 0 7px;
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
   font-size: 12px;
 }
 
 .buttonLg {
-  height: var(--ant-control-height-lg);
-  border-radius: var(--ant-border-radius-lg);
+  height: var(--ui-control-lg);
+  border-radius: var(--ui-radius-lg);
   font-size: 16px;
 }
 
 .buttonChecked {
-  color: var(--ant-color-text-inverse);
-  background: var(--ant-color-primary);
-  border-color: var(--ant-color-primary);
+  color: var(--ui-primary-foreground);
+  background: var(--ui-primary);
+  border-color: var(--ui-primary);
 
   &:hover:not(:disabled) {
-    color: var(--ant-color-text-inverse);
-    background: var(--ant-color-primary-hover);
-    border-color: var(--ant-color-primary-hover);
+    color: var(--ui-primary-foreground);
+    background: var(--ui-primary-hover);
+    border-color: var(--ui-primary-hover);
   }
 }
 

@@ -1,15 +1,14 @@
 import { defineComponent } from 'vue'
-import { ElIcon } from 'element-plus'
 import {
-  DataLine,
-  Money,
+  Activity,
+  ArrowDownRight,
+  ArrowUpRight,
+  ChevronRight,
   ShoppingCart,
-  User,
   Timer,
-  Top,
-  Bottom,
-  Right,
-} from '@element-plus/icons-vue'
+  Users,
+  Wallet,
+} from '@lucide/vue'
 import PageContainer from '@/components/PageContainer'
 import StatCard from '@/components/StatCard'
 import { useUserStore } from '@/stores'
@@ -17,9 +16,9 @@ import * as u from '@/styles/utility'
 import s from './index.module.scss'
 
 const STATS = [
-  { label: '今日活跃用户', value: '12,846', suffix: '人', trend: 12.4, icon: User, tone: 'primary' as const },
+  { label: '今日活跃用户', value: '12,846', suffix: '人', trend: 12.4, icon: Users, tone: 'primary' as const },
   { label: '订单总量', value: '3,271', suffix: '笔', trend: 8.1, icon: ShoppingCart, tone: 'success' as const },
-  { label: '今日成交额', value: '¥ 98,420', suffix: '', trend: -3.2, icon: Money, tone: 'warning' as const },
+  { label: '今日成交额', value: '¥ 98,420', suffix: '', trend: -3.2, icon: Wallet, tone: 'warning' as const },
   { label: '平均响应耗时', value: '184', suffix: 'ms', trend: -6.7, icon: Timer, tone: 'error' as const },
 ]
 
@@ -45,7 +44,7 @@ export default defineComponent({
     return () => (
       <PageContainer
         title={`你好，${userStore.info.name} 👋`}
-        subtitle="这是一份基于 Ant Design 设计语言的 Vue 3 + TSX 后台模板起点。"
+        subtitle="这是一份基于 shadcn/ui 令牌 + Base UI 转译层的 Vue 3 + TSX 后台模板起点。"
       >
         {{
           default: () => (
@@ -87,9 +86,7 @@ export default defineComponent({
                             {item.desc}
                           </div>
                         </div>
-                        <ElIcon class={s.arrowIcon}>
-                          <Right />
-                        </ElIcon>
+                        <ChevronRight size={16} class={s.arrowIcon} />
                       </router-link>
                     ))}
                   </div>
@@ -98,15 +95,11 @@ export default defineComponent({
                     <h3 class={`${u.textBase} ${u.fontSemibold}`}>访问趋势</h3>
                     <div class={s.trendLegend}>
                       <span class={s.trendLegendItem}>
-                        <ElIcon class={u.trendUp}>
-                          <Top />
-                        </ElIcon>
+                        <ArrowUpRight size={14} class={u.trendUp} />
                         上涨 12.4%
                       </span>
                       <span class={s.trendLegendItem}>
-                        <ElIcon class={u.trendDown}>
-                          <Bottom />
-                        </ElIcon>
+                        <ArrowDownRight size={14} class={u.trendDown} />
                         下跌 3.2%
                       </span>
                     </div>
@@ -131,10 +124,8 @@ export default defineComponent({
                             <span class={u.textTextSecondary}> {item.action} </span>
                             <span class={u.textPrimary}>{item.target}</span>
                           </div>
-                          <div class={`${u.mt0_5} ${u.textSm} ${u.textTextQuaternary}`}>
-                            <ElIcon size={12} class={u.mr1}>
-                              <DataLine />
-                            </ElIcon>
+                          <div class={`${u.mt0_5} ${u.flex} ${u.itemsCenter} ${u.gap1} ${u.textSm} ${u.textTextQuaternary}`}>
+                            <Activity size={12} />
                             {item.time}
                           </div>
                         </div>

@@ -1,194 +1,148 @@
 /* ============================================================================
-   设计令牌（CSS 变量） —— SCSS 静态版本
+   设计令牌（CSS 变量） —— shadcn/ui 令牌体系
    ============================================================================
    这是项目里所有设计令牌的「唯一源」。
+   • 原始色值：shadcn/ui 标准 HSL 三元组（不带 hsl() 包裹），便于透明度组合
+   • 语义层：--ui-* 由原始令牌推导，业务与组件只消费 --ui-*
    • 浅色 / 暗色：通过 `<html class="dark">` 自动切换
-   • Element Plus：把 --el-* 映射到 --ant-* 系列
-   • 业务组件：通过 `var(--ant-color-*)` 引用
 
    注意：
    • 不要直接写 hex —— 改这里全站生效
-   • dark mode 用同名变量在 `.dark` 选择器里覆盖
+   • dark mode 只覆盖原始 HSL 令牌，--ui-* 会自动重新解析
    ============================================================================ */
 
 :root {
   color-scheme: light;
 
-  /* 品牌主色（antd blue-6） */
-  --ant-color-primary: #1677ff;
-  --ant-color-primary-hover: #4096ff;
-  --ant-color-primary-active: #0958d9;
-  --ant-color-primary-bg: #e6f4ff;
-  --ant-color-primary-border: #91caff;
+  /* ---------------- shadcn/ui 原始令牌（light） ---------------- */
+  --background: 0 0% 100%;
+  --foreground: 240 10% 3.9%;
 
-  /* 功能色 */
-  --ant-color-success: #52c41a;
-  --ant-color-warning: #faad14;
-  --ant-color-error: #ff4d4f;
-  --ant-color-info: #1677ff;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
 
-  /* 文本 */
-  --ant-color-text: rgba(0, 0, 0, 0.88);
-  --ant-color-text-secondary: rgba(0, 0, 0, 0.65);
-  --ant-color-text-tertiary: rgba(0, 0, 0, 0.45);
-  --ant-color-text-quaternary: rgba(0, 0, 0, 0.25);
-  --ant-color-text-inverse: #ffffff;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 3.9%;
 
-  /* 背景 */
-  --ant-color-bg-container: #ffffff;
-  --ant-color-bg-layout: #f5f5f5;
-  --ant-color-bg-elevated: #ffffff;
-  --ant-color-bg-spotlight: rgba(0, 0, 0, 0.85);
-  --ant-color-bg-mask: rgba(0, 0, 0, 0.45);
+  --primary: 240 5.9% 10%;
+  --primary-foreground: 0 0% 98%;
 
-  /* 描边 */
-  --ant-color-border: #d9d9d9;
-  --ant-color-border-secondary: #f0f0f0;
-  --ant-color-split: rgba(5, 5, 5, 0.06);
+  --secondary: 240 4.8% 95.9%;
+  --secondary-foreground: 240 5.9% 10%;
 
-  /* 填充 */
-  --ant-color-fill: rgba(0, 0, 0, 0.15);
-  --ant-color-fill-secondary: rgba(0, 0, 0, 0.06);
-  --ant-color-fill-tertiary: rgba(0, 0, 0, 0.04);
-  --ant-color-fill-quaternary: rgba(0, 0, 0, 0.02);
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
 
-  /* 圆角 */
-  --ant-border-radius-sm: 4px;
-  --ant-border-radius: 6px;
-  --ant-border-radius-lg: 8px;
+  --accent: 240 4.8% 95.9%;
+  --accent-foreground: 240 5.9% 10%;
 
-  /* 控件尺寸 */
-  --ant-control-height-sm: 24px;
-  --ant-control-height: 32px;
-  --ant-control-height-lg: 40px;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
 
-  /* 阴影 */
-  --ant-box-shadow:
-    0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02),
-    0 2px 4px 0 rgba(0, 0, 0, 0.02);
-  --ant-box-shadow-secondary:
-    0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12),
-    0 9px 28px 8px rgba(0, 0, 0, 0.05);
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+  --ring: 240 5.9% 10%;
+
+  --radius: 0.5rem;
+
+  --sidebar: 0 0% 98%;
+  --sidebar-foreground: 240 5.3% 26.1%;
+  --sidebar-primary: 240 5.9% 10%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 240 4.8% 95.9%;
+  --sidebar-accent-foreground: 240 5.9% 10%;
+  --sidebar-border: 220 13% 91%;
+
+  /* ---------------- 语义令牌 --ui-* ---------------- */
+  --ui-background: hsl(var(--background));
+  --ui-foreground: hsl(var(--foreground));
+  --ui-card: hsl(var(--card));
+  --ui-card-foreground: hsl(var(--card-foreground));
+  --ui-popover: hsl(var(--popover));
+  --ui-popover-foreground: hsl(var(--popover-foreground));
+  --ui-primary: hsl(var(--primary));
+  --ui-primary-foreground: hsl(var(--primary-foreground));
+  --ui-primary-hover: hsl(var(--primary) / 0.9);
+  --ui-primary-active: hsl(var(--primary) / 0.8);
+  --ui-secondary: hsl(var(--secondary));
+  --ui-secondary-foreground: hsl(var(--secondary-foreground));
+  --ui-muted: hsl(var(--muted));
+  --ui-muted-foreground: hsl(var(--muted-foreground));
+  --ui-accent: hsl(var(--accent));
+  --ui-accent-foreground: hsl(var(--accent-foreground));
+  --ui-destructive: hsl(var(--destructive));
+  --ui-destructive-foreground: hsl(var(--destructive-foreground));
+  --ui-destructive-hover: hsl(var(--destructive) / 0.9);
+  --ui-border: hsl(var(--border));
+  --ui-input: hsl(var(--input));
+  --ui-ring: hsl(var(--ring));
+
+  /* 派生透明度：占位文字 / 禁用态 / 表头底色 */
+  --ui-muted-foreground-70: hsl(var(--muted-foreground) / 0.7);
+  --ui-muted-60: hsl(var(--muted) / 0.6);
+
+  --ui-success: hsl(142 71% 45%);
+  --ui-success-foreground: hsl(0 0% 100%);
+  --ui-warning: hsl(38 92% 50%);
+  --ui-warning-foreground: hsl(32 81% 14%);
+  --ui-info: hsl(221 83% 53%);
+  --ui-info-foreground: hsl(0 0% 100%);
+
+  --ui-sidebar: hsl(var(--sidebar));
+  --ui-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --ui-sidebar-primary: hsl(var(--sidebar-primary));
+  --ui-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --ui-sidebar-accent: hsl(var(--sidebar-accent));
+  --ui-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --ui-sidebar-border: hsl(var(--sidebar-border));
+
+  /* 圆角：shadcn 的 --radius=0.5rem 对应 rounded-lg，md/sm 各减 2px */
+  --ui-radius-sm: calc(var(--radius) - 4px);
+  --ui-radius: calc(var(--radius) - 2px);
+  --ui-radius-lg: var(--radius);
+  --ui-radius-full: 9999px;
+
+  /* 控件高度：h-8 / h-9 / h-10 */
+  --ui-control-sm: 2rem;
+  --ui-control: 2.25rem;
+  --ui-control-lg: 2.5rem;
+
+  /* 阴影：shadow-sm / shadow-lg */
+  --ui-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ui-shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* 遮罩：bg-black/80 → 取 50% 更贴近常规弹层 */
+  --ui-overlay: rgb(0 0 0 / 0.5);
+
+  /* 字体：shadcn/ui 默认 system-ui 栈 + 中文回退 */
+  --ui-font-family:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
 
   /* 布局尺寸 */
-  --ant-layout-sider-width: 224px;
-  --ant-layout-sider-collapsed-width: 64px;
-  --ant-layout-header-height: 56px;
+  --ui-layout-sider-width: 240px;
+  --ui-layout-sider-collapsed-width: 64px;
+  --ui-layout-header-height: 56px;
 
-  /* ===== Element Plus 映射到 antd 令牌 ===== */
-  --el-color-primary: #1677ff;
-  --el-color-primary-light-3: #4096ff;
-  --el-color-primary-light-5: #91caff;
-  --el-color-primary-light-7: #bae0ff;
-  --el-color-primary-light-8: #d3e8ff;
-  --el-color-primary-light-9: #e6f4ff;
-  --el-color-primary-dark-2: #0958d9;
-
-  --el-color-success: #52c41a;
-  --el-color-success-light-3: #86d65f;
-  --el-color-success-light-5: #a9e28d;
-  --el-color-success-light-7: #cbedba;
-  --el-color-success-light-8: #dcf3d1;
-  --el-color-success-light-9: #eef9e8;
-  --el-color-success-dark-2: #429d15;
-
-  --el-color-warning: #faad14;
-  --el-color-warning-light-3: #fcc65b;
-  --el-color-warning-light-5: #fdd68a;
-  --el-color-warning-light-7: #fee6b9;
-  --el-color-warning-light-8: #feefd0;
-  --el-color-warning-light-9: #fff7e8;
-  --el-color-warning-dark-2: #c88a10;
-
-  --el-color-danger: #ff4d4f;
-  --el-color-danger-light-3: #ff8284;
-  --el-color-danger-light-5: #ffa6a7;
-  --el-color-danger-light-7: #ffcaca;
-  --el-color-danger-light-8: #ffdbdc;
-  --el-color-danger-light-9: #ffeded;
-  --el-color-danger-dark-2: #cc3e3f;
-
-  --el-color-error: #ff4d4f;
-  --el-color-error-light-3: #ff8284;
-  --el-color-error-light-5: #ffa6a7;
-  --el-color-error-light-7: #ffcaca;
-  --el-color-error-light-8: #ffdbdc;
-  --el-color-error-light-9: #ffeded;
-  --el-color-error-dark-2: #cc3e3f;
-
-  --el-color-info: #1677ff;
-  --el-color-info-light-3: #4096ff;
-  --el-color-info-light-5: #91caff;
-  --el-color-info-light-7: #bae0ff;
-  --el-color-info-light-8: #d3e8ff;
-  --el-color-info-light-9: #e6f4ff;
-  --el-color-info-dark-2: #0958d9;
-
-  --el-text-color-primary: rgba(0, 0, 0, 0.88);
-  --el-text-color-regular: rgba(0, 0, 0, 0.65);
-  --el-text-color-secondary: rgba(0, 0, 0, 0.45);
-  --el-text-color-placeholder: rgba(0, 0, 0, 0.25);
-  --el-text-color-disabled: rgba(0, 0, 0, 0.25);
-
-  --el-bg-color: #ffffff;
-  --el-bg-color-page: #f5f5f5;
-  --el-bg-color-overlay: #ffffff;
-  --el-mask-color: rgba(255, 255, 255, 0.9);
-  --el-mask-color-extra-light: rgba(255, 255, 255, 0.3);
-
-  --el-border-color: #d9d9d9;
-  --el-border-color-light: #e5e5e5;
-  --el-border-color-lighter: #f0f0f0;
-  --el-border-color-extra-light: #f5f5f5;
-  --el-border-color-dark: #d9d9d9;
-  --el-border-color-darker: #bfbfbf;
-
-  --el-fill-color: rgba(0, 0, 0, 0.06);
-  --el-fill-color-light: rgba(0, 0, 0, 0.04);
-  --el-fill-color-lighter: rgba(0, 0, 0, 0.02);
-  --el-fill-color-extra-light: rgba(0, 0, 0, 0.02);
-  --el-fill-color-dark: rgba(0, 0, 0, 0.08);
-  --el-fill-color-darker: rgba(0, 0, 0, 0.12);
-  --el-fill-color-blank: #ffffff;
-
-  --el-border-radius-base: 6px;
-  --el-border-radius-small: 4px;
-  --el-border-radius-round: 999px;
-
-  --el-component-size-small: 24px;
-  --el-component-size: 32px;
-  --el-component-size-large: 40px;
-
-  --el-font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    'Noto Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --el-font-size-base: 14px;
-
-  --el-box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08),
-    0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
-  --el-box-shadow-light: 0 1px 2px 0 rgba(0, 0, 0, 0.03),
-    0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
-  --el-box-shadow-lighter: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-  --el-box-shadow-dark: 0 6px 16px 0 rgba(0, 0, 0, 0.12),
-    0 3px 6px -4px rgba(0, 0, 0, 0.16);
-
-  /* ===== 主题切换动画 CSS 变量（useTheme.ts 注入） ===== */
+  /* ---------------- 主题切换动画 CSS 变量（useTheme.ts 注入） ---------------- */
   --theme-transition-duration: 0ms;
   --theme-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
-  --theme-color: #1677ff;
-  --theme-bg: #ffffff;
-  --theme-text: rgba(0, 0, 0, 0.88);
-  --theme-text-secondary: rgba(0, 0, 0, 0.65);
-  --theme-border: #d9d9d9;
-  --theme-success: #52c41a;
-  --theme-warning: #faad14;
-  --theme-error: #ff4d4f;
-  --theme-ring-color: #3b82f6;
+  --theme-color: var(--ui-primary);
+  --theme-bg: var(--ui-card);
+  --theme-text: var(--ui-foreground);
+  --theme-text-secondary: var(--ui-muted-foreground);
+  --theme-border: var(--ui-border);
+  --theme-success: var(--ui-success);
+  --theme-warning: var(--ui-warning);
+  --theme-error: var(--ui-destructive);
+  --theme-ring-color: var(--ui-ring);
   --theme-ring-width: 3px;
   --theme-ring-opacity: 0.5;
-  --theme-gradient-from: #1677ff;
-  --theme-gradient-via: #69b1ff;
-  --theme-gradient-to: #bae0ff;
+  --theme-gradient-from: var(--ui-primary);
+  --theme-gradient-via: var(--ui-muted-foreground);
+  --theme-gradient-to: var(--ui-accent);
   --theme-ripple-x: 50%;
   --theme-ripple-y: 50%;
   --theme-ripple-size: 1200px;
@@ -198,72 +152,51 @@
 .dark {
   color-scheme: dark;
 
-  --ant-color-text: rgba(255, 255, 255, 0.85);
-  --ant-color-text-secondary: rgba(255, 255, 255, 0.65);
-  --ant-color-text-tertiary: rgba(255, 255, 255, 0.45);
-  --ant-color-text-quaternary: rgba(255, 255, 255, 0.25);
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
 
-  --ant-color-bg-container: #141414;
-  --ant-color-bg-layout: #000000;
-  --ant-color-bg-elevated: #1f1f1f;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
 
-  --ant-color-border: #424242;
-  --ant-color-border-secondary: #303030;
-  --ant-color-split: rgba(253, 253, 253, 0.12);
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
 
-  --ant-color-fill: rgba(255, 255, 255, 0.18);
-  --ant-color-fill-secondary: rgba(255, 255, 255, 0.12);
-  --ant-color-fill-tertiary: rgba(255, 255, 255, 0.08);
-  --ant-color-fill-quaternary: rgba(255, 255, 255, 0.04);
+  --primary: 0 0% 98%;
+  --primary-foreground: 240 5.9% 10%;
 
-  --ant-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.24),
-    0 1px 6px -1px rgba(0, 0, 0, 0.16);
-  --ant-box-shadow-secondary: 0 6px 16px 0 rgba(0, 0, 0, 0.32),
-    0 3px 6px -4px rgba(0, 0, 0, 0.48);
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 98%;
 
-  --el-text-color-primary: rgba(255, 255, 255, 0.85);
-  --el-text-color-regular: rgba(255, 255, 255, 0.65);
-  --el-text-color-secondary: rgba(255, 255, 255, 0.45);
-  --el-text-color-placeholder: rgba(255, 255, 255, 0.25);
-  --el-text-color-disabled: rgba(255, 255, 255, 0.25);
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
 
-  --el-bg-color: #141414;
-  --el-bg-color-page: #000000;
-  --el-bg-color-overlay: #1f1f1f;
-  --el-mask-color: rgba(0, 0, 0, 0.65);
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
 
-  --el-border-color: #424242;
-  --el-border-color-light: #3a3a3a;
-  --el-border-color-lighter: #303030;
-  --el-border-color-extra-light: #262626;
-  --el-border-color-dark: #4a4a4a;
-  --el-border-color-darker: #5a5a5a;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
 
-  --el-fill-color: rgba(255, 255, 255, 0.12);
-  --el-fill-color-light: rgba(255, 255, 255, 0.08);
-  --el-fill-color-lighter: rgba(255, 255, 255, 0.04);
-  --el-fill-color-extra-light: rgba(255, 255, 255, 0.02);
-  --el-fill-color-dark: rgba(255, 255, 255, 0.16);
-  --el-fill-color-darker: rgba(255, 255, 255, 0.2);
-  --el-fill-color-blank: #141414;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --ring: 240 4.9% 83.9%;
 
-  --el-color-primary: #177ddc;
-  --el-color-primary-light-3: #3c9ae8;
-  --el-color-primary-light-5: #5db1f3;
-  --el-color-primary-light-7: #7cc5f7;
-  --el-color-primary-light-8: #92d3fb;
-  --el-color-primary-light-9: #a8e1fc;
-  --el-color-primary-dark-2: #0858b2;
+  --sidebar: 240 5.9% 10%;
+  --sidebar-foreground: 0 0% 98%;
+  --sidebar-primary: 224.3 76.3% 48%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 3.7% 15.9%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-border: 240 3.7% 15.9%;
 
-  --theme-color: #177ddc;
-  --theme-bg: #141414;
-  --theme-text: rgba(255, 255, 255, 0.85);
-  --theme-text-secondary: rgba(255, 255, 255, 0.65);
-  --theme-border: #424242;
-  --theme-ring-color: #177ddc;
-  --theme-gradient-from: #177ddc;
-  --theme-gradient-via: #3c9ae8;
-  --theme-gradient-to: #5db1f3;
+  --ui-success: hsl(142 69% 58%);
+  --ui-warning: hsl(38 92% 58%);
+  --ui-info: hsl(217 91% 60%);
+  --ui-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --ui-shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+  --ui-overlay: rgb(0 0 0 / 0.8);
+
+  --theme-ring-color: var(--ui-ring);
 }
 
 /* ============================================================================

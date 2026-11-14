@@ -12,7 +12,7 @@
  *
  * 设计令牌约定：
  *   • spacing —— --space-unit（4px）
- *   • 主题感知色 —— --ant-color-* / --theme-*
+ *   • 主题感知色 —— --ui-* / --theme-*
  */
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

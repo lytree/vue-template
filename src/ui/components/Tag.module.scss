@@ -2,18 +2,18 @@
 
 .tag {
   /* 每个 tone 只声明三个局部变量，filled / outlined 复用同一套取值 */
-  --tag-color: var(--ant-color-text);
-  --tag-bg: var(--ant-color-fill-quaternary);
-  --tag-border: var(--ant-color-border);
+  --tag-color: var(--ui-foreground);
+  --tag-bg: var(--ui-muted-60);
+  --tag-border: var(--ui-border);
 
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
   box-sizing: border-box;
-  height: var(--ant-control-height-sm);
+  height: var(--ui-control-sm);
   padding: 0 var(--space-2);
   border: 1px solid var(--tag-border);
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
   background: var(--tag-bg);
   color: var(--tag-color);
   font-size: 12px;
@@ -25,7 +25,7 @@
     border-color var(--ui-duration-fast) ease;
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 1px;
   }
 
@@ -37,58 +37,58 @@
 
 /* ---------------- 尺寸 ---------------- */
 .size-sm {
-  height: calc(var(--ant-control-height-sm) - 4px);
+  height: calc(var(--ui-control-sm) - 4px);
   padding: 0 6px;
   font-size: 11px;
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
 }
 
 .size-md {
-  height: var(--ant-control-height-sm);
+  height: var(--ui-control-sm);
 }
 
 .size-lg {
-  height: var(--ant-control-height);
+  height: var(--ui-control);
   padding: 0 var(--space-3);
   font-size: 14px;
-  border-radius: var(--ant-border-radius);
+  border-radius: var(--ui-radius);
 }
 
 /* ---------------- 语义色 ---------------- */
 .tone-default {
-  --tag-color: var(--ant-color-text);
-  --tag-bg: var(--ant-color-fill-quaternary);
-  --tag-border: var(--ant-color-border);
+  --tag-color: var(--ui-foreground);
+  --tag-bg: var(--ui-muted-60);
+  --tag-border: var(--ui-border);
 }
 
 .tone-primary {
-  --tag-color: var(--ant-color-primary);
-  --tag-bg: var(--ant-color-primary-bg);
-  --tag-border: var(--ant-color-primary-border);
+  --tag-color: var(--ui-primary);
+  --tag-bg: var(--ui-accent);
+  --tag-border: var(--ui-ring);
 }
 
 .tone-success {
-  --tag-color: var(--ant-color-success);
-  --tag-bg: color-mix(in srgb, var(--ant-color-success) 12%, var(--ant-color-bg-container));
-  --tag-border: color-mix(in srgb, var(--ant-color-success) 45%, var(--ant-color-bg-container));
+  --tag-color: var(--ui-success);
+  --tag-bg: color-mix(in srgb, var(--ui-success) 12%, var(--ui-card));
+  --tag-border: color-mix(in srgb, var(--ui-success) 45%, var(--ui-card));
 }
 
 .tone-warning {
-  --tag-color: var(--ant-color-warning);
-  --tag-bg: color-mix(in srgb, var(--ant-color-warning) 14%, var(--ant-color-bg-container));
-  --tag-border: color-mix(in srgb, var(--ant-color-warning) 45%, var(--ant-color-bg-container));
+  --tag-color: var(--ui-warning);
+  --tag-bg: color-mix(in srgb, var(--ui-warning) 14%, var(--ui-card));
+  --tag-border: color-mix(in srgb, var(--ui-warning) 45%, var(--ui-card));
 }
 
 .tone-danger {
-  --tag-color: var(--ant-color-error);
-  --tag-bg: color-mix(in srgb, var(--ant-color-error) 12%, var(--ant-color-bg-container));
-  --tag-border: color-mix(in srgb, var(--ant-color-error) 45%, var(--ant-color-bg-container));
+  --tag-color: var(--ui-destructive);
+  --tag-bg: color-mix(in srgb, var(--ui-destructive) 12%, var(--ui-card));
+  --tag-border: color-mix(in srgb, var(--ui-destructive) 45%, var(--ui-card));
 }
 
 .tone-info {
-  --tag-color: var(--ant-color-info);
-  --tag-bg: color-mix(in srgb, var(--ant-color-info) 12%, var(--ant-color-bg-container));
-  --tag-border: color-mix(in srgb, var(--ant-color-info) 45%, var(--ant-color-bg-container));
+  --tag-color: var(--ui-info);
+  --tag-bg: color-mix(in srgb, var(--ui-info) 12%, var(--ui-card));
+  --tag-border: color-mix(in srgb, var(--ui-info) 45%, var(--ui-card));
 }
 
 /* ---------------- 变体 ---------------- */
@@ -110,17 +110,17 @@
   user-select: none;
 
   &:hover:not([data-disabled]) {
-    color: var(--ant-color-primary);
-    border-color: var(--ant-color-primary-border);
+    color: var(--ui-primary);
+    border-color: var(--ui-ring);
   }
 }
 
 /* 选中态统一走 primary 实心，覆盖 tone 的局部变量 */
 .checked,
 .checked.outlined {
-  background: var(--ant-color-primary);
-  border-color: var(--ant-color-primary);
-  color: var(--ant-color-text-inverse);
+  background: var(--ui-primary);
+  border-color: var(--ui-primary);
+  color: var(--ui-primary-foreground);
 }
 
 .checkableTag {
@@ -160,7 +160,7 @@
 
   &:hover {
     opacity: 1;
-    background: var(--ant-color-fill-secondary);
+    background: var(--ui-secondary);
   }
 
   &:focus-visible {

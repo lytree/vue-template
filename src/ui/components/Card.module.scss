@@ -6,10 +6,11 @@
   flex-direction: column;
   box-sizing: border-box;
   min-width: 0;
-  border: 1px solid var(--ant-color-border-secondary);
-  border-radius: var(--ant-border-radius-lg);
-  background: var(--ant-color-bg-container);
-  color: var(--ant-color-text);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-card);
+  color: var(--ui-foreground);
+  box-shadow: var(--ui-shadow);
   transition:
     box-shadow var(--ui-duration) ease,
     border-color var(--ui-duration) ease,
@@ -25,7 +26,7 @@
 
   &:hover {
     border-color: transparent;
-    box-shadow: var(--ant-box-shadow-secondary);
+    box-shadow: var(--ui-shadow-lg);
     transform: translateY(-1px);
   }
 }
@@ -57,7 +58,6 @@
   gap: var(--space-3);
   padding: var(--card-padding);
   padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--ant-color-border-secondary);
 }
 
 .headerMain {
@@ -66,7 +66,7 @@
 }
 
 .title {
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
@@ -77,7 +77,7 @@
 
 .subtitle {
   margin-top: var(--space-1);
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -85,7 +85,7 @@
 .extra {
   flex: none;
   margin-left: auto;
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 14px;
 }
 
@@ -98,8 +98,8 @@
 .footer {
   padding: var(--card-padding);
   padding-top: var(--space-3);
-  border-top: 1px solid var(--ant-color-border-secondary);
-  background: var(--ant-color-fill-quaternary);
+  border-top: 1px solid var(--ui-border);
+  background: var(--ui-muted-60);
   border-end-start-radius: inherit;
   border-end-end-radius: inherit;
 }
@@ -118,12 +118,12 @@
 .skeletonLine {
   display: block;
   height: 14px;
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
   background: linear-gradient(
     90deg,
-    var(--ant-color-fill-secondary) 25%,
-    var(--ant-color-fill-tertiary) 37%,
-    var(--ant-color-fill-secondary) 63%
+    var(--ui-secondary) 25%,
+    var(--ui-accent) 37%,
+    var(--ui-secondary) 63%
   );
   background-size: 400% 100%;
   animation: card-skeleton 1.4s ease infinite;

@@ -1,398 +1,431 @@
 import { defineComponent, ref } from 'vue'
 import {
-  ElAlert,
-  ElButton,
-  ElDialog,
-  ElDrawer,
-  ElLoading,
-  ElMessage,
-  ElMessageBox,
-  ElNotification,
-  ElPopconfirm,
-  ElPopover,
-  ElResult,
-  ElTooltip,
-  ElTour,
-  ElTourStep,
-} from 'element-plus'
+  Alert,
+  AlertDialog,
+  Button,
+  Dialog,
+  Drawer,
+  Input,
+  Popover,
+  Result,
+  Skeleton,
+  Tooltip,
+  message,
+  notification,
+  toast,
+} from '@/ui'
 
 import PageContainer from '@/components/PageContainer'
 import DemoBlock from '@/components/DemoBlock'
 import * as u from '@/styles/utility'
 import s from './feedback.module.scss'
 
+type MessageBoxMode = 'confirm' | 'alert' | 'prompt'
+
 export default defineComponent({
   name: 'ComponentsFeedbackPage',
   setup() {
     const dialogVisible = ref(false)
     const drawerVisible = ref(false)
-    const tourOpen = ref(false)
-    const loadingBox = ref<HTMLElement>()
+    const confirmOpen = ref(false)
+    const boxMode = ref<MessageBoxMode | null>(null)
+    const promptValue = ref('')
+    const boxLoading = ref(false)
 
     function confirmDelete() {
-      ElMessage.success('已确认删除')
+      message.success('已确认删除')
+    }
+
+    function openBox(mode: MessageBoxMode) {
+      promptValue.value = ''
+      boxMode.value = mode
+    }
+
+    function cancelBox() {
+      boxMode.value = null
+      message.info('已取消')
+    }
+
+    function confirmBox() {
+      if (boxMode.value === 'prompt') {
+        message.success(`输入：${promptValue.value}`)
+      } else {
+        message.success('已确认')
+      }
+      boxMode.value = null
     }
 
     function showFullLoading() {
-      const instance = ElLoading.service({
-        lock: true,
-        text: '加载中…',
-        background: 'rgba(0, 0, 0, 0.35)',
-      })
-      window.setTimeout(() => instance.close(), 1200)
+      const handle = toast.loading('加载中…')
+      window.setTimeout(() => handle.close(), 1200)
     }
 
     function showBoxLoading() {
-      if (!loadingBox.value) return
-      const instance = ElLoading.service({ target: loadingBox.value, text: '加载中…' })
-      window.setTimeout(() => instance.close(), 1200)
+      boxLoading.value = true
+      window.setTimeout(() => (boxLoading.value = false), 1200)
     }
 
     return () => (
       <PageContainer
         title="反馈组件"
-        subtitle="提示、弹窗、抽屉、消息等反馈类组件。命令式 API（Message / MessageBox / Notification / Loading）在 TSX 里直接当函数调用即可。"
+        subtitle="提示、弹窗、抽屉、消息等反馈类组件。Toast / message / notification 是命令式 API，在 TSX 里直接当函数调用。"
       >
         {{
           default: () => (
             <div class={u.stackCol}>
               <DemoBlock
-                title="ElAlert"
-                desc="警告提示；type 决定语义色，description 属性或默认插槽放详细说明。"
+                title="Alert"
+                desc="警告提示；tone 决定语义色，description 属性或默认插槽放详细说明。"
                 block
               >
                 <div class={s.alertStack}>
-                  <ElAlert title="默认提示" type="info" showIcon />
-                  <ElAlert title="成功提示" type="success" showIcon />
-                  <ElAlert title="警告提示" type="warning" showIcon />
-                  <ElAlert title="错误提示" type="error" showIcon />
-                  <ElAlert
+                  <Alert title="默认提示" tone="info" showIcon />
+                  <Alert title="成功提示" tone="success" showIcon />
+                  <Alert title="警告提示" tone="warning" showIcon />
+                  <Alert title="错误提示" tone="error" showIcon />
+                  <Alert
                     title="带描述的提示"
-                    type="info"
+                    tone="info"
                     description="description 属性适合纯文本说明。"
                     showIcon
                   />
-                  <ElAlert type="success" showIcon>
+                  <Alert tone="success" showIcon>
                     {{
                       title: () => <span class={u.fontMedium}>title 具名插槽</span>,
                       default: () => (
                         <div class={u.textSm}>默认插槽作为描述内容，可放任意节点。</div>
                       ),
                     }}
-                  </ElAlert>
-                  <ElAlert title="可关闭" type="info" closable showIcon />
+                  </Alert>
+                  <Alert title="可关闭" tone="info" closable showIcon />
                 </div>
               </DemoBlock>
 
               <DemoBlock
-                title="ElMessage · 命令式"
-                desc="从 element-plus 直接调用，不需要挂载组件；返回实例可手动 close。"
+                title="Message · 命令式"
+                desc="从 @/ui 直接调用，不需要挂载组件；返回的 handle 可手动 close。"
               >
-                <ElButton onClick={() => ElMessage('这是一条普通消息')}>基础用法</ElButton>
-                <ElButton type="success" onClick={() => ElMessage.success('操作成功')}>
+                <Button onClick={() => message.open('这是一条普通消息')}>基础用法</Button>
+                <Button tone="success" onClick={() => message.success('操作成功')}>
                   success
-                </ElButton>
-                <ElButton type="warning" onClick={() => ElMessage.warning('请检查输入')}>
+                </Button>
+                <Button tone="warning" onClick={() => message.warning('请检查输入')}>
                   warning
-                </ElButton>
-                <ElButton type="danger" onClick={() => ElMessage.error('请求失败')}>
+                </Button>
+                <Button tone="danger" onClick={() => message.error('请求失败')}>
                   error
-                </ElButton>
-                <ElButton
+                </Button>
+                <Button
                   onClick={() =>
-                    ElMessage({
-                      message: '带配置的消息：3 秒关闭、可重复点击',
-                      type: 'info',
+                    message.open('带配置的消息：3 秒关闭、可关闭', {
                       duration: 3000,
-                      showClose: true,
+                      closable: true,
                     })
                   }
                 >
                   带配置
-                </ElButton>
+                </Button>
               </DemoBlock>
 
               <DemoBlock
-                title="ElMessageBox · 命令式"
-                desc="confirm / alert / prompt 都返回 Promise：确认走 resolve，取消走 reject。"
+                title="MessageBox · Dialog 组合"
+                desc="自建 UI 用 Dialog / AlertDialog 的声明式组合替代命令式 MessageBox：确定走按钮回调，取消回写开关。"
               >
-                <ElButton
-                  onClick={() =>
-                    void ElMessageBox.confirm('确定要执行这个操作吗？', '提示', {
-                      type: 'warning',
-                      confirmButtonText: '确定',
-                      cancelButtonText: '取消',
-                    })
-                      .then(() => ElMessage.success('已确认'))
-                      .catch(() => ElMessage.info('已取消'))
-                  }
+                <Button onClick={() => openBox('confirm')}>confirm</Button>
+                <Button onClick={() => openBox('alert')}>alert</Button>
+                <Button onClick={() => openBox('prompt')}>prompt</Button>
+                <AlertDialog.Root
+                  open={boxMode.value !== null}
+                  onOpenChange={(open: boolean) => {
+                    if (!open) boxMode.value = null
+                  }}
                 >
-                  confirm
-                </ElButton>
-                <ElButton
-                  onClick={() =>
-                    void ElMessageBox.alert('只有确定按钮的告知型弹窗', '提示').then(() =>
-                      ElMessage.info('已关闭'),
-                    )
-                  }
-                >
-                  alert
-                </ElButton>
-                <ElButton
-                  onClick={() =>
-                    void ElMessageBox.prompt('请输入变更原因', '提示', {
-                      inputPlaceholder: '原因',
-                    })
-                      .then((res: unknown) => {
-                        const value = (res as { value?: string }).value ?? ''
-                        ElMessage.success(`输入：${value}`)
-                      })
-                      .catch(() => ElMessage.info('已取消'))
-                  }
-                >
-                  prompt
-                </ElButton>
+                  <AlertDialog.Portal>
+                    <AlertDialog.Backdrop />
+                    <AlertDialog.Popup class={s.boxPopup}>
+                      <AlertDialog.Title>提示</AlertDialog.Title>
+                      <AlertDialog.Description>
+                        {boxMode.value === 'prompt'
+                          ? '请输入变更原因。'
+                          : boxMode.value === 'alert'
+                            ? '只有确定按钮的告知型弹窗。'
+                            : '确定要执行这个操作吗？'}
+                      </AlertDialog.Description>
+                      {boxMode.value === 'prompt' ? (
+                        <Input
+                          modelValue={promptValue.value}
+                          {...{ placeholder: '原因' }}
+                          onUpdate:modelValue={(value: string) => (promptValue.value = value)}
+                        />
+                      ) : null}
+                      <div class={s.dialogFooter}>
+                        {boxMode.value === 'alert' ? null : (
+                          <Button variant="outline" onClick={cancelBox}>
+                            取消
+                          </Button>
+                        )}
+                        <Button variant="solid" tone="primary" onClick={confirmBox}>
+                          确定
+                        </Button>
+                      </div>
+                    </AlertDialog.Popup>
+                  </AlertDialog.Portal>
+                </AlertDialog.Root>
               </DemoBlock>
 
               <DemoBlock
-                title="ElNotification · 命令式"
+                title="Notification · 命令式"
                 desc="右上角通知卡片，适合系统级提醒；比 Message 支持更多内容结构。"
               >
-                <ElButton
+                <Button
                   onClick={() =>
-                    ElNotification({ title: '通知标题', message: '这是一条基础通知' })
+                    notification.open({ title: '通知标题', description: '这是一条基础通知' })
                   }
                 >
                   基础用法
-                </ElButton>
-                <ElButton
-                  type="success"
+                </Button>
+                <Button
+                  tone="success"
                   onClick={() =>
-                    ElNotification({
-                      title: '保存成功',
-                      message: '数据已同步到服务器',
-                      type: 'success',
-                      duration: 3000,
-                    })
+                    notification.success('保存成功', '数据已同步到服务器', { duration: 3000 })
                   }
                 >
                   success
-                </ElButton>
-                <ElButton
-                  type="warning"
+                </Button>
+                <Button
+                  tone="warning"
                   onClick={() =>
-                    ElNotification({
-                      title: '磁盘告警',
-                      message: '剩余空间不足 10%',
-                      type: 'warning',
+                    notification.warning('磁盘告警', '剩余空间不足 10%', {
                       position: 'bottom-right',
                     })
                   }
                 >
                   指定位置
-                </ElButton>
+                </Button>
               </DemoBlock>
 
               <DemoBlock
-                title="ElLoading · 命令式"
-                desc="ElLoading.service(options) 返回实例，close() 关闭；target 指定容器即局部加载。"
+                title="Loading · 加载态"
+                desc="命令式加载用 toast.loading；局部加载用 Skeleton 切换，不需要注册任何指令。"
                 block
               >
                 <div class={`${u.flex} ${u.flexWrap} ${u.itemsCenter} ${u.gap3}`}>
-                  <ElButton type="primary" onClick={showFullLoading}>
+                  <Button variant="solid" tone="primary" onClick={showFullLoading}>
                     全屏 Loading
-                  </ElButton>
-                  <ElButton onClick={showBoxLoading}>局部 Loading</ElButton>
+                  </Button>
+                  <Button onClick={showBoxLoading}>局部 Loading</Button>
                 </div>
-                <div ref={loadingBox} class={s.loadingBoxStyle}>
-                  target 指向这个容器
+                <div class={s.loadingBoxStyle}>
+                  {boxLoading.value ? (
+                    <div class={s.loadingSkeleton}>
+                      <Skeleton rows={2} animated />
+                    </div>
+                  ) : (
+                    '局部加载：Skeleton 占位'
+                  )}
                 </div>
                 <p class={s.noteText}>
-                  注意：main.tsx 只注册了 pinia 与 router，没有 app.use(ElementPlus)，
-                  所以模板里的 v-loading 指令不可用，只能用 ElLoading.service。
-                  要启用指令需自行注册：
-                  <code class={s.noteCode}>app.use(ElLoading)</code> 或
-                  <code class={s.noteCode}>app.directive('loading', ElLoading.directive)</code>。
+                  命令式 loading 由
+                  <code class={s.noteCode}>toast.loading()</code>
+                  提供，返回的 handle 调用
+                  <code class={s.noteCode}>close()</code>
+                  即可关闭；局部加载直接用 Skeleton 控制显隐。
                 </p>
               </DemoBlock>
 
               <DemoBlock
-                title="ElDialog"
-                desc="对话框；modelValue 控制显隐，footer 是具名插槽，需自行放按钮。"
+                title="Dialog"
+                desc="对话框；open 控制显隐，Popup 内的 Title / Description / 按钮自行组合。"
               >
-                <ElButton type="primary" onClick={() => (dialogVisible.value = true)}>
+                <Button variant="solid" tone="primary" onClick={() => (dialogVisible.value = true)}>
                   打开对话框
-                </ElButton>
-                <ElDialog
-                  modelValue={dialogVisible.value}
-                  onUpdate:modelValue={(value?: boolean) => (dialogVisible.value = Boolean(value))}
-                  title="对话框标题"
-                  width="440px"
+                </Button>
+                <Dialog.Root
+                  open={dialogVisible.value}
+                  onOpenChange={(open: boolean) => (dialogVisible.value = open)}
                 >
-                  {{
-                    default: () => (
-                      <div class={s.textSmSecondary}>
-                        正文走默认插槽。modelValue 控制显隐，关闭时通过 onUpdate:modelValue 回写。
-                      </div>
-                    ),
-                    footer: () => (
+                  <Dialog.Portal>
+                    <Dialog.Backdrop />
+                    <Dialog.Popup class={s.dialogPopup}>
+                      <Dialog.Title>对话框标题</Dialog.Title>
+                      <Dialog.Description class={s.textSmSecondary}>
+                        正文走 Description。open 控制显隐，关闭时通过 onOpenChange 回写。
+                      </Dialog.Description>
                       <div class={s.dialogFooter}>
-                        <ElButton onClick={() => (dialogVisible.value = false)}>取消</ElButton>
-                        <ElButton type="primary" onClick={() => (dialogVisible.value = false)}>
+                        <Button variant="outline" onClick={() => (dialogVisible.value = false)}>
+                          取消
+                        </Button>
+                        <Button
+                          variant="solid"
+                          tone="primary"
+                          onClick={() => (dialogVisible.value = false)}
+                        >
                           确定
-                        </ElButton>
+                        </Button>
                       </div>
-                    ),
-                  }}
-                </ElDialog>
+                    </Dialog.Popup>
+                  </Dialog.Portal>
+                </Dialog.Root>
               </DemoBlock>
 
-              <DemoBlock title="ElDrawer" desc="抽屉；direction 控制方向，size 控制尺寸。">
-                <ElButton type="primary" onClick={() => (drawerVisible.value = true)}>
+              <DemoBlock title="Drawer" desc="抽屉；side 控制方向，size 控制尺寸。">
+                <Button variant="solid" tone="primary" onClick={() => (drawerVisible.value = true)}>
                   打开抽屉
-                </ElButton>
-                <ElDrawer
-                  modelValue={drawerVisible.value}
-                  onUpdate:modelValue={(value?: boolean) => (drawerVisible.value = Boolean(value))}
-                  title="抽屉标题"
-                  direction="rtl"
+                </Button>
+                <Drawer.Root
+                  open={drawerVisible.value}
+                  onOpenChange={(open: boolean) => (drawerVisible.value = open)}
+                  side="right"
                   size="320px"
                 >
-                  {{
-                    default: () => (
-                      <div class={s.textSmSecondary}>
-                        抽屉内容。direction 可选 ltr / rtl / ttb / btt。
-                      </div>
-                    ),
-                    footer: () => (
+                  <Drawer.Portal>
+                    <Drawer.Backdrop />
+                    <Drawer.Popup>
+                      <Drawer.Title>抽屉标题</Drawer.Title>
+                      <Drawer.Description class={s.textSmSecondary}>
+                        抽屉内容。side 可选 top / right / bottom / left。
+                      </Drawer.Description>
                       <div class={s.dialogFooter}>
-                        <ElButton onClick={() => (drawerVisible.value = false)}>关闭</ElButton>
-                        <ElButton type="primary" onClick={() => (drawerVisible.value = false)}>
+                        <Button variant="outline" onClick={() => (drawerVisible.value = false)}>
+                          关闭
+                        </Button>
+                        <Button
+                          variant="solid"
+                          tone="primary"
+                          onClick={() => (drawerVisible.value = false)}
+                        >
                           保存
-                        </ElButton>
+                        </Button>
                       </div>
-                    ),
-                  }}
-                </ElDrawer>
+                    </Drawer.Popup>
+                  </Drawer.Portal>
+                </Drawer.Root>
               </DemoBlock>
 
               <DemoBlock
-                title="ElPopconfirm"
-                desc="气泡确认框；触发元素放 reference 插槽，确认/取消走 onConfirm / onCancel。"
+                title="Popconfirm · AlertDialog 组合"
+                desc="气泡确认框用 AlertDialog 实现：按钮打开，确认 / 取消走 onOpenChange 与按钮回调。"
               >
-                <ElPopconfirm
-                  title="确定要删除这条记录吗？"
-                  confirmButtonText="删除"
-                  cancelButtonText="取消"
-                  onConfirm={confirmDelete}
-                  onCancel={() => ElMessage.info('已取消')}
+                <Button
+                  variant="outline"
+                  tone="danger"
+                  onClick={() => (confirmOpen.value = true)}
                 >
-                  {{
-                    reference: () => (
-                      <ElButton type="danger" plain>
-                        删除
-                      </ElButton>
-                    ),
-                  }}
-                </ElPopconfirm>
-              </DemoBlock>
-
-              <DemoBlock
-                title="ElPopover"
-                desc="信息浮层；reference 插槽是触发元素，默认插槽是浮层内容。"
-              >
-                <ElPopover placement="top" width={260} trigger="click">
-                  {{
-                    reference: () => <ElButton>点击弹出</ElButton>,
-                    default: () => (
-                      <div class={s.popoverText}>
-                        默认插槽作为浮层内容，可以放<b>富文本</b>或任意组件。
+                  删除
+                </Button>
+                <AlertDialog.Root
+                  open={confirmOpen.value}
+                  onOpenChange={(open: boolean) => (confirmOpen.value = open)}
+                >
+                  <AlertDialog.Portal>
+                    <AlertDialog.Backdrop />
+                    <AlertDialog.Popup class={s.boxPopup}>
+                      <AlertDialog.Title>确定要删除这条记录吗？</AlertDialog.Title>
+                      <AlertDialog.Description>删除后不可恢复。</AlertDialog.Description>
+                      <div class={s.dialogFooter}>
+                        <Button variant="outline" onClick={() => (confirmOpen.value = false)}>
+                          取消
+                        </Button>
+                        <Button
+                          variant="solid"
+                          tone="danger"
+                          onClick={() => {
+                            confirmOpen.value = false
+                            confirmDelete()
+                          }}
+                        >
+                          删除
+                        </Button>
                       </div>
-                    ),
-                  }}
-                </ElPopover>
-                <ElPopover title="带标题" content="content 属性适合纯文本" trigger="hover">
-                  {{
-                    reference: () => <ElButton>悬停弹出</ElButton>,
-                  }}
-                </ElPopover>
+                    </AlertDialog.Popup>
+                  </AlertDialog.Portal>
+                </AlertDialog.Root>
               </DemoBlock>
 
               <DemoBlock
-                title="ElTooltip"
-                desc="文字提示；content 传纯文本，需要结构时改用 content 具名插槽。"
+                title="Popover"
+                desc="信息浮层；点击触发用 Popover，悬停触发用 Tooltip，结构都是 Root / Trigger / Positioner / Popup。"
               >
-                <ElTooltip content="这是一段提示" placement="top">
-                  <ElButton>悬停查看</ElButton>
-                </ElTooltip>
-                <ElTooltip placement="bottom" effect="light">
-                  {{
-                    default: () => <ElButton>自定义内容</ElButton>,
-                    content: () => (
-                      <span>
-                        插槽内容支持<strong>富文本</strong>
-                      </span>
-                    ),
-                  }}
-                </ElTooltip>
+                <Popover.Root side="top">
+                  <Popover.Trigger as={Button}>点击弹出</Popover.Trigger>
+                  <Popover.Portal>
+                    <Popover.Positioner>
+                      <Popover.Popup class={s.popoverPopup}>
+                        <div class={s.popoverText}>
+                          浮层内容可以放<b>富文本</b>或任意组件。
+                        </div>
+                      </Popover.Popup>
+                    </Popover.Positioner>
+                  </Popover.Portal>
+                </Popover.Root>
+                <Tooltip.Root side="bottom">
+                  <Tooltip.Trigger as={Button}>悬停弹出</Tooltip.Trigger>
+                  <Tooltip.Portal>
+                    <Tooltip.Positioner>
+                      <Tooltip.Popup class={s.popoverPopup}>
+                        <div class={s.popoverTitle}>带标题</div>
+                        <div class={s.popoverText}>悬停展示带结构的浮层内容。</div>
+                      </Tooltip.Popup>
+                    </Tooltip.Positioner>
+                  </Tooltip.Portal>
+                </Tooltip.Root>
               </DemoBlock>
 
               <DemoBlock
-                title="ElTour / ElTourStep"
-                desc="分步引导；modelValue 控制显隐，每个 ElTourStep 用 target 指定锚点选择器。"
-                block
+                title="Tooltip"
+                desc="文字提示；content 直接放节点，需要结构时在 Popup 内自行排版。"
               >
-                <div class={s.tourAnchors}>
-                  <ElButton type="primary" onClick={() => (tourOpen.value = true)}>
-                    开始引导
-                  </ElButton>
-                  <div id="tour-anchor-1" class={s.tourAnchor}>
-                    锚点 1
-                  </div>
-                  <div id="tour-anchor-2" class={s.tourAnchor}>
-                    锚点 2
-                  </div>
-                </div>
-                <ElTour
-                  modelValue={tourOpen.value}
-                  onUpdate:modelValue={(value?: boolean) => (tourOpen.value = Boolean(value))}
-                  onClose={() => (tourOpen.value = false)}
-                  onFinish={() => (tourOpen.value = false)}
-                >
-                  <ElTourStep
-                    target="#tour-anchor-1"
-                    title="第一步"
-                    description="先看这个锚点，点击下一步继续。"
-                  />
-                  <ElTourStep
-                    target="#tour-anchor-2"
-                    title="第二步"
-                    description="引导结束。"
-                  />
-                </ElTour>
+                <Tooltip.Root side="top">
+                  <Tooltip.Trigger as={Button}>悬停查看</Tooltip.Trigger>
+                  <Tooltip.Portal>
+                    <Tooltip.Positioner>
+                      <Tooltip.Popup class={s.tooltipPopup}>这是一段提示</Tooltip.Popup>
+                    </Tooltip.Positioner>
+                  </Tooltip.Portal>
+                </Tooltip.Root>
+                <Tooltip.Root side="bottom">
+                  <Tooltip.Trigger as={Button}>自定义内容</Tooltip.Trigger>
+                  <Tooltip.Portal>
+                    <Tooltip.Positioner>
+                      <Tooltip.Popup class={s.tooltipPopup}>
+                        <span>
+                          插槽内容支持<strong>富文本</strong>
+                        </span>
+                      </Tooltip.Popup>
+                    </Tooltip.Positioner>
+                  </Tooltip.Portal>
+                </Tooltip.Root>
               </DemoBlock>
 
               <DemoBlock
-                title="ElResult"
-                desc="结果页；icon 可选 success / warning / info / error，extra 插槽放操作区。"
+                title="Result"
+                desc="结果页；status 可选 success / warning / info / error，extra 插槽放操作区。"
                 block
               >
                 <div class={s.resultRow}>
-                  <ElResult icon="success" title="操作成功" subTitle="数据已提交">
+                  <Result status="success" title="操作成功" subTitle="数据已提交">
                     {{
-                      extra: () => <ElButton type="primary">返回列表</ElButton>,
+                      extra: () => (
+                        <Button variant="solid" tone="primary">
+                          返回列表
+                        </Button>
+                      ),
                     }}
-                  </ElResult>
-                  <ElResult icon="warning" title="有风险操作" subTitle="请确认后再继续">
+                  </Result>
+                  <Result status="warning" title="有风险操作" subTitle="请确认后再继续">
                     {{
-                      extra: () => <ElButton>查看详情</ElButton>,
+                      extra: () => <Button>查看详情</Button>,
                     }}
-                  </ElResult>
-                  <ElResult icon="error" title="提交失败" subTitle="网络异常，请稍后重试">
+                  </Result>
+                  <Result status="error" title="提交失败" subTitle="网络异常，请稍后重试">
                     {{
-                      extra: () => <ElButton type="primary">重新提交</ElButton>,
+                      extra: () => (
+                        <Button variant="solid" tone="primary">
+                          重新提交
+                        </Button>
+                      ),
                     }}
-                  </ElResult>
+                  </Result>
                 </div>
               </DemoBlock>
             </div>

@@ -5,9 +5,9 @@
   display: inline-flex;
   align-items: stretch;
   padding: 2px;
-  border-radius: var(--ant-border-radius);
-  background: var(--ant-color-fill-secondary);
-  color: var(--ant-color-text-secondary);
+  border-radius: var(--ui-radius);
+  background: var(--ui-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 14px;
   user-select: none;
 }
@@ -31,9 +31,9 @@
   top: 2px;
   bottom: 2px;
   left: 0;
-  border-radius: var(--ant-border-radius-sm);
-  background: var(--ant-color-bg-container);
-  box-shadow: var(--ant-box-shadow);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-card);
+  box-shadow: var(--ui-shadow);
   opacity: 0;
   pointer-events: none;
   will-change: transform, width;
@@ -55,10 +55,10 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  min-height: var(--ant-control-height);
+  min-height: var(--ui-control);
   padding: 0 var(--space-3);
   border: 0;
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -68,21 +68,21 @@
   transition: color 160ms ease;
 
   &:hover:not(:disabled) {
-    color: var(--ant-color-text);
+    color: var(--ui-foreground);
   }
 
   &[data-checked] {
-    color: var(--ant-color-text);
+    color: var(--ui-foreground);
     font-weight: 500;
   }
 
   &:disabled {
-    color: var(--ant-color-text-quaternary);
+    color: var(--ui-muted-foreground-70);
     cursor: not-allowed;
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 1px;
   }
 }
@@ -100,26 +100,26 @@
 
 /* ---------------- 尺寸 ---------------- */
 .sizeSm .item {
-  min-height: var(--ant-control-height-sm);
+  min-height: var(--ui-control-sm);
   padding: 0 var(--space-2);
   font-size: 12px;
 }
 
 .sizeMd .item {
-  min-height: var(--ant-control-height);
+  min-height: var(--ui-control);
   padding: 0 var(--space-3);
 }
 
 .sizeLg .item {
-  min-height: var(--ant-control-height-lg);
+  min-height: var(--ui-control-lg);
   padding: 0 var(--space-4);
   font-size: 16px;
 }
 
 .sizeSm {
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
 }
 
 .sizeLg {
-  border-radius: var(--ant-border-radius-lg);
+  border-radius: var(--ui-radius-lg);
 }

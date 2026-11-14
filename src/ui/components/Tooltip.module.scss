@@ -12,9 +12,9 @@
   position: relative;
   max-width: 320px;
   padding: 6px var(--space-2);
-  border-radius: var(--ant-border-radius-sm);
-  background: var(--ant-color-bg-spotlight);
-  color: var(--ant-color-text-inverse);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-popover);
+  color: var(--ui-primary-foreground);
   font-size: 12px;
   line-height: 1.5;
   text-align: start;
@@ -53,5 +53,5 @@
 }
 
 .arrow {
-  background: var(--ant-color-bg-spotlight);
+  background: var(--ui-popover);
 }

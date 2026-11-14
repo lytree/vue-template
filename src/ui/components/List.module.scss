@@ -4,20 +4,20 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: var(--ant-border-radius);
-  background: var(--ant-color-bg-container);
-  color: var(--ant-color-text);
+  border-radius: var(--ui-radius);
+  background: var(--ui-card);
+  color: var(--ui-foreground);
   font-size: 14px;
 }
 
 .bordered {
-  border: 1px solid var(--ant-color-border);
+  border: 1px solid var(--ui-border);
 }
 
 /* ---------------- 头部 / 底部 ---------------- */
 .header {
   padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--ant-color-split);
+  border-bottom: 1px solid var(--ui-border);
   font-weight: 500;
 }
 
@@ -27,12 +27,12 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border-top: 1px solid var(--ant-color-split);
+  border-top: 1px solid var(--ui-border);
 }
 
 .footerContent {
   min-width: 0;
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
 }
 
 /* ---------------- 条目 ---------------- */
@@ -49,7 +49,7 @@
 }
 
 .split .item + .item {
-  border-top: 1px solid var(--ant-color-split);
+  border-top: 1px solid var(--ui-border);
 }
 
 .sizeSm .item {
@@ -85,14 +85,14 @@
 .grid .item {
   min-height: 72px;
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--ant-color-border);
-  border-radius: var(--ant-border-radius);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
   transition:
     border-color 120ms ease,
     box-shadow 120ms ease;
 
   &:hover {
-    border-color: var(--ant-color-primary-border);
+    border-color: var(--ui-ring);
   }
 }
 
@@ -115,15 +115,15 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--ant-color-fill-secondary);
+  background: var(--ui-secondary);
   animation: listPulse 1.4s ease-in-out infinite;
 }
 
 .skeletonLine {
   flex: 1 1 auto;
   height: 14px;
-  border-radius: var(--ant-border-radius-sm);
-  background: var(--ant-color-fill-secondary);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-secondary);
   animation: listPulse 1.4s ease-in-out infinite;
 }
 
@@ -138,7 +138,7 @@
 .spinDot {
   width: 16px;
   height: 16px;
-  border: 2px solid var(--ant-color-primary);
+  border: 2px solid var(--ui-primary);
   border-top-color: transparent;
   border-radius: 50%;
   animation: listSpin 0.7s linear infinite;
@@ -161,9 +161,9 @@
   height: 28px;
   padding: 0 var(--space-1);
   border: 1px solid transparent;
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
   background: transparent;
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -178,17 +178,17 @@
   }
 
   &:hover:not(:disabled) {
-    background: var(--ant-color-fill-tertiary);
-    color: var(--ant-color-primary);
+    background: var(--ui-accent);
+    color: var(--ui-primary);
   }
 
   &[data-active] {
-    border-color: var(--ant-color-primary);
-    color: var(--ant-color-primary);
+    border-color: var(--ui-primary);
+    color: var(--ui-primary);
   }
 
   &:disabled {
-    color: var(--ant-color-text-quaternary);
+    color: var(--ui-muted-foreground-70);
     cursor: not-allowed;
   }
 }
@@ -199,7 +199,7 @@
   justify-content: center;
   min-width: 20px;
   height: 28px;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
 }
 
 @keyframes listPulse {

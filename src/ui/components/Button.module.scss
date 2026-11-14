@@ -6,12 +6,12 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  height: var(--ant-control-height);
+  height: var(--ui-control);
   padding: 0 15px;
   border: 1px solid transparent;
-  border-radius: var(--ant-border-radius);
+  border-radius: var(--ui-radius);
   background: transparent;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 14px;
   font-weight: 400;
   line-height: 1;
@@ -25,8 +25,8 @@
     box-shadow var(--ui-duration-fast) ease;
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
-    outline-offset: 1px;
+    outline: 2px solid var(--ui-ring);
+    outline-offset: 2px;
   }
 
   &[data-disabled] {
@@ -41,21 +41,21 @@
 
 /* ---------------- 尺寸 ---------------- */
 .size-sm {
-  height: var(--ant-control-height-sm);
+  height: var(--ui-control-sm);
   padding: 0 7px;
   font-size: 12px;
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
 }
 
 .size-md {
-  height: var(--ant-control-height);
+  height: var(--ui-control);
 }
 
 .size-lg {
-  height: var(--ant-control-height-lg);
+  height: var(--ui-control-lg);
   padding: 0 15px;
   font-size: 16px;
-  border-radius: var(--ant-border-radius-lg);
+  border-radius: var(--ui-radius-lg);
 }
 
 /* ---------------- 形状 ---------------- */
@@ -64,17 +64,17 @@
 }
 
 .shape-circle {
-  width: var(--ant-control-height);
+  width: var(--ui-control);
   padding: 0;
   border-radius: 50%;
 }
 
 .size-sm.shape-circle {
-  width: var(--ant-control-height-sm);
+  width: var(--ui-control-sm);
 }
 
 .size-lg.shape-circle {
-  width: var(--ant-control-height-lg);
+  width: var(--ui-control-lg);
 }
 
 .block {
@@ -84,59 +84,59 @@
 /* ---------------- 变体 × 语义色 ---------------- */
 /* solid：实心 */
 .solid {
-  color: var(--ant-color-text-inverse);
+  color: var(--ui-primary-foreground);
 }
 
 .solid.tone-primary {
-  background: var(--ant-color-primary);
-  border-color: var(--ant-color-primary);
+  background: var(--ui-primary);
+  border-color: var(--ui-primary);
 
   &:hover:not([data-disabled]) {
-    background: var(--ant-color-primary-hover);
-    border-color: var(--ant-color-primary-hover);
+    background: var(--ui-primary-hover);
+    border-color: var(--ui-primary-hover);
   }
 
   &:active:not([data-disabled]) {
-    background: var(--ant-color-primary-active);
-    border-color: var(--ant-color-primary-active);
+    background: var(--ui-primary-active);
+    border-color: var(--ui-primary-active);
   }
 }
 
 .solid.tone-success {
-  background: var(--ant-color-success);
-  border-color: var(--ant-color-success);
+  background: var(--ui-success);
+  border-color: var(--ui-success);
 }
 
 .solid.tone-warning {
-  background: var(--ant-color-warning);
-  border-color: var(--ant-color-warning);
+  background: var(--ui-warning);
+  border-color: var(--ui-warning);
 }
 
 .solid.tone-danger {
-  background: var(--ant-color-error);
-  border-color: var(--ant-color-error);
+  background: var(--ui-destructive);
+  border-color: var(--ui-destructive);
 }
 
 .solid.tone-info {
-  background: var(--ant-color-info);
-  border-color: var(--ant-color-info);
+  background: var(--ui-info);
+  border-color: var(--ui-info);
 }
 
 .solid.tone-neutral {
-  background: var(--ant-color-text);
-  border-color: var(--ant-color-text);
+  background: var(--ui-foreground);
+  border-color: var(--ui-foreground);
 }
 
 /* outline / dashed：描边（两条并列，不要用 composes —— 
    composes 只复制声明不加类名，`.outline.tone-primary` 这种复合选择器会匹配不到） */
 .outline,
 .dashed {
-  background: var(--ant-color-bg-container);
-  border-color: var(--ant-color-border);
+  background: var(--ui-background);
+  border-color: var(--ui-input);
 
   &:hover:not([data-disabled]) {
-    color: var(--ant-color-primary-hover);
-    border-color: var(--ant-color-primary-hover);
+    background: var(--ui-accent);
+    color: var(--ui-accent-foreground);
   }
 }
 
@@ -146,26 +146,26 @@
 
 .outline.tone-primary,
 .dashed.tone-primary {
-  color: var(--ant-color-primary);
-  border-color: var(--ant-color-primary);
+  color: var(--ui-primary);
+  border-color: var(--ui-primary);
 }
 
 .outline.tone-danger,
 .dashed.tone-danger {
-  color: var(--ant-color-error);
-  border-color: var(--ant-color-error);
+  color: var(--ui-destructive);
+  border-color: var(--ui-destructive);
 }
 
 .outline.tone-success,
 .dashed.tone-success {
-  color: var(--ant-color-success);
-  border-color: var(--ant-color-success);
+  color: var(--ui-success);
+  border-color: var(--ui-success);
 }
 
 .outline.tone-warning,
 .dashed.tone-warning {
-  color: var(--ant-color-warning);
-  border-color: var(--ant-color-warning);
+  color: var(--ui-warning);
+  border-color: var(--ui-warning);
 }
 
 /* dashed：虚线描边 */
@@ -181,19 +181,19 @@
   padding-inline: 8px;
 
   &:hover:not([data-disabled]) {
-    background: var(--ant-color-fill-tertiary);
+    background: var(--ui-accent);
   }
 
   &.tone-primary {
-    color: var(--ant-color-primary);
+    color: var(--ui-primary);
   }
 
   &.tone-danger {
-    color: var(--ant-color-error);
+    color: var(--ui-destructive);
   }
 
   &.tone-success {
-    color: var(--ant-color-success);
+    color: var(--ui-success);
   }
 }
 
@@ -201,15 +201,15 @@
 .link {
   border-color: transparent;
   background: transparent;
-  color: var(--ant-color-primary);
+  color: var(--ui-primary);
   padding-inline: 4px;
 
   &:hover:not([data-disabled]) {
-    color: var(--ant-color-primary-hover);
+    color: var(--ui-primary-hover);
   }
 
   &.tone-danger {
-    color: var(--ant-color-error);
+    color: var(--ui-destructive);
   }
 }
 
@@ -248,13 +248,13 @@
     }
 
     &:first-child {
-      border-start-start-radius: var(--ant-border-radius);
-      border-end-start-radius: var(--ant-border-radius);
+      border-start-start-radius: var(--ui-radius);
+      border-end-start-radius: var(--ui-radius);
     }
 
     &:last-child {
-      border-start-end-radius: var(--ant-border-radius);
-      border-end-end-radius: var(--ant-border-radius);
+      border-start-end-radius: var(--ui-radius);
+      border-end-end-radius: var(--ui-radius);
     }
 
     &:hover,
@@ -275,11 +275,11 @@
     }
 
     &:first-child {
-      border-radius: var(--ant-border-radius) var(--ant-border-radius) 0 0;
+      border-radius: var(--ui-radius) var(--ui-radius) 0 0;
     }
 
     &:last-child {
-      border-radius: 0 0 var(--ant-border-radius) var(--ant-border-radius);
+      border-radius: 0 0 var(--ui-radius) var(--ui-radius);
     }
   }
 }

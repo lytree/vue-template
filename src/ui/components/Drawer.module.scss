@@ -11,7 +11,7 @@
   position: fixed;
   inset: 0;
   z-index: calc(var(--ui-z-modal) - 1);
-  background: var(--ant-color-bg-mask);
+  background: var(--ui-overlay);
   transition: opacity var(--ui-duration) var(--ui-ease-out);
 
   &[data-starting-style],
@@ -28,9 +28,9 @@
   gap: var(--space-3);
   padding: var(--space-5);
   overflow: hidden auto;
-  background: var(--ant-color-bg-elevated);
-  box-shadow: var(--ant-box-shadow-secondary);
-  color: var(--ant-color-text);
+  background: var(--ui-popover);
+  box-shadow: var(--ui-shadow-lg);
+  color: var(--ui-foreground);
   outline: none;
   will-change: transform;
 
@@ -103,7 +103,7 @@
     content: '';
     display: block;
     border-radius: 999px;
-    background: var(--ant-color-fill);
+    background: var(--ui-muted);
   }
 
   &[data-side='bottom'] {
@@ -162,7 +162,7 @@
 /* ---------------- 文本 ---------------- */
 .title {
   margin: 0;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
@@ -170,7 +170,7 @@
 
 .description {
   margin: 0;
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -186,15 +186,15 @@
   height: 24px;
   padding: 0;
   border: none;
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
   background: transparent;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
 
   &:hover {
-    background: var(--ant-color-fill-tertiary);
-    color: var(--ant-color-text);
+    background: var(--ui-accent);
+    color: var(--ui-foreground);
   }
 }

@@ -1,5 +1,17 @@
-.selectFull .el-select {
-  width: 100% !important;
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.selectFull {
+  width: 100%;
+}
+
+.inlineField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .buttonRow {
@@ -8,7 +20,6 @@
 }
 
 .priorityHint {
-  margin-left: 8px;
-  font-size: 14px;
-  color: var(--ant-color-text-tertiary);
+  font-size: 13px;
+  color: var(--ui-muted-foreground);
 }

@@ -1,6 +1,6 @@
 import { defineComponent } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElButton } from 'element-plus'
+import { Button } from '@/ui'
 import * as u from '@/styles/utility'
 import s from './404.module.scss'
 
@@ -19,10 +19,10 @@ export default defineComponent({
           请检查地址是否正确，或返回首页继续浏览。
         </p>
         <div class={`${u.mt3} ${u.flex} ${u.gap2}`}>
-          <ElButton type="primary" onClick={() => router.push('/dashboard')}>
+          <Button variant="solid" tone="primary" onClick={() => router.push('/dashboard')}>
             返回首页
-          </ElButton>
-          <ElButton onClick={() => router.back()}>返回上一页</ElButton>
+          </Button>
+          <Button onClick={() => router.back()}>返回上一页</Button>
         </div>
       </div>
     )

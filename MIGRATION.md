@@ -1,125 +1,122 @@
-# 迁移进度：Element Plus → Base UI 转译层
+# 迁移进度：Element Plus → 自建 UI 层 + shadcn/ui 令牌
 
-记录本次重构的边界、已完成部分与未完成项。**下次接着干的人先读这一节。**
+记录本轮重构的边界、已完成部分与未完成项。**下次接着干的人先读这一节。**
 
 ## 目标
 
 1. 移除 Element Plus（`element-plus` + `@element-plus/icons-vue`）
-2. 以 [Base UI](https://base-ui.com) v1.9.0 的组件契约为蓝本，**手写转译为 Vue 3 TSX 实现**（不引入任何 headless 依赖）
-3. 表格层交由 **vxe-table 4** 全量接管
-4. 全量覆盖原有 100+ 组件的示例页
+2. 以 [Base UI](https://base-ui.com) 的组件契约为蓝本，手写 Vue 3 TSX 转译层（`src/ui`）
+3. 表格层交由 **vxe-table 4** 接管，图标切到 **Lucide**
+4. 全站视觉切换为 **shadcn/ui 设计令牌**（SCSS Modules，不引入 Tailwind）
 
 ## 已完成
 
-### 转译层地基 `src/ui/core/`
+### 1. shadcn/ui 令牌体系
 
-| 文件 | 职责 |
+- `src/styles/tokens.scss` 重写为唯一令牌源：
+  - shadcn 原始令牌（`--background` / `--foreground` / `--primary` / `--muted` / `--border` / `--ring` / `--radius`，HSL 三元组）
+  - `--ui-*` 语义层（颜色 / 圆角 / 控件高度 / 阴影 / 遮罩 / 字体 / 布局尺寸）
+  - `.dark` 仅覆盖原始令牌，`--ui-*` 自动重算
+- `src/ui/**/*.module.scss` 与 `utility.scss`、`DemoBlock`、`globals` 全部从 `--ant-*` 切到 `--ui-*`
+- 关键组件按 shadcn 视觉校准：Button（focus ring / outline hover）、Input / Select（ring 焦点）、Card（`rounded-lg` + `shadow-sm`、去掉 header 分割线）
+- `themes.scss` 的 `.theme-dark` 改为覆盖 shadcn 原始令牌，子树内组件自动跟随
+
+### 2. 应用外壳
+
+- `App.tsx`：`ToastProvider` + `RouterView`，移除 `ElConfigProvider`
+- `BasicLayout.tsx`：自建侧边栏导航（分组 / 折叠 / 当前项高亮）、Breadcrumb、Dropdown、Avatar、Badge、Tooltip
+- `router/index.tsx`：图标改为 `@lucide/vue`；`menu.ts` 注释同步
+- `StatCard`、404 页迁移完成
+
+### 3. 页面全量迁移
+
+| 文件 | 结果 |
 | --- | --- |
-| `types.ts` | Side / Align / Size / Variant / Tone / DismissReason 等公共类型 |
-| `utils.ts` | `cx` / `dataAttr` / `getTabbable` / `lockBodyScroll` / `parsePlacement` |
-| `context.ts` | 类型安全的 `createContext`，part 脱离 Root 使用时会立即抛错而不是静默降级 |
-| `state.ts` | `useControllableState`（受控/非受控双模式）、`usePresence`（`data-starting-style` / `data-ending-style` 状态机）、`nextFrame` |
-| `interactions.ts` | `useDismiss`（capture 阶段监听 pointerdown + Esc）、`useFocusTrap`（Tab 循环 + 焦点归还）、`useScrollLock` |
-| `position.ts` | 基于 `@floating-ui/vue` 的定位，`transform: false` 把 `transform` 让给进场动画；输出 `data-side` / `data-align` / 箭头样式 |
-| `Portal.tsx` | `Teleport` 封装，弹层默认挂 `body` |
-| `mergeProps.ts` | class 拼接 / style 合并且 on* 合并成数组，用于 `asChild` 类场景 |
+| `views/dashboard/index.tsx` | 指标卡 / 快捷入口 / 趋势条 / 动态列表 |
+| `views/list/table.tsx` | Input + Select 筛选、vxe `Table`、`AlertDialog` 删除确认 |
+| `views/form/basic.tsx` | `Form` + `FormItem` + `useFormValidation`、Select / RadioGroup / NumberField / Switch / Textarea |
+| `views/settings/index.tsx` | `Switch` 控制明暗与折叠；令牌展示改为 shadcn 变量 |
+| `views/theme/index.tsx` | Button / Tag / Space + Lucide，动画演示全部保留 |
+| `views/components/basic.tsx` | 布局 / 栅格 / 按钮 / 文本 / 分割线 / 滚动区域等 |
+| `views/components/form.tsx` | 全量表单控件；Upload 用原生文件选择实现简化版 |
+| `views/components/data.tsx` | Table / Pagination / Tree / Tag / Progress / Calendar（自建）/ 无限滚动 |
+| `views/components/feedback.tsx` | Alert / message / notification / AlertDialog / Dialog / Drawer / Popover / Tooltip |
+| `views/components/navigation.tsx` | 菜单 / Tabs / Breadcrumb / Dropdown / Steps / Anchor / Backtop |
 
-### 组件 `src/ui/components/`（50 个）
+无法映射而删除的示例：`Watermark`、`Tour`、`ConfigProvider`（无对应物）。
 
-- **基础**：Button / ButtonGroup、Input、Textarea、Space
-- **排版展示**：Text / Title / Paragraph、Tag / CheckableTag、Badge、Avatar / AvatarGroup、Card、Alert、Separator / Divider、Empty、Skeleton、Statistic / Countdown、Descriptions、Timeline、Result、List、Image、Carousel、Progress、Meter
-- **表单**：Field / FormItem、Fieldset、Form / useFormValidation、Checkbox、CheckboxGroup / CheckboxButton、RadioGroup / Radio / RadioButton、Switch、Slider、NumberField、OTPField、Rate、Segmented、Toggle、ToggleGroup、Toolbar
-- **导航**：Tabs、Accordion / Collapse / CollapseTransition、Collapsible、Breadcrumb、Steps、Pagination
-- **弹层**：Dialog / AlertDialog、Drawer、Popover、Tooltip、Menu / Dropdown / ContextMenu、Select、Toast / message / notification
-- **数据**：Table（vxe-table 封装）、Tree、Transfer、ScrollArea
+### 4. 清理
 
-### vxe-table 集成
+- `package.json` 移除 `element-plus`、`@element-plus/icons-vue`、`unplugin-vue-components`
+- `vite.config.ts` 移除 `Components` 插件与 `ElementPlusResolver`
+- 删除 `src/types/element-plus-locale.d.ts`、`src/components.d.ts`
+- 删除 `--el-*` / `--ant-*` 令牌映射与 `.el-*` 覆盖
+- 新增依赖：`@lucide/vue`、`@floating-ui/dom`（`src/ui/core/position.ts` 直接引用）
 
-- `Table.tsx`：声明式 `columns` + `data` + `pager`，把「自定义单元格」收敛成 `slot` 字段而非 vxe 的全局 cellRender 注册
-- `src/ui/styles/vxe-theme.scss`：`--vxe-ui-*` 全量映射到 `--ant-*`，暗色只需覆盖一套令牌
-- `main.tsx`：全局 `app.use(VxeUITable)`
+### 5. 冒烟测试中修掉的两个真实缺陷
 
-### 验证状态
+| 问题 | 修复 |
+| --- | --- |
+| `ToastProvider` 只渲染了 toast 视口，丢弃默认插槽，导致整页空白 | `Toast.tsx` 渲染 `slots.default?.()` + 视口 |
+| vxe 分页器容器为空、进而缺少 `PAGER_HOME` 图标而崩溃 | `main.tsx` 追加 `vxe-pc-ui/es/ui`（注册图标）与 `vxe-pc-ui/es/pager`（注册组件） |
 
-- `pnpm exec tsc --noEmit`：**0 错误**
+### 6. 验证状态
+
+- `pnpm type-check`：**0 错误**
+- `pnpm test`：**67 passed / 4 files**
 - `pnpm build`：通过
+- 浏览器冒烟：工作台、查询表格（筛选 / 翻页 / 删除取消）、系统设置（明暗切换）、基础组件示例页均正常，控制台无错误
 
 ---
 
 ## 未完成项
 
-### P0 —— 页面仍未迁移，功能上是「两套 UI 并存」
-
-以下文件**全部还在 import Element Plus**，是剩余工作量的绝大部分（约 3000 行）：
-
-- `src/App.tsx`（`ElConfigProvider` + 中文语言包）
-- `src/layouts/BasicLayout.tsx`（`ElMenu` / `ElBreadcrumb` / `ElDropdown` / `ElAvatar` / `ElTooltip` / `ElBadge`）
-- `src/router/index.tsx` 与 `src/layouts/menu.ts`（图标来自 `@element-plus/icons-vue`）
-- `src/views/dashboard/index.tsx`
-- `src/views/list/table.tsx`（待换成 `Table`）
-- `src/views/form/basic.tsx`
-- `src/views/settings/index.tsx`
-- `src/views/theme/index.tsx`
-- `src/views/components/basic.tsx`（331 行）
-- `src/views/components/form.tsx`（748 行）
-- `src/views/components/data.tsx`（545 行）
-- `src/views/components/feedback.tsx`（404 行）
-- `src/views/components/navigation.tsx`（291 行）
-- 各页的 `*.module.scss` 里可能仍有 `--el-*` 变量引用
-
-### P0 —— Element Plus 未真正移除
-
-- `package.json`：`element-plus`、`@element-plus/icons-vue` 两个依赖
-- `vite.config.ts`：`AutoImport` 的 `ElementPlusResolver()`、`Components` 的 `ElementPlusResolver({ importStyle: 'sass' })`
-- `src/types/element-plus-locale.d.ts`
-- `src/styles/tokens.scss` 里约 60 行 `--el-*` 映射（迁移完页面后应删掉，只保留 `--ant-*`）
-
-### P1 —— Base UI 37 个组件中还差 5 个
+### P1 —— Base UI 组件还差 5 个
 
 | 组件 | 说明 |
 | --- | --- |
 | `Autocomplete` | 输入 + 过滤候选列表，与 Combobox 共用大量逻辑 |
 | `Combobox` | 可搜索下拉，比 Select 多一个 input 与自由输入能力 |
-| `Menubar` | 桌面应用式菜单栏，多 Menu 横向排列 + 方向键跨菜单移动 |
-| `Navigation Menu` | 网站级导航菜单，含 hover 展开与视口共享动画 |
-| `Preview Card` | 链接悬浮预览卡，带 grace area |
+| `Menubar` | 桌面应用式菜单栏，多 Menu 横向排列 + 方向键跨菜单 |
+| `NavigationMenu` | 网站级导航，hover 展开与视口共享动画 |
+| `PreviewCard` | 链接悬浮预览卡，带 grace area |
 
 ### P1 —— vxe-table 全量注册导致包体偏大
 
-`app.use(VxeUITable)` 让 index chunk 从 93 kB 涨到 **630 kB**（gzip 199 kB）。
-应改为按需注册（只 `VxeTable` / `VxeColumn` / `VxeGrid` / `VxePager` + 必需的 `vxe-pc-ui` 局部组件），或至少对 `Table` 组件做异步分包（`defineAsyncComponent`）。
+`app.use(VxeUITable)` + `vxe-pc-ui/es/ui`（分页器图标配置）让入口 chunk 偏大
+（当前 `index-*.js` 约 966 kB / gzip 291 kB，CSS 约 736 kB / gzip 124 kB，
+主要来自 vxe 样式、图标配置与 iconfont）。
 
-### P1 —— 只在类型和构建层面验证过，没在浏览器里跑过
+建议：
+- 只注册 `VxeTable` / `VxeColumn` / `VxeGrid` / `VxePager` 与必需的 `vxe-pc-ui` 局部组件；
+- 或对 `Table` 做异步分包（`defineAsyncComponent`）；
+- 再评估是否需要替换 iconfont。
 
-这批组件（尤其 Select / Menu / Drawer / Tree / Toast / Carousel）的**交互正确性未经实机验证**。
-建议先把 5 个 demo 页迁移完，然后用 `pnpm dev` 逐页过一遍，重点看：
+### P1 —— 交互未做实机验证
 
-- Select / Menu 的键盘导航与 typeahead
+已用浏览器冒烟覆盖工作台、表格、设置与基础组件页，但以下细节仍需逐项确认：
+
+- Select / Menu 键盘导航与 typeahead
 - Drawer 的 swipe-to-dismiss
-- Toast 的队列与 hover 暂停
-- Tree 的半选与父子联动
-- 暗色模式下自建组件与 vxe-table 的视觉一致性
+- Toast 队列与 hover 暂停
+- Tree 半选与父子联动
+- 暗色模式下自建组件与 vxe-table 的一致性
+- 表格分页与筛选联动（已验证翻页与关键字筛选）
 
 ### P2 —— 测试与文档
 
-- `src/__tests__/` 现有用例针对的是旧页面，**没有一条覆盖 `src/ui`**
-- `README.md` 仍写着「UI 组件 element-plus@2.14」，目录结构也没有 `src/ui`
-- `index.html` 标题仍是 `Vue Antd Template`
-- `BasicLayout` 页脚文案写死「Element Plus」
+- `src/__tests__/` 尚无 `src/ui` 组件用例（现有 4 个文件覆盖 compose / utility / useTheme / theme demo）
+- 无浏览器自动化回归（可接 Playwright）
 
-### P2 —— 没有对应转译源的 EP 专有组件
+### P2 —— 业务增强
 
-以下 Element Plus 组件在 Base UI 中**没有对应物**，demo 页迁移时需要决策（自建简化版 / 删除示例 / 用近似组件替代）：
+- `DatePicker` / `Cascader` / `TreeSelect` / 真正的 `Upload` 仍是简化版或原生控件，
+  业务落地前建议优先自建
+- 可补 `Autocomplete` 等 P1 组件后，再回归 5 个示例页
 
-`DatePicker` `TimePicker` `Cascader` `TreeSelect` `Upload` `Calendar` `Watermark` `Splitter` `Anchor` `Affix` `Backtop` `Tour` `Mention` `InputTag` `Countdown`（已自建）`PageHeader` `ImageViewer`（Image 已含预览）
+## 建议的下一步
 
-其中 **DatePicker / Cascader / TreeSelect / Upload** 是业务真实会用到、绕不开的四类，建议下一轮优先自建。
-
-## 建议的推进顺序
-
-1. `App.tsx` + `BasicLayout.tsx` + `router` 图标 → 先把「壳」切干净（影响所有页面的观感）
-2. `views/list/table.tsx` → 验证 `Table` + vxe-table 全链路
-3. `views/form/basic.tsx` → 验证 `Form` + `Field` + 校验
-4. `views/components/*` 五个 demo 页 → 量最大，可并行
-5. 删 `element-plus` 依赖与 `vite.config.ts` 里的 resolver
-6. 浏览器逐页自查 + 补 `src/ui` 的单元测试
+1. 用 `pnpm dev` 人工过一遍所有页面，修交互问题
+2. 做 vxe-table 按需注册，压缩入口包体
+3. 补 5 个缺失的 Base UI 组件
+4. 为 `src/ui` 增加组件级单测与 Playwright 冒烟

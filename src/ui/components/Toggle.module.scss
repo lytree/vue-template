@@ -7,12 +7,12 @@
   justify-content: center;
   gap: var(--space-1);
   box-sizing: border-box;
-  height: var(--ant-control-height);
+  height: var(--ui-control);
   padding: 0 var(--space-3);
   border: 1px solid transparent;
-  border-radius: var(--ant-border-radius);
+  border-radius: var(--ui-radius);
   background: transparent;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-family: inherit;
   font-size: 14px;
   font-weight: 400;
@@ -26,13 +26,13 @@
     color var(--ui-duration-fast) ease;
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 1px;
   }
 
   &[data-pressed] {
-    background: var(--ant-color-primary-bg);
-    color: var(--ant-color-primary);
+    background: var(--ui-accent);
+    color: var(--ui-primary);
   }
 
   &[data-disabled] {
@@ -42,36 +42,36 @@
 }
 
 .variantOutline {
-  border-color: var(--ant-color-border);
-  background: var(--ant-color-bg-container);
+  border-color: var(--ui-border);
+  background: var(--ui-card);
 
   &:hover:not([data-disabled]):not([data-pressed]) {
-    color: var(--ant-color-primary-hover);
-    border-color: var(--ant-color-primary-hover);
+    color: var(--ui-primary-hover);
+    border-color: var(--ui-primary-hover);
   }
 
   &[data-pressed] {
-    border-color: var(--ant-color-primary);
+    border-color: var(--ui-primary);
   }
 }
 
 .variantDefault {
   &:hover:not([data-disabled]):not([data-pressed]) {
-    background: var(--ant-color-fill-tertiary);
+    background: var(--ui-accent);
   }
 }
 
 /* ---------------- 尺寸 ---------------- */
 .sizeSm {
-  height: var(--ant-control-height-sm);
+  height: var(--ui-control-sm);
   padding: 0 var(--space-2);
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
   font-size: 12px;
 }
 
 .sizeLg {
-  height: var(--ant-control-height-lg);
+  height: var(--ui-control-lg);
   padding: 0 var(--space-4);
-  border-radius: var(--ant-border-radius-lg);
+  border-radius: var(--ui-radius-lg);
   font-size: 16px;
 }

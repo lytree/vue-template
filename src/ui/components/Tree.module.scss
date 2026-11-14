@@ -5,11 +5,11 @@
   flex-direction: column;
   gap: var(--space-2);
   font-size: 14px;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
 }
 
 .wrapper[data-disabled] {
-  color: var(--ant-color-text-quaternary);
+  color: var(--ui-muted-foreground-70);
 }
 
 /* ---------------- 搜索框 ---------------- */
@@ -24,18 +24,18 @@
   inset-inline-start: 10px;
   width: 14px;
   height: 14px;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
   pointer-events: none;
 }
 
 .searchInput {
   width: 100%;
-  height: var(--ant-control-height);
+  height: var(--ui-control);
   padding: 0 28px 0 30px;
-  border: 1px solid var(--ant-color-border);
-  border-radius: var(--ant-border-radius);
-  background: var(--ant-color-bg-container);
-  color: var(--ant-color-text);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-card);
+  color: var(--ui-foreground);
   font-size: 14px;
   outline: none;
   transition:
@@ -43,12 +43,12 @@
     box-shadow var(--ui-duration-fast, 120ms) ease;
 
   &::placeholder {
-    color: var(--ant-color-text-quaternary);
+    color: var(--ui-muted-foreground-70);
   }
 
   &:focus {
-    border-color: var(--ant-color-primary);
-    box-shadow: 0 0 0 2px var(--ant-color-primary-border);
+    border-color: var(--ui-primary);
+    box-shadow: 0 0 0 2px var(--ui-ring);
   }
 }
 
@@ -63,8 +63,8 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--ant-color-fill-secondary);
-  color: var(--ant-color-text-tertiary);
+  background: var(--ui-secondary);
+  color: var(--ui-muted-foreground);
   cursor: pointer;
 
   & svg {
@@ -73,7 +73,7 @@
   }
 
   &:hover {
-    color: var(--ant-color-text);
+    color: var(--ui-foreground);
   }
 }
 
@@ -84,7 +84,7 @@
 
 .empty {
   padding: var(--space-6) 0;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
   font-size: 13px;
   text-align: center;
 }
@@ -101,7 +101,7 @@
   gap: var(--space-1);
   min-height: 28px;
   padding-inline-end: var(--space-2);
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
   cursor: pointer;
   user-select: none;
   transition:
@@ -109,17 +109,17 @@
     color 120ms ease;
 
   &:hover {
-    background: var(--ant-color-fill-tertiary);
+    background: var(--ui-accent);
   }
 
   &[data-selected] {
-    background: var(--ant-color-primary-bg);
-    color: var(--ant-color-primary);
+    background: var(--ui-accent);
+    color: var(--ui-primary);
   }
 
   &[data-disabled] {
     background: transparent;
-    color: var(--ant-color-text-quaternary);
+    color: var(--ui-muted-foreground-70);
     cursor: not-allowed;
   }
 
@@ -128,8 +128,8 @@
   }
 
   &[data-drop='inside'] {
-    background: var(--ant-color-primary-bg);
-    box-shadow: inset 0 0 0 1px var(--ant-color-primary-border);
+    background: var(--ui-accent);
+    box-shadow: inset 0 0 0 1px var(--ui-ring);
   }
 
   &[data-drop='before']::after,
@@ -139,7 +139,7 @@
     inset-inline: 0;
     height: 2px;
     border-radius: 1px;
-    background: var(--ant-color-primary);
+    background: var(--ui-primary);
   }
 
   &[data-drop='before']::after {
@@ -157,7 +157,7 @@
 }
 
 .node:focus-visible > .row {
-  outline: 2px solid var(--ant-color-primary-border);
+  outline: 2px solid var(--ui-ring);
   outline-offset: -1px;
 }
 
@@ -170,7 +170,7 @@
   width: 16px;
   height: 16px;
   border-radius: 2px;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
   transition:
     transform 160ms ease,
     background-color 120ms ease;
@@ -185,7 +185,7 @@
   }
 
   &:hover {
-    background: var(--ant-color-fill-secondary);
+    background: var(--ui-secondary);
   }
 }
 
@@ -202,35 +202,35 @@
   justify-content: center;
   width: 16px;
   height: 16px;
-  border: 1px solid var(--ant-color-border);
-  border-radius: var(--ant-border-radius-sm);
-  background: var(--ant-color-bg-container);
-  color: var(--ant-color-text-inverse);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-card);
+  color: var(--ui-primary-foreground);
   cursor: pointer;
   transition:
     background-color 120ms ease,
     border-color 120ms ease;
 
   &:hover {
-    border-color: var(--ant-color-primary);
+    border-color: var(--ui-primary);
   }
 
   &[data-checked],
   &[data-indeterminate] {
-    border-color: var(--ant-color-primary);
-    background: var(--ant-color-primary);
+    border-color: var(--ui-primary);
+    background: var(--ui-primary);
   }
 
   &[data-disabled] {
-    border-color: var(--ant-color-border);
-    background: var(--ant-color-fill-secondary);
+    border-color: var(--ui-border);
+    background: var(--ui-secondary);
     cursor: not-allowed;
   }
 
   &[data-disabled][data-checked],
   &[data-disabled][data-indeterminate] {
-    border-color: var(--ant-color-text-quaternary);
-    background: var(--ant-color-text-quaternary);
+    border-color: var(--ui-muted-foreground-70);
+    background: var(--ui-muted-foreground-70);
   }
 }
 
@@ -249,7 +249,7 @@
 .icon {
   display: inline-flex;
   flex: none;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
 
   & svg {
     width: 16px;
@@ -267,7 +267,7 @@
 
 .highlight {
   background: transparent;
-  color: var(--ant-color-warning);
+  color: var(--ui-warning);
   font-weight: 600;
 }
 
@@ -277,7 +277,7 @@
   top: 0;
   bottom: 0;
   width: 1px;
-  background: var(--ant-color-border);
+  background: var(--ui-border);
   pointer-events: none;
 
   &[data-last] {

@@ -444,7 +444,7 @@ export const ToastProvider = defineComponent({
     max: { type: Number, default: 5 },
     duration: { type: Number, default: 3000 },
   },
-  setup(props) {
+  setup(props, { slots }) {
     runtime.max = props.max
     runtime.duration = props.duration
     runtime.position = props.position
@@ -459,24 +459,27 @@ export const ToastProvider = defineComponent({
     )
 
     return () => (
-      <Portal>
-        <div class={s.viewport} aria-live="polite" aria-atomic="false">
-          {POSITIONS.map((position) => {
-            const items = records.value.filter((r) => r.position === position && r.visible)
-            return (
-              <div
-                key={position}
-                class={cx(s.region, POSITION_CLASS[position])}
-                data-position={position}
-              >
-                {items.map((record) => (
-                  <ToastItem key={record.id} record={record} />
-                ))}
-              </div>
-            )
-          })}
-        </div>
-      </Portal>
+      <>
+        {slots.default?.()}
+        <Portal>
+          <div class={s.viewport} aria-live="polite" aria-atomic="false">
+            {POSITIONS.map((position) => {
+              const items = records.value.filter((r) => r.position === position && r.visible)
+              return (
+                <div
+                  key={position}
+                  class={cx(s.region, POSITION_CLASS[position])}
+                  data-position={position}
+                >
+                  {items.map((record) => (
+                    <ToastItem key={record.id} record={record} />
+                  ))}
+                </div>
+              )
+            })}
+          </div>
+        </Portal>
+      </>
     )
   },
 })

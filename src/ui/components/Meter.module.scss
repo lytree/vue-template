@@ -1,25 +1,25 @@
 /* Meter —— 按最优区间自动着色 */
 
 .meter {
-  --meter-color: var(--ant-color-warning);
+  --meter-color: var(--ui-warning);
 
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   width: 100%;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
 }
 
 .meter[data-status='optimum'] {
-  --meter-color: var(--ant-color-success);
+  --meter-color: var(--ui-success);
 }
 
 .meter[data-status='suboptimum'] {
-  --meter-color: var(--ant-color-warning);
+  --meter-color: var(--ui-warning);
 }
 
 .meter[data-status='bad'] {
-  --meter-color: var(--ant-color-error);
+  --meter-color: var(--ui-destructive);
 }
 
 .header {
@@ -33,7 +33,7 @@
 
 .label {
   min-width: 0;
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -41,7 +41,7 @@
 
 .value {
   flex: none;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
@@ -51,7 +51,7 @@
   height: 8px;
   overflow: hidden;
   border-radius: 100px;
-  background: var(--ant-color-fill-secondary);
+  background: var(--ui-secondary);
 }
 
 .fill {

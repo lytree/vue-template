@@ -1,42 +1,30 @@
 /* StatCard 私有样式 —— 调色板（图标底色 + 文字色） */
 
 .baseTone {
-  border-radius: var(--ant-border-radius);
+  border-radius: var(--ui-radius);
   font-size: 18px;
 }
 
 .primary {
   composes: baseTone;
-  background-color: var(--ant-color-primary-bg);
-  color: var(--ant-color-primary);
+  background-color: var(--ui-accent);
+  color: var(--ui-accent-foreground);
 }
 
 .success {
   composes: baseTone;
-  background-color: #f6ffed;
-  color: var(--ant-color-success);
-
-  :global(.dark) & {
-    background-color: #162312;
-  }
+  background-color: hsl(142 71% 45% / 0.14);
+  color: var(--ui-success);
 }
 
 .warning {
   composes: baseTone;
-  background-color: #fffbe6;
-  color: var(--ant-color-warning);
-
-  :global(.dark) & {
-    background-color: #2b2111;
-  }
+  background-color: hsl(38 92% 50% / 0.16);
+  color: var(--ui-warning);
 }
 
 .error {
   composes: baseTone;
-  background-color: #fff2f0;
-  color: var(--ant-color-error);
-
-  :global(.dark) & {
-    background-color: #2c1618;
-  }
+  background-color: hsl(var(--destructive) / 0.14);
+  color: var(--ui-destructive);
 }

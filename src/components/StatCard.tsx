@@ -1,7 +1,6 @@
 import { defineComponent, h } from 'vue'
 import type { Component, PropType } from 'vue'
-import { ElIcon } from 'element-plus'
-import { ArrowDown, ArrowUp } from '@element-plus/icons-vue'
+import { ArrowDown, ArrowUp } from '@lucide/vue'
 import * as u from '@/styles/utility'
 import s from './StatCard.module.scss'
 
@@ -38,9 +37,9 @@ export default defineComponent({
             <span class={`${u.textSm} ${u.textTextSecondary}`}>{props.label}</span>
             {Icon ? (
               <div
-                class={`${u.flex} ${u.size9} ${u.shrink0} ${u.itemsCenter} ${u.justifyCenter} ${u.rounded} ${u.textLg} ${toneBg[props.tone]}`}
+                class={`${u.flex} ${u.size9} ${u.shrink0} ${u.itemsCenter} ${u.justifyCenter} ${u.rounded} ${toneBg[props.tone]}`}
               >
-                <ElIcon>{h(Icon)}</ElIcon>
+                {h(Icon, { size: 18 })}
               </div>
             ) : null}
           </div>
@@ -53,8 +52,8 @@ export default defineComponent({
           </div>
 
           <div class={`${u.mt2} ${u.flex} ${u.itemsCenter} ${u.gap1} ${u.textSm}`}>
-            <span class={up ? u.trendUp : u.trendDown}>
-              <ElIcon size={12}>{up ? <ArrowUp /> : <ArrowDown />}</ElIcon>
+            <span class={`${u.flex} ${u.itemsCenter} ${up ? u.trendUp : u.trendDown}`}>
+              {h(up ? ArrowUp : ArrowDown, { size: 12 })}
               {Math.abs(props.trend)}%
             </span>
             <span class={u.textTextTertiary}>较上周</span>

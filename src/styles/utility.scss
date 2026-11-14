@@ -7,7 +7,7 @@
  * 设计原则：
  *   • 全部 className 与 vanilla-extract 版 1:1 保持（同样的字符串）
  *   • 不依赖任何编译期上下文（无 atomic CSS 引擎，体积稍大但可读）
- *   • 全部数值走 --space-unit / --ant-* 设计令牌，主题可平滑切换
+ *   • 全部数值走 --space-unit / --ui-* 设计令牌，主题可平滑切换
  */
 
 /* ========================================================================== */
@@ -110,34 +110,34 @@
 .textCenter   { text-align: center; }
 
 /* 文字色 —— 主题感知（跟随 antd 令牌） */
-.textPrimary         { color: var(--ant-color-primary); }
-.textTextSecondary   { color: var(--ant-color-text-secondary); }
-.textTextTertiary    { color: var(--ant-color-text-tertiary); }
-.textTextQuaternary  { color: var(--ant-color-text-quaternary); }
+.textPrimary         { color: var(--ui-primary); }
+.textTextSecondary   { color: var(--ui-muted-foreground); }
+.textTextTertiary    { color: var(--ui-muted-foreground); }
+.textTextQuaternary  { color: var(--ui-muted-foreground-70); }
 .textWhite           { color: #fff; }
-.textError           { color: var(--ant-color-error); }
+.textError           { color: var(--ui-destructive); }
 
 /* ========================================================================== */
 /* 5. 背景 / 边框                                                              */
 /* ========================================================================== */
 
-.bgLayout        { background-color: var(--ant-color-bg-layout); }
-.bgContainer     { background-color: var(--ant-color-bg-container); }
-.bgPrimary       { background-color: var(--ant-color-primary); }
+.bgLayout        { background-color: var(--ui-background); }
+.bgContainer     { background-color: var(--ui-card); }
+.bgPrimary       { background-color: var(--ui-primary); }
 .bgPrimary85     { background-color: rgba(22, 119, 255, 0.85); }
 
-.border          { border: 1px solid var(--ant-color-border); }
-.borderR         { border-right: 1px solid var(--ant-color-border-secondary); }
-.borderB         { border-bottom: 1px solid var(--ant-color-border-secondary); }
-.borderPrimary   { border: 1px solid var(--ant-color-primary); }
-.borderSecondary { border: 1px solid var(--ant-color-border-secondary); }
+.border          { border: 1px solid var(--ui-border); }
+.borderR         { border-right: 1px solid var(--ui-border); }
+.borderB         { border-bottom: 1px solid var(--ui-border); }
+.borderPrimary   { border: 1px solid var(--ui-primary); }
+.borderSecondary { border: 1px solid var(--ui-border); }
 
-.rounded         { border-radius: var(--ant-border-radius); }
+.rounded         { border-radius: var(--ui-radius); }
 .cursorPointer   { cursor: pointer; }
 
 /* 分割线（每行之间一根细分隔线，最后一行除外） */
 .divideY > * + * {
-  border-top: 1px solid var(--ant-color-border-secondary);
+  border-top: 1px solid var(--ui-border);
   padding-top: calc(var(--space-unit) * 3);
 }
 
@@ -149,8 +149,8 @@
 .transitionWidth  { transition: width 0.2s; }
 
 /* 趋势箭头 */
-.trendUp   { color: var(--ant-color-error); display: inline-flex; align-items: center; gap: 2px; }
-.trendDown { color: var(--ant-color-success); display: inline-flex; align-items: center; gap: 2px; }
+.trendUp   { color: var(--ui-destructive); display: inline-flex; align-items: center; gap: 2px; }
+.trendDown { color: var(--ui-success); display: inline-flex; align-items: center; gap: 2px; }
 
 /* ========================================================================== */
 /* 7. 排版 / 工具                                                              */
@@ -162,16 +162,16 @@
 
 /* 应用卡片 */
 .appCard {
-  background-color: var(--ant-color-bg-container);
-  border-radius: var(--ant-border-radius);
-  border: 1px solid var(--ant-color-border-secondary);
+  background-color: var(--ui-card);
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
 }
 .appCardHoverable {
   transition: box-shadow 0.2s, border-color 0.2s;
 }
 .appCardHoverable:hover {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  border-color: var(--ant-color-primary);
+  border-color: var(--ui-primary);
 }
 
 /* 顶栏图标按钮 */
@@ -181,16 +181,16 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: var(--ant-border-radius);
-  color: var(--ant-color-text-secondary);
+  border-radius: var(--ui-radius);
+  color: var(--ui-muted-foreground);
   background: transparent;
   border: none;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s;
 }
 .iconButton:hover {
-  background-color: var(--ant-color-fill-tertiary);
-  color: var(--ant-color-text);
+  background-color: var(--ui-accent);
+  color: var(--ui-foreground);
 }
 
 /* 用户下拉触发器 */
@@ -199,12 +199,12 @@
   align-items: center;
   gap: 8px;
   padding: 4px 12px;
-  border-radius: var(--ant-border-radius);
+  border-radius: var(--ui-radius);
   cursor: pointer;
   transition: background-color 0.15s;
 }
 .userTrigger:hover {
-  background-color: var(--ant-color-fill-tertiary);
+  background-color: var(--ui-accent);
 }
 
 /* 列堆叠（垂直方向 gap 16） */
@@ -242,7 +242,7 @@
 .trendBar {
   flex: 1 1 0%;
   min-width: 4px;
-  background: linear-gradient(180deg, var(--ant-color-primary) 0%, var(--ant-color-primary-bg) 100%);
+  background: linear-gradient(180deg, var(--ui-primary) 0%, var(--ui-accent) 100%);
   border-radius: 2px 2px 0 0;
 }
 
@@ -251,7 +251,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--ant-color-primary);
+  background-color: var(--ui-primary);
   margin-top: 6px;
   flex-shrink: 0;
 }
@@ -262,20 +262,20 @@
   align-items: center;
   gap: 12px;
   padding: 12px 16px;
-  border-radius: var(--ant-border-radius);
-  background-color: var(--ant-color-fill-quaternary);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-muted-60);
   cursor: pointer;
   transition: background-color 0.15s, transform 0.15s;
 }
 .shortcutCard:hover {
-  background-color: var(--ant-color-primary-bg);
+  background-color: var(--ui-accent);
   transform: translateY(-1px);
 }
 
 /* 主题感知 utility —— 背景 / 边框 / 文字全部跟随 --theme-* 变量 */
 .themeCard {
   padding: 12px 16px;
-  border-radius: var(--ant-border-radius);
+  border-radius: var(--ui-radius);
   background-color: var(--theme-bg);
   color: var(--theme-text);
   border: 1px solid var(--theme-border);
@@ -285,7 +285,7 @@
 }
 .themePrimaryBtn {
   padding: 6px 16px;
-  border-radius: var(--ant-border-radius);
+  border-radius: var(--ui-radius);
   background-color: var(--theme-color);
   color: #fff;
   border: none;
@@ -308,14 +308,14 @@
 .overlay {
   display: inline-flex;
   align-items: center;
-  border-radius: var(--ant-border-radius);
+  border-radius: var(--ui-radius);
   font-weight: 500;
 }
-.overlay-tone-primary { background-color: var(--ant-color-primary); color: #fff; }
-.overlay-tone-success { background-color: var(--ant-color-success); color: #fff; }
-.overlay-tone-warning { background-color: var(--ant-color-warning); color: #fff; }
-.overlay-tone-error   { background-color: var(--ant-color-error);   color: #fff; }
-.overlay-tone-default { background-color: var(--ant-color-fill-tertiary); color: var(--ant-color-text); }
+.overlay-tone-primary { background-color: var(--ui-primary); color: #fff; }
+.overlay-tone-success { background-color: var(--ui-success); color: #fff; }
+.overlay-tone-warning { background-color: var(--ui-warning); color: #fff; }
+.overlay-tone-error   { background-color: var(--ui-destructive);   color: #fff; }
+.overlay-tone-default { background-color: var(--ui-accent); color: var(--ui-foreground); }
 
 .overlay-size-sm { font-size: 12px; padding: 2px 8px; }
 .overlay-size-md { font-size: 14px; padding: 4px 12px; }

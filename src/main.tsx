@@ -1,5 +1,10 @@
 import { createApp } from 'vue'
 import VxeUITable from 'vxe-table'
+// vxe-grid 的分页器由 vxe-pc-ui 提供：
+//   • es/ui 注册图标与基础配置（PAGER_HOME 等）
+//   • es/pager 注册 VxePager 组件
+import 'vxe-pc-ui/es/ui'
+import 'vxe-pc-ui/es/pager'
 
 import App from './App'
 import router from './router'
@@ -9,7 +14,7 @@ import pinia from './stores'
 //   1. vxe-pc-ui / vxe-table 官方样式 —— 先把引擎自己的默认值铺好
 //   2. 设计令牌（CSS 变量唯一源）
 //   3. 转译层基座（keyframes / .ui-positioner / .ui-arrow）
-//   4. vxe 主题桥接（把 --vxe-ui-* 映射到 --ant-*，必须晚于 1 与 2）
+//   4. vxe 主题桥接（把 --vxe-ui-* 映射到 --ui-*，必须晚于 1 与 2）
 //   5. 全局样式（reset / scrollbar / body / 主题过渡）
 //   6. 主题子树作用域 CSS（4 套主题颜色）
 //   7. 主题切换整页动画 keyframes + className

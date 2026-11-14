@@ -15,7 +15,7 @@
   position: fixed;
   inset: 0;
   z-index: calc(var(--ui-z-modal) - 1);
-  background: var(--ant-color-bg-mask);
+  background: var(--ui-overlay);
 
   &[data-starting-style] {
     animation: ui-fade-in var(--ui-duration) var(--ui-ease-out);
@@ -34,9 +34,9 @@
   width: 100%;
   margin: auto;
   padding: var(--space-5);
-  border-radius: var(--ant-border-radius-lg);
-  background: var(--ant-color-bg-elevated);
-  box-shadow: var(--ant-box-shadow-secondary);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-popover);
+  box-shadow: var(--ui-shadow-lg);
   pointer-events: auto;
   outline: none;
 
@@ -67,7 +67,7 @@
 
 .title {
   margin: 0;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
@@ -75,7 +75,7 @@
 
 .description {
   margin: 0;
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 14px;
   line-height: 1.6;
 }

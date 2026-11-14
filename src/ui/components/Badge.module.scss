@@ -26,10 +26,10 @@
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
-  border: 1px solid var(--ant-color-bg-container);
+  border: 1px solid var(--ui-card);
   border-radius: 10px;
-  background: var(--ant-color-error);
-  color: var(--ant-color-text-inverse);
+  background: var(--ui-destructive);
+  color: var(--ui-primary-foreground);
   font-size: 12px;
   font-weight: 400;
   line-height: 18px;
@@ -37,7 +37,7 @@
   white-space: nowrap;
   transform: translate(50%, -50%);
   transform-origin: 100% 0;
-  box-shadow: 0 0 0 1px var(--ant-color-bg-container);
+  box-shadow: 0 0 0 1px var(--ui-card);
   transition: transform var(--ui-duration-fast) ease;
 
   .standalone & {
@@ -73,39 +73,39 @@
   height: 6px;
   flex: none;
   border-radius: 50%;
-  background: var(--ant-color-text-tertiary);
+  background: var(--ui-muted-foreground);
 }
 
 .statusText {
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 14px;
   line-height: 1;
 }
 
 .status-success .statusDot {
-  background: var(--ant-color-success);
+  background: var(--ui-success);
 }
 
 .status-processing .statusDot {
-  background: var(--ant-color-primary);
+  background: var(--ui-primary);
   animation: badge-processing 1.4s ease-out infinite;
 }
 
 .status-default .statusDot {
-  background: var(--ant-color-text-tertiary);
+  background: var(--ui-muted-foreground);
 }
 
 .status-error .statusDot {
-  background: var(--ant-color-error);
+  background: var(--ui-destructive);
 }
 
 .status-warning .statusDot {
-  background: var(--ant-color-warning);
+  background: var(--ui-warning);
 }
 
 @keyframes badge-processing {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ant-color-primary) 45%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-primary) 45%, transparent);
   }
   70% {
     box-shadow: 0 0 0 6px transparent;

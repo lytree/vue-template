@@ -8,27 +8,39 @@
 
 /* 1. light —— 默认（等同于 :root 默认值，无需重写） */
 
-/* 2. dark —— 挂在 .theme-dark 子树上，覆写 --theme-* 变量 */
+/* 2. dark —— 挂在 .theme-dark 子树上，覆写 shadcn 原始令牌与 --theme-* */
 .theme-dark {
-  --theme-color: #177ddc;
-  --theme-bg: #141414;
-  --theme-text: rgba(255, 255, 255, 0.85);
-  --theme-text-secondary: rgba(255, 255, 255, 0.65);
-  --theme-border: #424242;
-  --theme-success: #49aa19;
-  --theme-warning: #d89614;
-  --theme-error: #dc4446;
-  --theme-ring-color: #177ddc;
-  --theme-gradient-from: #177ddc;
-  --theme-gradient-via: #3c9ae8;
-  --theme-gradient-to: #5db1f3;
-  /* antd 令牌同步 */
-  --ant-color-text: rgba(255, 255, 255, 0.85);
-  --ant-color-text-secondary: rgba(255, 255, 255, 0.65);
-  --ant-color-bg-container: #141414;
-  --ant-color-bg-layout: #000000;
-  --ant-color-bg-elevated: #1f1f1f;
-  --ant-color-border: #424242;
+  /* shadcn/ui dark 原始令牌：子树内的 --ui-* 会自动重新解析 */
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 240 5.9% 10%;
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --ring: 240 4.9% 83.9%;
+
+  --theme-color: hsl(var(--primary));
+  --theme-bg: hsl(var(--card));
+  --theme-text: hsl(var(--foreground));
+  --theme-text-secondary: hsl(var(--muted-foreground));
+  --theme-border: hsl(var(--border));
+  --theme-success: hsl(142 69% 58%);
+  --theme-warning: hsl(38 92% 58%);
+  --theme-error: hsl(var(--destructive));
+  --theme-ring-color: hsl(var(--ring));
+  --theme-gradient-from: hsl(var(--primary));
+  --theme-gradient-via: hsl(var(--muted-foreground));
+  --theme-gradient-to: hsl(var(--accent));
 }
 
 /* 3. brand —— 营销页面 / 渐变紫色 */

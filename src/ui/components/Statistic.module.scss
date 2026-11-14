@@ -4,12 +4,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-variant-numeric: tabular-nums;
 }
 
 .title {
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 14px;
   line-height: 1.4;
 }
@@ -24,7 +24,7 @@
 
 .prefix,
 .suffix {
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 20px;
   line-height: 1;
 }
@@ -33,7 +33,7 @@
   display: inline-flex;
   align-items: baseline;
   min-width: 0;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 24px;
   font-weight: 500;
   line-height: 1.2;
@@ -66,7 +66,7 @@
 }
 
 .cellUnit {
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
   font-size: 0.7em;
   font-weight: 400;
 }

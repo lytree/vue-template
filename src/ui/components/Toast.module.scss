@@ -67,10 +67,10 @@
   min-width: 200px;
   max-width: min(420px, calc(100vw - var(--space-8)));
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--ant-border-radius-lg);
-  background: var(--ant-color-bg-elevated);
-  box-shadow: var(--ant-box-shadow-secondary);
-  color: var(--ant-color-text);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-popover);
+  box-shadow: var(--ui-shadow-lg);
+  color: var(--ui-foreground);
   font-size: 14px;
   line-height: 1.5;
   pointer-events: auto;
@@ -106,25 +106,25 @@
   height: 18px;
   margin-top: 1px;
   border-radius: 50%;
-  color: var(--ant-color-text-inverse);
+  color: var(--ui-primary-foreground);
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
 
   &[data-type='success'] {
-    background: var(--ant-color-success);
+    background: var(--ui-success);
   }
 
   &[data-type='info'] {
-    background: var(--ant-color-info);
+    background: var(--ui-info);
   }
 
   &[data-type='warning'] {
-    background: var(--ant-color-warning);
+    background: var(--ui-warning);
   }
 
   &[data-type='error'] {
-    background: var(--ant-color-error);
+    background: var(--ui-destructive);
   }
 
   &[data-type='loading'] {
@@ -135,8 +135,8 @@
 .spinner {
   width: 14px;
   height: 14px;
-  border: 2px solid var(--ant-color-primary-border);
-  border-top-color: var(--ant-color-primary);
+  border: 2px solid var(--ui-ring);
+  border-top-color: var(--ui-primary);
   border-radius: 50%;
   animation: ui-spin 0.8s linear infinite;
 }
@@ -157,13 +157,13 @@
 }
 
 .title {
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-weight: 500;
   word-break: break-word;
 }
 
 .description {
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 13px;
   word-break: break-word;
 }
@@ -174,12 +174,12 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--ant-color-primary);
+  color: var(--ui-primary);
   font-size: 13px;
   cursor: pointer;
 
   &:hover {
-    color: var(--ant-color-primary-hover);
+    color: var(--ui-primary-hover);
   }
 }
 
@@ -190,15 +190,15 @@
   margin-top: 1px;
   padding: 0;
   border: none;
-  border-radius: var(--ant-border-radius-sm);
+  border-radius: var(--ui-radius-sm);
   background: transparent;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
 
   &:hover {
-    background: var(--ant-color-fill-tertiary);
-    color: var(--ant-color-text);
+    background: var(--ui-accent);
+    color: var(--ui-foreground);
   }
 }

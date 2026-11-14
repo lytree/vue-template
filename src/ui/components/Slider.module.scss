@@ -41,13 +41,13 @@
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: var(--ant-color-fill);
+  background: var(--ui-muted);
 }
 
 .range {
   position: absolute;
   border-radius: 999px;
-  background: var(--ant-color-primary);
+  background: var(--ui-primary);
 }
 
 .horizontal .range {
@@ -66,10 +66,10 @@
   z-index: 1;
   width: 14px;
   height: 14px;
-  border: 2px solid var(--ant-color-primary);
+  border: 2px solid var(--ui-primary);
   border-radius: 50%;
-  background: var(--ant-color-bg-container);
-  box-shadow: var(--ant-box-shadow);
+  background: var(--ui-card);
+  box-shadow: var(--ui-shadow);
   cursor: grab;
   transition:
     box-shadow var(--ui-duration-fast) ease,
@@ -77,7 +77,7 @@
 
   &:hover,
   &[data-dragging] {
-    box-shadow: 0 0 0 4px var(--ant-color-primary-bg);
+    box-shadow: 0 0 0 4px var(--ui-accent);
   }
 
   &[data-dragging] {
@@ -85,7 +85,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: 2px;
   }
 }
@@ -123,12 +123,12 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--ant-color-border);
+  background: var(--ui-border);
 }
 
 .markLabel {
   position: absolute;
-  color: var(--ant-color-text-tertiary);
+  color: var(--ui-muted-foreground);
   font-size: 12px;
   line-height: 1;
   white-space: nowrap;
@@ -151,9 +151,9 @@
   position: absolute;
   z-index: 2;
   padding: 2px 6px;
-  border-radius: var(--ant-border-radius-sm);
-  background: var(--ant-color-bg-spotlight);
-  color: var(--ant-color-text-inverse);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-popover);
+  color: var(--ui-primary-foreground);
   font-size: 12px;
   line-height: 1.5;
   white-space: nowrap;

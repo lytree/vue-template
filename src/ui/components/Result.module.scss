@@ -1,7 +1,7 @@
 /* Result —— 结果页：状态图标 + 标题 + 副标题 + 操作区 */
 
 .result {
-  --result-color: var(--ant-color-info);
+  --result-color: var(--ui-info);
 
   display: flex;
   flex-direction: column;
@@ -9,27 +9,27 @@
   box-sizing: border-box;
   width: 100%;
   padding: var(--space-12) var(--space-6);
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   text-align: center;
 }
 
 .result[data-status='success'] {
-  --result-color: var(--ant-color-success);
+  --result-color: var(--ui-success);
 }
 
 .result[data-status='error'],
 .result[data-status='500'] {
-  --result-color: var(--ant-color-error);
+  --result-color: var(--ui-destructive);
 }
 
 .result[data-status='warning'] {
-  --result-color: var(--ant-color-warning);
+  --result-color: var(--ui-warning);
 }
 
 .result[data-status='info'],
 .result[data-status='404'],
 .result[data-status='403'] {
-  --result-color: var(--ant-color-primary);
+  --result-color: var(--ui-primary);
 }
 
 .icon {
@@ -45,7 +45,7 @@
 
 .title {
   margin: 0;
-  color: var(--ant-color-text);
+  color: var(--ui-foreground);
   font-size: 24px;
   font-weight: 500;
   line-height: 1.4;
@@ -54,7 +54,7 @@
 
 .subTitle {
   margin-top: var(--space-2);
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 14px;
   line-height: 1.6;
   word-break: break-word;
@@ -72,7 +72,7 @@
 .content {
   width: 100%;
   margin-top: var(--space-6);
-  color: var(--ant-color-text-secondary);
+  color: var(--ui-muted-foreground);
   font-size: 14px;
   line-height: 1.6;
   text-align: start;

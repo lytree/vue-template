@@ -23,7 +23,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ant-color-primary-border);
+    outline: 2px solid var(--ui-ring);
     outline-offset: -2px;
   }
 }
@@ -53,7 +53,7 @@
 .thumbY {
   width: 6px;
   border-radius: 999px;
-  background: var(--ant-color-fill);
+  background: var(--ui-muted);
   cursor: pointer;
   touch-action: none;
   transition: background-color 120ms ease;
@@ -61,7 +61,7 @@
 
 .barY:hover .thumbY,
 .barY[data-dragging] .thumbY {
-  background: var(--ant-color-text-quaternary);
+  background: var(--ui-muted-foreground-70);
 }
 
 /* ---------------- 横向滚动条 ---------------- */
@@ -84,7 +84,7 @@
 .thumbX {
   height: 6px;
   border-radius: 999px;
-  background: var(--ant-color-fill);
+  background: var(--ui-muted);
   cursor: pointer;
   touch-action: none;
   transition: background-color 120ms ease;
@@ -92,5 +92,5 @@
 
 .barX:hover .thumbX,
 .barX[data-dragging] .thumbX {
-  background: var(--ant-color-text-quaternary);
+  background: var(--ui-muted-foreground-70);
 }
