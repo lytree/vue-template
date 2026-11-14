@@ -1,0 +1,92 @@
+/* ============================================================================
+   vxe-table 主题桥接
+   ============================================================================
+   vxe-table 用一套自己的 --vxe-ui-* 变量。这里把它整体映射到项目的
+   --ant-* 令牌上，好处是：
+     • 表格与自建 UI 层共用同一个色板，不会出现「灰不是一个灰」
+     • 暗色模式只需覆盖 --ant-*，表格自动跟随，不用再写一遍 .dark 分支
+   ============================================================================ */
+
+:root {
+  /* 字体 */
+  --vxe-ui-font-family: var(--el-font-family, inherit);
+  --vxe-ui-font-size-default: 14px;
+  --vxe-ui-font-size-small: 12px;
+  --vxe-ui-font-size-mini: 12px;
+  --vxe-ui-font-size-medium: 14px;
+  --vxe-ui-font-size-large: 16px;
+
+  /* 文字 */
+  --vxe-ui-font-color: var(--ant-color-text);
+  --vxe-ui-font-lighten-color: var(--ant-color-text-secondary);
+  --vxe-ui-font-darken-color: var(--ant-color-text);
+  --vxe-ui-font-disabled-color: var(--ant-color-text-quaternary);
+  --vxe-ui-font-primary-color: var(--ant-color-primary);
+
+  /* 状态色 */
+  --vxe-ui-status-success-color: var(--ant-color-success);
+  --vxe-ui-status-warning-color: var(--ant-color-warning);
+  --vxe-ui-status-danger-color: var(--ant-color-error);
+  --vxe-ui-status-error-color: var(--ant-color-error);
+  --vxe-ui-status-info-color: var(--ant-color-info);
+
+  /* 表格 */
+  --vxe-ui-table-border-color: var(--ant-color-border-secondary);
+  --vxe-ui-table-border-width: 1px;
+  --vxe-ui-table-border-radius: var(--ant-border-radius);
+  --vxe-ui-table-header-background-color: var(--ant-color-fill-quaternary);
+  --vxe-ui-table-footer-background-color: var(--ant-color-fill-quaternary);
+  --vxe-ui-table-row-hover-background-color: var(--ant-color-primary-bg);
+  --vxe-ui-table-row-striped-background-color: var(--ant-color-fill-quaternary);
+  --vxe-ui-table-row-hover-striped-background-color: var(--ant-color-primary-bg);
+  --vxe-ui-table-row-current-background-color: var(--ant-color-primary-bg);
+  --vxe-ui-table-row-hover-current-background-color: var(--ant-color-primary-bg);
+  --vxe-ui-table-column-hover-background-color: var(--ant-color-fill-tertiary);
+  --vxe-ui-table-fixed-left-scrolling-box-shadow: 6px 0 6px -4px rgba(0, 0, 0, 0.12);
+  --vxe-ui-table-fixed-right-scrolling-box-shadow: -6px 0 6px -4px rgba(0, 0, 0, 0.12);
+
+  /* 输入 / 弹层 */
+  --vxe-ui-input-border-color: var(--ant-color-border);
+  --vxe-ui-input-disabled-color: var(--ant-color-text-quaternary);
+  --vxe-ui-input-disabled-background-color: var(--ant-color-fill-tertiary);
+  --vxe-ui-input-placeholder-color: var(--ant-color-text-quaternary);
+  --vxe-ui-input-height-default: var(--ant-control-height);
+  --vxe-ui-input-height-mini: 22px;
+  --vxe-ui-input-height-small: var(--ant-control-height-sm);
+  --vxe-ui-input-height-medium: var(--ant-control-height);
+  --vxe-ui-input-height-large: var(--ant-control-height-lg);
+
+  --vxe-ui-base-popup-border-color: var(--ant-color-border-secondary);
+  --vxe-ui-base-popup-box-shadow: var(--ant-box-shadow-secondary);
+  --vxe-ui-base-hover-background-color: var(--ant-color-fill-tertiary);
+
+  /* 布局 */
+  --vxe-ui-layout-background-color: var(--ant-color-bg-container);
+  --vxe-ui-loading-background-color: var(--ant-color-bg-container);
+  --vxe-ui-border-radius: var(--ant-border-radius);
+  --vxe-ui-scrollbar-y-width: 6px;
+  --vxe-ui-scrollbar-x-height: 6px;
+}
+
+/* 暗色：vxe 的固定阴影色在暗底下几乎不可见，单独加深 */
+.dark {
+  --vxe-ui-table-fixed-left-scrolling-box-shadow: 6px 0 6px -4px rgba(0, 0, 0, 0.6);
+  --vxe-ui-table-fixed-right-scrolling-box-shadow: -6px 0 6px -4px rgba(0, 0, 0, 0.6);
+}
+
+/* 表头字重与 AntD 对齐（vxe 默认偏细） */
+.vxe-table .vxe-table--header .vxe-header--column {
+  font-weight: 500;
+  color: var(--ant-color-text-secondary);
+}
+
+/* 表体字号统一，避免 vxe 按 size 派生时与项目 14px 基础冲突 */
+.vxe-table .vxe-body--column {
+  font-size: 14px;
+}
+
+/* 分页器与自建 Pagination 视觉对齐 */
+.vxe-pager {
+  padding: var(--space-3) 0 0;
+  font-size: 14px;
+}

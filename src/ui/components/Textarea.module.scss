@@ -1,0 +1,72 @@
+/* Textarea —— 多行输入 + 字数统计 */
+
+.root {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  transition:
+    border-color var(--ui-duration-fast) ease,
+    box-shadow var(--ui-duration-fast) ease;
+
+  &:hover:not(.disabled) {
+    border-color: var(--ant-color-primary-hover);
+  }
+
+  &:focus-within:not(.disabled) {
+    border-color: var(--ant-color-primary);
+    box-shadow: 0 0 0 2px var(--ant-color-primary-bg);
+  }
+}
+
+.textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 11px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ant-color-text);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5715;
+  overflow-y: hidden;
+
+  &::placeholder {
+    color: var(--ant-color-text-quaternary);
+  }
+
+  &:disabled {
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+}
+
+/* 有字数统计时给右下角腾位置 */
+.hasCount .textarea {
+  padding-bottom: calc(var(--space-5) + 2px);
+}
+
+.count {
+  position: absolute;
+  right: 11px;
+  bottom: var(--space-1);
+  color: var(--ant-color-text-quaternary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.disabled {
+  border-color: var(--ant-color-border);
+  background: var(--ant-color-fill-tertiary);
+}
+
+.readonly {
+  background: var(--ant-color-fill-quaternary);
+}

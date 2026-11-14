@@ -1,0 +1,97 @@
+/* Switch —— AntD 5 开关 */
+
+.root {
+  --switch-track-w: 44px;
+  --switch-track-h: 22px;
+  --switch-thumb: 18px;
+  --switch-gap: 2px;
+  --switch-travel: calc(var(--switch-track-w) - var(--switch-thumb) - var(--switch-gap) * 2);
+
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.track {
+  position: relative;
+  display: inline-block;
+  width: var(--switch-track-w);
+  height: var(--switch-track-h);
+  border-radius: 999px;
+  background: var(--ant-color-fill);
+  transition: background-color var(--ui-duration-fast) ease;
+}
+
+.thumb {
+  position: absolute;
+  top: var(--switch-gap);
+  left: var(--switch-gap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--switch-thumb);
+  height: var(--switch-thumb);
+  border-radius: 50%;
+  background: var(--ant-color-bg-container);
+  box-shadow: var(--ant-box-shadow);
+  transition: transform var(--ui-duration-fast) var(--ui-ease-out);
+}
+
+.checked {
+  .track {
+    background: var(--ant-color-primary);
+  }
+
+  .thumb {
+    transform: translateX(var(--switch-travel));
+  }
+}
+
+.spinner {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--ant-color-primary);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: ui-spin 0.7s linear infinite;
+}
+
+/* ---------------- 尺寸 ---------------- */
+.sizeSm {
+  --switch-track-w: 28px;
+  --switch-track-h: 16px;
+  --switch-thumb: 12px;
+}
+
+.sizeLg {
+  --switch-track-w: 52px;
+  --switch-track-h: 26px;
+  --switch-thumb: 22px;
+}
+
+.native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

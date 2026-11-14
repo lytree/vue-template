@@ -1,0 +1,92 @@
+/* Descriptions —— AntD 5 描述列表 */
+
+.descriptions {
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1.5715;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.title {
+  color: var(--ant-color-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5715;
+}
+
+.extra {
+  margin-left: auto;
+  color: var(--ant-color-text-secondary);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-4);
+  text-align: start;
+  vertical-align: top;
+}
+
+.sizeSm .table th,
+.sizeSm .table td {
+  padding: var(--space-2);
+}
+
+.sizeLg .table th,
+.sizeLg .table td {
+  padding: var(--space-6);
+}
+
+.label {
+  color: var(--ant-color-text-secondary);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.content {
+  color: var(--ant-color-text);
+  overflow-wrap: anywhere;
+}
+
+/* 有边框：真实 table 结构保证行列严格对齐 */
+.bordered {
+  overflow: hidden;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: var(--ant-border-radius);
+
+  & .table th,
+  & .table td {
+    border: 1px solid var(--ant-color-border-secondary);
+  }
+
+  & .table th {
+    background: var(--ant-color-fill-quaternary);
+  }
+}
+
+/* 无边框时去掉多余的行高，贴近 AntD 的紧凑排版 */
+.plain .table th,
+.plain .table td {
+  padding-inline: 0;
+  padding-block: var(--space-2);
+}
+
+.plain .table th:not(:last-child),
+.plain .table td:not(:last-child) {
+  padding-inline-end: var(--space-4);
+}
+
+.vertical .label {
+  display: block;
+  margin-bottom: var(--space-1);
+}

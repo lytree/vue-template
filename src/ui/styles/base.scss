@@ -1,0 +1,122 @@
+/* ============================================================================
+   转译层样式基座
+   ============================================================================
+   Base UI 是 headless 的，样式全部由使用方提供。本项目按 Ant Design 5 的
+   视觉语言补齐默认样式，令牌一律走 --ant-*（见 styles/tokens.scss）。
+
+   这里只放「所有组件共享」的部分：
+     1. 局部变量（箭头尺寸 / 弹层层级 / 动效时长）
+     2. 进场/退场 keyframes
+     3. data-* 状态约定对应的通用动画规则
+   ============================================================================ */
+
+:root {
+  --ui-arrow-size: 10px;
+  --ui-z-popup: 2000;
+  --ui-z-modal: 2100;
+  --ui-z-toast: 2200;
+  --ui-duration-fast: 120ms;
+  --ui-duration: 180ms;
+  --ui-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ui-ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ---------------- keyframes ---------------- */
+@keyframes ui-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ui-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ui-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ui-zoom-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes ui-slide-down-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-slide-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------- 共享类 ---------------- */
+
+/* 弹层容器：定位由 Floating UI 的 inline left/top 决定 */
+.ui-positioner {
+  position: fixed;
+  z-index: var(--ui-z-popup);
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: var(--ui-popup-max-width, 100vw);
+  outline: none;
+}
+
+/* 箭头：旋转 45° 的方块，边框由各弹层自己补另一侧 */
+.ui-arrow {
+  width: var(--ui-arrow-size);
+  height: var(--ui-arrow-size);
+  background: inherit;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* 尊重系统「减少动效」偏好 */
+@media (prefers-reduced-motion: reduce) {
+  [data-starting-style],
+  [data-ending-style] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,117 @@
+/* Checkbox —— AntD 5 风格方框勾选 */
+
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+
+  &[data-disabled] {
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+}
+
+.box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius-sm);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text-inverse);
+  cursor: inherit;
+  transition:
+    background-color var(--ui-duration-fast) ease,
+    border-color var(--ui-duration-fast) ease,
+    box-shadow var(--ui-duration-fast) ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--ant-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 1px;
+  }
+
+  &[aria-checked='true'],
+  &[aria-checked='mixed'] {
+    border-color: var(--ant-color-primary);
+    background: var(--ant-color-primary);
+  }
+
+  &:disabled {
+    border-color: var(--ant-color-border);
+    background: var(--ant-color-fill-secondary);
+  }
+
+  &[aria-checked='true']:disabled {
+    border-color: var(--ant-color-text-quaternary);
+    background: var(--ant-color-text-quaternary);
+  }
+}
+
+.check {
+  width: 10px;
+  height: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dash {
+  width: 8px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 视觉隐藏但仍参与表单提交 */
+.native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------- 尺寸 ---------------- */
+.sizeSm .box {
+  width: 14px;
+  height: 14px;
+}
+
+.sizeLg .box {
+  width: 18px;
+  height: 18px;
+}
+
+.sizeLg {
+  font-size: 16px;
+}
+
+.sizeSm {
+  font-size: 12px;
+}

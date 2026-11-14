@@ -1,0 +1,105 @@
+/* Popover —— 轻量浮层：白底卡片 + 箭头 */
+
+.trigger {
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.popup {
+  /* 箭头尺寸参与 usePosition 的 calc，两处必须一致 */
+  --ui-arrow-size: 8px;
+
+  position: relative;
+  min-width: 160px;
+  max-width: 320px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--ant-border-radius-lg);
+  background: var(--ant-color-bg-elevated);
+  box-shadow: var(--ant-box-shadow-secondary);
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1.6;
+  outline: none;
+
+  /* 用 transition 而不是 animation：Transform 上还要留给侧向偏移，
+     transition 的起点由 data-starting-style 提供，终点是「无该属性」的自然样式。 */
+  transition:
+    opacity var(--ui-duration) var(--ui-ease-out),
+    transform var(--ui-duration) var(--ui-ease-out);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+
+  /* 方向性进场：从参考元素向外的反方向轻微位移 */
+  &[data-side='bottom'][data-starting-style],
+  &[data-side='bottom'][data-ending-style] {
+    transform: translateY(-4px);
+  }
+
+  &[data-side='top'][data-starting-style],
+  &[data-side='top'][data-ending-style] {
+    transform: translateY(4px);
+  }
+
+  &[data-side='left'][data-starting-style],
+  &[data-side='left'][data-ending-style] {
+    transform: translateX(4px);
+  }
+
+  &[data-side='right'][data-starting-style],
+  &[data-side='right'][data-ending-style] {
+    transform: translateX(-4px);
+  }
+}
+
+.arrow {
+  /* 与 popup 同色，靠 box-shadow 的裁切视觉上「连着」气泡 */
+  background: var(--ant-color-bg-elevated);
+}
+
+.title {
+  margin: 0 0 var(--space-1);
+  color: var(--ant-color-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.description {
+  margin: 0;
+  color: var(--ant-color-text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.close {
+  margin-top: var(--space-2);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ant-color-primary);
+  font-size: 13px;
+  line-height: 1.6;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ant-color-primary-hover);
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--ui-z-popup) - 1);
+  background: var(--ant-color-bg-mask);
+  transition: opacity var(--ui-duration) var(--ui-ease-out);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+}

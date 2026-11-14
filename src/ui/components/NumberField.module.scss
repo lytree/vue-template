@@ -1,0 +1,114 @@
+/* NumberField —— 左右步进按钮 + 中间数字输入 */
+
+.root {
+  display: inline-flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  height: var(--ant-control-height);
+  overflow: hidden;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  transition:
+    border-color var(--ui-duration-fast) ease,
+    box-shadow var(--ui-duration-fast) ease;
+
+  &:hover:not(.disabled):not(.readonly) {
+    border-color: var(--ant-color-primary-hover);
+  }
+
+  &:focus-within:not(.disabled) {
+    border-color: var(--ant-color-primary);
+    box-shadow: 0 0 0 2px var(--ant-color-primary-bg);
+  }
+
+  /* 拖拽改值时禁掉文本选择，否则整段数字会被刷蓝 */
+  &[data-scrubbing] .input {
+    cursor: ew-resize;
+    user-select: none;
+  }
+}
+
+.input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0 var(--space-2);
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ant-color-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  text-align: center;
+
+  &::placeholder {
+    color: var(--ant-color-text-quaternary);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.stepper {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background-color var(--ui-duration-fast) ease,
+    color var(--ui-duration-fast) ease;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--ant-color-fill-secondary);
+    color: var(--ant-color-text);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--ant-color-fill);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+}
+
+.disabled {
+  border-color: var(--ant-color-border);
+  background: var(--ant-color-fill-tertiary);
+
+  .input {
+    color: var(--ant-color-text-quaternary);
+  }
+
+  .stepper {
+    color: var(--ant-color-text-quaternary);
+  }
+}
+
+.readonly {
+  background: var(--ant-color-fill-quaternary);
+}

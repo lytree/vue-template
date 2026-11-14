@@ -1,0 +1,153 @@
+/* RadioGroup + Radio + RadioButton */
+
+.group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.vertical {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.group.disabled {
+  opacity: 0.65;
+}
+
+/* ---------------- 默认圆点单选项 ---------------- */
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 2px;
+    border-radius: var(--ant-border-radius-sm);
+  }
+
+  &:disabled {
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+}
+
+.indicator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--ant-color-border);
+  border-radius: 50%;
+  background: var(--ant-color-bg-container);
+  transition:
+    border-color var(--ui-duration-fast) ease,
+    background-color var(--ui-duration-fast) ease;
+
+  /* 内圆点：未选中时 scale(0) */
+  &::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ant-color-primary);
+    transform: scale(0);
+    transition: transform var(--ui-duration-fast) var(--ui-ease-out);
+  }
+
+  .radio:hover:not(:disabled) & {
+    border-color: var(--ant-color-primary);
+  }
+
+  .radioChecked & {
+    border-color: var(--ant-color-primary);
+  }
+
+  .radioChecked &::after {
+    transform: scale(1);
+  }
+
+  .radio:disabled & {
+    border-color: var(--ant-color-border);
+    background: var(--ant-color-fill-secondary);
+
+    &::after {
+      background: var(--ant-color-text-quaternary);
+    }
+  }
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---------------- 按钮样式单选项 ---------------- */
+.radioButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--ant-control-height);
+  padding: 0 15px;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--ui-duration-fast) ease,
+    border-color var(--ui-duration-fast) ease,
+    color var(--ui-duration-fast) ease;
+
+  &:hover:not(:disabled) {
+    color: var(--ant-color-primary);
+    border-color: var(--ant-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    color: var(--ant-color-text-quaternary);
+    border-color: var(--ant-color-border);
+    background: var(--ant-color-fill-secondary);
+    cursor: not-allowed;
+  }
+}
+
+.radioButtonChecked {
+  color: var(--ant-color-text-inverse);
+  background: var(--ant-color-primary);
+  border-color: var(--ant-color-primary);
+
+  &:hover:not(:disabled) {
+    color: var(--ant-color-text-inverse);
+    background: var(--ant-color-primary-hover);
+    border-color: var(--ant-color-primary-hover);
+  }
+
+  &:disabled {
+    color: var(--ant-color-text-inverse);
+    background: var(--ant-color-text-quaternary);
+    border-color: var(--ant-color-text-quaternary);
+  }
+}

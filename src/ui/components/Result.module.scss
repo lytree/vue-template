@@ -1,0 +1,109 @@
+/* Result —— 结果页：状态图标 + 标题 + 副标题 + 操作区 */
+
+.result {
+  --result-color: var(--ant-color-info);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-12) var(--space-6);
+  color: var(--ant-color-text);
+  text-align: center;
+}
+
+.result[data-status='success'] {
+  --result-color: var(--ant-color-success);
+}
+
+.result[data-status='error'],
+.result[data-status='500'] {
+  --result-color: var(--ant-color-error);
+}
+
+.result[data-status='warning'] {
+  --result-color: var(--ant-color-warning);
+}
+
+.result[data-status='info'],
+.result[data-status='404'],
+.result[data-status='403'] {
+  --result-color: var(--ant-color-primary);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-bottom: var(--space-6);
+  color: var(--result-color);
+  font-size: 64px;
+  line-height: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--ant-color-text);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.subTitle {
+  margin-top: var(--space-2);
+  color: var(--ant-color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.content {
+  width: 100%;
+  margin-top: var(--space-6);
+  color: var(--ant-color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: start;
+}
+
+/* ---------------- 尺寸 ---------------- */
+.sizeSm {
+  padding: var(--space-8) var(--space-4);
+
+  .icon {
+    margin-bottom: var(--space-4);
+    font-size: 48px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .extra {
+    margin-top: var(--space-4);
+  }
+}
+
+.sizeLg {
+  padding: var(--space-12) var(--space-8);
+
+  .icon {
+    font-size: 80px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}

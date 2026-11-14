@@ -1,0 +1,77 @@
+/* Toggle —— 两态按钮：default（无底色）/ outline（描边） */
+
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  height: var(--ant-control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--ant-border-radius);
+  background: transparent;
+  color: var(--ant-color-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--ui-duration-fast) ease,
+    border-color var(--ui-duration-fast) ease,
+    color var(--ui-duration-fast) ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 1px;
+  }
+
+  &[data-pressed] {
+    background: var(--ant-color-primary-bg);
+    color: var(--ant-color-primary);
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.variantOutline {
+  border-color: var(--ant-color-border);
+  background: var(--ant-color-bg-container);
+
+  &:hover:not([data-disabled]):not([data-pressed]) {
+    color: var(--ant-color-primary-hover);
+    border-color: var(--ant-color-primary-hover);
+  }
+
+  &[data-pressed] {
+    border-color: var(--ant-color-primary);
+  }
+}
+
+.variantDefault {
+  &:hover:not([data-disabled]):not([data-pressed]) {
+    background: var(--ant-color-fill-tertiary);
+  }
+}
+
+/* ---------------- 尺寸 ---------------- */
+.sizeSm {
+  height: var(--ant-control-height-sm);
+  padding: 0 var(--space-2);
+  border-radius: var(--ant-border-radius-sm);
+  font-size: 12px;
+}
+
+.sizeLg {
+  height: var(--ant-control-height-lg);
+  padding: 0 var(--space-4);
+  border-radius: var(--ant-border-radius-lg);
+  font-size: 16px;
+}

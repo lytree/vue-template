@@ -1,0 +1,81 @@
+/* Dialog —— 居中模态 */
+
+.wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ui-z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  pointer-events: none;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--ui-z-modal) - 1);
+  background: var(--ant-color-bg-mask);
+
+  &[data-starting-style] {
+    animation: ui-fade-in var(--ui-duration) var(--ui-ease-out);
+  }
+
+  &[data-ending-style] {
+    animation: ui-fade-out var(--ui-duration-fast) var(--ui-ease-in);
+  }
+}
+
+.popup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  margin: auto;
+  padding: var(--space-5);
+  border-radius: var(--ant-border-radius-lg);
+  background: var(--ant-color-bg-elevated);
+  box-shadow: var(--ant-box-shadow-secondary);
+  pointer-events: auto;
+  outline: none;
+
+  &[data-starting-style] {
+    animation: ui-zoom-in var(--ui-duration) var(--ui-ease-out);
+  }
+
+  &[data-ending-style] {
+    animation: ui-zoom-out var(--ui-duration-fast) var(--ui-ease-in);
+  }
+}
+
+.size-sm {
+  max-width: 400px;
+}
+
+.size-md {
+  max-width: 520px;
+}
+
+.size-lg {
+  max-width: 720px;
+}
+
+.size-full {
+  max-width: min(1080px, 100%);
+}
+
+.title {
+  margin: 0;
+  color: var(--ant-color-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.description {
+  margin: 0;
+  color: var(--ant-color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}

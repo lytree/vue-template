@@ -1,0 +1,197 @@
+/* Select —— AntD 5 下拉选择 */
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 120px;
+  height: var(--ant-control-height);
+  padding: 0 11px;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color var(--ui-duration-fast) ease,
+    box-shadow var(--ui-duration-fast) ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--ant-color-primary-hover);
+  }
+
+  &:focus-visible,
+  &[data-state='open'] {
+    border-color: var(--ant-color-primary);
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ant-color-primary-bg);
+  }
+
+  &[data-placeholder] {
+    color: var(--ant-color-text-quaternary);
+  }
+
+  &:disabled,
+  &[data-disabled] {
+    background: var(--ant-color-fill-secondary);
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+}
+
+.valueText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ant-color-text-quaternary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  color: var(--ant-color-text-tertiary);
+  transition: transform var(--ui-duration-fast) ease;
+
+  svg {
+    width: 10px;
+    height: 6px;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &[data-open] {
+    transform: rotate(180deg);
+  }
+}
+
+/* ---------------- 弹层 ---------------- */
+.positioner {
+  z-index: var(--ui-z-popup);
+}
+
+.popup {
+  box-sizing: border-box;
+  min-width: 120px;
+  max-height: inherit;
+  padding: var(--space-1);
+  border-radius: var(--ant-border-radius-lg);
+  background: var(--ant-color-bg-elevated);
+  box-shadow: var(--ant-box-shadow-secondary);
+  outline: none;
+
+  &[data-starting-style] {
+    animation: ui-zoom-in var(--ui-duration) var(--ui-ease-out);
+  }
+
+  &[data-ending-style] {
+    animation: ui-zoom-out var(--ui-duration-fast) var(--ui-ease-in);
+  }
+}
+
+/* 选项列表滚动层：让 Popup 的 overflow 保持 visible 以便 Arrow 露出来 */
+.viewport {
+  max-height: inherit;
+  overflow-y: auto;
+}
+
+/* ---------------- 选项 ---------------- */
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 5px 12px;
+  border-radius: var(--ant-border-radius-sm);
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 22px;
+  cursor: pointer;
+  user-select: none;
+  scroll-margin: var(--space-1);
+
+  &[data-highlighted] {
+    background: var(--ant-color-fill-tertiary);
+  }
+
+  &[data-selected] {
+    color: var(--ant-color-primary);
+    font-weight: 600;
+  }
+
+  &[data-disabled] {
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+}
+
+.itemText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemIndicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--ant-color-primary);
+  opacity: 0;
+  transition: opacity var(--ui-duration-fast) ease;
+
+  svg {
+    width: 10px;
+    height: 8px;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* 只有选中项显示勾 */
+.item[data-selected] .itemIndicator {
+  opacity: 1;
+}
+
+/* ---------------- 分组 / 分隔线 ---------------- */
+.group {
+  padding: var(--space-1) 0;
+}
+
+.groupLabel {
+  padding: 4px 12px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.separator {
+  height: 1px;
+  margin: var(--space-1) 0;
+  background: var(--ant-color-split);
+}
+
+/* ---------------- 箭头 ---------------- */
+.arrow {
+  background: inherit;
+}

@@ -1,0 +1,51 @@
+/* Collapsible —— 最小开合结构，业务自行决定视觉 */
+
+.root {
+  min-width: 0;
+  color: var(--ant-color-text);
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 2px;
+    border-radius: var(--ant-border-radius-sm);
+  }
+
+  &[data-disabled] {
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--ui-duration) var(--ui-ease-out);
+
+  &[data-open] {
+    grid-template-rows: 1fr;
+  }
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelContent {
+  padding-top: var(--space-2);
+  color: var(--ant-color-text-secondary);
+}

@@ -1,0 +1,224 @@
+/* Steps —— AntD 5 步骤条 */
+
+.steps {
+  --step-icon-size: 32px;
+
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ant-color-text);
+}
+
+.sizeSm {
+  --step-icon-size: 24px;
+}
+
+.horizontal {
+  flex-direction: row;
+}
+
+.vertical {
+  flex-direction: column;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.horizontal .item {
+  align-items: flex-start;
+}
+
+.vertical .item {
+  flex: none;
+  padding-bottom: var(--space-6);
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+/* 连接线 */
+.tail {
+  position: absolute;
+  background: var(--ant-color-split);
+}
+
+.horizontal .tail {
+  top: calc(var(--step-icon-size) / 2);
+  right: 0;
+  left: calc(var(--step-icon-size) + var(--space-2));
+  height: 1px;
+}
+
+.vertical .tail {
+  top: calc(var(--step-icon-size) + var(--space-1));
+  bottom: var(--space-2);
+  left: calc(var(--step-icon-size) / 2);
+  width: 1px;
+}
+
+.item:last-child .tail {
+  display: none;
+}
+
+.finish > .tail {
+  background: var(--ant-color-primary);
+}
+
+/* 图标 */
+.head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--step-icon-size);
+  height: var(--step-icon-size);
+  border: 1px solid var(--ant-color-border);
+  border-radius: 50%;
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text-tertiary);
+  font-size: 14px;
+  line-height: 1;
+  transition:
+    background-color var(--ui-duration) ease,
+    border-color var(--ui-duration) ease,
+    color var(--ui-duration) ease;
+}
+
+.sizeSm .head {
+  font-size: 12px;
+}
+
+.process .head {
+  border-color: var(--ant-color-primary);
+  background: var(--ant-color-primary-bg);
+  color: var(--ant-color-primary);
+}
+
+.finish .head {
+  border-color: var(--ant-color-primary);
+  background: var(--ant-color-primary);
+  color: var(--ant-color-text-inverse);
+}
+
+.error .head {
+  border-color: var(--ant-color-error);
+  background: var(--ant-color-error);
+  color: var(--ant-color-text-inverse);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+
+  & svg {
+    width: 1em;
+    height: 1em;
+  }
+}
+
+/* 内容 */
+.body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.title {
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1.5715;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin-top: 2px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  line-height: 1.5715;
+}
+
+.wait .title {
+  color: var(--ant-color-text-tertiary);
+}
+
+.process .title {
+  color: var(--ant-color-primary);
+}
+
+.error .title {
+  color: var(--ant-color-error);
+}
+
+.sizeSm .title {
+  font-size: 13px;
+}
+
+/* 可点击切换 */
+.clickable {
+  cursor: pointer;
+  outline: none;
+
+  &:hover .title {
+    color: var(--ant-color-primary-hover);
+  }
+
+  &:focus-visible .head {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 2px;
+  }
+
+  &:focus-visible .title {
+    text-decoration: underline;
+  }
+}
+
+/* ---------------- dot / progressDot 模式 ---------------- */
+.steps[data-dot] .head {
+  border: 0;
+  background: transparent;
+  color: var(--ant-color-text-quaternary);
+}
+
+.steps[data-dot] .finish .head,
+.steps[data-dot] .process .head {
+  color: var(--ant-color-primary);
+}
+
+.steps[data-dot] .error .head {
+  color: var(--ant-color-error);
+}
+
+.dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.steps[data-dot] .process .dot {
+  box-shadow: 0 0 0 4px var(--ant-color-primary-bg);
+}
+
+.steps[data-dot] .tail {
+  top: calc(var(--step-icon-size) / 2);
+}
+
+.customDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}

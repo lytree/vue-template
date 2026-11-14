@@ -11,6 +11,9 @@ importers:
       '@element-plus/icons-vue':
         specifier: ^2.3.2
         version: 2.3.2(vue@3.6.0-rc.14(typescript@6.0.3))
+      '@floating-ui/vue':
+        specifier: ^2.0.1
+        version: 2.0.1(vue@3.6.0-rc.14(typescript@6.0.3))
       element-plus:
         specifier: ^2.14.7
         version: 2.14.7(vue@3.6.0-rc.14(typescript@6.0.3))
@@ -26,6 +29,12 @@ importers:
       vue-router:
         specifier: ^5.4.0
         version: 5.4.0(@vue/compiler-sfc@3.5.42)(esbuild@0.28.2)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.6.0-rc.14(typescript@6.0.3)))(rolldown@1.2.16)(vite@8.3.5(@types/node@24.13.3)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass@1.107.1)(stylus@0.62.0))(vue@3.6.0-rc.14(typescript@6.0.3))
+      vxe-pc-ui:
+        specifier: ^4.20.42
+        version: 4.20.42(vue@3.6.0-rc.14(typescript@6.0.3))
+      vxe-table:
+        specifier: ^4.23.19
+        version: 4.23.19
     devDependencies:
       '@types/node':
         specifier: ^24.13.3
@@ -283,6 +292,11 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@floating-ui/vue@2.0.1':
+    resolution: {integrity: sha512-043dyEKD9TDSfz080YH2vobubgg+NIo/9Fw4RAl7sEMpD8Am1DNrrSTl/GpMBjyGHoD/FbJY2QLawY+HSQsEIA==}
+    peerDependencies:
+      vue: '>=3.3.0'
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -730,6 +744,11 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
+  '@vxe-ui/core@4.5.9':
+    resolution: {integrity: sha512-b65Md4gLuDW5vpHNLJ9sLkXsw2VUsHsHlKVZVTOyw+/wE6uh6rryg1pRnlhTywphRgVkQBOzXoZ44s3KQ6lWRA==}
+    peerDependencies:
+      vue: ^3.2.0
+
   abbrev@5.0.0:
     resolution: {integrity: sha512-/XrFJgzQQQHpti1raDJC6m4ws6aNktmjBlhk8Fdlk7LwCEuDoieEJJY9OFHjfiFJFFRM2tK+Ky/IsfbbmlMu1w==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
@@ -846,6 +865,9 @@ packages:
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
+
+  dom-zindex@1.0.8:
+    resolution: {integrity: sha512-n6UB0BU5pltbvMWNu3zZqnLO35uFvOjTBO/s2GiPbdnfhyVGYLhLxynou/B2QSQEPJR4d398/0jbUZHLNiOmfA==}
 
   dotenv@16.6.1:
     resolution: {integrity: sha512-uBq4egWHTcTt33a72vpSG0z3HnPuIl6NqYcTrKEg2azoEyl2hpW0zqlxysq2pK9HlDIHyHyakeYaYnSAwd8bow==}
@@ -1649,6 +1671,12 @@ packages:
       typescript:
         optional: true
 
+  vxe-pc-ui@4.20.42:
+    resolution: {integrity: sha512-Lrn6Tia0ZXqHkVGan4Qbv3IZn6I4oky7ggcailmD3uekf16k00we8b6b1BpktaMPGNuSY9PvB8vFpJBHG+CG+A==}
+
+  vxe-table@4.23.19:
+    resolution: {integrity: sha512-/IddQthhhkwxbULofNVHqqepu1sWXizuep43IKa8Dv2F8Er4lTAooPWnAn5LVxJugMa782GBWK3K5mMBjbhyPw==}
+
   webpack-virtual-modules@0.6.2:
     resolution: {integrity: sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ==}
 
@@ -1675,6 +1703,9 @@ packages:
         optional: true
       utf-8-validate:
         optional: true
+
+  xe-utils@4.1.5:
+    resolution: {integrity: sha512-MDy2CKbwB5K9LY9pRm597Mb4Ah3wbUkFZtJTgsZgJaEeDuRtpQsaQLD+QKGAUBW5NI5y/4thzPT6c05pWPRWnA==}
 
   yaml@1.10.3:
     resolution: {integrity: sha512-vIYeF1u3CjlhAFekPPAk2h/Kv4T3mAkMox5OymRiJQB0spDP10LHvt+K7G9Ny6NuuMAb25/6n1qyUjAcGNf/AA==}
@@ -1816,6 +1847,12 @@ snapshots:
       '@floating-ui/utils': 0.2.12
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@floating-ui/vue@2.0.1(vue@3.6.0-rc.14(typescript@6.0.3))':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@floating-ui/utils': 0.2.12
+      vue: 3.6.0-rc.14(typescript@6.0.3)
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -2209,6 +2246,12 @@ snapshots:
     dependencies:
       vue: 3.6.0-rc.14(typescript@6.0.3)
 
+  '@vxe-ui/core@4.5.9(vue@3.6.0-rc.14(typescript@6.0.3))':
+    dependencies:
+      dom-zindex: 1.0.8
+      vue: 3.6.0-rc.14(typescript@6.0.3)
+      xe-utils: 4.1.5
+
   abbrev@5.0.0: {}
 
   acorn@8.18.0: {}
@@ -2301,6 +2344,8 @@ snapshots:
     optional: true
 
   detect-libc@2.1.2: {}
+
+  dom-zindex@1.0.8: {}
 
   dotenv@16.6.1: {}
 
@@ -3093,6 +3138,14 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
+  vxe-pc-ui@4.20.42(vue@3.6.0-rc.14(typescript@6.0.3)):
+    dependencies:
+      '@vxe-ui/core': 4.5.9(vue@3.6.0-rc.14(typescript@6.0.3))
+    transitivePeerDependencies:
+      - vue
+
+  vxe-table@4.23.19: {}
+
   webpack-virtual-modules@0.6.2: {}
 
   whatwg-mimetype@3.0.0: {}
@@ -3103,5 +3156,7 @@ snapshots:
     optional: true
 
   ws@8.21.3: {}
+
+  xe-utils@4.1.5: {}
 
   yaml@1.10.3: {}

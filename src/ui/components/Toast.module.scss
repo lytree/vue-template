@@ -1,0 +1,204 @@
+/* Toast —— 六个方位的通知栈 */
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ui-z-toast);
+  pointer-events: none;
+}
+
+/* 每个方位一个纵向栈；避免用 inset+translate 组合，直接钉边更稳 */
+.region {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 100vh;
+  pointer-events: none;
+}
+
+.posTopLeft {
+  top: var(--space-4);
+  left: var(--space-4);
+  align-items: flex-start;
+}
+
+.posTop {
+  top: var(--space-4);
+  left: 50%;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.posTopRight {
+  top: var(--space-4);
+  right: var(--space-4);
+  align-items: flex-end;
+}
+
+.posBottomLeft {
+  bottom: var(--space-4);
+  left: var(--space-4);
+  flex-direction: column-reverse;
+  align-items: flex-start;
+}
+
+.posBottom {
+  bottom: var(--space-4);
+  left: 50%;
+  flex-direction: column-reverse;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.posBottomRight {
+  bottom: var(--space-4);
+  right: var(--space-4);
+  flex-direction: column-reverse;
+  align-items: flex-end;
+}
+
+/* ---------------- 单条 ---------------- */
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: max-content;
+  min-width: 200px;
+  max-width: min(420px, calc(100vw - var(--space-8)));
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--ant-border-radius-lg);
+  background: var(--ant-color-bg-elevated);
+  box-shadow: var(--ant-box-shadow-secondary);
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1.5;
+  pointer-events: auto;
+
+  transition:
+    opacity var(--ui-duration) var(--ui-ease-out),
+    transform var(--ui-duration) var(--ui-ease-out);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+
+  /* 从各自方位的「外侧」滑进来 */
+  &[data-position^='top'][data-starting-style],
+  &[data-position^='top'][data-ending-style] {
+    transform: translateY(-8px);
+  }
+
+  &[data-position^='bottom'][data-starting-style],
+  &[data-position^='bottom'][data-ending-style] {
+    transform: translateY(8px);
+  }
+}
+
+/* ---------------- 图标 ---------------- */
+.icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  color: var(--ant-color-text-inverse);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+
+  &[data-type='success'] {
+    background: var(--ant-color-success);
+  }
+
+  &[data-type='info'] {
+    background: var(--ant-color-info);
+  }
+
+  &[data-type='warning'] {
+    background: var(--ant-color-warning);
+  }
+
+  &[data-type='error'] {
+    background: var(--ant-color-error);
+  }
+
+  &[data-type='loading'] {
+    background: transparent;
+  }
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ant-color-primary-border);
+  border-top-color: var(--ant-color-primary);
+  border-radius: 50%;
+  animation: ui-spin 0.8s linear infinite;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------- 文本 ---------------- */
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.title {
+  color: var(--ant-color-text);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.description {
+  color: var(--ant-color-text-secondary);
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.action {
+  align-self: flex-start;
+  margin-top: var(--space-1);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ant-color-primary);
+  font-size: 13px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ant-color-primary-hover);
+  }
+}
+
+.close {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  padding: 0;
+  border: none;
+  border-radius: var(--ant-border-radius-sm);
+  background: transparent;
+  color: var(--ant-color-text-tertiary);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ant-color-fill-tertiary);
+    color: var(--ant-color-text);
+  }
+}

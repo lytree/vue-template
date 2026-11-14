@@ -1,0 +1,314 @@
+/* Tree —— 数据驱动树形控件：缩进 / 连接线 / 展开动画 / 拖放落点 */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 14px;
+  color: var(--ant-color-text);
+}
+
+.wrapper[data-disabled] {
+  color: var(--ant-color-text-quaternary);
+}
+
+/* ---------------- 搜索框 ---------------- */
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  inset-inline-start: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--ant-color-text-tertiary);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: var(--ant-control-height);
+  padding: 0 28px 0 30px;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color var(--ui-duration-fast, 120ms) ease,
+    box-shadow var(--ui-duration-fast, 120ms) ease;
+
+  &::placeholder {
+    color: var(--ant-color-text-quaternary);
+  }
+
+  &:focus {
+    border-color: var(--ant-color-primary);
+    box-shadow: 0 0 0 2px var(--ant-color-primary-border);
+  }
+}
+
+.searchClear {
+  position: absolute;
+  inset-inline-end: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ant-color-fill-secondary);
+  color: var(--ant-color-text-tertiary);
+  cursor: pointer;
+
+  & svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  &:hover {
+    color: var(--ant-color-text);
+  }
+}
+
+/* ---------------- 树主体 ---------------- */
+.tree {
+  outline: none;
+}
+
+.empty {
+  padding: var(--space-6) 0;
+  color: var(--ant-color-text-tertiary);
+  font-size: 13px;
+  text-align: center;
+}
+
+.node {
+  position: relative;
+  outline: none;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 28px;
+  padding-inline-end: var(--space-2);
+  border-radius: var(--ant-border-radius-sm);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+
+  &:hover {
+    background: var(--ant-color-fill-tertiary);
+  }
+
+  &[data-selected] {
+    background: var(--ant-color-primary-bg);
+    color: var(--ant-color-primary);
+  }
+
+  &[data-disabled] {
+    background: transparent;
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+
+  &[data-dragging] {
+    opacity: 0.5;
+  }
+
+  &[data-drop='inside'] {
+    background: var(--ant-color-primary-bg);
+    box-shadow: inset 0 0 0 1px var(--ant-color-primary-border);
+  }
+
+  &[data-drop='before']::after,
+  &[data-drop='after']::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ant-color-primary);
+  }
+
+  &[data-drop='before']::after {
+    top: -1px;
+  }
+
+  &[data-drop='after']::after {
+    bottom: -1px;
+  }
+}
+
+/* 焦点环只画在行上，避免包住整棵子树 */
+.node:focus-visible {
+  outline: none;
+}
+
+.node:focus-visible > .row {
+  outline: 2px solid var(--ant-color-primary-border);
+  outline-offset: -1px;
+}
+
+/* ---------------- 行内元素 ---------------- */
+.switcher {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  color: var(--ant-color-text-tertiary);
+  transition:
+    transform 160ms ease,
+    background-color 120ms ease;
+
+  & svg {
+    width: 8px;
+    height: 12px;
+  }
+
+  &[data-expanded] {
+    transform: rotate(90deg);
+  }
+
+  &:hover {
+    background: var(--ant-color-fill-secondary);
+  }
+}
+
+.switcherPlaceholder {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.checkbox {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius-sm);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text-inverse);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+
+  &:hover {
+    border-color: var(--ant-color-primary);
+  }
+
+  &[data-checked],
+  &[data-indeterminate] {
+    border-color: var(--ant-color-primary);
+    background: var(--ant-color-primary);
+  }
+
+  &[data-disabled] {
+    border-color: var(--ant-color-border);
+    background: var(--ant-color-fill-secondary);
+    cursor: not-allowed;
+  }
+
+  &[data-disabled][data-checked],
+  &[data-disabled][data-indeterminate] {
+    border-color: var(--ant-color-text-quaternary);
+    background: var(--ant-color-text-quaternary);
+  }
+}
+
+.checkIcon {
+  width: 10px;
+  height: 10px;
+}
+
+.dash {
+  width: 8px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--ant-color-text-tertiary);
+
+  & svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.highlight {
+  background: transparent;
+  color: var(--ant-color-warning);
+  font-weight: 600;
+}
+
+/* ---------------- 连接线 ---------------- */
+.guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ant-color-border);
+  pointer-events: none;
+
+  &[data-last] {
+    bottom: auto;
+    height: 14px;
+  }
+}
+
+/* ---------------- 展开动画 ---------------- */
+.children {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 180ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 180ms ease,
+    visibility 0s linear 180ms;
+}
+
+.children[data-expanded] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 180ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 180ms ease,
+    visibility 0s linear 0s;
+}
+
+.childrenInner {
+  min-height: 0;
+  overflow: hidden;
+}

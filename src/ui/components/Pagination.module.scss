@@ -1,0 +1,180 @@
+/* Pagination —— AntD 5 分页器 */
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1.5715;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--ant-control-height);
+  height: var(--ant-control-height);
+  padding: 0 var(--space-1);
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color var(--ui-duration-fast) ease,
+    color var(--ui-duration-fast) ease,
+    background-color var(--ui-duration-fast) ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--ant-color-primary);
+    color: var(--ant-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    border-color: var(--ant-color-border);
+    background: var(--ant-color-fill-quaternary);
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+}
+
+.page {
+  font-variant-numeric: tabular-nums;
+
+  &[aria-current='page'] {
+    border-color: var(--ant-color-primary);
+    color: var(--ant-color-primary);
+    font-weight: 500;
+  }
+}
+
+.nav {
+  & svg {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.ellipsis {
+  border-color: transparent;
+  background: transparent;
+
+  &:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--ant-color-fill-tertiary);
+    color: var(--ant-color-primary);
+  }
+
+  & svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.total {
+  color: var(--ant-color-text-secondary);
+  white-space: nowrap;
+}
+
+.sizeChanger {
+  box-sizing: border-box;
+  height: var(--ant-control-height);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--ui-duration-fast) ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--ant-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+}
+
+.jumper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ant-color-text-secondary);
+  white-space: nowrap;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 48px;
+  height: var(--ant-control-height);
+  padding: 0 var(--space-1);
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  font: inherit;
+  text-align: center;
+  transition: border-color var(--ui-duration-fast) ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--ant-color-primary-hover);
+  }
+
+  &:focus {
+    border-color: var(--ant-color-primary);
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 0;
+  }
+
+  &:disabled {
+    background: var(--ant-color-fill-quaternary);
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+}
+
+/* ---------------- 简单模式 ---------------- */
+.simple {
+  gap: var(--space-2);
+}
+
+.simpleInput {
+  width: 44px;
+}
+
+.simpleTotal {
+  color: var(--ant-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.slash {
+  color: var(--ant-color-text-tertiary);
+}

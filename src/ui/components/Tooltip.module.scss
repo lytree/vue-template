@@ -1,0 +1,57 @@
+/* Tooltip —— 深色小气泡 */
+
+.trigger {
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+}
+
+.popup {
+  --ui-arrow-size: 8px;
+
+  position: relative;
+  max-width: 320px;
+  padding: 6px var(--space-2);
+  border-radius: var(--ant-border-radius-sm);
+  background: var(--ant-color-bg-spotlight);
+  color: var(--ant-color-text-inverse);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: start;
+  word-break: break-word;
+  /* 需要接收指针：grace area 依赖指针能落到气泡上 */
+  pointer-events: auto;
+
+  transition:
+    opacity var(--ui-duration-fast) var(--ui-ease-out),
+    transform var(--ui-duration-fast) var(--ui-ease-out);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+
+  &[data-side='top'][data-starting-style],
+  &[data-side='top'][data-ending-style] {
+    transform: translateY(3px) scale(0.96);
+  }
+
+  &[data-side='bottom'][data-starting-style],
+  &[data-side='bottom'][data-ending-style] {
+    transform: translateY(-3px) scale(0.96);
+  }
+
+  &[data-side='left'][data-starting-style],
+  &[data-side='left'][data-ending-style] {
+    transform: translateX(3px) scale(0.96);
+  }
+
+  &[data-side='right'][data-starting-style],
+  &[data-side='right'][data-ending-style] {
+    transform: translateX(-3px) scale(0.96);
+  }
+}
+
+.arrow {
+  background: var(--ant-color-bg-spotlight);
+}

@@ -1,0 +1,170 @@
+/* Tag —— AntD 5 视觉：六种语义色 × filled / outlined */
+
+.tag {
+  /* 每个 tone 只声明三个局部变量，filled / outlined 复用同一套取值 */
+  --tag-color: var(--ant-color-text);
+  --tag-bg: var(--ant-color-fill-quaternary);
+  --tag-border: var(--ant-color-border);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  height: var(--ant-control-height-sm);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--tag-border);
+  border-radius: var(--ant-border-radius-sm);
+  background: var(--tag-bg);
+  color: var(--tag-color);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    color var(--ui-duration-fast) ease,
+    background-color var(--ui-duration-fast) ease,
+    border-color var(--ui-duration-fast) ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 1px;
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+/* ---------------- 尺寸 ---------------- */
+.size-sm {
+  height: calc(var(--ant-control-height-sm) - 4px);
+  padding: 0 6px;
+  font-size: 11px;
+  border-radius: var(--ant-border-radius-sm);
+}
+
+.size-md {
+  height: var(--ant-control-height-sm);
+}
+
+.size-lg {
+  height: var(--ant-control-height);
+  padding: 0 var(--space-3);
+  font-size: 14px;
+  border-radius: var(--ant-border-radius);
+}
+
+/* ---------------- 语义色 ---------------- */
+.tone-default {
+  --tag-color: var(--ant-color-text);
+  --tag-bg: var(--ant-color-fill-quaternary);
+  --tag-border: var(--ant-color-border);
+}
+
+.tone-primary {
+  --tag-color: var(--ant-color-primary);
+  --tag-bg: var(--ant-color-primary-bg);
+  --tag-border: var(--ant-color-primary-border);
+}
+
+.tone-success {
+  --tag-color: var(--ant-color-success);
+  --tag-bg: color-mix(in srgb, var(--ant-color-success) 12%, var(--ant-color-bg-container));
+  --tag-border: color-mix(in srgb, var(--ant-color-success) 45%, var(--ant-color-bg-container));
+}
+
+.tone-warning {
+  --tag-color: var(--ant-color-warning);
+  --tag-bg: color-mix(in srgb, var(--ant-color-warning) 14%, var(--ant-color-bg-container));
+  --tag-border: color-mix(in srgb, var(--ant-color-warning) 45%, var(--ant-color-bg-container));
+}
+
+.tone-danger {
+  --tag-color: var(--ant-color-error);
+  --tag-bg: color-mix(in srgb, var(--ant-color-error) 12%, var(--ant-color-bg-container));
+  --tag-border: color-mix(in srgb, var(--ant-color-error) 45%, var(--ant-color-bg-container));
+}
+
+.tone-info {
+  --tag-color: var(--ant-color-info);
+  --tag-bg: color-mix(in srgb, var(--ant-color-info) 12%, var(--ant-color-bg-container));
+  --tag-border: color-mix(in srgb, var(--ant-color-info) 45%, var(--ant-color-bg-container));
+}
+
+/* ---------------- 变体 ---------------- */
+.filled {
+  background: var(--tag-bg);
+  border-color: var(--tag-border);
+  color: var(--tag-color);
+}
+
+.outlined {
+  background: transparent;
+  border-color: var(--tag-color);
+  color: var(--tag-color);
+}
+
+/* ---------------- 可选中 ---------------- */
+.checkable {
+  cursor: pointer;
+  user-select: none;
+
+  &:hover:not([data-disabled]) {
+    color: var(--ant-color-primary);
+    border-color: var(--ant-color-primary-border);
+  }
+}
+
+/* 选中态统一走 primary 实心，覆盖 tone 的局部变量 */
+.checked,
+.checked.outlined {
+  background: var(--ant-color-primary);
+  border-color: var(--ant-color-primary);
+  color: var(--ant-color-text-inverse);
+}
+
+.checkableTag {
+  vertical-align: middle;
+}
+
+/* ---------------- 内部元素 ---------------- */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.1em;
+  line-height: 0;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+  transition:
+    opacity var(--ui-duration-fast) ease,
+    background-color var(--ui-duration-fast) ease;
+
+  &:hover {
+    opacity: 1;
+    background: var(--ant-color-fill-secondary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+  }
+}

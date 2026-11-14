@@ -1,0 +1,209 @@
+/* Menu —— AntD 风格的菜单面板 */
+
+.trigger {
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.popup {
+  --ui-arrow-size: 8px;
+
+  position: relative;
+  min-width: 160px;
+  max-width: 280px;
+  max-height: inherit;
+  padding: var(--space-1);
+  overflow-y: auto;
+  border-radius: var(--ant-border-radius-lg);
+  background: var(--ant-color-bg-elevated);
+  box-shadow: var(--ant-box-shadow-secondary);
+  color: var(--ant-color-text);
+  font-size: 14px;
+  outline: none;
+
+  transition:
+    opacity var(--ui-duration-fast) var(--ui-ease-out),
+    transform var(--ui-duration-fast) var(--ui-ease-out);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+
+  &[data-side='bottom'][data-starting-style],
+  &[data-side='bottom'][data-ending-style] {
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  &[data-side='top'][data-starting-style],
+  &[data-side='top'][data-ending-style] {
+    transform: translateY(4px) scale(0.98);
+  }
+
+  &[data-side='left'][data-starting-style],
+  &[data-side='left'][data-ending-style] {
+    transform: translateX(4px) scale(0.98);
+  }
+
+  &[data-side='right'][data-starting-style],
+  &[data-side='right'][data-ending-style] {
+    transform: translateX(-4px) scale(0.98);
+  }
+}
+
+/* ---------------- 菜单项 ---------------- */
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--ant-control-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--ant-border-radius-sm);
+  color: var(--ant-color-text);
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+
+  /* 高亮 = 键盘当前项 ∪ hover 项，两套输入共用一个状态 */
+  &[data-highlighted] {
+    background: var(--ant-color-fill-tertiary);
+  }
+
+  &[data-disabled] {
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+    background: transparent;
+  }
+
+  /* 分组分隔线：用伪元素而不是额外节点，item 仍是 role=menuitem 的兄弟 */
+  &[data-divided]::before {
+    content: '';
+    position: absolute;
+    inset-inline: var(--space-1);
+    top: 0;
+    height: 1px;
+    background: var(--ant-color-split);
+  }
+}
+
+.itemDanger {
+  color: var(--ant-color-error);
+
+  &[data-highlighted] {
+    background: var(--ant-color-fill-tertiary);
+  }
+}
+
+.checkboxItem {
+  padding-inline-start: var(--space-2);
+}
+
+.itemLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemIcon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  font-size: 14px;
+  color: var(--ant-color-text-secondary);
+}
+
+/* ---------------- 勾选指示器 ---------------- */
+.indicator {
+  position: relative;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--ant-border-radius-sm);
+
+  &[data-checked]::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    width: 5px;
+    height: 9px;
+    border: solid var(--ant-color-primary);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+
+  /* 单选：圆点 */
+  &[data-radio] {
+    border-radius: 50%;
+  }
+
+  &[data-radio][data-checked]::after {
+    top: 5px;
+    left: 5px;
+    width: 6px;
+    height: 6px;
+    border: none;
+    border-radius: 50%;
+    background: var(--ant-color-primary);
+    transform: none;
+  }
+}
+
+/* ---------------- 分组 / 分隔 ---------------- */
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+.groupLabel {
+  padding: var(--space-1) var(--space-3);
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.separator {
+  height: 1px;
+  margin: var(--space-1) var(--space-1);
+  background: var(--ant-color-split);
+}
+
+.arrow {
+  background: var(--ant-color-bg-elevated);
+}
+
+/* ContextMenu 没有 arrow 中间件，退化为居中贴边 */
+.arrowCentered {
+  left: 50%;
+  margin-left: calc(var(--ui-arrow-size) / -2);
+  top: calc(var(--ui-arrow-size) / -2);
+}
+
+/* ---------------- ContextMenu ---------------- */
+.contextArea {
+  /* 只作为右键命中区域，不参与布局 */
+  display: contents;
+}
+
+/* ---------------- Dropdown ---------------- */
+.dropdownTrigger {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 2px;
+    border-radius: var(--ant-border-radius-sm);
+  }
+}
+
+.dropdownPopup {
+  min-width: 140px;
+}

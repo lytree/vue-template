@@ -1,0 +1,139 @@
+/* Card —— AntD 5 卡片视觉 */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: var(--ant-border-radius-lg);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  transition:
+    box-shadow var(--ui-duration) ease,
+    border-color var(--ui-duration) ease,
+    transform var(--ui-duration) ease;
+}
+
+.borderless {
+  border-color: transparent;
+}
+
+.hoverable {
+  cursor: pointer;
+
+  &:hover {
+    border-color: transparent;
+    box-shadow: var(--ant-box-shadow-secondary);
+    transform: translateY(-1px);
+  }
+}
+
+/* ---------------- 尺寸 ---------------- */
+.size-sm {
+  --card-padding: var(--space-3);
+}
+
+.size-md {
+  --card-padding: var(--space-6);
+}
+
+/* ---------------- 区块 ---------------- */
+.cover {
+  overflow: hidden;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+
+  & > img {
+    display: block;
+    width: 100%;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--card-padding);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+}
+
+.headerMain {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.title {
+  color: var(--ant-color-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin-top: var(--space-1);
+  color: var(--ant-color-text-tertiary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.extra {
+  flex: none;
+  margin-left: auto;
+  color: var(--ant-color-text-secondary);
+  font-size: 14px;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--card-padding);
+}
+
+.footer {
+  padding: var(--card-padding);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--ant-color-border-secondary);
+  background: var(--ant-color-fill-quaternary);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+/* ---------------- 骨架态 ---------------- */
+.loading {
+  cursor: default;
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.skeletonLine {
+  display: block;
+  height: 14px;
+  border-radius: var(--ant-border-radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--ant-color-fill-secondary) 25%,
+    var(--ant-color-fill-tertiary) 37%,
+    var(--ant-color-fill-secondary) 63%
+  );
+  background-size: 400% 100%;
+  animation: card-skeleton 1.4s ease infinite;
+}
+
+@keyframes card-skeleton {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}

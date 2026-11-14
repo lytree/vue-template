@@ -1,0 +1,65 @@
+/* OTPField —— 等宽格子 */
+
+.root {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.cell {
+  width: var(--ant-control-height-lg);
+  height: var(--ant-control-height-lg);
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  font-family: inherit;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+  outline: none;
+  transition:
+    border-color var(--ui-duration-fast) ease,
+    box-shadow var(--ui-duration-fast) ease;
+
+  &:hover:not(:disabled):not([readonly]) {
+    border-color: var(--ant-color-primary-hover);
+  }
+
+  &:focus {
+    border-color: var(--ant-color-primary);
+    box-shadow: 0 0 0 2px var(--ant-color-primary-bg);
+  }
+
+  &[data-filled] {
+    border-color: var(--ant-color-border);
+  }
+
+  &:disabled {
+    background: var(--ant-color-fill-tertiary);
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+
+  &[readonly] {
+    background: var(--ant-color-fill-quaternary);
+  }
+}
+
+.sizeSm .cell {
+  width: var(--ant-control-height);
+  height: var(--ant-control-height);
+  font-size: 14px;
+  border-radius: var(--ant-border-radius-sm);
+}
+
+.sizeLg .cell {
+  width: var(--ant-control-height-lg);
+  height: var(--ant-control-height-lg);
+  font-size: 20px;
+  border-radius: var(--ant-border-radius-lg);
+}

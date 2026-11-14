@@ -1,0 +1,116 @@
+/* Timeline —— AntD 5 时间轴 */
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ant-color-text);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.rail {
+  position: relative;
+  display: flex;
+  flex: none;
+  justify-content: center;
+  width: 12px;
+}
+
+.tail {
+  position: absolute;
+  top: 16px;
+  bottom: calc(var(--space-5) * -1);
+  left: 5px;
+  width: 2px;
+  background: var(--ant-color-split);
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border: 2px solid var(--ant-color-primary);
+  border-radius: 50%;
+  background: var(--ant-color-bg-container);
+}
+
+.customDot {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  line-height: 0;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.content {
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1.5715;
+  overflow-wrap: anywhere;
+}
+
+.time {
+  margin-top: 2px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  line-height: 1.5715;
+}
+
+/* ---------------- 右侧 / 交替 ---------------- */
+.right .item {
+  flex-direction: row-reverse;
+
+  & .body {
+    text-align: end;
+  }
+}
+
+.alternate .item:nth-child(odd) {
+  flex-direction: row-reverse;
+
+  & .body {
+    text-align: end;
+  }
+}
+
+/* ---------------- pending ---------------- */
+.pending .dot {
+  border-color: var(--ant-color-text-quaternary);
+}
+
+.spinner {
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border: 2px solid var(--ant-color-primary);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: timeline-spin 0.7s linear infinite;
+}
+
+@keyframes timeline-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,76 @@
+/* Breadcrumb —— AntD 5 面包屑 */
+
+.breadcrumb {
+  color: var(--ant-color-text-tertiary);
+  font-size: 14px;
+  line-height: 1.5715;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.separator {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 var(--space-2);
+  color: var(--ant-color-text-quaternary);
+  user-select: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 2px;
+  border-radius: var(--ant-border-radius-sm);
+  color: var(--ant-color-text-tertiary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--ui-duration-fast) ease;
+
+  &:hover {
+    color: var(--ant-color-primary-hover);
+  }
+
+  &:active {
+    color: var(--ant-color-primary-active);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 1px;
+  }
+}
+
+.current {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ant-color-text);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1em;
+  line-height: 0;
+}
+
+.button {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: inherit;
+}

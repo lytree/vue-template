@@ -1,0 +1,177 @@
+/* Text / Title / Paragraph */
+
+.text {
+  display: inline;
+  color: var(--ant-color-text);
+  word-break: break-word;
+}
+
+.content {
+  display: inline;
+}
+
+/* 尺寸 */
+.size-sm {
+  font-size: 12px;
+  line-height: 1.667;
+}
+
+.size-md {
+  font-size: 14px;
+  line-height: 1.5715;
+}
+
+.size-lg {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ---------------- type ---------------- */
+.type-secondary {
+  color: var(--ant-color-text-secondary);
+}
+
+.type-success {
+  color: var(--ant-color-success);
+}
+
+.type-warning {
+  color: var(--ant-color-warning);
+}
+
+.type-danger {
+  color: var(--ant-color-error);
+}
+
+.type-disabled {
+  color: var(--ant-color-text-quaternary);
+  cursor: not-allowed;
+  user-select: none;
+}
+
+.type-mark {
+  padding: 0 2px;
+  background: color-mix(in srgb, var(--ant-color-warning) 35%, transparent);
+  color: var(--ant-color-text);
+}
+
+.type-code {
+  padding: 1px 4px;
+  border-radius: var(--ant-border-radius-sm);
+  background: var(--ant-color-fill-secondary);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.type-underline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.type-delete {
+  text-decoration: line-through;
+}
+
+.type-strong {
+  font-weight: 600;
+}
+
+.type-italic {
+  font-style: italic;
+}
+
+/* ---------------- ellipsis ---------------- */
+.ellipsis {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  & .content {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ---------------- copyable ---------------- */
+.copyable {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  max-width: 100%;
+}
+
+.copyButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  align-self: center;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--ant-border-radius-sm);
+  background: transparent;
+  color: var(--ant-color-text-tertiary);
+  line-height: 0;
+  cursor: pointer;
+  transition:
+    color var(--ui-duration-fast) ease,
+    background-color var(--ui-duration-fast) ease;
+
+  &:hover {
+    color: var(--ant-color-text);
+    background: var(--ant-color-fill-secondary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 1px;
+  }
+}
+
+.copied .copyButton {
+  color: var(--ant-color-success);
+}
+
+.copyable.ellipsis .content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---------------- Title ---------------- */
+.title {
+  display: block;
+  margin: 0;
+  color: var(--ant-color-text);
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.title-1 {
+  font-size: 38px;
+}
+
+.title-2 {
+  font-size: 30px;
+}
+
+.title-3 {
+  font-size: 24px;
+}
+
+.title-4 {
+  font-size: 20px;
+}
+
+.title-5 {
+  font-size: 16px;
+}
+
+/* ---------------- Paragraph ---------------- */
+.paragraph {
+  display: block;
+  margin: 0 0 1em;
+  line-height: 1.5715;
+}

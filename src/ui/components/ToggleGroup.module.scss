@@ -1,0 +1,12 @@
+/* ToggleGroup —— 一组 Toggle 的组织：横向 / 纵向 */
+
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.vertical {
+  flex-direction: column;
+  align-items: stretch;
+}

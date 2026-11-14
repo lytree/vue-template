@@ -1,0 +1,72 @@
+/* Statistic —— 数值统计 / 倒计时 */
+
+.statistic {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--ant-color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  color: var(--ant-color-text-secondary);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.content {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.prefix,
+.suffix {
+  color: var(--ant-color-text);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.value {
+  display: inline-flex;
+  align-items: baseline;
+  min-width: 0;
+  color: var(--ant-color-text);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  word-break: break-all;
+}
+
+/* 加载态：骨架屏需要明确的宽度，否则 inline-flex 会塌陷 */
+.valueLoading {
+  display: block;
+  width: 160px;
+}
+
+/* ---------------- Countdown ---------------- */
+.countdown {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.cell {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.cellValue {
+  min-width: 1.2em;
+  text-align: center;
+}
+
+.cellUnit {
+  color: var(--ant-color-text-tertiary);
+  font-size: 0.7em;
+  font-weight: 400;
+}

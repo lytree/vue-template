@@ -1,0 +1,116 @@
+/* Badge —— 数字/圆点徽标，绝对定位在子元素右上角 */
+
+.badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.children {
+  display: inline-flex;
+}
+
+/* 无子元素：徽标退化为行内元素，不再绝对定位 */
+.standalone {
+  gap: var(--space-2);
+}
+
+.count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--ant-color-bg-container);
+  border-radius: 10px;
+  background: var(--ant-color-error);
+  color: var(--ant-color-text-inverse);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+  white-space: nowrap;
+  transform: translate(50%, -50%);
+  transform-origin: 100% 0;
+  box-shadow: 0 0 0 1px var(--ant-color-bg-container);
+  transition: transform var(--ui-duration-fast) ease;
+
+  .standalone & {
+    position: static;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  padding: 0;
+  border-radius: 50%;
+  line-height: 0;
+}
+
+/* ---------------- status ---------------- */
+.statusMode {
+  gap: var(--space-2);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.statusDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ant-color-text-tertiary);
+}
+
+.statusText {
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.status-success .statusDot {
+  background: var(--ant-color-success);
+}
+
+.status-processing .statusDot {
+  background: var(--ant-color-primary);
+  animation: badge-processing 1.4s ease-out infinite;
+}
+
+.status-default .statusDot {
+  background: var(--ant-color-text-tertiary);
+}
+
+.status-error .statusDot {
+  background: var(--ant-color-error);
+}
+
+.status-warning .statusDot {
+  background: var(--ant-color-warning);
+}
+
+@keyframes badge-processing {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ant-color-primary) 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}

@@ -1,0 +1,118 @@
+/* Alert —— 提示条：四种语义色 + banner 通栏 */
+
+.alert {
+  --alert-color: var(--ant-color-info);
+  --alert-bg: color-mix(in srgb, var(--ant-color-info) 8%, var(--ant-color-bg-container));
+  --alert-border: color-mix(in srgb, var(--ant-color-info) 35%, var(--ant-color-bg-container));
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--alert-border);
+  border-radius: var(--ant-border-radius-lg);
+  background: var(--alert-bg);
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1.5715;
+}
+
+.tone-success {
+  --alert-color: var(--ant-color-success);
+  --alert-bg: color-mix(in srgb, var(--ant-color-success) 8%, var(--ant-color-bg-container));
+  --alert-border: color-mix(in srgb, var(--ant-color-success) 35%, var(--ant-color-bg-container));
+}
+
+.tone-info {
+  --alert-color: var(--ant-color-info);
+  --alert-bg: color-mix(in srgb, var(--ant-color-info) 8%, var(--ant-color-bg-container));
+  --alert-border: color-mix(in srgb, var(--ant-color-info) 35%, var(--ant-color-bg-container));
+}
+
+.tone-warning {
+  --alert-color: var(--ant-color-warning);
+  --alert-bg: color-mix(in srgb, var(--ant-color-warning) 10%, var(--ant-color-bg-container));
+  --alert-border: color-mix(in srgb, var(--ant-color-warning) 35%, var(--ant-color-bg-container));
+}
+
+.tone-error {
+  --alert-color: var(--ant-color-error);
+  --alert-bg: color-mix(in srgb, var(--ant-color-error) 8%, var(--ant-color-bg-container));
+  --alert-border: color-mix(in srgb, var(--ant-color-error) 35%, var(--ant-color-bg-container));
+}
+
+/* banner：通栏、无圆角、无边框 */
+.banner {
+  border: 0;
+  border-radius: 0;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 22px;
+  color: var(--alert-color);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.title {
+  color: var(--ant-color-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5715;
+  word-break: break-word;
+}
+
+.description {
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1.5715;
+  word-break: break-word;
+
+  .title + & {
+    margin-top: var(--space-1);
+    color: var(--ant-color-text-secondary);
+  }
+}
+
+.action {
+  flex: none;
+  margin-left: var(--space-2);
+}
+
+.close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: var(--space-1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ant-border-radius-sm);
+  background: transparent;
+  color: var(--ant-color-text-tertiary);
+  cursor: pointer;
+  transition:
+    color var(--ui-duration-fast) ease,
+    background-color var(--ui-duration-fast) ease;
+
+  &:hover {
+    color: var(--ant-color-text);
+    background: var(--ant-color-fill-secondary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--alert-color);
+    outline-offset: 1px;
+  }
+}

@@ -1,0 +1,193 @@
+/* Tabs —— 转译自 Base UI Tabs，视觉层对齐 AntD 5 的 line / card */
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--ant-color-text);
+
+  /* AntD 的 tabPosition：bottom 只是把导航放到内容之后 */
+  &[data-position='bottom'] {
+    flex-direction: column-reverse;
+  }
+
+  &[data-position='left'] {
+    flex-direction: row;
+  }
+
+  &[data-position='right'] {
+    flex-direction: row-reverse;
+  }
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+/* ---------------- Base UI 的默认外观 ---------------- */
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: var(--ant-control-height);
+  margin: 0;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--ant-border-radius) var(--ant-border-radius) 0 0;
+  background: transparent;
+  color: var(--ant-color-text-secondary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--ui-duration-fast) ease,
+    background-color var(--ui-duration-fast) ease;
+
+  &:hover:not([data-disabled]) {
+    color: var(--ant-color-primary-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: -2px;
+  }
+
+  &[data-selected] {
+    color: var(--ant-color-primary);
+  }
+
+  &[data-disabled] {
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+}
+
+/* 选中指示条（line 风格） */
+.line {
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+
+  & .tab[data-selected]::after {
+    position: absolute;
+    right: var(--space-3);
+    bottom: -1px;
+    left: var(--space-3);
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ant-color-primary);
+    content: '';
+  }
+}
+
+/* ---------------- AntD card 风格 ---------------- */
+.card {
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+
+  & .tab {
+    border: 1px solid var(--ant-color-border);
+    border-bottom: 0;
+    background: var(--ant-color-fill-quaternary);
+    color: var(--ant-color-text-secondary);
+    border-radius: var(--ant-border-radius) var(--ant-border-radius) 0 0;
+  }
+
+  & .tab[data-selected] {
+    margin-bottom: -1px;
+    border-color: var(--ant-color-border);
+    background: var(--ant-color-bg-container);
+    color: var(--ant-color-primary);
+  }
+}
+
+.cardBorderless {
+  border-bottom: 0;
+
+  & .tab {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  & .tab[data-selected] {
+    background: var(--ant-color-primary-bg);
+    border-color: transparent;
+  }
+}
+
+/* ---------------- 竖向 / 侧边导航 ---------------- */
+.tabs[data-orientation='vertical'] .list {
+  flex-direction: column;
+  align-items: stretch;
+  border-bottom: 0;
+}
+
+.tabs[data-orientation='vertical'] .tab {
+  justify-content: flex-start;
+  border-radius: 0;
+}
+
+.tabs[data-orientation='vertical'] .line {
+  border-right: 1px solid var(--ant-color-border-secondary);
+  border-bottom: 0;
+
+  & .tab[data-selected]::after {
+    top: var(--space-2);
+    right: -1px;
+    bottom: var(--space-2);
+    left: auto;
+    width: 2px;
+    height: auto;
+  }
+}
+
+.tabs[data-position='left'] .panel {
+  padding-left: var(--space-6);
+}
+
+.tabs[data-position='right'] .panel {
+  padding-right: var(--space-6);
+}
+
+/* ---------------- 面板 ---------------- */
+.panel {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: var(--space-4);
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: 2px;
+    border-radius: var(--ant-border-radius-sm);
+  }
+}
+
+/* 图标 / 标签槽位 */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.1em;
+  line-height: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}

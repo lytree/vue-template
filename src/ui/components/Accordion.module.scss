@@ -1,0 +1,232 @@
+/* Accordion / Collapse —— Base UI 的 headless 结构 + AntD 5 折叠面板外观 */
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  color: var(--ant-color-text);
+}
+
+.item {
+  min-width: 0;
+}
+
+.header {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--ui-duration-fast) ease;
+
+  &:hover:not([data-disabled]) {
+    background: var(--ant-color-fill-quaternary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: -2px;
+  }
+
+  &[data-disabled] {
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+}
+
+.title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.extra {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--ant-color-text-tertiary);
+}
+
+.indicator {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: var(--ant-color-text-tertiary);
+  transition: transform var(--ui-duration) var(--ui-ease-out);
+
+  &[data-open] {
+    transform: rotate(90deg);
+  }
+
+  & svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* 0fr → 1fr 的高度动画：无需测量 scrollHeight，内容变化也自适应 */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--ui-duration) var(--ui-ease-out);
+
+  &[data-open] {
+    grid-template-rows: 1fr;
+  }
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelContent {
+  padding: var(--space-3) var(--space-4);
+  color: var(--ant-color-text-secondary);
+  font-size: 14px;
+  line-height: 1.5715;
+}
+
+/* ============================================================================
+ * AntD Collapse
+ * ========================================================================= */
+
+.collapse {
+  overflow: hidden;
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+}
+
+.collapseItem {
+  & + & {
+    border-top: 1px solid var(--ant-color-border-secondary);
+  }
+
+  &[data-disabled] {
+    color: var(--ant-color-text-quaternary);
+  }
+}
+
+.collapseHeaderRow {
+  display: flex;
+  align-items: center;
+  background: var(--ant-color-fill-quaternary);
+  transition: background-color var(--ui-duration-fast) ease;
+
+  &:hover {
+    background: var(--ant-color-fill-tertiary);
+  }
+}
+
+.collapseHeader {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5715;
+  text-align: start;
+  cursor: pointer;
+  transition: color var(--ui-duration-fast) ease;
+
+  &:hover:not([data-disabled]) {
+    background: transparent;
+    color: var(--ant-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ant-color-primary-border);
+    outline-offset: -2px;
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+}
+
+.collapseItemOpen > .collapseHeaderRow {
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+}
+
+.collapseLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.collapseExtra {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--ant-color-text-tertiary);
+}
+
+.collapseContent {
+  padding: var(--space-4);
+  color: var(--ant-color-text-secondary);
+  font-size: 14px;
+  line-height: 1.5715;
+}
+
+.bordered {
+  border: 1px solid var(--ant-color-border);
+}
+
+.ghost {
+  border-color: transparent;
+  background: transparent;
+
+  & .collapseItem {
+    border-color: transparent;
+  }
+
+  & .collapseHeaderRow {
+    background: transparent;
+  }
+}
+
+.ghost.bordered {
+  & .collapseItem {
+    border: 1px solid var(--ant-color-border);
+    border-radius: var(--ant-border-radius);
+  }
+
+  & .collapseItem + .collapseItem {
+    margin-top: var(--space-2);
+  }
+}
+
+/* ============================================================================
+ * CollapseTransition —— 通用高度过渡容器
+ * ========================================================================= */
+
+.collapseTransition {
+  overflow: hidden;
+  transition:
+    height var(--collapse-duration, 200ms) var(--ui-ease-out),
+    opacity var(--collapse-duration, 200ms) ease;
+}

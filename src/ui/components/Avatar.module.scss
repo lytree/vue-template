@@ -1,0 +1,144 @@
+/* Avatar —— Base UI 结构 + AntD 视觉 */
+
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ant-control-height);
+  height: var(--ant-control-height);
+  overflow: hidden;
+  background: var(--ant-color-fill-secondary);
+  color: var(--ant-color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  user-select: none;
+  vertical-align: middle;
+}
+
+.size-sm {
+  width: var(--ant-control-height-sm);
+  height: var(--ant-control-height-sm);
+  font-size: 12px;
+}
+
+.size-md {
+  width: var(--ant-control-height);
+  height: var(--ant-control-height);
+}
+
+.size-lg {
+  width: var(--ant-control-height-lg);
+  height: var(--ant-control-height-lg);
+  font-size: 18px;
+}
+
+.shape-circle {
+  border-radius: 50%;
+}
+
+.shape-square {
+  border-radius: var(--ant-border-radius);
+}
+
+/* ---------------- Image ---------------- */
+.image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--ui-duration) ease;
+
+  &[data-loaded] {
+    opacity: 1;
+  }
+
+  &[data-error] {
+    display: none;
+  }
+}
+
+/* ---------------- Fallback ---------------- */
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  background: var(--ant-color-fill-secondary);
+  color: var(--ant-color-text-secondary);
+  overflow: hidden;
+
+  & > svg {
+    width: 1em;
+    height: 1em;
+  }
+}
+
+/* ---------------- Group ---------------- */
+.group {
+  display: inline-flex;
+  align-items: center;
+
+  & > * + * {
+    margin-left: calc(var(--avatar-overlap, 8px) * -1);
+  }
+}
+
+.groupItem {
+  position: relative;
+  display: inline-flex;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px var(--ant-color-bg-container);
+  transition: z-index 0s;
+
+  &:hover {
+    z-index: 1;
+  }
+
+  & > * {
+    pointer-events: auto;
+  }
+}
+
+.groupRest {
+  align-items: center;
+  justify-content: center;
+  width: var(--ant-control-height);
+  height: var(--ant-control-height);
+  border-radius: inherit;
+  background: var(--ant-color-fill-secondary);
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.size-sm .groupRest {
+  width: var(--ant-control-height-sm);
+  height: var(--ant-control-height-sm);
+  font-size: 11px;
+}
+
+.size-lg .groupRest {
+  width: var(--ant-control-height-lg);
+  height: var(--ant-control-height-lg);
+  font-size: 14px;
+}
+
+.shape-circle .groupItem,
+.shape-circle .groupRest {
+  border-radius: 50%;
+}
+
+.shape-square .groupItem,
+.shape-square .groupRest {
+  border-radius: var(--ant-border-radius);
+}

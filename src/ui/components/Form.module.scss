@@ -1,0 +1,8 @@
+/* Form —— 只负责纵向节奏，视觉留给 Field */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+}

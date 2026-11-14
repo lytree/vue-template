@@ -1,0 +1,219 @@
+/* List —— 基础列表 / 分隔线 / 网格 / 骨架屏 / 分页 */
+
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  font-size: 14px;
+}
+
+.bordered {
+  border: 1px solid var(--ant-color-border);
+}
+
+/* ---------------- 头部 / 底部 ---------------- */
+.header {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--ant-color-split);
+  font-weight: 500;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--ant-color-split);
+}
+
+.footerContent {
+  min-width: 0;
+  color: var(--ant-color-text-secondary);
+}
+
+/* ---------------- 条目 ---------------- */
+.body {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.split .item + .item {
+  border-top: 1px solid var(--ant-color-split);
+}
+
+.sizeSm .item {
+  padding: var(--space-2) var(--space-3);
+}
+
+.sizeMd .item {
+  padding: var(--space-3) var(--space-4);
+}
+
+.sizeLg .item {
+  padding: var(--space-4) var(--space-6);
+}
+
+.itemContent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+}
+
+.itemContent[data-layout='vertical'] {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ---------------- 网格模式 ---------------- */
+.grid .body {
+  padding: var(--space-4);
+}
+
+.grid .item {
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+
+  &:hover {
+    border-color: var(--ant-color-primary-border);
+  }
+}
+
+/* ---------------- 空状态 ---------------- */
+.empty {
+  flex: 1 1 auto;
+  padding: var(--space-6) var(--space-4);
+  grid-column: 1 / -1;
+}
+
+/* ---------------- 骨架屏 ---------------- */
+.skeletonItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.skeletonCircle {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ant-color-fill-secondary);
+  animation: listPulse 1.4s ease-in-out infinite;
+}
+
+.skeletonLine {
+  flex: 1 1 auto;
+  height: 14px;
+  border-radius: var(--ant-border-radius-sm);
+  background: var(--ant-color-fill-secondary);
+  animation: listPulse 1.4s ease-in-out infinite;
+}
+
+/* ---------------- 加载指示 ---------------- */
+.spinner {
+  position: absolute;
+  top: var(--space-3);
+  inset-inline-end: var(--space-3);
+  display: inline-flex;
+}
+
+.spinDot {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ant-color-primary);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: listSpin 0.7s linear infinite;
+}
+
+/* ---------------- 分页 ---------------- */
+.pagination {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  margin-inline-start: auto;
+}
+
+.pageButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 var(--space-1);
+  border: 1px solid transparent;
+  border-radius: var(--ant-border-radius-sm);
+  background: transparent;
+  color: var(--ant-color-text-secondary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    color 120ms ease,
+    background-color 120ms ease;
+
+  & svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--ant-color-fill-tertiary);
+    color: var(--ant-color-primary);
+  }
+
+  &[data-active] {
+    border-color: var(--ant-color-primary);
+    color: var(--ant-color-primary);
+  }
+
+  &:disabled {
+    color: var(--ant-color-text-quaternary);
+    cursor: not-allowed;
+  }
+}
+
+.ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 28px;
+  color: var(--ant-color-text-tertiary);
+}
+
+@keyframes listPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes listSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,200 @@
+/* Drawer —— 四边滑入面板 */
+
+.trigger {
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--ui-z-modal) - 1);
+  background: var(--ant-color-bg-mask);
+  transition: opacity var(--ui-duration) var(--ui-ease-out);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+}
+
+.popup {
+  position: fixed;
+  z-index: var(--ui-z-modal);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  overflow: hidden auto;
+  background: var(--ant-color-bg-elevated);
+  box-shadow: var(--ant-box-shadow-secondary);
+  color: var(--ant-color-text);
+  outline: none;
+  will-change: transform;
+
+  transition: transform var(--ui-duration) var(--ui-ease-out);
+
+  /* 位置由内联 width/height 决定，这里只定边 */
+  &[data-side='right'] {
+    top: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  &[data-side='left'] {
+    top: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  &[data-side='top'] {
+    top: 0;
+    right: 0;
+    left: 0;
+  }
+
+  &[data-side='bottom'] {
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  /* 进/退场：从屏幕外滑入滑出。presence 的 starting 标记在首帧前生效，
+     所以首帧就已经在屏幕外，不会看到「先出现再滑走」。 */
+  &[data-side='right'][data-starting-style],
+  &[data-side='right'][data-ending-style] {
+    transform: translateX(100%);
+  }
+
+  &[data-side='left'][data-starting-style],
+  &[data-side='left'][data-ending-style] {
+    transform: translateX(-100%);
+  }
+
+  &[data-side='top'][data-starting-style],
+  &[data-side='top'][data-ending-style] {
+    transform: translateY(-100%);
+  }
+
+  &[data-side='bottom'][data-starting-style],
+  &[data-side='bottom'][data-ending-style] {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------------- 拖拽条 ---------------- */
+.handle {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  /* 竖条（左右抽屉）/ 横条（上下抽屉） */
+  &::after {
+    content: '';
+    display: block;
+    border-radius: 999px;
+    background: var(--ant-color-fill);
+  }
+
+  &[data-side='bottom'] {
+    top: var(--space-1);
+    left: 50%;
+    width: 64px;
+    height: 24px;
+    margin-left: -32px;
+
+    &::after {
+      width: 36px;
+      height: 4px;
+    }
+  }
+
+  &[data-side='top'] {
+    bottom: var(--space-1);
+    left: 50%;
+    width: 64px;
+    height: 24px;
+    margin-left: -32px;
+
+    &::after {
+      width: 36px;
+      height: 4px;
+    }
+  }
+
+  &[data-side='right'] {
+    top: 50%;
+    left: var(--space-1);
+    width: 24px;
+    height: 64px;
+    margin-top: -32px;
+
+    &::after {
+      width: 4px;
+      height: 36px;
+    }
+  }
+
+  &[data-side='left'] {
+    top: 50%;
+    right: var(--space-1);
+    width: 24px;
+    height: 64px;
+    margin-top: -32px;
+
+    &::after {
+      width: 4px;
+      height: 36px;
+    }
+  }
+}
+
+/* ---------------- 文本 ---------------- */
+.title {
+  margin: 0;
+  color: var(--ant-color-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.description {
+  margin: 0;
+  color: var(--ant-color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--ant-border-radius-sm);
+  background: transparent;
+  color: var(--ant-color-text-tertiary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ant-color-fill-tertiary);
+    color: var(--ant-color-text);
+  }
+}

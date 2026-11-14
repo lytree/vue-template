@@ -1,0 +1,141 @@
+/* Progress —— line / circle / dashboard */
+
+.progress {
+  --progress-color: var(--ant-color-primary);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ant-color-text);
+
+  &[data-status='success'] {
+    --progress-color: var(--ant-color-success);
+  }
+
+  &[data-status='exception'] {
+    --progress-color: var(--ant-color-error);
+  }
+}
+
+/* ---------------- line ---------------- */
+.line {
+  display: flex;
+  width: 100%;
+}
+
+.lineOuter {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 100px;
+  background: var(--ant-color-fill-secondary);
+}
+
+.bar {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--progress-color);
+  transition: width var(--ui-duration) ease;
+}
+
+/* 不确定进度：宽度固定 40%，用位移动画表达"进行中" */
+.indeterminate .bar {
+  width: 40%;
+  transition: none;
+  animation: progress-indeterminate 1.6s var(--ui-ease-out) infinite;
+}
+
+/* 条纹：用半透明的容器色叠加，避免写死颜色 */
+.striped .bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--ant-color-bg-container) 0,
+    var(--ant-color-bg-container) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  opacity: 0.25;
+  animation: progress-stripes 1s linear infinite;
+}
+
+/* ---------------- 信息文本 ---------------- */
+.info {
+  flex: none;
+  min-width: 40px;
+  color: var(--ant-color-text);
+  font-size: 14px;
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-success {
+  color: var(--ant-color-success);
+}
+
+.status-exception {
+  color: var(--ant-color-error);
+}
+
+.info > svg {
+  display: block;
+}
+
+/* ---------------- circle / dashboard ---------------- */
+.circle {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg {
+  display: block;
+  transform: rotate(0deg);
+}
+
+.circleTrack {
+  stroke: var(--ant-color-fill-secondary);
+}
+
+.circleBar {
+  stroke: var(--progress-color);
+  transition: stroke-dashoffset var(--ui-duration) ease;
+}
+
+.circle .info {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  text-align: center;
+  font-size: 20px;
+}
+
+@keyframes progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes progress-stripes {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 24px 0;
+  }
+}
