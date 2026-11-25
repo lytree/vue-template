@@ -66,10 +66,134 @@
   --vxe-ui-border-radius: var(--ui-radius);
   --vxe-ui-scrollbar-y-width: 6px;
   --vxe-ui-scrollbar-x-height: 6px;
+
+  /* ============================================================
+     补充映射（vxe 默认值是静态 Element 色系，不接令牌会在暗色穿帮）
+     说明：success / warning / info 在 --ui-* 里是完整 hsl() 值，
+     无法用 hsl(var(--x) / a) 派生透明度，统一用 color-mix。
+     ============================================================ */
+
+  /* primary 派生族 —— 复选框聚焦、切换动画、弹层高亮等都会取用 */
+  --vxe-ui-font-primary-hover-color: var(--ui-primary-hover);
+  --vxe-ui-font-primary-darken-color: var(--ui-primary-active);
+  --vxe-ui-font-primary-lighten-color: color-mix(in srgb, var(--ui-primary) 70%, transparent);
+  --vxe-ui-font-primary-disabled-color: color-mix(in srgb, var(--ui-primary) 45%, transparent);
+  --vxe-ui-font-primary-tinge-color: color-mix(in srgb, var(--ui-primary) 12%, transparent);
+
+  /* 次要文字 / 面板底纹 */
+  --vxe-ui-font-secondary-color: var(--ui-muted-foreground);
+  --vxe-ui-font-tinge-color: var(--ui-muted-60);
+
+  /* 状态色派生族（按钮 hover / 亮色变体 / 淡底 / 禁用） */
+  --vxe-ui-status-success-lighten-color: color-mix(in srgb, var(--ui-success) 75%, transparent);
+  --vxe-ui-status-success-darken-color: color-mix(in srgb, var(--ui-success) 85%, var(--ui-foreground));
+  --vxe-ui-status-success-disabled-color: color-mix(in srgb, var(--ui-success) 50%, transparent);
+  --vxe-ui-status-success-tinge-color: color-mix(in srgb, var(--ui-success) 15%, transparent);
+  --vxe-ui-status-warning-lighten-color: color-mix(in srgb, var(--ui-warning) 75%, transparent);
+  --vxe-ui-status-warning-darken-color: color-mix(in srgb, var(--ui-warning) 85%, var(--ui-foreground));
+  --vxe-ui-status-warning-disabled-color: color-mix(in srgb, var(--ui-warning) 50%, transparent);
+  --vxe-ui-status-warning-tinge-color: color-mix(in srgb, var(--ui-warning) 15%, transparent);
+  --vxe-ui-status-info-lighten-color: color-mix(in srgb, var(--ui-info) 75%, transparent);
+  --vxe-ui-status-info-darken-color: color-mix(in srgb, var(--ui-info) 85%, var(--ui-foreground));
+  --vxe-ui-status-info-disabled-color: color-mix(in srgb, var(--ui-info) 50%, transparent);
+  --vxe-ui-status-info-tinge-color: color-mix(in srgb, var(--ui-info) 15%, transparent);
+  --vxe-ui-status-danger-lighten-color: hsl(var(--destructive) / 0.75);
+  --vxe-ui-status-danger-darken-color: hsl(var(--destructive) / 0.9);
+  --vxe-ui-status-danger-disabled-color: hsl(var(--destructive) / 0.5);
+  --vxe-ui-status-danger-tinge-color: hsl(var(--destructive) / 0.15);
+  --vxe-ui-status-error-lighten-color: hsl(var(--destructive) / 0.75);
+  --vxe-ui-status-error-darken-color: hsl(var(--destructive) / 0.9);
+  --vxe-ui-status-error-disabled-color: hsl(var(--destructive) / 0.5);
+  --vxe-ui-status-error-tinge-color: hsl(var(--destructive) / 0.15);
+
+  /* 复选框 / 单选：未选中底色跟卡片走；勾与点的颜色跟 primary-foreground 走
+     （暗色下 primary 接近白色，写死 #fff 会让勾隐形） */
+  --vxe-ui-checkbox-icon-background-color: var(--ui-card);
+  --vxe-ui-checkbox-checked-icon-border-color: var(--ui-primary-foreground);
+  --vxe-ui-checkbox-indeterminate-icon-background-color: var(--ui-primary-foreground);
+  --vxe-ui-radio-icon-background-color: var(--ui-card);
+  --vxe-ui-radio-checked-icon-background-color: var(--ui-primary-foreground);
+  --vxe-ui-radio-indeterminate-icon-background-color: var(--ui-primary-foreground);
+
+  /* 开关 */
+  --vxe-ui-switch-close-background-color: var(--ui-input);
+  --vxe-ui-switch-disabled-background-color: var(--ui-accent);
+
+  /* 深色气泡 tooltip：用前景/背景互换实现自动反转（两种主题都成立） */
+  --vxe-ui-tooltip-dark-background-color: var(--ui-foreground);
+  --vxe-ui-tooltip-dark-color: var(--ui-background);
+
+  /* 滚动条 thumb：跟前景色派生，暗色自动变亮 */
+  --vxe-ui-scrollbar-thumb-background-color: color-mix(in srgb, var(--ui-foreground) 30%, transparent);
+  --vxe-ui-scrollbar-thumb-hover-background-color: color-mix(in srgb, var(--ui-foreground) 45%, transparent);
+  --vxe-ui-scrollbar-thumb-active-background-color: color-mix(in srgb, var(--ui-foreground) 55%, transparent);
+  --vxe-ui-scrollbar-track-background-color: transparent;
+
+  /* base 通用 */
+  --vxe-ui-base-border-color: var(--ui-border);
+  --vxe-ui-base-active-background-color: var(--ui-accent);
+  --vxe-ui-base-drag-background-color: color-mix(in srgb, var(--ui-primary) 10%, transparent);
+
+  /* 下拉选择 */
+  --vxe-ui-select-option-hover-background-color: var(--ui-accent);
+  --vxe-ui-select-empty-color: var(--ui-muted-foreground);
+
+  /* 弹窗 / 抽屉头部 */
+  --vxe-ui-modal-header-background-color: var(--ui-muted-60);
+  --vxe-ui-drawer-header-background-color: var(--ui-muted-60);
+
+  /* 按钮高度（分页器按钮等取用） */
+  --vxe-ui-button-height-mini: 24px;
+  --vxe-ui-button-height-small: var(--ui-control-sm);
+  --vxe-ui-button-height-default: var(--ui-control);
+  --vxe-ui-button-height-medium: var(--ui-control);
+  --vxe-ui-button-height-large: var(--ui-control-lg);
+
+  /* 表格补充：
+     • 表头/表脚文字、占位、树线、列拖拽线 —— 全部接边框/弱文字令牌
+     • dirty 标记（编辑态 showStatus）与负数色接状态色
+     • 范围选区 / 单元格框选 —— primary 派生，替代写死的 Element 蓝
+     • 复选框拖选范围、行选中底色与自建组件的 accent 语义一致 */
+  --vxe-ui-table-header-font-color: var(--ui-muted-foreground);
+  --vxe-ui-table-footer-font-color: var(--ui-muted-foreground);
+  --vxe-ui-table-resizable-line-color: var(--ui-border);
+  --vxe-ui-table-resizable-drag-line-color: var(--ui-primary);
+  --vxe-ui-table-tree-node-line-color: var(--ui-border);
+  --vxe-ui-table-column-icon-border-color: var(--ui-border);
+  --vxe-ui-table-column-icon-border-hover-color: var(--ui-foreground);
+  --vxe-ui-table-cell-placeholder-color: var(--ui-muted-foreground-70);
+  --vxe-ui-table-cell-negative-color: var(--ui-destructive);
+  --vxe-ui-table-cell-dirty-update-color: var(--ui-destructive);
+  --vxe-ui-table-cell-dirty-insert-color: var(--ui-success);
+  --vxe-ui-table-cell-area-background-color: color-mix(in srgb, var(--ui-primary) 20%, transparent);
+  --vxe-ui-table-cell-area-status-background-color: color-mix(in srgb, var(--ui-primary) 10%, transparent);
+  --vxe-ui-table-cell-main-area-extension-border-color: var(--ui-card);
+  --vxe-ui-table-checkbox-range-border-color: var(--ui-primary);
+  --vxe-ui-table-checkbox-range-background-color: color-mix(in srgb, var(--ui-primary) 20%, transparent);
+  --vxe-ui-table-row-checkbox-checked-background-color: var(--ui-accent);
+  --vxe-ui-table-row-hover-checkbox-checked-background-color: var(--ui-accent);
+  --vxe-ui-table-row-radio-checked-background-color: var(--ui-accent);
+  --vxe-ui-table-row-hover-radio-checked-background-color: var(--ui-accent);
+  --vxe-ui-table-validate-error-color: var(--ui-destructive);
+  --vxe-ui-table-validate-error-cell-background-color: hsl(var(--destructive) / 0.1);
+  --vxe-ui-toolbar-custom-active-background-color: var(--ui-accent);
 }
 
-/* 暗色：vxe 的固定阴影色在暗底下几乎不可见，单独加深 */
-.dark {
+/* ============================================================
+   暗色补充
+   ============================================================
+   vxe 官方暗色样式挂在 [data-vxe-ui-theme=dark] 上（由 useTheme.ts
+   / app store 在切换时同步属性激活）。其激活后：
+     • 上面 :root 里映射过的变量仍以本文件为准
+       （同为 0-1-0 特异性，但本文件加载更晚）——它们引用的 --ui-*
+       令牌已随 .dark 自动翻转，无需重复映射；
+     • 未映射的变量（如 number-input、form-design 等长尾控件）则
+       落回 vxe 官方暗色默认值，正好补齐盲区。
+   下面只处理两种主题下都需要特殊化的个别值。
+   ============================================================ */
+.dark,
+[data-vxe-ui-theme='dark'] {
+  /* vxe 的固定列阴影色在暗底下几乎不可见，单独加深 */
   --vxe-ui-table-fixed-left-scrolling-box-shadow: 6px 0 6px -4px rgba(0, 0, 0, 0.6);
   --vxe-ui-table-fixed-right-scrolling-box-shadow: -6px 0 6px -4px rgba(0, 0, 0, 0.6);
 }
