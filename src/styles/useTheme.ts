@@ -12,7 +12,8 @@
  *   const { theme, setTheme } = useTheme()
  *   <section class={theme}>当前主题子树</section>
  */
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { useDark } from '@vueuse/core'
 
 export type ThemeName = 'light' | 'dark' | 'brand' | 'accent'
 export type ThemeAnimationName =
@@ -70,6 +71,36 @@ export const themeOptions: ReadonlyArray<{
 
 const currentTheme = ref<ThemeName>('light')
 const THEME_TRANSITION_MS = 350
+
+/**
+ * 全局唯一的暗色真源（VueUse useDark）。
+ *
+ * • storageKey 沿用原 app store 的 key（存 'dark' / 'light' 字符串，
+ *   格式一致，旧用户的持久化偏好无缝迁移）；
+ * • useDark 在模块加载时就读取存储并把 `.dark` 类挂到 <html>，
+ *   替代了原 app store 的 immediate watch；
+ * • brand / accent 是子树主题，不含暗色语义：切到它们 = 强制亮色。
+ */
+export const darkMode = useDark({
+  storageKey: 'vue-antd-template:theme',
+  valueDark: 'dark',
+  valueLight: '',
+})
+
+/** `.dark` 类与 vxe-table 的 data-vxe-ui-theme 标记都跟随 darkMode 同步。
+ * useDark 自己的 watch 是异步 flush 的，这里用 sync flush 保证 setThemeSync
+ * 返回时 DOM 已经是最新状态（旧实现是手动 classList，行为保持同步语义）。 */
+watch(
+  darkMode,
+  (dark) => {
+    if (typeof document === 'undefined') return
+    const root = document.documentElement
+    root.classList.toggle('dark', dark)
+    if (dark) root.setAttribute('data-vxe-ui-theme', 'dark')
+    else root.removeAttribute('data-vxe-ui-theme')
+  },
+  { flush: 'sync', immediate: true },
+)
 
 export interface SetThemeOptions {
   animate?: boolean
@@ -158,8 +189,6 @@ export function setThemeSync(name: ThemeName): void {
   currentTheme.value = name
   if (typeof document === 'undefined') return
   applyThemeClass(document.documentElement, name)
-  if (name === 'dark') document.documentElement.classList.add('dark')
-  else document.documentElement.classList.remove('dark')
 }
 
 let pendingResolve: ((value: ThemeName) => void) | null = null
@@ -188,8 +217,9 @@ function getAnimMaxDuration(name: ThemeAnimationName | false): number {
 function applyThemeClass(root: HTMLElement, name: ThemeName): void {
   root.classList.remove(themes.light, themes.dark, themes.brand, themes.accent)
   if (name !== 'light') root.classList.add(themes[name])
-  if (name === 'dark') root.classList.add('dark')
-  else root.classList.remove('dark')
+  // 暗色态交给 useDark 统一管理：写 ref 后类与 data-vxe-ui-theme 属性
+  // 由其内部 watch 自动落到 <html>（brand / accent 不含暗色语义 → 亮色）
+  darkMode.value = name === 'dark'
 }
 
 export function triggerThemeFlash(durationMs = 200): void {
@@ -219,7 +249,7 @@ export function getTheme(): ThemeName {
 export function useTheme() {
   const themeName = computed(() => currentTheme.value)
   const theme = computed(() => themes[currentTheme.value])
-  const isDark = computed(() => currentTheme.value === 'dark')
+  const isDark = computed(() => darkMode.value)
   const isTransitioning = ref(false)
   return {
     themeName,
