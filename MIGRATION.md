@@ -71,16 +71,6 @@
 
 ## 未完成项
 
-### P1 —— Base UI 组件还差 5 个
-
-| 组件 | 说明 |
-| --- | --- |
-| `Autocomplete` | 输入 + 过滤候选列表，与 Combobox 共用大量逻辑 |
-| `Combobox` | 可搜索下拉，比 Select 多一个 input 与自由输入能力 |
-| `Menubar` | 桌面应用式菜单栏，多 Menu 横向排列 + 方向键跨菜单 |
-| `NavigationMenu` | 网站级导航，hover 展开与视口共享动画 |
-| `PreviewCard` | 链接悬浮预览卡，带 grace area |
-
 ### P1 —— vxe-table 全量注册导致包体偏大
 
 `app.use(VxeUITable)` + `vxe-pc-ui/es/ui`（分页器图标配置）让入口 chunk 偏大
@@ -105,14 +95,34 @@
 
 ### P2 —— 测试与文档
 
-- `src/__tests__/` 尚无 `src/ui` 组件用例（现有 4 个文件覆盖 compose / utility / useTheme / theme demo）
+- `src/__tests__/` 已有 `ui-combobox.test.ts`（Autocomplete / Combobox 挂载冒烟）；
+  其余 `src/ui` 组件尚无用例
 - 无浏览器自动化回归（可接 Playwright）
+- 注意：vitest 引用 `.tsx` 组件需要 `vitest.config.ts` 里的 `vueJsxHelperShim`
+  （vue-jsx 的 `/vue-jsx/*` 虚拟模块在 vitest 管道中不会被内联）
 
 ### P2 —— 业务增强
 
 - `DatePicker` / `Cascader` / `TreeSelect` / 真正的 `Upload` 仍是简化版或原生控件，
   业务落地前建议优先自建
-- 可补 `Autocomplete` 等 P1 组件后，再回归 5 个示例页
+- `NavigationMenu` 未做 Base UI 的「视口共享动画」，各 Item 独立定位；
+  `PreviewCard` 的 grace area 用 closeDelay 等效实现
+
+## 2026-11-25 补齐记录
+
+- **Base UI 转译层补齐最后 5 个组件**（均在 `src/ui/components/`）：
+  `Autocomplete`（输入过滤候选，aria-activedescendant）、
+  `Combobox`（可搜索下拉，选中值 + 输入回显 + clearable/Backspace 清空）、
+  `Menubar`（复用 Menu 部件 + 横向协调：单开、悬停切换、ArrowLeft/Right 跨菜单）、
+  `NavigationMenu`（hover 展开面板，openDelay/closeDelay 调度）、
+  `PreviewCard`（链接预览卡，closeDelay 等效 grace area）。
+  已接入 `ui/index.ts` 导出、`views/components/form.tsx`（Autocomplete / Combobox 示例）
+  与 `views/components/navigation.tsx`（Menubar / NavigationMenu / PreviewCard 示例）。
+- **依赖全量升级**（`pnpm update --latest`）：vue-jsx 3.3.0-rc.7、vue-router 5.5.1、
+  vxe-table 4.24.3、TypeScript 7.0.2、vite 8.3.8、vitest 5.1.1 等；升级后
+  type-check / test / build 均通过。
+- **新增测试** `src/__tests__/ui-combobox.test.ts`（Autocomplete / Combobox 挂载交互冒烟），
+  并在 `vitest.config.ts` 增加 `vueJsxHelperShim` 修复 vue-jsx 虚拟模块在 vitest 中的解析。
 
 ## 建议的下一步
 

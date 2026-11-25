@@ -1,11 +1,13 @@
 import { computed, defineComponent, h, ref } from 'vue'
 import { FileText, Upload, X } from '@lucide/vue'
 import {
+  Autocomplete,
   Button,
   CheckableTag,
   Checkbox,
   CheckboxButton,
   CheckboxGroup,
+  Combobox,
   Form,
   FormItem,
   Input,
@@ -25,6 +27,10 @@ import {
   Tree,
   message,
   useFormValidation,
+  type AutocompleteOption,
+  type AutocompletePopupSlot,
+  type ComboboxOption,
+  type ComboboxPopupSlot,
 } from '@/ui'
 
 import PageContainer from '@/components/PageContainer'
@@ -92,7 +98,23 @@ const SELECT_V2_OPTIONS = Array.from({ length: 200 }, (_, index) => ({
   value: `v${index + 1}`,
 }))
 
-const AUTOCOMPLETE_POOL = ['Vue', 'Vite', 'Vitest', 'Vue Router', 'VueUse', 'Volar']
+const AUTOCOMPLETE_POOL: AutocompleteOption[] = [
+  { value: 'vue', label: 'Vue' },
+  { value: 'vite', label: 'Vite' },
+  { value: 'vitest', label: 'Vitest' },
+  { value: 'vue-router', label: 'Vue Router' },
+  { value: 'vueuse', label: 'VueUse' },
+  { value: 'volar', label: 'Volar' },
+]
+
+const COMBOBOX_OPTIONS: ComboboxOption[] = [
+  { value: 'vue', label: 'Vue' },
+  { value: 'react', label: 'React' },
+  { value: 'svelte', label: 'Svelte' },
+  { value: 'solid', label: 'Solid' },
+  { value: 'qwik', label: 'Qwik' },
+  { value: 'angular', label: 'Angular', disabled: true },
+]
 
 const MENTION_POOL = ['林晚', '周予安', '许知遥', '陈墨']
 
@@ -137,6 +159,7 @@ export default defineComponent({
     const otp = ref('')
     const mention = ref('')
     const autocomplete = ref('')
+    const combobox = ref<ComboboxOption['value'] | undefined>(undefined)
     const select = ref('')
     const selectMulti = ref<string[]>([])
     const selectV2 = ref('')
@@ -410,21 +433,85 @@ export default defineComponent({
               </DemoBlock>
 
               <DemoBlock
-                title="Input · 自动补全"
-                desc="用原生 datalist 提供候选；输入 Vue / Vite 试试。"
+                title="Autocomplete"
+                desc="输入 + 过滤候选列表；值就是输入框文本，支持不命中候选的自由输入，Popup 作用域插槽渲染过滤结果。"
                 block
               >
-                <Input
-                  modelValue={autocomplete.value}
-                  onUpdate:modelValue={(value: string) => (autocomplete.value = value)}
-                  {...{ placeholder: '输入 Vue / Vite 试试', list: 'autocomplete-pool' }}
-                  class={u.maxWmd}
-                />
-                <datalist id="autocomplete-pool">
-                  {AUTOCOMPLETE_POOL.map((item) => (
-                    <option key={item} value={item} />
-                  ))}
-                </datalist>
+                <Autocomplete.Root
+                  value={autocomplete.value}
+                  onValueChange={(value) => (autocomplete.value = value)}
+                  items={AUTOCOMPLETE_POOL}
+                >
+                  <Autocomplete.Input
+                    {...{ placeholder: '输入 Vue / Vite 试试' }}
+                    class={u.maxWmd}
+                  />
+                  <Autocomplete.Portal>
+                    <Autocomplete.Positioner>
+                      <Autocomplete.Popup>
+                        {({ options, isEmpty }: AutocompletePopupSlot) =>
+                          isEmpty ? (
+                            <Autocomplete.Empty>没有匹配的候选</Autocomplete.Empty>
+                          ) : (
+                            options.map((option) => (
+                              <Autocomplete.Item
+                                key={option.value}
+                                value={option.value}
+                                label={option.label}
+                              >
+                                {option.label}
+                              </Autocomplete.Item>
+                            ))
+                          )
+                        }
+                      </Autocomplete.Popup>
+                    </Autocomplete.Positioner>
+                  </Autocomplete.Portal>
+                </Autocomplete.Root>
+                <div class={u.textTextTertiary}>当前文本：{autocomplete.value || '（空）'}</div>
+              </DemoBlock>
+
+              <DemoBlock
+                title="Combobox"
+                desc="可搜索下拉；值是选中的候选项，输入文本驱动过滤，clearable 时 Backspace 也能清空。"
+                block
+              >
+                <Combobox.Root
+                  value={combobox.value}
+                  onValueChange={(value) => (combobox.value = value)}
+                  items={COMBOBOX_OPTIONS}
+                >
+                  <Combobox.Input
+                    {...{ placeholder: '搜索并选择框架' }}
+                    clearable
+                    class={u.importantW52}
+                  />
+                  <Combobox.Portal>
+                    <Combobox.Positioner>
+                      <Combobox.Popup>
+                        {({ options, isEmpty }: ComboboxPopupSlot) =>
+                          isEmpty ? (
+                            <Combobox.Empty>没有匹配的候选</Combobox.Empty>
+                          ) : (
+                            options.map((option) => (
+                              <Combobox.Item
+                                key={String(option.value)}
+                                value={option.value}
+                                label={option.label}
+                                disabled={option.disabled}
+                              >
+                                {option.label}
+                              </Combobox.Item>
+                            ))
+                          )
+                        }
+                      </Combobox.Popup>
+                    </Combobox.Positioner>
+                  </Combobox.Portal>
+                </Combobox.Root>
+                <div class={u.textTextTertiary}>
+                  当前选中：{combobox.value === undefined ? '（未选择）' : String(combobox.value)}
+                </div>
               </DemoBlock>
 
               <DemoBlock

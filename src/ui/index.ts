@@ -51,6 +51,10 @@ export { Segmented } from './components/Segmented'
 export { Toggle } from './components/Toggle'
 export { ToggleGroup, ToggleGroupItem } from './components/ToggleGroup'
 export { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarGroup } from './components/Toolbar'
+export { Autocomplete } from './components/Autocomplete'
+export type { AutocompleteOption, AutocompletePopupSlot } from './components/Autocomplete'
+export { Combobox } from './components/Combobox'
+export type { ComboboxValue, ComboboxOption, ComboboxPopupSlot } from './components/Combobox'
 
 /* ---------------- 导航 ---------------- */
 export { Tabs } from './components/Tabs'
@@ -67,7 +71,10 @@ export { Popover } from './components/Popover'
 export { Tooltip } from './components/Tooltip'
 export { Menu, Dropdown, ContextMenu } from './components/Menu'
 export type { DropdownItem } from './components/Menu'
+export { Menubar } from './components/Menubar'
 export { Select } from './components/Select'
+export { NavigationMenu } from './components/NavigationMenu'
+export { PreviewCard } from './components/PreviewCard'
 export { ToastProvider, toast, message, notification } from './components/Toast'
 
 /* ---------------- 数据 ---------------- */

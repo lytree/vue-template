@@ -1,0 +1,40 @@
+/* Menubar —— 桌面应用式横向菜单栏 */
+
+.menubar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-card);
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: none;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: var(--ui-foreground);
+  font-size: 14px;
+  line-height: 22px;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover:not([data-disabled]),
+  &[data-state='open'] {
+    background: var(--ui-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ui-ring);
+    outline-offset: -2px;
+  }
+
+  &[data-disabled] {
+    color: var(--ui-muted-foreground-70);
+    cursor: not-allowed;
+  }
+}

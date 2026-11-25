@@ -1,0 +1,71 @@
+/* NavigationMenu —— 网站级导航，hover 展开面板 */
+
+.list {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.item {
+  display: inline-flex;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 6px 12px;
+  border: none;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: var(--ui-foreground);
+  font-size: 14px;
+  line-height: 22px;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover,
+  &[data-state='open'] {
+    background: var(--ui-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ui-ring);
+    outline-offset: -2px;
+  }
+
+  &[data-disabled] {
+    color: var(--ui-muted-foreground-70);
+    cursor: not-allowed;
+  }
+}
+
+/* ---------------- 弹层 ---------------- */
+.positioner {
+  z-index: var(--ui-z-popup);
+}
+
+.popup {
+  box-sizing: border-box;
+  min-width: 240px;
+  max-width: 560px;
+  padding: var(--space-4);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-popover);
+  box-shadow: var(--ui-shadow-lg);
+  outline: none;
+
+  &[data-starting-style] {
+    animation: ui-zoom-in var(--ui-duration) var(--ui-ease-out);
+  }
+
+  &[data-ending-style] {
+    animation: ui-zoom-out var(--ui-duration-fast) var(--ui-ease-in);
+  }
+}
+
+/* ---------------- 箭头 ---------------- */
+.arrow {
+  background: inherit;
+  border: 1px solid var(--ui-border);
+}

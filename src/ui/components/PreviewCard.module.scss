@@ -1,0 +1,48 @@
+/* PreviewCard —— 链接悬浮预览卡 */
+
+.trigger {
+  color: var(--ui-primary);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--ui-duration-fast) ease;
+
+  &:hover,
+  &[data-state='open'] {
+    text-decoration-color: currentcolor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ui-ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+/* ---------------- 弹层 ---------------- */
+.positioner {
+  z-index: var(--ui-z-popup);
+}
+
+.popup {
+  box-sizing: border-box;
+  width: 280px;
+  padding: var(--space-3);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-popover);
+  box-shadow: var(--ui-shadow-lg);
+  outline: none;
+
+  &[data-starting-style] {
+    animation: ui-fade-in var(--ui-duration) var(--ui-ease-out);
+  }
+
+  &[data-ending-style] {
+    animation: ui-fade-out var(--ui-duration-fast) var(--ui-ease-in);
+  }
+}
+
+/* ---------------- 箭头 ---------------- */
+.arrow {
+  background: inherit;
+}
