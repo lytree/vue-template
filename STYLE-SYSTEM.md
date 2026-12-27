@@ -5,7 +5,7 @@
 > 配套资料：
 > - 组件使用手册：[COMPONENT-GUIDE.md](./COMPONENT-GUIDE.md)（AntD ↔ 自研组件映射、可编译 TSX/JSX 示例、常见误用纠正）
 > - 在线演示页：路由 **`/components/platform`**（菜单「组件示例 → 平台方案与组件」，源码 `src/views/components/platform.tsx`）
-> - 全局可复用 Skill：`mist-apple-ui`（位于 `~/.workbuddy/skills/mist-apple-ui/`，跨项目可触发，内含本设计规范 references 与开箱即用的 CSS / SCSS / AntD theme assets）
+> - 全局可复用 Skill：`mist-apple-ui`（完整包随仓库收录于 [`./skills/mist-apple-ui/`](./skills/mist-apple-ui/SKILL.md)；需要跨项目触发时，将整个目录复制到所用客户端的全局 skills 目录即可，文档内一律按相对 `SKILL.md` 的路径解析，不写死安装位置）
 
 ---
 
@@ -173,8 +173,9 @@
 ### 6.1 Vue / 当前模板（全局或局部）
 
 ```tsx
-import { setPlatform, setTheme, useTheme } from '@/styles/useTheme'
-import * as u from '@/styles/utility'
+// 相对路径按文件位置调整（下方以相对 src/ 根目录示意）；若工程配置了别名也可换成别名路径
+import { setPlatform, setTheme, useTheme } from './styles/useTheme'
+import * as u from './styles/utility'
 
 // 全局切到后端 SaaS 方案（AntD 度量 + 雾白/黑底淡紫令牌）
 setPlatform('antd-saas')

@@ -1,8 +1,14 @@
 # 对应组件使用手册（Apple 三端 & AntD SaaS + 苹果令牌）
 
-> 本手册中的 Vue/TSX 示例均对应本设计系统宿主模板 `src/ui` 的真实导出组件（Base UI 风格复合组件 API，**TSX only，无 `.vue` SFC**）。
+> 本手册中的 Vue/TSX 示例对应设计系统宿主模板的自研组件库导出（Base UI 风格复合组件 API，**TSX only，无 `.vue` SFC**）。
 > 注：宿主模板 `Input` 的 `placeholder` 为原生属性透传，TSX 严格模式下推荐写成 `{...{ placeholder: '...' }}`。
-> 配套实时演示页：宿主模板路由 **`/components/platform`**（菜单「组件示例 → 平台方案与组件」），可在四个平台预设与明暗模式间实时切换并直接复制代码。
+>
+> **导入路径约定（重要）**：代码块中的 `./ui`、`./styles/useTheme`、`./styles/utility` 均为**相对项目 `src/` 根目录**的示意路径，不写死 `@` 别名或固定盘符/绝对路径。实际落地时：
+> - 若文件位于 `src/` 直接子级（如 `src/App.tsx`），可直接用 `./ui`、`./styles/useTheme`；
+> - 若文件位于 `src/` 子目录（如 `src/views/foo/index.tsx`），按实际层级改为 `../../ui`、`../../styles/useTheme` 等；
+> - 若宿主工程已在 `tsconfig.json` 与构建工具中配置了路径别名（例如 `@` 指向 `src`），也可等价替换为别名导入。
+
+> 配套实时演示页：若宿主模板带有 `/components/platform` 路由（菜单「组件示例 → 平台方案与组件」），可在四个平台预设与明暗模式间实时切换；没有该路由时直接按下方代码接入。
 
 ## 1. 使用前必知的三件事
 
@@ -21,7 +27,7 @@
 
 ## 2. AntD 组件 ↔ 宿主自研组件对照
 
-| Ant Design 5 | 宿主自研组件（`import { ... } from '@/ui'`） | 关键写法 / 受控属性差异 |
+| Ant Design 5 | 宿主自研组件（从组件库目录导入，如 `./ui` 或相对路径 `../ui`） | 关键写法 / 受控属性差异 |
 |---|---|---|
 | `<Button type="primary" size="large">` | `Button`（`variant="solid" tone="primary" size="lg"`） | 尺寸 `sm / md / lg` 自动映射平台控件高；圆角用 `class="apple-pill"` 变胶囊 |
 | `<Input placeholder="..." />` | `Input`（`modelValue` + `onUpdate:modelValue`） | 值属性是 `modelValue`，不是 `value` |
@@ -39,7 +45,7 @@
 | `<Tag color="success">` / `<Badge count>` | `Tag` / `Badge` | `Tag` 用 `tone="success" | "warning" | ...`；`Badge` 支持 `count`、`isDot`、`status` |
 | `<Alert message type>` | `Alert` | 语义 `tone` / 标题正文属性见演示页 `basic.tsx` / `data.tsx` |
 | `<Empty />` / `<Skeleton />` | `Empty` / `Skeleton` | 空态与加载占位 |
-| `message.success()` | `message` / `toast`（`from '@/ui'`） | `message` 是 `toast` 的兼容门面；`toast.promise` / `toast.loading` 支持 sonner 式更新 |
+| `message.success()` | `message` / `toast`（从组件库入口导入，如 `./ui`） | `message` 是 `toast` 的兼容门面；`toast.promise` / `toast.loading` 支持 sonner 式更新 |
 | `<Modal open onCancel footer>` | `Dialog.Root` + `Dialog.Popup` + `Dialog.Title` + `Dialog.Description` | `open` + `onOpenChange` 控制显隐；底部按钮自己放在 footer `<div>` 中 |
 | `<Drawer open placement="right" width={480}>` | `Drawer.Root`（`side="right"`、`size="480px"`） | `open` + `onOpenChange`；宽度 `size` |
 | `<Descriptions>` / `<Steps>` / `<Breadcrumb>` / `<Menu>` | `Descriptions` / `Steps` / `Breadcrumb` / `Menu` | 选中色自动走 `--apple-tint` + `--apple-link` |
@@ -53,7 +59,7 @@ import { defineComponent, ref } from 'vue'
 import {
   Button, Input, Textarea, Select, Switch, Segmented, FormItem,
   Tag, Badge, Card, Space, message,
-} from '@/ui'
+} from './ui' // 相对 src/ 根目录；子目录文件请改为 ../ui 等实际相对路径
 
 export default defineComponent({
   setup() {
@@ -148,8 +154,8 @@ export default defineComponent({
 
 ```tsx
 import { defineComponent, ref } from 'vue'
-import { Button, Pagination, Space, Table, Tag } from '@/ui'
-import type { TableColumn } from '@/ui'
+import { Button, Pagination, Space, Table, Tag } from './ui' // 按文件相对 ui 目录的实际位置调整
+import type { TableColumn } from './ui'
 
 type Row = { id: number; name: string; score: number; status: string }
 
@@ -230,7 +236,7 @@ export default defineComponent({
 
 ```tsx
 import { defineComponent, h, ref } from 'vue'
-import { Button, Dialog, Drawer, Tabs, toast, message, notification } from '@/ui'
+import { Button, Dialog, Drawer, Tabs, toast, message, notification } from './ui' // 按相对路径调整
 
 export default defineComponent({
   setup() {
@@ -319,8 +325,9 @@ export default defineComponent({
 ## 6. 平台预设与主题切换代码（Vue 宿主模板）
 
 ```ts
-import { setPlatform, getPlatform, setTheme, setThemeSync, useTheme, type PlatformPreset } from '@/styles/useTheme'
-import * as u from '@/styles/utility'
+// 路径相对 src/ 根目录示意；子目录文件按层级改为 ../styles/...，或换成工程已配置的路径别名
+import { setPlatform, getPlatform, setTheme, setThemeSync, useTheme, type PlatformPreset } from './styles/useTheme'
+import * as u from './styles/utility'
 
 // 1) 切换平台（写入 <html> 的 .platform-* 与 data-platform，不改动明暗状态）
 setPlatform('apple-android')  // 安卓完整 Apple

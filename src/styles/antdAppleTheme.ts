@@ -10,7 +10,7 @@
  *      </ConfigProvider>
  *    （或直接合并 token / components，见 STYLE-SYSTEM.md §6）
  *  - 当前 Vue 模板自研组件 / vxe-table 使用同名映射生成的 CSS 变量
- *    （见 src/styles/platforms.scss 的 .platform-antd-saas）。
+ *    （见 platforms.scss 中 .platform-antd-saas 的作用域样式）。
  *
  * 色调：亮色雾白（#F6F5F8 画布）+ 雾紫主色（#7664A0）；
  *       深色黑色暗底（#121212 画布、#212121 卡片）+ 淡紫强调色（#C0B2E5，深字 #23212B）。

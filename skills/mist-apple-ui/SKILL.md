@@ -36,45 +36,57 @@ agent_created: true
 5. **Apple 三端不用 AntD 密集范式**：官网/安卓/C 端避免灰边框密表格堆叠与竖向菜单色条，改用留白分区、圆角分组卡、淡紫底选中。
 6. **不写死颜色与控件尺寸**：组件与业务 CSS 消费 `var(--ui-*)` / `var(--apple-*)`；高度绑 `var(--ui-control)` 而非写死 `44px` 或 `32px`（否则切平台不生效）。
 
+## 路径解析规则（先读）
+
+- **技能包内文件**：下文所有 `./references/...` 与 `./assets/...` 均相对于**当前加载的 `SKILL.md` 所在目录**解析（记为 `<skill-dir>`，运行时从技能加载路径推导，**禁止写死 `~/.workbuddy/...`、盘符路径等固定安装位置**）。
+- **代码示例中的导入路径**：统一写成相对路径（如 `./styles/useTheme`、`./ui`，相对于项目 `src/` 根目录示意）。落地时按目标文件相对源码目录的实际层级换算（如 `src/views/xxx.tsx` 中写 `../styles/useTheme`）；若宿主工程已配置路径别名（如 `@` → `src`），可等价替换为别名，**不强制绑定 `@` 别名**。
+- **项目内文件位置**：`platforms.scss`、`useTheme.ts`、`utility.ts` 建议放在项目的样式目录（如 `styles/`）下，导入代码中的 `./styles/` 代表该样式目录，按实际放置位置替换。
+
 ## 落地方式（按目标工程类型三选一）
 
-### 方式 A：当前 Vue 模板（`vue-template`，含 `src/styles/platforms.scss`）
-1. 确认 `main.tsx` 已按顺序引入（`platforms.scss` 必须在 `mist.scss` 之后）：
+### 方式 A：已接入本系统的 Vue 模板（存在 `platforms.scss` 与 `useTheme.ts`）
+1. 确认入口文件（如 `main.tsx`）已按顺序引入样式（`platforms.scss` 必须在 `mist.scss` 之后）：
    `tokens.scss` → … → `themes.scss` → `mist.scss` → `platforms.scss`。
 2. 全局切换（推荐用于路由级页面 / 演示页；弹层 Portal 挂 `<body>` 也能吃到令牌）：
    ```ts
-   import { setPlatform, setTheme, useTheme } from '@/styles/useTheme'
+   // 路径相对于 src/ 根目录示意；子目录文件请改成对应相对路径，或换成工程已配置的别名
+   import { setPlatform, setTheme, useTheme } from './styles/useTheme'
    setPlatform('antd-saas')          // 后端 AntD 范式 + 苹果令牌
    // 明暗切换（不会改变平台）：
    const { toggleTheme } = useTheme()
    await toggleTheme({ animate: false })
    // 纯调色板（不带平台尺寸约束）：setTheme('apple')；平台自带 Apple 令牌也可直接用 setPlatform
    ```
-3. 局部子树隔离（不影响全局，注意 Portal 类弹层需配合全局预设）：
+3. 局部子树隔离（`u` 指 `utility.ts` 导出的样式工具命名空间，不影响全局；Portal 类弹层需配合全局预设）：
    ```tsx
+   import * as u from './styles/utility' // 相对路径，按实际位置调整
    <section class={u.platformAppleC}>…</section>
    <section class={u.platformAntdSaas} data-antd-size="small">…</section>
    ```
-4. 演示页参考：项目内 `/components/platform`（源码 `src/views/components/platform.tsx`）和 `/components/theme`。
+4. 若宿主工程带有平台演示页（如路由 `/components/platform`）可直接参考；没有演示页时不依赖它，直接按方式 B/C 接入。
 
 ### 方式 B：任意非 Sass 项目 / React / 原生 HTML / 安卓 WebView（无构建依赖）
-1. 把 `assets/mist-apple-tokens.css`（纯 CSS，已编译全部变量和类）复制进目标工程并全局引入（`import './mist-apple-tokens.css'` 或 `<link>`）。
+1. 把 `<skill-dir>/assets/mist-apple-tokens.css`（纯 CSS，已编译全部变量和类）复制进目标工程并全局引入（`import './mist-apple-tokens.css'` 或 `<link>`，相对路径按存放位置调整）。
 2. 在根容器或 `<html>` 上写 `class="platform-antd-saas" data-platform="antd-saas"`（或换成 `platform-apple-c` 等），切换明暗时增删祖先 `.dark` 类。
-3. 组件按 `references/component-usage.md` 消费 `var(--ui-*)`、`var(--apple-*)`、`var(--ant-*)` 变量；也可直接复用 `.apple-material-nav`、`.apple-pill`、`.apple-section-alt`、`.apple-display`、`.apple-glass-card`、`.apple-inset-group`、`.apple-tap-target`、`.antd-page-card`。
+3. 组件按 `./references/component-usage.md`（相对 `<skill-dir>`）消费 `var(--ui-*)`、`var(--apple-*)`、`var(--ant-*)` 变量；也可直接复用 `.apple-material-nav`、`.apple-pill`、`.apple-section-alt`、`.apple-display`、`.apple-glass-card`、`.apple-inset-group`、`.apple-tap-target`、`.antd-page-card`。
 
 ### 方式 C：React 后端直接使用 AntD v5 组件库
-1. 复制 `assets/antd-apple-theme.ts`（纯 TS，含 `antdAppleTheme` 与 `antdAppleDarkOverrides`，导出类型兼容 `ConfigProvider` 的 `theme`）到工程。
+1. 把 `<skill-dir>/assets/antd-apple-theme.ts`（纯 TS，含 `antdAppleTheme` 与 `antdAppleDarkOverrides`、`getAntdAppleTheme`）复制到工程内合适目录，业务文件按实际相对路径（如 `./theme/antd-apple-theme`）导入。
 2. 用 `<ConfigProvider theme={...}>` 注入：**深色时必须先用 `theme.darkAlgorithm`，再展开合并 `antdAppleDarkOverrides` 的 `token` 和 `components`**（否则浅淡紫 `#C0B2E5` 按钮会被算法配白字）。
-3. 完整合并代码与组件级 token 覆盖表见 `references/component-usage.md` §7。
+3. 完整合并代码与组件级 token 覆盖表见 `./references/component-usage.md`（相对 `<skill-dir>`）。
 
 ## 按需读取参考资料
 
-- `references/design-tokens.md` —— 全部色值 hex / HSL / CSS 变量名、对比度表、圆角/字体/阴影/毛玻璃/动效/字号阶梯完整字典。
-- `references/platform-specs.md` —— 四端详细布局与交互规范（安卓安全区与列表、C 端容器、官网分区块规格、后端 AntD 列表页/表单/弹窗/表格密度规范）。
-- `references/component-usage.md` —— 组件选型与代码示例：AntD ↔ 自研组件对照、Button/Input/Select/Form/Table/Tabs/Dialog/Drawer/Toast 等完整 TSX 用法、AntD v5 React 写法、常见误用纠正。
-- `assets/mist-apple-platforms.scss` —— Sass 源文件（含 mixin，可单独定制修改后编译）。
-- `assets/mist-apple-tokens.css` —— 编译好的纯 CSS，开箱即用。
-- `assets/antd-apple-theme.ts` —— AntD v5 `ConfigProvider` 主题对象。
+以下路径均相对于本 `SKILL.md` 所在目录（`<skill-dir>`）拼接，使用时先解析 `<skill-dir>` 再读取，不要写死绝对路径：
+
+- `./references/design-tokens.md` —— 全部色值 hex / HSL / CSS 变量名、对比度表、圆角/字体/阴影/毛玻璃/动效/字号阶梯完整字典。
+- `./references/platform-specs.md` —— 四端详细布局与交互规范（安卓安全区与列表、C 端容器、官网分区块规格、后端 AntD 列表页/表单/弹窗/表格密度规范）。
+- `./references/component-usage.md` —— 组件选型与代码示例：AntD ↔ 自研组件对照、Button/Input/Select/Form/Table/Tabs/Dialog/Drawer/Toast 等完整 TSX 用法、AntD v5 React 写法、常见误用纠正。
+- `./assets/mist-apple-platforms.scss` —— Sass 源文件（含 mixin，可单独定制修改后编译）。
+- `./assets/mist-apple-tokens.css` —— 编译好的纯 CSS，开箱即用。
+- `./assets/antd-apple-theme.ts` —— AntD v5 `ConfigProvider` 主题对象（纯 TS，复制到工程后按相对位置引用，无固定落盘路径要求）。
+
+方式 B / C 中引用的 `references/...`、`assets/...` 同理，均指 `<skill-dir>` 下的文件；复制进目标工程后按目标工程内的相对位置引用即可。
 
 ## 自检清单（交付前过一遍）
 
