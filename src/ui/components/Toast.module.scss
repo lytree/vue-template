@@ -1,4 +1,4 @@
-/* Toast —— 六个方位的通知栈 */
+/* Toast —— sonner 风格折叠堆叠通知（支持 6 个方位） */
 
 .viewport {
   position: fixed;
@@ -7,93 +7,140 @@
   pointer-events: none;
 }
 
-/* 每个方位一个纵向栈；避免用 inset+translate 组合，直接钉边更稳 */
+/* 每个方位一个锚点容器；子项绝对定位锚定同一条边，形成卡片堆叠 */
 .region {
   position: fixed;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  max-height: 100vh;
+  width: 356px;
+  max-width: calc(100vw - 32px);
   pointer-events: none;
 }
 
 .posTopLeft {
-  top: var(--space-4);
-  left: var(--space-4);
-  align-items: flex-start;
+  top: var(--space-6);
+  left: var(--space-6);
 }
 
 .posTop {
-  top: var(--space-4);
-  left: 50%;
-  align-items: center;
-  transform: translateX(-50%);
+  top: var(--space-6);
+  right: 0;
+  left: 0;
+  margin-inline: auto;
 }
 
 .posTopRight {
-  top: var(--space-4);
-  right: var(--space-4);
-  align-items: flex-end;
+  top: var(--space-6);
+  right: var(--space-6);
 }
 
 .posBottomLeft {
-  bottom: var(--space-4);
-  left: var(--space-4);
-  flex-direction: column-reverse;
-  align-items: flex-start;
+  bottom: var(--space-6);
+  left: var(--space-6);
 }
 
 .posBottom {
-  bottom: var(--space-4);
-  left: 50%;
-  flex-direction: column-reverse;
-  align-items: center;
-  transform: translateX(-50%);
+  right: 0;
+  bottom: var(--space-6);
+  left: 0;
+  margin-inline: auto;
 }
 
 .posBottomRight {
-  bottom: var(--space-4);
-  right: var(--space-4);
-  flex-direction: column-reverse;
-  align-items: flex-end;
+  right: var(--space-6);
+  bottom: var(--space-6);
 }
 
-/* ---------------- 单条 ---------------- */
+/* ---------------- 堆叠定位层（负责 scale / 栈偏移 / 进退场） ---------------- */
+.item {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: var(--stack-z, 1);
+  pointer-events: auto;
+  opacity: var(--stack-opacity, 1);
+  transform: translate3d(0, var(--offset-y, 0px), 0) scale(var(--scale, 1));
+  will-change: transform, opacity;
+
+  transition:
+    transform 400ms var(--ui-ease-out),
+    opacity 240ms var(--ui-ease-out);
+}
+
+.item[data-position^='bottom'] {
+  bottom: 0;
+  --enter-y: 100%;
+  --exit-y: 16px;
+  transform-origin: center bottom;
+}
+
+.item[data-position^='top'] {
+  top: 0;
+  --enter-y: -100%;
+  --exit-y: -16px;
+  transform-origin: center top;
+}
+
+/* 入场：从屏幕外侧滑入当前栈位 */
+.item[data-starting-style] {
+  opacity: 0;
+  transform: translate3d(0, calc(var(--offset-y, 0px) + var(--enter-y)), 0) scale(var(--scale, 1));
+}
+
+/* 退场：轻微朝屏幕外滑出并淡出（滑动关闭的卡片由卡片自身滑出，不再叠加 Y 偏移） */
+.item[data-ending-style] {
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 240ms var(--ui-ease-in),
+    opacity 200ms var(--ui-ease-in);
+}
+
+.item[data-ending-style]:not([data-swiped-out]) {
+  transform: translate3d(0, calc(var(--offset-y, 0px) + var(--exit-y)), 0) scale(0.96);
+}
+
+/* 折叠态被藏在后面的卡片不响应鼠标 */
+.item[data-hidden] {
+  pointer-events: none;
+}
+
+/* ---------------- 卡片本体（负责拖拽位移与视觉） ---------------- */
 .toast {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-  width: max-content;
-  min-width: 200px;
-  max-width: min(420px, calc(100vw - var(--space-8)));
-  padding: var(--space-3) var(--space-4);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-lg);
   background: var(--ui-popover);
   box-shadow: var(--ui-shadow-lg);
-  color: var(--ui-foreground);
+  color: var(--ui-popover-foreground);
+  font-family: var(--ui-font-family);
   font-size: 14px;
-  line-height: 1.5;
-  pointer-events: auto;
+  line-height: 1.45;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
 
   transition:
-    opacity var(--ui-duration) var(--ui-ease-out),
-    transform var(--ui-duration) var(--ui-ease-out);
+    transform 240ms var(--ui-ease-out),
+    opacity 200ms ease-out;
+}
 
-  &[data-starting-style],
-  &[data-ending-style] {
-    opacity: 0;
-  }
+.toast[data-axis='y'] {
+  touch-action: pan-x;
+}
 
-  /* 从各自方位的「外侧」滑进来 */
-  &[data-position^='top'][data-starting-style],
-  &[data-position^='top'][data-ending-style] {
-    transform: translateY(-8px);
-  }
+.toast[data-swiping] {
+  cursor: grabbing;
+  transition: none;
+}
 
-  &[data-position^='bottom'][data-starting-style],
-  &[data-position^='bottom'][data-ending-style] {
-    transform: translateY(8px);
-  }
+.toast[data-swiped-out] {
+  transition:
+    transform 240ms var(--ui-ease-in),
+    opacity 200ms var(--ui-ease-in);
 }
 
 /* ---------------- 图标 ---------------- */
@@ -102,46 +149,30 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
-  margin-top: 1px;
-  border-radius: 50%;
-  color: var(--ui-primary-foreground);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
+  color: var(--ui-muted-foreground);
 
   &[data-type='success'] {
-    background: var(--ui-success);
+    color: var(--ui-success);
   }
 
   &[data-type='info'] {
-    background: var(--ui-info);
+    color: var(--ui-info);
   }
 
   &[data-type='warning'] {
-    background: var(--ui-warning);
+    color: var(--ui-warning);
   }
 
   &[data-type='error'] {
-    background: var(--ui-destructive);
-  }
-
-  &[data-type='loading'] {
-    background: transparent;
+    color: var(--ui-destructive);
   }
 }
 
-.spinner {
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--ui-ring);
-  border-top-color: var(--ui-primary);
-  border-radius: 50%;
-  animation: ui-spin 0.8s linear infinite;
+.spinnerIcon {
+  animation: ui-toast-spin 1s linear infinite;
 }
 
-@keyframes ui-spin {
+@keyframes ui-toast-spin {
   to {
     transform: rotate(360deg);
   }
@@ -152,12 +183,12 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: 2px;
   min-width: 0;
 }
 
 .title {
-  color: var(--ui-foreground);
+  color: var(--ui-popover-foreground);
   font-weight: 500;
   word-break: break-word;
 }
@@ -168,34 +199,49 @@
   word-break: break-word;
 }
 
+/* ---------------- 操作按钮（sonner 风格的右侧实心小按钮） ---------------- */
 .action {
-  align-self: flex-start;
-  margin-top: var(--space-1);
-  padding: 0;
+  flex: 0 0 auto;
+  height: 28px;
+  margin-left: 4px;
+  padding: 0 10px;
   border: none;
-  background: transparent;
-  color: var(--ui-primary);
-  font-size: 13px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-primary);
+  color: var(--ui-primary-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background 120ms var(--ui-ease-out);
 
   &:hover {
-    color: var(--ui-primary-hover);
+    background: var(--ui-primary-hover);
+  }
+
+  &:active {
+    background: var(--ui-primary-active);
   }
 }
 
+/* ---------------- 关闭按钮 ---------------- */
 .close {
+  display: inline-flex;
   flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: -4px -8px -4px 0;
   padding: 0;
   border: none;
   border-radius: var(--ui-radius-sm);
   background: transparent;
   color: var(--ui-muted-foreground);
-  font-size: 16px;
-  line-height: 1;
   cursor: pointer;
+  transition:
+    background 120ms var(--ui-ease-out),
+    color 120ms var(--ui-ease-out);
 
   &:hover {
     background: var(--ui-accent);

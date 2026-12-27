@@ -21,10 +21,12 @@ import {
   triggerThemeFlash,
   setTheme,
   getTheme,
+  darkMode,
 } from '@/styles/useTheme'
 
 beforeEach(() => {
-  // 每个测试前清理 html / body className 与 timer
+  // 每个测试前清理 html / body className 与 timer，并同步重置 darkMode ref
+  darkMode.value = false
   document.documentElement.className = ''
   document.body && (document.body.className = '')
   vi.useFakeTimers()
@@ -35,8 +37,8 @@ afterEach(() => {
 })
 
 describe('themeOptions', () => {
-  it('导出 4 套主题元数据', () => {
-    expect(themeOptions).toHaveLength(4)
+  it('导出 6 套主题元数据', () => {
+    expect(themeOptions).toHaveLength(6)
   })
 
   it('每项含 name / label / description', () => {
@@ -49,14 +51,14 @@ describe('themeOptions', () => {
 
   it('name 字段与 ThemeName 类型一一对应', () => {
     const names = themeOptions.map((o) => o.name).sort()
-    expect(names).toEqual(['accent', 'brand', 'dark', 'light'])
+    expect(names).toEqual(['accent', 'apple', 'brand', 'dark', 'light', 'mist'])
   })
 })
 
 describe('getTheme() 初始状态', () => {
   it('返回合法 ThemeName 之一', () => {
     const name = getTheme()
-    expect(['light', 'dark', 'brand', 'accent']).toContain(name)
+    expect(['light', 'dark', 'brand', 'accent', 'mist', 'apple']).toContain(name)
   })
 })
 
@@ -277,8 +279,40 @@ describe('useTheme() hook', () => {
   })
 })
 
+describe('MIST 主题（mist）', () => {
+  it('setThemeSync("mist") 挂 theme-mist 且不强制改明暗，离开 mist 时移除类名', () => {
+    setThemeSync('dark') // 先进入暗色
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+
+    setThemeSync('mist') // 暗色下切 MIST → 保留 darkMode，得到深色 MIST
+    const html = document.documentElement
+    expect(html.classList.contains(themes.mist)).toBe(true)
+    expect(html.classList.contains(themes.dark)).toBe(false)
+    expect(html.classList.contains('dark')).toBe(true)
+
+    setThemeSync('light') // 离开 mist → 移除 theme-mist 并回亮色
+    expect(html.classList.contains(themes.mist)).toBe(false)
+    expect(html.classList.contains('dark')).toBe(false)
+  })
+
+  it('useTheme().toggleTheme 在 mist 下只切明暗、保留调色板', async () => {
+    setThemeSync('mist')
+    const h = useTheme()
+    const p1 = h.toggleTheme({ animate: false })
+    const r1 = await p1
+    expect(r1).toBe('mist')
+    expect(h.themeName.value).toBe('mist')
+    expect(h.isDark.value).toBe(true)
+    expect(document.documentElement.classList.contains(themes.mist)).toBe(true)
+
+    await h.toggleTheme({ animate: false })
+    expect(h.isDark.value).toBe(false)
+    expect(document.documentElement.classList.contains(themes.mist)).toBe(true)
+  })
+})
+
 describe('ThemeName 类型完整性', () => {
-  it('4 套主题都能作为 ThemeName 接受（运行时）', () => {
+  it('4 套基础主题都能作为 ThemeName 接受（运行时）', () => {
     const cases = [
       { name: 'light' as const, themeClass: themes.light },
       { name: 'dark' as const, themeClass: themes.dark },

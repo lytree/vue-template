@@ -23,6 +23,7 @@ import {
   useTheme,
   beginThemeTransition,
   setTheme as setThemeImpl,
+  platformOptions,
   type ThemeAnimationName,
 } from '@/styles/useTheme'
 import * as u from '@/styles/utility'
@@ -49,7 +50,7 @@ const ANIMATIONS: ReadonlyArray<{
 export default defineComponent({
   name: 'ThemeAnimationDemo',
   setup() {
-    const { theme, themeName, isDark, isTransitioning, setTheme, toggleTheme } = useTheme()
+    const { theme, themeName, isDark, isTransitioning, setTheme, toggleTheme, platform, setPlatform } = useTheme()
 
     /** 触发指定的整页动画（同时切换到 brand 主题） */
     async function triggerAnim(name: ThemeAnimationName) {
@@ -177,6 +178,22 @@ export default defineComponent({
                     onClick={() => setTheme('accent', { animation: 'scale' })}
                   >
                     accent + scale
+                  </Button>
+                  <Button
+                    variant="outline"
+                    tone="primary"
+                    disabled={isTransitioning.value}
+                    onClick={() => setTheme('mist', { animation: 'fade' })}
+                  >
+                    MIST 雾白紫（浅/深随日月切换）
+                  </Button>
+                  <Button
+                    variant="outline"
+                    tone="primary"
+                    disabled={isTransitioning.value}
+                    onClick={() => setTheme('apple', { animation: 'fade' })}
+                  >
+                    Apple 雾白紫（浅雾白 / 深黑底淡紫）
                   </Button>
                   <Button
                     variant="outline"
@@ -418,6 +435,46 @@ export default defineComponent({
                     <span>themeCard 内部：</span>
                     <span class={u.fontBold}>主题感知文字</span>
                   </span>
+                </div>
+              </section>
+
+              {/* 平台样式方案：安卓 / C 端 / 官网完整 Apple；后端 SaaS 用 AntD 组件规范 + 苹果令牌 */}
+              <section class={cx(u.appCard, u.p5, u.mt3)}>
+                <h3 class={cx(u.fontSemibold, u.textBase, u.mb1)}>
+                  平台样式方案切换（安卓端 / C 端 / 官网 / 后端 SaaS）
+                </h3>
+                <p class={cx(u.textSm, u.textTextTertiary, u.mb3)}>
+                  完整方案见根目录 STYLE-SYSTEM.md。亮色为雾白（#F6F5F8），深色为黑色暗底（#121212）+ 淡紫强调色（#C0B2E5）。
+                  平台预设直接改变下方按钮高度与圆角（后端 32px/8px vs 移动/C端 44px/16px）。局部隔离可在子树使用 class：{u.platformAppleC} / {u.platformAntdSaas}。
+                </p>
+                <Space wrap class={u.mb3}>
+                  {platformOptions.map((opt) => (
+                    <Button
+                      key={opt.name}
+                      variant={platform.value === opt.name ? 'solid' : 'outline'}
+                      tone={platform.value === opt.name ? 'primary' : 'neutral'}
+                      onClick={() => setPlatform(opt.name)}
+                    >
+                      {opt.label}
+                    </Button>
+                  ))}
+                </Space>
+                <div class={cx(u.flexCol, u.gap3)}>
+                  <div class={u.textSm}>
+                    当前平台：
+                    <Tag>{platformOptions.find((o) => o.name === platform.value)?.label ?? '默认方案'}</Tag>
+                    <span class={u.textTextSecondary}>
+                      {platformOptions.find((o) => o.name === platform.value)?.description}
+                    </span>
+                  </div>
+                  <Space wrap align="center">
+                    <Button size="sm">小按钮（sm）</Button>
+                    <Button>标准按钮（默认）</Button>
+                    <Button size="lg">大按钮（lg）</Button>
+                    <Button variant="outline" class="apple-pill">
+                      胶囊 CTA（.apple-pill）
+                    </Button>
+                  </Space>
                 </div>
               </section>
             </>

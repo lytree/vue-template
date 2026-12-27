@@ -28,6 +28,8 @@ import './ui/styles/base.scss'
 import './ui/styles/vxe-theme.scss'
 import './styles/globals.scss'
 import './styles/themes.scss'
+import './styles/mist.scss'
+import './styles/platforms.scss'
 import './styles/animations.scss'
 import './styles/utility.scss'
 

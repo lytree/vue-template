@@ -197,11 +197,21 @@ export const themes = {
   dark: 'theme-dark',
   brand: 'theme-brand',
   accent: 'theme-accent',
+  mist: 'theme-mist',
+  apple: 'theme-apple',
 } as const
 export const lightTheme  = themes.light
 export const darkTheme   = themes.dark
 export const brandTheme  = themes.brand
 export const accentTheme = themes.accent
+export const mistTheme   = themes.mist
+export const appleTheme  = themes.apple
+
+/* ---------- 平台方案 className（完整方案令牌已内置，子树可直接挂载） ---------- */
+export const platformAppleAndroid = 'platform-apple-android'
+export const platformAppleC       = 'platform-apple-c'
+export const platformAppleWeb     = 'platform-apple-web'
+export const platformAntdSaas     = 'platform-antd-saas'
 
 /* ---------- 8 套整页动画 ---------- */
 export const themeAnimations = {
@@ -295,7 +305,8 @@ export default {
   themeShimmer, themeColorMatrix, themeFlash, themeFadePulse,
   themeTransitioning, themeTransitionFast, themeTransitionSlow, themeTransitionNone,
   themeIconRotate, themeIconAppear,
-  themeContract, themes, lightTheme, darkTheme, brandTheme, accentTheme, themeAnimations,
+  themeContract, themes, lightTheme, darkTheme, brandTheme, accentTheme, mistTheme, appleTheme, themeAnimations,
+  platformAppleAndroid, platformAppleC, platformAppleWeb, platformAntdSaas,
   dynamicVarNames, overlay, card, button, iconBtn, dot, sprinkles,
 }
 

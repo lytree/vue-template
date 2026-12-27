@@ -1,0 +1,191 @@
+/* ============================================================================
+   Fenbi × MIST 2.0（雾白紫）令牌主题层
+   ============================================================================
+   来源：Fenbi-MIST-v2 设计包（mist-tokens.json / Fenbi-MIST-接入规范.md）
+   合并原则：
+   • 不替换默认 shadcn 调色板，作为可选主题 `.theme-mist` 挂载到 <html> 或任意子树
+   • 19 项原始令牌以 --mist-* 精确 hex 暴露；同时映射到 shadcn HSL 原始令牌与 --ui-*，
+     让现有 Button / Input / Dialog / Toast / Table 等组件零改动消费
+   • 浅 / 深联动全局 darkMode（<html class="dark">），toggleTheme 在 mist 下只切明暗不切走调色板
+   • 密度：默认 consumer（18px 圆角、44px 主控件）；子树加 data-mist-surface="saas" 切 SaaS 密度
+     （8px 圆角、32/36px 控件）。MIST 原始令牌名映射：
+     onPrimary → --mist-on-primary，其余 camelCase 均为单词或短词，一一对应 kebab-case。
+   ============================================================================ */
+
+.theme-mist {
+  color-scheme: light;
+
+  /* ---------------- 19 项 MIST 原始令牌（浅色，精确值） ---------------- */
+  --mist-primary: #7664a0;
+  --mist-hover: #69568f;
+  --mist-pressed: #594777;
+  --mist-on-primary: #ffffff;
+  --mist-link: #5b4a83;
+  --mist-focus: #77609f;
+  --mist-tint: #f1ecfa;
+  --mist-highlight: #eee7f8;
+  --mist-text: #23212b;
+  --mist-muted: #625c71;
+  --mist-canvas: #f6f5f8;
+  --mist-card: #ffffff;
+  --mist-well: #eeedf3;
+  --mist-border: #ded9e6;
+  --mist-outline: #80798d;
+  --mist-success: #176b50;
+  --mist-warning: #8a5108;
+  --mist-danger: #b33350;
+  --mist-info: #315e9c;
+
+  /* ---------------- shadcn 原始令牌映射（HSL 三元组） ---------------- */
+  --background: 260 17.6% 96.7%; /* canvas */
+  --foreground: 252 13.2% 14.9%; /* text */
+
+  --card: 0 0% 100%; /* card */
+  --card-foreground: 252 13.2% 14.9%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 252 13.2% 14.9%;
+
+  --primary: 258 24% 51%; /* primary #7664A0 */
+  --primary-foreground: 0 0% 100%; /* onPrimary */
+
+  --secondary: 250 20% 94.1%; /* well */
+  --secondary-foreground: 252 13.2% 14.9%;
+
+  --muted: 250 20% 94.1%; /* well */
+  --muted-foreground: 257.1 10.2% 40.2%; /* muted */
+
+  --accent: 261.4 58.3% 95.3%; /* tint */
+  --accent-foreground: 257.9 27.8% 40.2%; /* link */
+
+  --destructive: 346.4 55.7% 45.1%; /* danger #B33350 */
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 263.1 20.6% 87.6%; /* border */
+  --input: 261 8.1% 51.4%; /* outline —— MIST 输入框边框用 outline */
+  --ring: 261.9 24.7% 50%; /* focus */
+
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 252 13.2% 14.9%;
+  --sidebar-primary: 258 24% 51%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 261.4 58.3% 95.3%;
+  --sidebar-accent-foreground: 257.9 27.8% 40.2%;
+  --sidebar-border: 263.1 20.6% 87.6%;
+
+  /* ---------------- 语义层精修（精确 hover/pressed，不走 alpha 近似） ---------------- */
+  --ui-primary-hover: var(--mist-hover);
+  --ui-primary-active: var(--mist-pressed);
+  --ui-success: var(--mist-success);
+  --ui-warning: var(--mist-warning);
+  --ui-destructive: var(--mist-danger);
+  --ui-info: var(--mist-info);
+
+  /* MIST 特有表面语义（页面底 canvas 已由 --ui-background 承载） */
+  --ui-well: var(--mist-well);
+  --ui-tint: var(--mist-tint);
+  --ui-highlight: var(--mist-highlight);
+  --ui-link: var(--mist-link);
+
+  /* ---------------- consumer 密度默认（圆角 16–20px，主控件 44px） ---------------- */
+  --radius: 1.125rem; /* 18px → --ui-radius-lg 18 / --ui-radius 16 / --ui-radius-sm 14 */
+  --ui-control-sm: 2rem; /* 32px */
+  --ui-control: 2.75rem; /* 44px */
+  --ui-control-lg: 3rem; /* 48px */
+
+  /* ---------------- --theme-* 兼容层（StatCard / theme utility 等） ---------------- */
+  --theme-color: var(--mist-primary);
+  --theme-bg: var(--mist-card);
+  --theme-text: var(--mist-text);
+  --theme-text-secondary: var(--mist-muted);
+  --theme-border: var(--mist-border);
+  --theme-success: var(--mist-success);
+  --theme-warning: var(--mist-warning);
+  --theme-error: var(--mist-danger);
+  --theme-ring-color: var(--mist-focus);
+  --theme-gradient-from: var(--mist-primary);
+  --theme-gradient-via: var(--mist-link);
+  --theme-gradient-to: var(--mist-focus);
+}
+
+/* 深色 MIST：配合全局 <html class="dark"> 或子树祖先 .dark 生效 */
+.dark.theme-mist,
+.dark .theme-mist {
+  color-scheme: dark;
+
+  --mist-primary: #c0b2e5;
+  --mist-hover: #d0c4ed;
+  --mist-pressed: #b0a0d9;
+  --mist-on-primary: #23212b;
+  --mist-link: #d0c4ed;
+  --mist-focus: #c0b2e5;
+  --mist-tint: #3e354e;
+  --mist-highlight: #504263;
+  --mist-text: #ededed;
+  --mist-muted: #b8b3c4;
+  --mist-canvas: #121212;
+  --mist-card: #212121;
+  --mist-well: #191919;
+  --mist-border: #3e3948;
+  --mist-outline: #888888;
+  --mist-success: #7ad3b1;
+  --mist-warning: #f4c279;
+  --mist-danger: #ff9db1;
+  --mist-info: #a2c7ff;
+
+  --background: 0 0% 7.1%; /* canvas #121212 */
+  --foreground: 0 0% 92.9%; /* text */
+
+  --card: 0 0% 12.9%; /* card #212121 */
+  --card-foreground: 0 0% 92.9%;
+
+  --popover: 0 0% 12.9%;
+  --popover-foreground: 0 0% 92.9%;
+
+  --primary: 256.5 49.5% 79.8%; /* primary #C0B2E5 */
+  --primary-foreground: 252 13.2% 14.9%; /* onPrimary #23212B */
+
+  --secondary: 0 0% 9.8%; /* well #191919 */
+  --secondary-foreground: 0 0% 92.9%;
+
+  --muted: 0 0% 9.8%;
+  --muted-foreground: 257.6 12.6% 73.5%; /* muted #B8B3C4 */
+
+  --accent: 261.6 19.1% 25.7%; /* tint #3E354E */
+  --accent-foreground: 257.6 53.2% 84.9%; /* link #D0C4ED */
+
+  --destructive: 347.8 100% 80.8%; /* danger #FF9DB1 */
+  --destructive-foreground: 252 13.2% 14.9%;
+
+  --border: 260 11.6% 25.3%; /* border #3E3948 */
+  --input: 0 0% 53.3%; /* outline #888888 */
+  --ring: 256.5 49.5% 79.8%; /* focus #C0B2E5 */
+
+  --sidebar: 0 0% 12.9%;
+  --sidebar-foreground: 0 0% 92.9%;
+  --sidebar-primary: 256.5 49.5% 79.8%;
+  --sidebar-primary-foreground: 252 13.2% 14.9%;
+  --sidebar-accent: 261.6 19.1% 25.7%;
+  --sidebar-accent-foreground: 257.6 53.2% 84.9%;
+  --sidebar-border: 260 11.6% 25.3%;
+
+  --ui-primary-hover: var(--mist-hover);
+  --ui-primary-active: var(--mist-pressed);
+  --ui-success: var(--mist-success);
+  --ui-warning: var(--mist-warning);
+  --ui-destructive: var(--mist-danger);
+  --ui-info: var(--mist-info);
+  /* 暗色下浅底色语义前景配深字（对比度 8.1–9.7:1） */
+  --ui-success-foreground: #23212b;
+  --ui-warning-foreground: #23212b;
+  --ui-destructive-foreground: #23212b;
+}
+
+/* SaaS / 题库编辑器密度：8px 圆角、32–36px 控件（子树作用域，可与 light/dark 叠加） */
+.theme-mist[data-mist-surface='saas'],
+.theme-mist [data-mist-surface='saas'] {
+  --radius: 0.5rem; /* 8px */
+  --ui-control-sm: 2rem; /* 32px */
+  --ui-control: 2.25rem; /* 36px */
+  --ui-control-lg: 2.5rem; /* 40px */
+}

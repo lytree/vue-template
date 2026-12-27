@@ -68,7 +68,7 @@ export default defineComponent({
     return () => (
       <PageContainer
         title="反馈组件"
-        subtitle="提示、弹窗、抽屉、消息等反馈类组件。Toast / message / notification 是命令式 API，在 TSX 里直接当函数调用。"
+        subtitle="提示、弹窗、抽屉、消息等反馈类组件。toast（sonner 风格）/ message / notification 都是命令式 API，在 TSX 里直接调用。"
       >
         {{
           default: () => (
@@ -98,6 +98,52 @@ export default defineComponent({
                     }}
                   </Alert>
                   <Alert title="可关闭" tone="info" closable showIcon />
+                </div>
+              </DemoBlock>
+
+              <DemoBlock
+                title="Toast · Sonner 风格"
+                desc="右下角堆叠：连续点几条叠在一起，鼠标移入展开、移出收起；向右侧拖动卡片可直接划掉。悬停期间自动关闭计时暂停。"
+                block
+              >
+                <div class={`${u.flex} ${u.flexWrap} ${u.itemsCenter} ${u.gap3}`}>
+                  <Button onClick={() => toast('Event has been created')}>默认</Button>
+                  <Button
+                    tone="success"
+                    onClick={() => toast.success('已保存更改', { description: '所有修改已同步到云端' })}
+                  >
+                    success + 描述
+                  </Button>
+                  <Button
+                    tone="warning"
+                    onClick={() =>
+                      toast.warning('存储空间即将用尽', { description: '剩余空间不足 10%' })
+                    }
+                  >
+                    warning
+                  </Button>
+                  <Button
+                    tone="danger"
+                    onClick={() =>
+                      toast.error('部署失败', {
+                        description: '构建阶段退出码 1，请检查日志。',
+                        action: { label: '查看日志', onClick: () => message.info('打开日志面板') },
+                      })
+                    }
+                  >
+                    error + action
+                  </Button>
+                  <Button
+                    onClick={() =>
+                      toast.promise(
+                        new Promise((resolve) => window.setTimeout(resolve, 1500)),
+                        { loading: '正在提交…', success: '提交成功', error: '提交失败' },
+                      )
+                    }
+                  >
+                    promise
+                  </Button>
+                  <Button onClick={() => toast.destroy()}>清空全部</Button>
                 </div>
               </DemoBlock>
 

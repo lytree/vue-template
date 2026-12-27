@@ -5,6 +5,7 @@
 - 视觉体系使用 **shadcn/ui 设计令牌**（不引入 Tailwind，样式走 SCSS Modules）
 - 组件层是**手写的 Base UI 契约转译层**（`src/ui`），无 headless 运行时依赖
 - 表格使用 **vxe-table 4**，图标使用 **Lucide**（shadcn/ui 默认图标集）
+- 多端样式方案（安卓 / C 端 / 官网完整 Apple；后端 SaaS 用 AntD 规范与组件 + 苹果令牌，雾白浅底 / 黑底淡紫）：见 [STYLE-SYSTEM.md](./STYLE-SYSTEM.md)、组件用法见 [COMPONENT-GUIDE.md](./COMPONENT-GUIDE.md)（在线演示 `/components/platform`，全局 Skill：`mist-apple-ui`）
 
 ## 技术栈
 

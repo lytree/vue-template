@@ -78,6 +78,12 @@ export const routes: RouteRecordRaw[] = [
             component: () => import('@/views/theme/index'),
             meta: { title: '主题动画演示', icon: Palette, order: 6 },
           },
+          {
+            path: 'platform',
+            name: 'ComponentsPlatform',
+            component: () => import('@/views/components/platform'),
+            meta: { title: '平台方案与组件', order: 7 },
+          },
         ],
       },
     ],

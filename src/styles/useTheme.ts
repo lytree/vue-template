@@ -15,7 +15,10 @@
 import { computed, ref, watch } from 'vue'
 import { useDark } from '@vueuse/core'
 
-export type ThemeName = 'light' | 'dark' | 'brand' | 'accent'
+export type ThemeName = 'light' | 'dark' | 'brand' | 'accent' | 'mist' | 'apple'
+
+/** 端与平台样式方案预设（与 ThemeName、darkMode 正交，作用于 <html> 或任意子树） */
+export type PlatformPreset = 'none' | 'apple-android' | 'apple-c' | 'apple-web' | 'antd-saas'
 export type ThemeAnimationName =
   | 'fade'
   | 'blur'
@@ -37,7 +40,46 @@ export const themes: Record<ThemeName, string> = {
   dark: 'theme-dark',
   brand: 'theme-brand',
   accent: 'theme-accent',
+  mist: 'theme-mist',
+  apple: 'theme-apple',
 }
+
+/** 平台预设 className —— 实际样式在 src/styles/platforms.scss */
+export const platformClasses: Record<Exclude<PlatformPreset, 'none'>, string> = {
+  'apple-android': 'platform-apple-android',
+  'apple-c': 'platform-apple-c',
+  'apple-web': 'platform-apple-web',
+  'antd-saas': 'platform-antd-saas',
+}
+
+/** 平台方案选项 —— 供业务层遍历生成切换入口 */
+export const platformOptions: ReadonlyArray<{
+  name: PlatformPreset
+  label: string
+  description: string
+}> = [
+  { name: 'none', label: '默认方案', description: '不叠加平台预设，使用当前 ThemeName 样式' },
+  {
+    name: 'apple-android',
+    label: '安卓端 · Apple',
+    description: '完整苹果移动方案（44pt 触控、17px 正文、inset-grouped 列表）+ 雾白/黑底淡紫令牌',
+  },
+  {
+    name: 'apple-c',
+    label: 'C 端 · Apple',
+    description: '完整苹果 C 端方案（44px 控件、980px 阅读容器、18px 圆角）+ 雾白/黑底淡紫令牌',
+  },
+  {
+    name: 'apple-web',
+    label: '官网 · Apple',
+    description: '完整苹果官网方案（44px 雾白毛玻璃导航、大标题紧字距、1024/1440 栅格、胶囊 CTA）',
+  },
+  {
+    name: 'antd-saas',
+    label: '后端 SaaS · AntD + 苹果令牌',
+    description: 'AntD 组件规范与度量（24/32/40px 控件、14px 正文、4px 间距）+ 雾白/黑底淡紫样式令牌',
+  },
+]
 
 /** 8 套整页动画 className —— 实际 keyframe 在 src/styles/animations.scss */
 export const themeAnimations: Record<ThemeAnimationName, string> = {
@@ -67,9 +109,12 @@ export const themeOptions: ReadonlyArray<{
   { name: 'dark', label: '暗色', description: '暗色调色板，适合夜间或低光环境' },
   { name: 'brand', label: '品牌', description: '渐变紫色，适合营销页面' },
   { name: 'accent', label: '强调', description: '紫红色，适合演示或内嵌卡片' },
+  { name: 'mist', label: 'MIST 雾白紫', description: 'Fenbi × MIST 2.0 调色板，支持浅/深/跟随系统与 consumer/saas 密度' },
+  { name: 'apple', label: 'Apple 雾白紫', description: 'Apple 造型语言：浅色雾白画布、深色黑色暗底 + 淡紫强调色' },
 ]
 
 const currentTheme = ref<ThemeName>('light')
+const currentPlatform = ref<PlatformPreset>('none')
 const THEME_TRANSITION_MS = 350
 
 /**
@@ -215,11 +260,17 @@ function getAnimMaxDuration(name: ThemeAnimationName | false): number {
 }
 
 function applyThemeClass(root: HTMLElement, name: ThemeName): void {
-  root.classList.remove(themes.light, themes.dark, themes.brand, themes.accent)
+  root.classList.remove(...Object.values(themes))
   if (name !== 'light') root.classList.add(themes[name])
   // 暗色态交给 useDark 统一管理：写 ref 后类与 data-vxe-ui-theme 属性
-  // 由其内部 watch 自动落到 <html>（brand / accent 不含暗色语义 → 亮色）
-  darkMode.value = name === 'dark'
+  // 由其内部 watch 自动落到 <html>。
+  // brand / accent 不含暗色语义 → 强制亮色；
+  // mist 自带浅/深两套令牌 → 保留当前 darkMode，由顶栏日月按钮或跟随系统决定。
+  if (name === 'light' || name === 'dark') darkMode.value = name === 'dark'
+  else if (name === 'brand' || name === 'accent') darkMode.value = false
+  // mist / apple 自带浅（雾白）与深（黑底淡紫）两套令牌，保留当前 darkMode
+  // 显式对齐 DOM（防止外部清空 className 而 ref 未变时 watch 不触发）
+  root.classList.toggle('dark', darkMode.value)
 }
 
 export function triggerThemeFlash(durationMs = 200): void {
@@ -246,16 +297,49 @@ export function getTheme(): ThemeName {
   return currentTheme.value
 }
 
+/**
+ * 设置端/平台样式方案（默认作用于 <html>，也可传入子树根元素实现局部隔离）。
+ * 只切换 .platform-* 类、data-platform 属性与响应式 currentPlatform，
+ * 不修改 darkMode（明暗由平台预设自带令牌响应 `.dark`）。
+ */
+export function setPlatform(preset: PlatformPreset, target?: HTMLElement | null): void {
+  currentPlatform.value = preset
+  const el = target ?? (typeof document !== 'undefined' ? document.documentElement : null)
+  if (!el) return
+  el.classList.remove(...Object.values(platformClasses))
+  if (preset === 'none') {
+    el.removeAttribute('data-platform')
+  } else {
+    el.classList.add(platformClasses[preset])
+    el.setAttribute('data-platform', preset)
+  }
+}
+
+export function getPlatform(): PlatformPreset {
+  return currentPlatform.value
+}
+
+export function usePlatform(target?: HTMLElement | null) {
+  const platform = computed(() => currentPlatform.value)
+  return {
+    platform,
+    setPlatform: (preset: PlatformPreset) => setPlatform(preset, target),
+  }
+}
+
 export function useTheme() {
   const themeName = computed(() => currentTheme.value)
   const theme = computed(() => themes[currentTheme.value])
   const isDark = computed(() => darkMode.value)
+  const platform = computed(() => currentPlatform.value)
   const isTransitioning = ref(false)
   return {
     themeName,
     theme,
     isDark,
+    platform,
     isTransitioning: computed(() => isTransitioning.value),
+    setPlatform,
     setTheme: async (name: ThemeName, opts?: SetThemeOptions) => {
       isTransitioning.value = true
       try {
@@ -267,6 +351,12 @@ export function useTheme() {
     toggleTheme: async (opts?: SetThemeOptions) => {
       isTransitioning.value = true
       try {
+        // mist / apple 自带明暗两套令牌：切明暗只翻 darkMode，保留调色板
+        if (currentTheme.value === 'mist' || currentTheme.value === 'apple') {
+          darkMode.value = !darkMode.value
+          applyThemeClass(document.documentElement, currentTheme.value)
+          return currentTheme.value
+        }
         return await setTheme(isDark.value ? 'light' : 'dark', opts)
       } finally {
         isTransitioning.value = false

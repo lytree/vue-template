@@ -6,7 +6,7 @@ export default defineComponent({
   name: 'App',
   setup() {
     return () => (
-      <ToastProvider position="top-right">
+      <ToastProvider position="bottom-right">
         <RouterView />
       </ToastProvider>
     )
