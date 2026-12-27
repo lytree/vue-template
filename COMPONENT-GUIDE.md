@@ -1,5 +1,30 @@
 # 对应组件使用手册（Apple 三端 & AntD SaaS + 苹果令牌）
 
+## 独立安装包
+
+在仓库根目录运行 `pnpm run pack:mist`。将 `artifacts/dist` 中两个 tgz 放入目标应用目录，使用下列命令安装。Vue 和 JSX 编译器采用本项目验证过的版本。
+
+```powershell
+pnpm add vue@3.6.0-rc.19 vue-jsx@3.3.0-rc.8 ./mist-tokens-1.1.0.tgz ./mist-ui-1.0.0.tgz
+```
+
+```tsx
+import { Button, ToastProvider, message } from '@mist/ui'
+import '@mist/tokens/theme.css'
+import '@mist/ui/style.css'
+
+document.documentElement.classList.add('platform-apple-c')
+export default () => (
+  <ToastProvider>
+    <Button variant="solid" tone="primary" onClick={() => message.success('已保存')}>保存</Button>
+  </ToastProvider>
+)
+```
+
+项目内原有 `@/ui` 导入继续可用。跨项目复制下文示例时，从 `@mist/ui` 导入基础组件，单独从 `@mist/ui/table` 导入 Table 和表格类型。模板中的 Lucide 图标需安装 `@lucide/vue@1.91.0`。按钮的 icon 插槽放图标，默认插槽放动作文字。弹层与通知的主题跟随 html 上的 class。
+
+查询列表另装 `vxe-table@4.24.16`、`vxe-pc-ui@4.21.28`。按 [表格入口](apps/docs/table.ts) 注册插件与样式，并在挂载前调用 `app.use(table)`。分页事件将 currentPage、pageSize 交给页面，由页面更新数据与总数。可运行示例见 [查询列表](templates/saas/table.tsx)。
+
 > 本手册中的 Vue/TSX 示例对应设计系统宿主模板的自研组件库导出（Base UI 风格复合组件 API，**TSX only，无 `.vue` SFC**）。
 > 注：宿主模板 `Input` 的 `placeholder` 为原生属性透传，TSX 严格模式下推荐写成 `{...{ placeholder: '...' }}`。
 >
@@ -16,7 +41,7 @@
    - `Dialog`、`Drawer`、`Select` 下拉、`Popover`、命令式 `toast` / `message` 默认通过 Portal 挂载到 `<body>`。
    - 若把 `.platform-antd-saas` 只写在一个局部 `<div>` 上，弹出的 Modal/Select/Toast 会落到 `<body>` 下而**丢失平台令牌**。
    - 规则：页面级方案一律用 `setPlatform(...)` 挂到 `<html>`（推荐）；只有不含 Portal 弹层的纯展示片段才用局部子树 class 隔离。
-2. **尺寸不要写死**：控件高度来自 `--ui-control`（后端自动 32px，Apple 三端自动 44px）。业务自定义样式里写 `height: var(--ui-control)`，不要写 `height: 44px`。
+2. **尺寸跟随平台**。控件高度来自 `--ui-control`。默认根字号 16px 时，后台 32px，官网 40px，C 端与 Android 预览 44px。业务样式使用 `min-height: var(--ui-control)`，为大字体保留空间。
 3. **组件库复合 API 与 AntD 的差异**：
    - `Select`、`Dialog`、`Drawer` 采用命名空间复合写法（`Select.Root` / `Dialog.Root`），不是 `<Select options={...} />`。
    - 自研 `Table` 列配置字段是 **`field` / `title` / `slot`**（见下文），不是 AntD 的 `dataIndex` / `render`。
@@ -449,8 +474,8 @@ export default function AdminPage() {
 |---|---|---|
 | 后端输入框写死 `style={{ height: '44px' }}` | 不写死，让 `--ui-control` 生效（后端自动 32px） | 44px 是 Apple 移动端触控尺寸，后端会臃肿 |
 | 深色主按钮背景设成 `#C0B2E5` 又手动写 `color: #fff` | 文字用 `var(--apple-on-primary)`（深 `#23212B`） | 浅淡紫配白字对比度不足 2:1 |
-| 把页面底色直接写成 `#fff` 或 `#F5F5F7` | `background: var(--apple-canvas)`（浅 `#F6F5F8` 雾白 / 深 `#121212`） | 忽略雾白与黑底主题切换 |
+| 把页面底色直接写成 `#fff` 或 `#F5F5F7` | `background: var(--apple-canvas)` | 忽略宿主主题切换 |
 | 官网 Hero 标题用默认正文字号加粗、字距 0 | `.apple-display`（56px 基准、600 字重、-0.022em 紧字距） | 苹果官网标志性版式 |
 | 在局部 `<div class="platform-antd-saas">` 里直接弹 `Dialog` / `Select` 下拉并疑惑样式没生效 | 改用 `setPlatform('antd-saas')` 挂到 `<html>` | Portal 弹层挂载到 `body`，脱离了局部 class 祖先链 |
 | 自研 `Table` 列配置照抄 AntD `{ dataIndex: 'name', render: ... }` | `{ field: 'name', title: '名称' }` + 具名插槽 `status: ({ row }) => ...` | 两套组件列契约不同 |
-| AntD 原版菜单保留左侧竖向蓝条 | 主题 token 里 `Menu.activeBarBorderWidth: 0` + 淡紫圆角底 | 苹果侧栏用色块选中而非亮条 |
+| AntD 原版菜单保留左侧竖向蓝条 | 主题 token 里 `Menu.activeBarBorderWidth: 0` + 主题选中底色 | 苹果侧栏用色块选中而非亮条 |

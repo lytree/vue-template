@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" fill="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bbb4eb"/><stop offset=".67" stop-color="#fce6d7"/></linearGradient>
+<linearGradient id="ridge" x2=".35" y2="1"><stop stop-color="#8b80c6"/><stop offset="1" stop-color="#e6d8f2"/></linearGradient>
+<linearGradient id="valley" x2="1" y2=".3"><stop stop-color="#584b93"/><stop offset="1" stop-color="#b2a0db"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h780v420H0z"/>
+<circle cx="480" cy="158" r="78" fill="#fff7e9"/>
+<path fill="#cbc0e4" d="M0 194Q112 106 202 170T385 211Q498 142 574 189T780 132V420H0Z"/>
+<path fill="url(#ridge)" d="M0 148C154 117 269 321 426 236S593 86 780 147V420H0Z"/>
+<path fill="url(#valley)" d="M0 212C135 133 297 267 402 284S608 260 780 193V420H0Z"/>
+<path fill="#68599e" d="M0 301Q100 237 276 310T627 296L780 221V420H0Z"/>
+<path fill="#433971" d="M0 388C196 346 300 416 494 337S660 254 780 284V420H0Z"/>
+<path fill="#332e59" d="M0 338Q107 291 288 372T780 337V420H0Z"/>
+<path d="M192 101q10-3 17 6 6-10 18-11m35-24q7-1 12 4 4-7 10-6" stroke="#554877" stroke-width="2" stroke-linecap="round"/>
+<path filter="url(#grain)" opacity=".17" d="M0 0h780v420H0z" fill="#fff"/>
+</svg>

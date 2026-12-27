@@ -42,7 +42,7 @@ export interface TablePager {
   pageSizes?: number[]
 }
 
-const PAGER_LAYOUTS = ['Total', 'Sizes', 'PrevPage', 'Number', 'NextPage', 'JumpNumber'] as const
+const PAGER_LAYOUTS = ['Total', 'Sizes', 'PrevPage', 'Number', 'NextPage'] as const
 
 export const Table = defineComponent({
   name: 'UITable',

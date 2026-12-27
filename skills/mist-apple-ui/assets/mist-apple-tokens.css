@@ -1,25 +1,359 @@
+@charset "UTF-8";
 /* ============================================================================
-   端与平台样式方案层（Apple HIG 造型语言 × MIST 雾白紫色调 × AntD 组件范式）
+   设计令牌（CSS 变量） —— shadcn/ui 令牌体系
    ============================================================================
-   色调约定（依据最新要求）：
-     • 亮色色调：雾白色 —— 画布 #F6F5F8（带微紫调的雾白）、卡片 #FFFFFF、凹面 #EEEDF3
-     • 深色色调：黑色暗底 + 淡紫强调色 —— 暗底 #121212、卡片 #212121、
-       淡紫主色 #C0B2E5（深字 #23212B）、链接/高亮 #D0C4ED、选中紫底 #3E354E
+   这是项目里所有设计令牌的「唯一源」。
+   • 原始色值：shadcn/ui 标准 HSL 三元组（不带 hsl() 包裹），便于透明度组合
+   • 语义层：--ui-* 由原始令牌推导，业务与组件只消费 --ui-*
+   • 浅色 / 暗色：通过 `<html class="dark">` 自动切换
 
-   平台分工（详见根目录 STYLE-SYSTEM.md）：
-     1. 安卓端（.platform-apple-android）、C 端（.platform-apple-c）、官网（.platform-apple-web）
-        —— 完整使用苹果的设计方案（Apple HIG 触控/排版/毛玻璃材质/圆角/动效规范）
-           + 雾白紫色调令牌。
-     2. 后端 SaaS 管理系统（.platform-antd-saas）
-        —— 使用 Ant Design 的设计方案和组件规范（控件 32/24/40px、4px 间距网格、
-           14px 正文、表格/表单/弹窗/布局尺寸），但样式令牌使用同一套雾白紫苹果令牌。
+   注意：
+   • 不要直接写 hex —— 改这里全站生效
+   • dark mode 只覆盖原始 HSL 令牌，--ui-* 会自动重新解析
+   ============================================================================ */
+:root {
+  color-scheme: light;
+  /* ---------------- shadcn/ui 原始令牌（light） ---------------- */
+  --background: 0 0% 100%;
+  --foreground: 240 10% 3.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 3.9%;
+  --primary: 240 5.9% 10%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 240 4.8% 95.9%;
+  --secondary-foreground: 240 5.9% 10%;
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
+  --accent: 240 4.8% 95.9%;
+  --accent-foreground: 240 5.9% 10%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+  --ring: 240 5.9% 10%;
+  --radius: 0.5rem;
+  --sidebar: 0 0% 98%;
+  --sidebar-foreground: 240 5.3% 26.1%;
+  --sidebar-primary: 240 5.9% 10%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 240 4.8% 95.9%;
+  --sidebar-accent-foreground: 240 5.9% 10%;
+  --sidebar-border: 220 13% 91%;
+  /* ---------------- 语义令牌 --ui-* ---------------- */
+  --ui-background: hsl(var(--background));
+  --ui-foreground: hsl(var(--foreground));
+  --ui-card: hsl(var(--card));
+  --ui-card-foreground: hsl(var(--card-foreground));
+  --ui-popover: hsl(var(--popover));
+  --ui-popover-foreground: hsl(var(--popover-foreground));
+  --ui-primary: hsl(var(--primary));
+  --ui-primary-foreground: hsl(var(--primary-foreground));
+  --ui-primary-hover: hsl(var(--primary) / 0.9);
+  --ui-primary-active: hsl(var(--primary) / 0.8);
+  --ui-secondary: hsl(var(--secondary));
+  --ui-secondary-foreground: hsl(var(--secondary-foreground));
+  --ui-muted: hsl(var(--muted));
+  --ui-muted-foreground: hsl(var(--muted-foreground));
+  --ui-accent: hsl(var(--accent));
+  --ui-accent-foreground: hsl(var(--accent-foreground));
+  --ui-destructive: hsl(var(--destructive));
+  --ui-destructive-foreground: hsl(var(--destructive-foreground));
+  --ui-destructive-hover: hsl(var(--destructive) / 0.9);
+  --ui-border: hsl(var(--border));
+  --ui-input: hsl(var(--input));
+  --ui-ring: hsl(var(--ring));
+  /* 派生透明度：占位文字 / 禁用态 / 表头底色 */
+  --ui-muted-foreground-70: hsl(var(--muted-foreground) / 0.7);
+  --ui-muted-60: hsl(var(--muted) / 0.6);
+  --ui-success: hsl(142 71% 45%);
+  --ui-success-foreground: hsl(0 0% 100%);
+  --ui-warning: hsl(38 92% 50%);
+  --ui-warning-foreground: hsl(32 81% 14%);
+  --ui-info: hsl(221 83% 53%);
+  --ui-info-foreground: hsl(0 0% 100%);
+  --ui-sidebar: hsl(var(--sidebar));
+  --ui-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --ui-sidebar-primary: hsl(var(--sidebar-primary));
+  --ui-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --ui-sidebar-accent: hsl(var(--sidebar-accent));
+  --ui-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --ui-sidebar-border: hsl(var(--sidebar-border));
+  /* 圆角：shadcn 的 --radius=0.5rem 对应 rounded-lg，md/sm 各减 2px */
+  --ui-radius-sm: calc(var(--radius) - 4px);
+  --ui-radius: calc(var(--radius) - 2px);
+  --ui-radius-lg: var(--radius);
+  --ui-radius-full: 9999px;
+  /* 控件高度：h-8 / h-9 / h-10 */
+  --ui-control-sm: 2rem;
+  --ui-control: 2.25rem;
+  --ui-control-lg: 2.5rem;
+  /* 阴影：shadow-sm / shadow-lg */
+  --ui-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ui-shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  /* 遮罩：bg-black/80 → 取 50% 更贴近常规弹层 */
+  --ui-overlay: rgb(0 0 0 / 0.5);
+  /* 字体：shadcn/ui 默认 system-ui 栈 + 中文回退 */
+  --ui-font-family:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  /* 布局尺寸 */
+  --ui-layout-sider-width: 240px;
+  --ui-layout-sider-collapsed-width: 64px;
+  --ui-layout-header-height: 56px;
+  /* ---------------- 主题切换动画 CSS 变量（useTheme.ts 注入） ---------------- */
+  --theme-transition-duration: 0ms;
+  --theme-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --theme-color: var(--ui-primary);
+  --theme-bg: var(--ui-card);
+  --theme-text: var(--ui-foreground);
+  --theme-text-secondary: var(--ui-muted-foreground);
+  --theme-border: var(--ui-border);
+  --theme-success: var(--ui-success);
+  --theme-warning: var(--ui-warning);
+  --theme-error: var(--ui-destructive);
+  --theme-ring-color: var(--ui-ring);
+  --theme-ring-width: 3px;
+  --theme-ring-opacity: 0.5;
+  --theme-gradient-from: var(--ui-primary);
+  --theme-gradient-via: var(--ui-muted-foreground);
+  --theme-gradient-to: var(--ui-accent);
+  --theme-ripple-x: 50%;
+  --theme-ripple-y: 50%;
+  --theme-ripple-size: 1200px;
+}
 
+/* ============================ Dark mode 覆盖 ============================ */
+.dark {
+  color-scheme: dark;
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 240 5.9% 10%;
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --ring: 240 4.9% 83.9%;
+  --sidebar: 240 5.9% 10%;
+  --sidebar-foreground: 0 0% 98%;
+  --sidebar-primary: 224.3 76.3% 48%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 3.7% 15.9%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-border: 240 3.7% 15.9%;
+  --ui-success: hsl(142 69% 58%);
+  --ui-warning: hsl(38 92% 58%);
+  --ui-info: hsl(217 91% 60%);
+  --ui-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --ui-shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+  --ui-overlay: rgb(0 0 0 / 0.8);
+  --theme-ring-color: var(--ui-ring);
+}
+
+/* ============================================================================
+   spacing 步长 —— 4px 网格
+   ============================================================================ */
+:root {
+  --space-unit: 4px;
+  --space-0: 0;
+  --space-px: 1px;
+  --space-0_5: calc(var(--space-unit) * 0.5); /*  2px */
+  --space-1: calc(var(--space-unit) * 1); /*  4px */
+  --space-2: calc(var(--space-unit) * 2); /*  8px */
+  --space-3: calc(var(--space-unit) * 3); /* 12px */
+  --space-4: calc(var(--space-unit) * 4); /* 16px */
+  --space-5: calc(var(--space-unit) * 5); /* 20px */
+  --space-6: calc(var(--space-unit) * 6); /* 24px */
+  --space-8: calc(var(--space-unit) * 8); /* 32px */
+  --space-10: calc(var(--space-unit) * 10); /* 40px */
+  --space-12: calc(var(--space-unit) * 12); /* 48px */
+}
+@charset "UTF-8";
+/* ============================================================================
+   Fenbi × MIST 2.0（雾白紫）令牌主题层
+   ============================================================================
+   来源：Fenbi-MIST-v2 设计包（mist-tokens.json / Fenbi-MIST-接入规范.md）
+   合并原则：
+   • 不替换默认 shadcn 调色板，作为可选主题 `.theme-mist` 挂载到 <html> 或任意子树
+   • 19 项原始令牌以 --mist-* 精确 hex 暴露；同时映射到 shadcn HSL 原始令牌与 --ui-*，
+     让现有 Button / Input / Dialog / Toast / Table 等组件零改动消费
+   • 浅 / 深联动全局 darkMode（<html class="dark">），toggleTheme 在 mist 下只切明暗不切走调色板
+   • 密度：默认 consumer（18px 圆角、44px 主控件）；子树加 data-mist-surface="saas" 切 SaaS 密度
+     （8px 圆角、32/36px 控件）。MIST 原始令牌名映射：
+     onPrimary → --mist-on-primary，其余 camelCase 均为单词或短词，一一对应 kebab-case。
+   ============================================================================ */
+.theme-mist {
+  color-scheme: light;
+  /* ---------------- 19 项 MIST 原始令牌（浅色，精确值） ---------------- */
+  --mist-primary: #7664a0;
+  --mist-hover: #69568f;
+  --mist-pressed: #594777;
+  --mist-on-primary: #ffffff;
+  --mist-link: #5b4a83;
+  --mist-focus: #77609f;
+  --mist-tint: #f1ecfa;
+  --mist-highlight: #eee7f8;
+  --mist-text: #23212b;
+  --mist-muted: #625c71;
+  --mist-canvas: #f6f5f8;
+  --mist-card: #ffffff;
+  --mist-well: #eeedf3;
+  --mist-border: #ded9e6;
+  --mist-outline: #80798d;
+  --mist-success: #176b50;
+  --mist-warning: #8a5108;
+  --mist-danger: #b33350;
+  --mist-info: #315e9c;
+  /* ---------------- shadcn 原始令牌映射（HSL 三元组） ---------------- */
+  --background: 260 17.6% 96.7%; /* canvas */
+  --foreground: 252 13.2% 14.9%; /* text */
+  --card: 0 0% 100%; /* card */
+  --card-foreground: 252 13.2% 14.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 252 13.2% 14.9%;
+  --primary: 258 24% 51%; /* primary #7664A0 */
+  --primary-foreground: 0 0% 100%; /* onPrimary */
+  --secondary: 250 20% 94.1%; /* well */
+  --secondary-foreground: 252 13.2% 14.9%;
+  --muted: 250 20% 94.1%; /* well */
+  --muted-foreground: 257.1 10.2% 40.2%; /* muted */
+  --accent: 261.4 58.3% 95.3%; /* tint */
+  --accent-foreground: 257.9 27.8% 40.2%; /* link */
+  --destructive: 346.4 55.7% 45.1%; /* danger #B33350 */
+  --destructive-foreground: 0 0% 100%;
+  --border: 263.1 20.6% 87.6%; /* border */
+  --input: 261 8.1% 51.4%; /* outline —— MIST 输入框边框用 outline */
+  --ring: 261.9 24.7% 50%; /* focus */
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 252 13.2% 14.9%;
+  --sidebar-primary: 258 24% 51%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 261.4 58.3% 95.3%;
+  --sidebar-accent-foreground: 257.9 27.8% 40.2%;
+  --sidebar-border: 263.1 20.6% 87.6%;
+  /* ---------------- 语义层精修（精确 hover/pressed，不走 alpha 近似） ---------------- */
+  --ui-primary-hover: var(--mist-hover);
+  --ui-primary-active: var(--mist-pressed);
+  --ui-success: var(--mist-success);
+  --ui-warning: var(--mist-warning);
+  --ui-destructive: var(--mist-danger);
+  --ui-info: var(--mist-info);
+  /* MIST 特有表面语义（页面底 canvas 已由 --ui-background 承载） */
+  --ui-well: var(--mist-well);
+  --ui-tint: var(--mist-tint);
+  --ui-highlight: var(--mist-highlight);
+  --ui-link: var(--mist-link);
+  /* ---------------- consumer 密度默认（圆角 16–20px，主控件 44px） ---------------- */
+  --radius: 1.125rem; /* 18px → --ui-radius-lg 18 / --ui-radius 16 / --ui-radius-sm 14 */
+  --ui-control-sm: 2rem; /* 32px */
+  --ui-control: 2.75rem; /* 44px */
+  --ui-control-lg: 3rem; /* 48px */
+  /* ---------------- --theme-* 兼容层（StatCard / theme utility 等） ---------------- */
+  --theme-color: var(--mist-primary);
+  --theme-bg: var(--mist-card);
+  --theme-text: var(--mist-text);
+  --theme-text-secondary: var(--mist-muted);
+  --theme-border: var(--mist-border);
+  --theme-success: var(--mist-success);
+  --theme-warning: var(--mist-warning);
+  --theme-error: var(--mist-danger);
+  --theme-ring-color: var(--mist-focus);
+  --theme-gradient-from: var(--mist-primary);
+  --theme-gradient-via: var(--mist-link);
+  --theme-gradient-to: var(--mist-focus);
+}
+
+/* 深色 MIST：配合全局 <html class="dark"> 或子树祖先 .dark 生效 */
+.dark.theme-mist,
+.dark .theme-mist {
+  color-scheme: dark;
+  --mist-primary: #c0b2e5;
+  --mist-hover: #d0c4ed;
+  --mist-pressed: #b0a0d9;
+  --mist-on-primary: #23212b;
+  --mist-link: #d0c4ed;
+  --mist-focus: #c0b2e5;
+  --mist-tint: #3e354e;
+  --mist-highlight: #504263;
+  --mist-text: #ededed;
+  --mist-muted: #b8b3c4;
+  --mist-canvas: #121212;
+  --mist-card: #212121;
+  --mist-well: #191919;
+  --mist-border: #3e3948;
+  --mist-outline: #888888;
+  --mist-success: #7ad3b1;
+  --mist-warning: #f4c279;
+  --mist-danger: #ff9db1;
+  --mist-info: #a2c7ff;
+  --background: 0 0% 7.1%; /* canvas #121212 */
+  --foreground: 0 0% 92.9%; /* text */
+  --card: 0 0% 12.9%; /* card #212121 */
+  --card-foreground: 0 0% 92.9%;
+  --popover: 0 0% 12.9%;
+  --popover-foreground: 0 0% 92.9%;
+  --primary: 256.5 49.5% 79.8%; /* primary #C0B2E5 */
+  --primary-foreground: 252 13.2% 14.9%; /* onPrimary #23212B */
+  --secondary: 0 0% 9.8%; /* well #191919 */
+  --secondary-foreground: 0 0% 92.9%;
+  --muted: 0 0% 9.8%;
+  --muted-foreground: 257.6 12.6% 73.5%; /* muted #B8B3C4 */
+  --accent: 261.6 19.1% 25.7%; /* tint #3E354E */
+  --accent-foreground: 257.6 53.2% 84.9%; /* link #D0C4ED */
+  --destructive: 347.8 100% 80.8%; /* danger #FF9DB1 */
+  --destructive-foreground: 252 13.2% 14.9%;
+  --border: 260 11.6% 25.3%; /* border #3E3948 */
+  --input: 0 0% 53.3%; /* outline #888888 */
+  --ring: 256.5 49.5% 79.8%; /* focus #C0B2E5 */
+  --sidebar: 0 0% 12.9%;
+  --sidebar-foreground: 0 0% 92.9%;
+  --sidebar-primary: 256.5 49.5% 79.8%;
+  --sidebar-primary-foreground: 252 13.2% 14.9%;
+  --sidebar-accent: 261.6 19.1% 25.7%;
+  --sidebar-accent-foreground: 257.6 53.2% 84.9%;
+  --sidebar-border: 260 11.6% 25.3%;
+  --ui-primary-hover: var(--mist-hover);
+  --ui-primary-active: var(--mist-pressed);
+  --ui-success: var(--mist-success);
+  --ui-warning: var(--mist-warning);
+  --ui-destructive: var(--mist-danger);
+  --ui-info: var(--mist-info);
+  /* 暗色下浅底色语义前景配深字（对比度 8.1–9.7:1） */
+  --ui-success-foreground: #23212b;
+  --ui-warning-foreground: #23212b;
+  --ui-destructive-foreground: #23212b;
+}
+
+/* SaaS / 题库编辑器密度：8px 圆角、32–36px 控件（子树作用域，可与 light/dark 叠加） */
+.theme-mist[data-mist-surface=saas],
+.theme-mist [data-mist-surface=saas] {
+  --radius: 0.5rem; /* 8px */
+  --ui-control-sm: 2rem; /* 32px */
+  --ui-control: 2.25rem; /* 36px */
+  --ui-control-lg: 2.5rem; /* 40px */
+}
+@charset "UTF-8";
+/* ============================================================================
+   平台负责布局和交互，颜色跟随宿主。MIST 色板仅供显式选择。
    使用方式（与明暗模式、ThemeName 正交，作用在 <html> 或任意子树）：
      <div class="platform-apple-c">…</div>
      或 setPlatform('antd-saas')（写入 .platform-antd-saas + data-platform="antd-saas"）
-   每个平台预设自带浅/深两套令牌；深色跟随祖先 `.dark`（darkMode）。
-   本文件在 main.tsx 中于 mist.scss 之后引入，平台预设激活时覆盖基础主题同名变量；
-   setPlatform('none') 清除后还原原主题。
+   需要兼容示例色板时，另加 theme-mist 或 theme-apple。
    ============================================================================ */
 /* ---------------- 1. 令牌 mixin（调色板 / 字体 / 圆角 / 阴影 / 材质 / 动效） ---------------- */
 /* 与明暗无关的 Apple 造型基因：字体、圆角阶梯、材质模糊、动效 */
@@ -95,7 +429,7 @@
   --apple-red: #b33350; /* MIST danger，实色白字 5.99:1 */
   --apple-info: #315e9c; /* MIST info */
   --apple-focus-ring: rgba(119, 96, 159, 0.26); /* MIST focus */
-  --apple-material-nav-bg: rgba(246, 245, 248, 0.8); /* 雾白毛玻璃 */
+  --apple-material-nav-bg: rgba(246, 245, 248, 0.8); /* 毛玻璃 */
   --apple-material-glass-bg: rgba(255, 255, 255, 0.74);
   --apple-overlay: rgba(35, 33, 43, 0.38);
   /* 柔和阴影（以雾墨色 #23212B 为投影基色，避免死黑） */
@@ -236,10 +570,8 @@
   --ui-overlay: var(--apple-overlay);
 }
 
-/* ---------------- 3. 四个平台预设（完整方案 = 令牌 + 平台规范） ---------------- */
-/* 3.1 安卓端 Apple 方案：Apple HIG 移动体验 + 雾白紫色调，44pt 触控、inset-grouped 列表 */
-.platform-apple-android {
-  color-scheme: light;
+/* 平台样式默认消费宿主语义变量。只有明确选中示例主题才引入其色板。 */
+:is(.platform-apple-android, .platform-apple-c, .platform-apple-web, .platform-antd-saas) {
   --ui-font-family:
     -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto,
     'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
@@ -282,6 +614,8 @@
   --ui-shadow: var(--apple-shadow-card);
   --ui-shadow-lg: var(--apple-shadow-lg);
   --ui-ring-focus: 0 0 0 4px var(--apple-focus-ring);
+}
+:is(.platform-apple-android, .platform-apple-c, .platform-apple-web, .platform-antd-saas).theme-mist {
   /* 原始语义令牌（--apple-*，供业务直接引用；值为雾白紫 MIST 精确色板） */
   --apple-blue: #7664a0; /* 主强调色：雾紫 MIST primary（兼容旧命名，白字对比度 5.12:1） */
   --apple-primary: #7664a0; /* 语义别名，推荐新业务使用 */
@@ -309,7 +643,7 @@
   --apple-red: #b33350; /* MIST danger，实色白字 5.99:1 */
   --apple-info: #315e9c; /* MIST info */
   --apple-focus-ring: rgba(119, 96, 159, 0.26); /* MIST focus */
-  --apple-material-nav-bg: rgba(246, 245, 248, 0.8); /* 雾白毛玻璃 */
+  --apple-material-nav-bg: rgba(246, 245, 248, 0.8); /* 毛玻璃 */
   --apple-material-glass-bg: rgba(255, 255, 255, 0.74);
   --apple-overlay: rgba(35, 33, 43, 0.38);
   /* 柔和阴影（以雾墨色 #23212B 为投影基色，避免死黑） */
@@ -373,594 +707,8 @@
   --theme-gradient-from: var(--apple-primary);
   --theme-gradient-via: #69568f;
   --theme-gradient-to: #9c8ac2;
-  --radius: 1.125rem; /* 18px → lg 18 / md 16 / sm 14 */
-  --ui-control-sm: 2rem; /* 32px 次级紧凑按钮（图标按钮仍需命中 44px 触控框） */
-  --ui-control: 2.75rem; /* 44px 主控件 */
-  --ui-control-lg: 3.125rem; /* 50px 大 CTA */
-  --apple-tap-size: 44px; /* HIG 最小触控目标 44pt */
-  --apple-list-row-min: 44px;
-  --apple-tabbar-height: 49px; /* 底部 Tab Bar 内容高度（不含安全区） */
-  --apple-navbar-height: 44px;
-  --apple-page-gutter: 20px; /* 页面左右安全边距（窄屏 360px 以下降为 16px） */
-  --apple-content-width: 100%;
-  --apple-body-size: var(--apple-text-body); /* 正文 17px */
-  --ui-layout-header-height: 44px;
 }
-
-/* 3.2 C 端 Web / H5 Apple 方案：44px 触控控件 + 980px 阅读容器 */
-.platform-apple-c {
-  color-scheme: light;
-  --ui-font-family:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto,
-    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
-  --apple-font-display:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto,
-    'PingFang SC', 'Noto Sans SC', sans-serif;
-  --apple-font-mono:
-    'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  /* 连续圆角阶梯（--radius 驱动现有 --ui-radius-* 派生） */
-  --apple-radius-xs: 4px;
-  --apple-radius-sm: 6px;
-  --apple-radius-md: 8px;
-  --apple-radius-lg: 10px;
-  --apple-radius-xl: 14px;
-  --apple-radius-2xl: 18px;
-  --apple-radius-3xl: 28px;
-  --apple-radius-pill: 999px;
-  /* 毛玻璃材质与动效 */
-  --apple-blur-material: saturate(180%) blur(20px);
-  --apple-blur-glass: blur(30px) saturate(180%);
-  --apple-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --apple-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  --apple-duration-fast: 0.16s;
-  --apple-duration-base: 0.28s;
-  --apple-duration-slow: 0.45s;
-  /* Apple 文本样式阶梯 */
-  --apple-text-large-title: 34px;
-  --apple-text-title1: 28px;
-  --apple-text-title2: 22px;
-  --apple-text-title3: 20px;
-  --apple-text-body: 17px;
-  --apple-text-callout: 16px;
-  --apple-text-subhead: 15px;
-  --apple-text-footnote: 13px;
-  --apple-text-caption: 12px;
-  --apple-tracking-display: -0.022em;
-  --apple-tracking-heading: -0.015em;
-  --apple-tracking-body: -0.004em;
-  --radius: 1rem; /* 16px → lg 16 / md 14 / sm 12 */
-  --ui-shadow: var(--apple-shadow-card);
-  --ui-shadow-lg: var(--apple-shadow-lg);
-  --ui-ring-focus: 0 0 0 4px var(--apple-focus-ring);
-  /* 原始语义令牌（--apple-*，供业务直接引用；值为雾白紫 MIST 精确色板） */
-  --apple-blue: #7664a0; /* 主强调色：雾紫 MIST primary（兼容旧命名，白字对比度 5.12:1） */
-  --apple-primary: #7664a0; /* 语义别名，推荐新业务使用 */
-  --apple-primary-hover: #69568f; /* MIST hover */
-  --apple-primary-pressed: #594777; /* MIST pressed */
-  --apple-on-primary: #ffffff;
-  --apple-system-purple: #8e7cc3; /* 图形/图标辅助紫 */
-  --apple-link: #5b4a83; /* MIST link（白卡 7.63:1，tint 底 6.58:1） */
-  --apple-label: #23212b; /* 主文字（雾墨） */
-  --apple-label-secondary: #625c71; /* 次要文字（雾白底 5.88:1，well 底 5.49:1） */
-  --apple-label-tertiary: #80798d; /* 辅助说明/图标 */
-  --apple-canvas: #f6f5f8; /* 雾白色画布 */
-  --apple-bg: #ffffff; /* 一级表面 */
-  --apple-card: #ffffff; /* 卡片表面 */
-  --apple-well: #eeedf3; /* 雾白凹面（分组底/次级填充） */
-  --apple-tint: #f1ecfa; /* 淡紫选中底（MIST tint） */
-  --apple-highlight: #eee7f8; /* 高亮紫（MIST highlight） */
-  --apple-fill: rgba(98, 92, 113, 0.1);
-  --apple-fill-secondary: rgba(98, 92, 113, 0.06);
-  --apple-border: #ded9e6; /* 控件描边 */
-  --apple-border-soft: #e7e3ee; /* 卡片/表格弱分隔线 */
-  --apple-separator: rgba(35, 33, 43, 0.08);
-  --apple-green: #176b50; /* MIST success，实色白字 6.45:1 */
-  --apple-orange: #8a5108; /* MIST warning，实色白字 6.44:1 */
-  --apple-red: #b33350; /* MIST danger，实色白字 5.99:1 */
-  --apple-info: #315e9c; /* MIST info */
-  --apple-focus-ring: rgba(119, 96, 159, 0.26); /* MIST focus */
-  --apple-material-nav-bg: rgba(246, 245, 248, 0.8); /* 雾白毛玻璃 */
-  --apple-material-glass-bg: rgba(255, 255, 255, 0.74);
-  --apple-overlay: rgba(35, 33, 43, 0.38);
-  /* 柔和阴影（以雾墨色 #23212B 为投影基色，避免死黑） */
-  --apple-shadow-xs: 0 1px 2px rgba(35, 33, 43, 0.04);
-  --apple-shadow-card: 0 2px 8px rgba(35, 33, 43, 0.03), 0 8px 24px rgba(35, 33, 43, 0.04);
-  --apple-shadow-lg: 0 12px 32px rgba(35, 33, 43, 0.09), 0 2px 8px rgba(35, 33, 43, 0.05);
-  --apple-shadow-modal: 0 24px 64px rgba(35, 33, 43, 0.16), 0 4px 16px rgba(35, 33, 43, 0.08);
-  /* shadcn 原始令牌（HSL 三元组） */
-  --background: 260 17.6% 96.7%; /* 雾白 #F6F5F8 */
-  --foreground: 252 13.2% 14.9%; /* #23212B */
-  --card: 0 0% 100%;
-  --card-foreground: 252 13.2% 14.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 252 13.2% 14.9%;
-  --primary: 258 24% 51%; /* 雾紫 #7664A0 */
-  --primary-foreground: 0 0% 100%;
-  --secondary: 250 20% 94.1%; /* well #EEEDF3 */
-  --secondary-foreground: 252 13.2% 14.9%;
-  --muted: 250 20% 94.1%;
-  --muted-foreground: 257.1 10.2% 40.2%; /* #625C71 */
-  --accent: 261.4 58.3% 95.3%; /* tint #F1ECFA 淡紫选中底 */
-  --accent-foreground: 257.9 27.8% 40.2%; /* link #5B4A83 */
-  --destructive: 346.4 55.7% 45.1%; /* #B33350 */
-  --destructive-foreground: 0 0% 100%;
-  --border: 263.1 20.6% 87.6%; /* #DED9E6 */
-  --input: 263.1 20.6% 87.6%;
-  --ring: 261.9 24.7% 50%;
-  --sidebar: 0 0% 100%;
-  --sidebar-foreground: 252 13.2% 14.9%;
-  --sidebar-primary: 258 24% 51%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 261.4 58.3% 95.3%;
-  --sidebar-accent-foreground: 257.9 27.8% 40.2%;
-  --sidebar-border: 263.1 20.6% 87.6%;
-  /* --ui-* 语义层精修（精确 hover/pressed） */
-  --ui-primary-hover: var(--apple-primary-hover);
-  --ui-primary-active: var(--apple-primary-pressed);
-  --ui-destructive-hover: #9c2b46;
-  --ui-success: var(--apple-green);
-  --ui-success-foreground: #ffffff;
-  --ui-warning: var(--apple-orange);
-  --ui-warning-foreground: #ffffff;
-  --ui-info: var(--apple-info);
-  --ui-info-foreground: #ffffff;
-  --ui-overlay: var(--apple-overlay);
-  /* 扩展语义 */
-  --ui-well: var(--apple-well);
-  --ui-tint: var(--apple-tint);
-  --ui-highlight: var(--apple-highlight);
-  --ui-link: var(--apple-link);
-  /* --theme-* 兼容层 */
-  --theme-color: var(--apple-primary);
-  --theme-bg: var(--apple-card);
-  --theme-text: var(--apple-label);
-  --theme-text-secondary: var(--apple-label-secondary);
-  --theme-border: var(--apple-border);
-  --theme-success: var(--apple-green);
-  --theme-warning: var(--apple-orange);
-  --theme-error: var(--apple-red);
-  --theme-ring-color: var(--apple-primary);
-  --theme-gradient-from: var(--apple-primary);
-  --theme-gradient-via: #69568f;
-  --theme-gradient-to: #9c8ac2;
-  --radius: 1.125rem; /* 18px */
-  --ui-control-sm: 2.25rem; /* 36px */
-  --ui-control: 2.75rem; /* 44px */
-  --ui-control-lg: 3rem; /* 48px */
-  --apple-tap-size: 44px;
-  --apple-page-gutter: 24px;
-  --apple-content-width: 980px;
-  --apple-body-size: var(--apple-text-body); /* 17px */
-  --ui-layout-header-height: 52px;
-}
-
-/* 3.3 官网 Apple 方案：完整 Apple Web 视觉语言 + 雾白画布/淡紫 CTA */
-.platform-apple-web {
-  color-scheme: light;
-  --ui-font-family:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto,
-    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
-  --apple-font-display:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto,
-    'PingFang SC', 'Noto Sans SC', sans-serif;
-  --apple-font-mono:
-    'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  /* 连续圆角阶梯（--radius 驱动现有 --ui-radius-* 派生） */
-  --apple-radius-xs: 4px;
-  --apple-radius-sm: 6px;
-  --apple-radius-md: 8px;
-  --apple-radius-lg: 10px;
-  --apple-radius-xl: 14px;
-  --apple-radius-2xl: 18px;
-  --apple-radius-3xl: 28px;
-  --apple-radius-pill: 999px;
-  /* 毛玻璃材质与动效 */
-  --apple-blur-material: saturate(180%) blur(20px);
-  --apple-blur-glass: blur(30px) saturate(180%);
-  --apple-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --apple-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  --apple-duration-fast: 0.16s;
-  --apple-duration-base: 0.28s;
-  --apple-duration-slow: 0.45s;
-  /* Apple 文本样式阶梯 */
-  --apple-text-large-title: 34px;
-  --apple-text-title1: 28px;
-  --apple-text-title2: 22px;
-  --apple-text-title3: 20px;
-  --apple-text-body: 17px;
-  --apple-text-callout: 16px;
-  --apple-text-subhead: 15px;
-  --apple-text-footnote: 13px;
-  --apple-text-caption: 12px;
-  --apple-tracking-display: -0.022em;
-  --apple-tracking-heading: -0.015em;
-  --apple-tracking-body: -0.004em;
-  --radius: 1rem; /* 16px → lg 16 / md 14 / sm 12 */
-  --ui-shadow: var(--apple-shadow-card);
-  --ui-shadow-lg: var(--apple-shadow-lg);
-  --ui-ring-focus: 0 0 0 4px var(--apple-focus-ring);
-  /* 原始语义令牌（--apple-*，供业务直接引用；值为雾白紫 MIST 精确色板） */
-  --apple-blue: #7664a0; /* 主强调色：雾紫 MIST primary（兼容旧命名，白字对比度 5.12:1） */
-  --apple-primary: #7664a0; /* 语义别名，推荐新业务使用 */
-  --apple-primary-hover: #69568f; /* MIST hover */
-  --apple-primary-pressed: #594777; /* MIST pressed */
-  --apple-on-primary: #ffffff;
-  --apple-system-purple: #8e7cc3; /* 图形/图标辅助紫 */
-  --apple-link: #5b4a83; /* MIST link（白卡 7.63:1，tint 底 6.58:1） */
-  --apple-label: #23212b; /* 主文字（雾墨） */
-  --apple-label-secondary: #625c71; /* 次要文字（雾白底 5.88:1，well 底 5.49:1） */
-  --apple-label-tertiary: #80798d; /* 辅助说明/图标 */
-  --apple-canvas: #f6f5f8; /* 雾白色画布 */
-  --apple-bg: #ffffff; /* 一级表面 */
-  --apple-card: #ffffff; /* 卡片表面 */
-  --apple-well: #eeedf3; /* 雾白凹面（分组底/次级填充） */
-  --apple-tint: #f1ecfa; /* 淡紫选中底（MIST tint） */
-  --apple-highlight: #eee7f8; /* 高亮紫（MIST highlight） */
-  --apple-fill: rgba(98, 92, 113, 0.1);
-  --apple-fill-secondary: rgba(98, 92, 113, 0.06);
-  --apple-border: #ded9e6; /* 控件描边 */
-  --apple-border-soft: #e7e3ee; /* 卡片/表格弱分隔线 */
-  --apple-separator: rgba(35, 33, 43, 0.08);
-  --apple-green: #176b50; /* MIST success，实色白字 6.45:1 */
-  --apple-orange: #8a5108; /* MIST warning，实色白字 6.44:1 */
-  --apple-red: #b33350; /* MIST danger，实色白字 5.99:1 */
-  --apple-info: #315e9c; /* MIST info */
-  --apple-focus-ring: rgba(119, 96, 159, 0.26); /* MIST focus */
-  --apple-material-nav-bg: rgba(246, 245, 248, 0.8); /* 雾白毛玻璃 */
-  --apple-material-glass-bg: rgba(255, 255, 255, 0.74);
-  --apple-overlay: rgba(35, 33, 43, 0.38);
-  /* 柔和阴影（以雾墨色 #23212B 为投影基色，避免死黑） */
-  --apple-shadow-xs: 0 1px 2px rgba(35, 33, 43, 0.04);
-  --apple-shadow-card: 0 2px 8px rgba(35, 33, 43, 0.03), 0 8px 24px rgba(35, 33, 43, 0.04);
-  --apple-shadow-lg: 0 12px 32px rgba(35, 33, 43, 0.09), 0 2px 8px rgba(35, 33, 43, 0.05);
-  --apple-shadow-modal: 0 24px 64px rgba(35, 33, 43, 0.16), 0 4px 16px rgba(35, 33, 43, 0.08);
-  /* shadcn 原始令牌（HSL 三元组） */
-  --background: 260 17.6% 96.7%; /* 雾白 #F6F5F8 */
-  --foreground: 252 13.2% 14.9%; /* #23212B */
-  --card: 0 0% 100%;
-  --card-foreground: 252 13.2% 14.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 252 13.2% 14.9%;
-  --primary: 258 24% 51%; /* 雾紫 #7664A0 */
-  --primary-foreground: 0 0% 100%;
-  --secondary: 250 20% 94.1%; /* well #EEEDF3 */
-  --secondary-foreground: 252 13.2% 14.9%;
-  --muted: 250 20% 94.1%;
-  --muted-foreground: 257.1 10.2% 40.2%; /* #625C71 */
-  --accent: 261.4 58.3% 95.3%; /* tint #F1ECFA 淡紫选中底 */
-  --accent-foreground: 257.9 27.8% 40.2%; /* link #5B4A83 */
-  --destructive: 346.4 55.7% 45.1%; /* #B33350 */
-  --destructive-foreground: 0 0% 100%;
-  --border: 263.1 20.6% 87.6%; /* #DED9E6 */
-  --input: 263.1 20.6% 87.6%;
-  --ring: 261.9 24.7% 50%;
-  --sidebar: 0 0% 100%;
-  --sidebar-foreground: 252 13.2% 14.9%;
-  --sidebar-primary: 258 24% 51%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 261.4 58.3% 95.3%;
-  --sidebar-accent-foreground: 257.9 27.8% 40.2%;
-  --sidebar-border: 263.1 20.6% 87.6%;
-  /* --ui-* 语义层精修（精确 hover/pressed） */
-  --ui-primary-hover: var(--apple-primary-hover);
-  --ui-primary-active: var(--apple-primary-pressed);
-  --ui-destructive-hover: #9c2b46;
-  --ui-success: var(--apple-green);
-  --ui-success-foreground: #ffffff;
-  --ui-warning: var(--apple-orange);
-  --ui-warning-foreground: #ffffff;
-  --ui-info: var(--apple-info);
-  --ui-info-foreground: #ffffff;
-  --ui-overlay: var(--apple-overlay);
-  /* 扩展语义 */
-  --ui-well: var(--apple-well);
-  --ui-tint: var(--apple-tint);
-  --ui-highlight: var(--apple-highlight);
-  --ui-link: var(--apple-link);
-  /* --theme-* 兼容层 */
-  --theme-color: var(--apple-primary);
-  --theme-bg: var(--apple-card);
-  --theme-text: var(--apple-label);
-  --theme-text-secondary: var(--apple-label-secondary);
-  --theme-border: var(--apple-border);
-  --theme-success: var(--apple-green);
-  --theme-warning: var(--apple-orange);
-  --theme-error: var(--apple-red);
-  --theme-ring-color: var(--apple-primary);
-  --theme-gradient-from: var(--apple-primary);
-  --theme-gradient-via: #69568f;
-  --theme-gradient-to: #9c8ac2;
-  --radius: 1rem; /* 16px 卡片圆角 */
-  --ui-control-sm: 2rem; /* 32px */
-  --ui-control: 2.5rem; /* 40px 常规按钮（官网 CTA 加 .apple-pill 胶囊化） */
-  --ui-control-lg: 2.75rem; /* 44px 大 CTA */
-  --apple-nav-height: 44px; /* 苹果官网全局导航精确高度 */
-  --apple-page-gutter: 22px; /* apple.com 栅格左右边距 */
-  --apple-content-width: 1024px; /* 主栅格宽 */
-  --apple-content-wide: 1440px; /* 宽屏 Hero 容器 */
-  --apple-hero-size: clamp(40px, 6vw, 80px);
-  --apple-section-title-size: 40px;
-  --apple-body-size: 17px; /* 官网正文字号 17px / 行高 1.47 */
-  --apple-body-line: 1.47;
-  --ui-layout-header-height: 44px;
-}
-
-/* 3.4 后端 SaaS：AntD 组件规范与交互范式 + 雾白紫苹果样式令牌 */
-.platform-antd-saas {
-  color-scheme: light;
-  --ui-font-family:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto,
-    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
-  --apple-font-display:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto,
-    'PingFang SC', 'Noto Sans SC', sans-serif;
-  --apple-font-mono:
-    'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  /* 连续圆角阶梯（--radius 驱动现有 --ui-radius-* 派生） */
-  --apple-radius-xs: 4px;
-  --apple-radius-sm: 6px;
-  --apple-radius-md: 8px;
-  --apple-radius-lg: 10px;
-  --apple-radius-xl: 14px;
-  --apple-radius-2xl: 18px;
-  --apple-radius-3xl: 28px;
-  --apple-radius-pill: 999px;
-  /* 毛玻璃材质与动效 */
-  --apple-blur-material: saturate(180%) blur(20px);
-  --apple-blur-glass: blur(30px) saturate(180%);
-  --apple-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --apple-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  --apple-duration-fast: 0.16s;
-  --apple-duration-base: 0.28s;
-  --apple-duration-slow: 0.45s;
-  /* Apple 文本样式阶梯 */
-  --apple-text-large-title: 34px;
-  --apple-text-title1: 28px;
-  --apple-text-title2: 22px;
-  --apple-text-title3: 20px;
-  --apple-text-body: 17px;
-  --apple-text-callout: 16px;
-  --apple-text-subhead: 15px;
-  --apple-text-footnote: 13px;
-  --apple-text-caption: 12px;
-  --apple-tracking-display: -0.022em;
-  --apple-tracking-heading: -0.015em;
-  --apple-tracking-body: -0.004em;
-  --radius: 1rem; /* 16px → lg 16 / md 14 / sm 12 */
-  --ui-shadow: var(--apple-shadow-card);
-  --ui-shadow-lg: var(--apple-shadow-lg);
-  --ui-ring-focus: 0 0 0 4px var(--apple-focus-ring);
-  /* 原始语义令牌（--apple-*，供业务直接引用；值为雾白紫 MIST 精确色板） */
-  --apple-blue: #7664a0; /* 主强调色：雾紫 MIST primary（兼容旧命名，白字对比度 5.12:1） */
-  --apple-primary: #7664a0; /* 语义别名，推荐新业务使用 */
-  --apple-primary-hover: #69568f; /* MIST hover */
-  --apple-primary-pressed: #594777; /* MIST pressed */
-  --apple-on-primary: #ffffff;
-  --apple-system-purple: #8e7cc3; /* 图形/图标辅助紫 */
-  --apple-link: #5b4a83; /* MIST link（白卡 7.63:1，tint 底 6.58:1） */
-  --apple-label: #23212b; /* 主文字（雾墨） */
-  --apple-label-secondary: #625c71; /* 次要文字（雾白底 5.88:1，well 底 5.49:1） */
-  --apple-label-tertiary: #80798d; /* 辅助说明/图标 */
-  --apple-canvas: #f6f5f8; /* 雾白色画布 */
-  --apple-bg: #ffffff; /* 一级表面 */
-  --apple-card: #ffffff; /* 卡片表面 */
-  --apple-well: #eeedf3; /* 雾白凹面（分组底/次级填充） */
-  --apple-tint: #f1ecfa; /* 淡紫选中底（MIST tint） */
-  --apple-highlight: #eee7f8; /* 高亮紫（MIST highlight） */
-  --apple-fill: rgba(98, 92, 113, 0.1);
-  --apple-fill-secondary: rgba(98, 92, 113, 0.06);
-  --apple-border: #ded9e6; /* 控件描边 */
-  --apple-border-soft: #e7e3ee; /* 卡片/表格弱分隔线 */
-  --apple-separator: rgba(35, 33, 43, 0.08);
-  --apple-green: #176b50; /* MIST success，实色白字 6.45:1 */
-  --apple-orange: #8a5108; /* MIST warning，实色白字 6.44:1 */
-  --apple-red: #b33350; /* MIST danger，实色白字 5.99:1 */
-  --apple-info: #315e9c; /* MIST info */
-  --apple-focus-ring: rgba(119, 96, 159, 0.26); /* MIST focus */
-  --apple-material-nav-bg: rgba(246, 245, 248, 0.8); /* 雾白毛玻璃 */
-  --apple-material-glass-bg: rgba(255, 255, 255, 0.74);
-  --apple-overlay: rgba(35, 33, 43, 0.38);
-  /* 柔和阴影（以雾墨色 #23212B 为投影基色，避免死黑） */
-  --apple-shadow-xs: 0 1px 2px rgba(35, 33, 43, 0.04);
-  --apple-shadow-card: 0 2px 8px rgba(35, 33, 43, 0.03), 0 8px 24px rgba(35, 33, 43, 0.04);
-  --apple-shadow-lg: 0 12px 32px rgba(35, 33, 43, 0.09), 0 2px 8px rgba(35, 33, 43, 0.05);
-  --apple-shadow-modal: 0 24px 64px rgba(35, 33, 43, 0.16), 0 4px 16px rgba(35, 33, 43, 0.08);
-  /* shadcn 原始令牌（HSL 三元组） */
-  --background: 260 17.6% 96.7%; /* 雾白 #F6F5F8 */
-  --foreground: 252 13.2% 14.9%; /* #23212B */
-  --card: 0 0% 100%;
-  --card-foreground: 252 13.2% 14.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 252 13.2% 14.9%;
-  --primary: 258 24% 51%; /* 雾紫 #7664A0 */
-  --primary-foreground: 0 0% 100%;
-  --secondary: 250 20% 94.1%; /* well #EEEDF3 */
-  --secondary-foreground: 252 13.2% 14.9%;
-  --muted: 250 20% 94.1%;
-  --muted-foreground: 257.1 10.2% 40.2%; /* #625C71 */
-  --accent: 261.4 58.3% 95.3%; /* tint #F1ECFA 淡紫选中底 */
-  --accent-foreground: 257.9 27.8% 40.2%; /* link #5B4A83 */
-  --destructive: 346.4 55.7% 45.1%; /* #B33350 */
-  --destructive-foreground: 0 0% 100%;
-  --border: 263.1 20.6% 87.6%; /* #DED9E6 */
-  --input: 263.1 20.6% 87.6%;
-  --ring: 261.9 24.7% 50%;
-  --sidebar: 0 0% 100%;
-  --sidebar-foreground: 252 13.2% 14.9%;
-  --sidebar-primary: 258 24% 51%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 261.4 58.3% 95.3%;
-  --sidebar-accent-foreground: 257.9 27.8% 40.2%;
-  --sidebar-border: 263.1 20.6% 87.6%;
-  /* --ui-* 语义层精修（精确 hover/pressed） */
-  --ui-primary-hover: var(--apple-primary-hover);
-  --ui-primary-active: var(--apple-primary-pressed);
-  --ui-destructive-hover: #9c2b46;
-  --ui-success: var(--apple-green);
-  --ui-success-foreground: #ffffff;
-  --ui-warning: var(--apple-orange);
-  --ui-warning-foreground: #ffffff;
-  --ui-info: var(--apple-info);
-  --ui-info-foreground: #ffffff;
-  --ui-overlay: var(--apple-overlay);
-  /* 扩展语义 */
-  --ui-well: var(--apple-well);
-  --ui-tint: var(--apple-tint);
-  --ui-highlight: var(--apple-highlight);
-  --ui-link: var(--apple-link);
-  /* --theme-* 兼容层 */
-  --theme-color: var(--apple-primary);
-  --theme-bg: var(--apple-card);
-  --theme-text: var(--apple-label);
-  --theme-text-secondary: var(--apple-label-secondary);
-  --theme-border: var(--apple-border);
-  --theme-success: var(--apple-green);
-  --theme-warning: var(--apple-orange);
-  --theme-error: var(--apple-red);
-  --theme-ring-color: var(--apple-primary);
-  --theme-gradient-from: var(--apple-primary);
-  --theme-gradient-via: #69568f;
-  --theme-gradient-to: #9c8ac2;
-  /* AntD 几何密度（控件 24/32/40，圆角用苹果阶梯 6/8/10px） */
-  --radius: 0.625rem; /* 10px → lg 10 / md 8 / sm 6 */
-  --ui-control-sm: 1.5rem; /* 24px —— AntD small */
-  --ui-control: 2rem; /* 32px —— AntD middle（默认） */
-  --ui-control-lg: 2.5rem; /* 40px —— AntD large */
-  --ui-shadow: var(--apple-shadow-xs);
-  --ui-shadow-lg: var(--apple-shadow-lg);
-  /* AntD 字号与 4px 间距网格（正文 14px，1.5714 行高） */
-  --ant-font-size: 14px;
-  --ant-font-size-lg: 16px;
-  --ant-font-size-sm: 12px;
-  --ant-line-height: 1.5714;
-  --ant-title-size: 20px;
-  --ant-space-unit: 4px;
-  --ant-padding-xxs: 4px;
-  --ant-padding-xs: 8px;
-  --ant-padding-sm: 12px;
-  --ant-padding: 16px;
-  --ant-padding-md: 20px;
-  --ant-padding-lg: 24px;
-  --ant-padding-xl: 32px;
-  --ant-margin-xxs: 4px;
-  --ant-margin-xs: 8px;
-  --ant-margin-sm: 12px;
-  --ant-margin: 16px;
-  --ant-margin-lg: 24px;
-  --ant-margin-xl: 32px;
-  /* AntD 组件结构尺寸与颜色映射（对接 antd v5 token 或自研组件适配层） */
-  --ant-color-primary: var(--apple-primary);
-  --ant-color-link: var(--apple-link);
-  --ant-color-bg-layout: var(--apple-canvas);
-  --ant-color-bg-container: var(--apple-card);
-  --ant-color-bg-elevated: var(--apple-card);
-  --ant-color-text: var(--apple-label);
-  --ant-color-text-secondary: var(--apple-label-secondary);
-  --ant-color-border: var(--apple-border);
-  --ant-color-border-secondary: var(--apple-border-soft);
-  --ant-border-radius: var(--apple-radius-md); /* 8px */
-  --ant-border-radius-sm: var(--apple-radius-sm); /* 6px */
-  --ant-border-radius-lg: var(--apple-radius-lg); /* 10px */
-  --ant-box-shadow: var(--apple-shadow-card);
-  --ant-box-shadow-secondary: var(--apple-shadow-modal);
-  --ant-motion-duration-fast: 0.1s;
-  --ant-motion-duration-mid: 0.2s;
-  --ant-motion-duration-slow: 0.3s;
-  --ant-motion-ease: var(--apple-ease-out);
-  /* AntD 业务构件尺寸 */
-  --ui-layout-sider-width: 208px;
-  --ui-layout-sider-collapsed-width: 64px;
-  --ui-layout-header-height: 64px;
-  --ant-content-padding: 24px;
-  --ant-card-padding: 24px;
-  --ant-table-cell-padding-block: 16px;
-  --ant-table-cell-padding-inline: 16px;
-  --ant-table-header-bg: var(--apple-canvas); /* 雾白表头 */
-  --ant-table-header-color: var(--apple-label);
-  --ant-table-row-hover-bg: rgba(118, 100, 160, 0.06); /* 淡紫行 hover */
-  --ant-form-label-width: 120px;
-  --ant-modal-width: 520px;
-  --ant-drawer-width: 480px;
-  --ant-drawer-width-lg: 736px;
-  --ant-grid-gutter: 24px;
-  --ant-z-index-modal: 1000;
-  --ant-z-index-message: 1010;
-  --ant-z-index-popover: 1030;
-  /* vxe-table 桥接 */
-  --vxe-ui-font-size-default: var(--ant-font-size);
-  --vxe-ui-table-header-background-color: var(--apple-canvas);
-  --vxe-ui-table-row-hover-background-color: var(--ant-table-row-hover-bg);
-  --vxe-ui-table-border-color: var(--apple-border-soft);
-  --ui-layout-bg: var(--apple-canvas);
-}
-
-.platform-antd-saas[data-antd-size=middle],
-.platform-antd-saas [data-antd-size=middle] {
-  --ant-table-cell-padding-block: 12px;
-}
-
-.platform-antd-saas[data-antd-size=small],
-.platform-antd-saas [data-antd-size=small] {
-  --ant-table-cell-padding-block: 8px;
-  --ui-control: 1.75rem; /* 表格内联紧凑控件 28px */
-}
-
-/* AntD 原版组件桥接（微前端/子应用引入 React antd 时自动套用雾白紫苹果令牌） */
-.platform-antd-saas .ant-btn,
-.platform-antd-saas .ant-input,
-.platform-antd-saas .ant-select-selector,
-.platform-antd-saas .ant-input-affix-wrapper,
-.platform-antd-saas .ant-picker,
-.platform-antd-saas .ant-input-number {
-  border-radius: var(--ant-border-radius) !important;
-  font-family: var(--ui-font-family);
-  box-shadow: none !important;
-}
-.platform-antd-saas .ant-btn-primary {
-  background: var(--apple-primary) !important;
-  border-color: var(--apple-primary) !important;
-  color: var(--apple-on-primary) !important;
-}
-.platform-antd-saas .ant-btn-primary:hover {
-  background: var(--apple-primary-hover) !important;
-  border-color: var(--apple-primary-hover) !important;
-}
-.platform-antd-saas .ant-card {
-  border-radius: 12px;
-  border-color: var(--apple-border-soft);
-  box-shadow: var(--apple-shadow-card);
-  background: var(--apple-card);
-}
-.platform-antd-saas .ant-table-thead > tr > th {
-  background: var(--ant-table-header-bg) !important;
-  color: var(--ant-table-header-color) !important;
-  font-weight: 600;
-}
-.platform-antd-saas .ant-table-tbody > tr:hover > td {
-  background: var(--ant-table-row-hover-bg) !important;
-}
-.platform-antd-saas .ant-modal-content,
-.platform-antd-saas .ant-drawer-content {
-  border-radius: 14px !important;
-  box-shadow: var(--apple-shadow-modal) !important;
-}
-.platform-antd-saas .ant-menu {
-  font-family: var(--ui-font-family);
-}
-.platform-antd-saas .ant-menu-item-selected {
-  background: var(--apple-tint) !important;
-  color: var(--apple-link) !important;
-}
-
-/* 深色平台令牌（放在尺寸定义之后，只覆盖颜色/材质/阴影变量） */
-.dark.platform-apple-android,
-.dark .platform-apple-android,
-.dark.platform-apple-c,
-.dark .platform-apple-c,
-.dark.platform-apple-web,
-.dark .platform-apple-web,
-.dark.platform-antd-saas,
-.dark .platform-antd-saas {
+:is(.platform-apple-android, .platform-apple-c, .platform-apple-web, .platform-antd-saas).dark.theme-mist, .dark :is(.platform-apple-android, .platform-apple-c, .platform-apple-web, .platform-antd-saas).theme-mist {
   color-scheme: dark;
   /* 黑色暗底 + 淡紫强调色（MIST dark 精确令牌） */
   --apple-blue: #c0b2e5; /* 淡紫主色 MIST dark primary */
@@ -1033,15 +781,244 @@
   --ui-info-foreground: #23212b;
   --ui-overlay: var(--apple-overlay);
 }
+:is(.platform-apple-android, .platform-apple-c, .platform-apple-web, .platform-antd-saas):not(.theme-mist, .theme-apple) {
+  --apple-primary: var(--ui-primary);
+  --apple-blue: var(--ui-primary);
+  --apple-system-purple: var(--ui-primary);
+  --apple-primary-hover: var(--ui-primary-hover);
+  --apple-primary-pressed: var(--ui-primary-active);
+  --apple-on-primary: var(--ui-primary-foreground);
+  --apple-link: var(--ui-primary);
+  --apple-label: var(--ui-foreground);
+  --apple-label-secondary: color-mix(in srgb, var(--ui-foreground) 75%, var(--ui-background));
+  --apple-label-tertiary: var(--apple-label-secondary);
+  --apple-canvas: var(--ui-background);
+  --apple-card: var(--ui-card);
+  --apple-bg: var(--ui-card);
+  --apple-well: var(--ui-muted);
+  --apple-tint: var(--ui-accent);
+  --apple-highlight: var(--ui-secondary);
+  --apple-fill: var(--ui-muted);
+  --apple-fill-secondary: var(--ui-secondary);
+  --apple-border: var(--ui-border);
+  --apple-border-soft: var(--ui-border);
+  --apple-separator: var(--ui-border);
+  --apple-green: var(--ui-success);
+  --apple-orange: var(--ui-warning);
+  --apple-red: var(--ui-destructive);
+  --apple-info: var(--ui-info);
+  --apple-focus-ring: var(--ui-ring);
+  --apple-material-nav-bg: color-mix(in srgb, var(--ui-background) 85%, transparent);
+  --apple-material-glass-bg: color-mix(in srgb, var(--ui-card) 85%, transparent);
+  --apple-overlay: var(--ui-overlay);
+  --apple-shadow-xs: 0 1px 2px rgb(0 0 0 / 8%);
+  --apple-shadow-card: 0 2px 10px rgb(0 0 0 / 8%);
+  --apple-shadow-lg: 0 8px 24px rgb(0 0 0 / 12%);
+  --apple-shadow-modal: 0 16px 44px rgb(0 0 0 / 18%);
+}
+:is(.platform-apple-android, .platform-apple-c, .platform-apple-web, .platform-antd-saas):not(.theme-mist) {
+  --mist-primary: var(--apple-primary);
+  --mist-on-primary: var(--apple-on-primary);
+  --mist-hover: var(--apple-primary-hover);
+  --mist-pressed: var(--apple-primary-pressed);
+  --mist-text: var(--apple-label);
+  --mist-muted: var(--apple-label-secondary);
+  --mist-card: var(--apple-card);
+  --mist-canvas: var(--apple-canvas);
+  --mist-tint: var(--apple-tint);
+  --mist-highlight: var(--apple-highlight);
+  --mist-border: var(--apple-border);
+  --mist-outline: var(--apple-label-secondary);
+  --mist-well: var(--apple-well);
+  --mist-link: var(--apple-link);
+  --mist-focus: var(--ui-ring);
+  --mist-success: color-mix(in srgb, var(--apple-green) 60%, var(--apple-label));
+  --mist-warning: color-mix(in srgb, var(--apple-orange) 60%, var(--apple-label));
+  --mist-info: var(--apple-info);
+  --mist-danger: color-mix(in srgb, var(--apple-red) 75%, var(--apple-label));
+}
 
-.dark.platform-antd-saas,
-.dark .platform-antd-saas {
-  --ant-table-row-hover-bg: rgba(192, 178, 229, 0.12);
-  color-scheme: dark;
+/* 3.1 安卓端 Apple 方案：Apple HIG 移动体验，44pt 触控、inset-grouped 列表 */
+.platform-apple-android {
+  --radius: 1.125rem; /* 18px → lg 18 / md 16 / sm 14 */
+  --ui-control-sm: 2rem; /* 32px 次级紧凑按钮（图标按钮仍需命中 44px 触控框） */
+  --ui-control: 2.75rem; /* 44px 主控件 */
+  --ui-control-lg: 3.125rem; /* 50px 大 CTA */
+  --apple-tap-size: 44px; /* HIG 最小触控目标 44pt */
+  --apple-list-row-min: 44px;
+  --apple-tabbar-height: 49px; /* 底部 Tab Bar 内容高度（不含安全区） */
+  --apple-navbar-height: 44px;
+  --apple-page-gutter: 20px; /* 页面左右安全边距（窄屏 360px 以下降为 16px） */
+  --apple-content-width: 100%;
+  --apple-body-size: var(--apple-text-body); /* 正文 17px */
+  --ui-layout-header-height: 44px;
+}
+
+/* 3.2 C 端 Web / H5 Apple 方案：44px 触控控件 + 980px 阅读容器 */
+.platform-apple-c {
+  --radius: 1.125rem; /* 18px */
+  --ui-control-sm: 2.25rem; /* 36px */
+  --ui-control: 2.75rem; /* 44px */
+  --ui-control-lg: 3rem; /* 48px */
+  --apple-tap-size: 44px;
+  --apple-page-gutter: 24px;
+  --apple-content-width: 980px;
+  --apple-body-size: var(--apple-text-body); /* 17px */
+  --ui-layout-header-height: 52px;
+}
+
+/* 3.3 官网 Apple 方案：完整 Apple Web 视觉语言 */
+.platform-apple-web {
+  --radius: 1rem; /* 16px 卡片圆角 */
+  --ui-control-sm: 2rem; /* 32px */
+  --ui-control: 2.5rem; /* 40px 常规按钮（官网 CTA 加 .apple-pill 胶囊化） */
+  --ui-control-lg: 2.75rem; /* 44px 大 CTA */
+  --apple-nav-height: 44px; /* 苹果官网全局导航精确高度 */
+  --apple-page-gutter: 22px; /* apple.com 栅格左右边距 */
+  --apple-content-width: 1024px; /* 主栅格宽 */
+  --apple-content-wide: 1440px; /* 宽屏 Hero 容器 */
+  --apple-hero-size: clamp(40px, 6vw, 80px);
+  --apple-section-title-size: 40px;
+  --apple-body-size: 17px; /* 官网正文字号 17px / 行高 1.47 */
+  --apple-body-line: 1.47;
+  --ui-layout-header-height: 44px;
+}
+
+/* 3.4 后端 SaaS：AntD 组件规范与交互范式 */
+.platform-antd-saas {
+  /* AntD 几何密度（控件 24/32/40，圆角用苹果阶梯 6/8/10px） */
+  --radius: 0.625rem; /* 10px → lg 10 / md 8 / sm 6 */
+  --ui-control-sm: 1.5rem; /* 24px —— AntD small */
+  --ui-control: 2rem; /* 32px —— AntD middle（默认） */
+  --ui-control-lg: 2.5rem; /* 40px —— AntD large */
+  --ui-shadow: var(--apple-shadow-xs);
+  --ui-shadow-lg: var(--apple-shadow-lg);
+  /* AntD 字号与 4px 间距网格（正文 14px，1.5714 行高） */
+  --ant-font-size: 14px;
+  --ant-font-size-lg: 16px;
+  --ant-font-size-sm: 12px;
+  --ant-line-height: 1.5714;
+  --ant-title-size: 20px;
+  --ant-space-unit: 4px;
+  --ant-padding-xxs: 4px;
+  --ant-padding-xs: 8px;
+  --ant-padding-sm: 12px;
+  --ant-padding: 16px;
+  --ant-padding-md: 20px;
+  --ant-padding-lg: 24px;
+  --ant-padding-xl: 32px;
+  --ant-margin-xxs: 4px;
+  --ant-margin-xs: 8px;
+  --ant-margin-sm: 12px;
+  --ant-margin: 16px;
+  --ant-margin-lg: 24px;
+  --ant-margin-xl: 32px;
+  /* AntD 组件结构尺寸与颜色映射（对接 antd v5 token 或自研组件适配层） */
+  --ant-color-primary: var(--apple-primary);
+  --ant-color-link: var(--apple-link);
+  --ant-color-bg-layout: var(--apple-canvas);
+  --ant-color-bg-container: var(--apple-card);
+  --ant-color-bg-elevated: var(--apple-card);
+  --ant-color-text: var(--apple-label);
+  --ant-color-text-secondary: var(--apple-label-secondary);
+  --ant-color-border: var(--apple-border);
+  --ant-color-border-secondary: var(--apple-border-soft);
+  --ant-border-radius: var(--apple-radius-md); /* 8px */
+  --ant-border-radius-sm: var(--apple-radius-sm); /* 6px */
+  --ant-border-radius-lg: var(--apple-radius-lg); /* 10px */
+  --ant-box-shadow: var(--apple-shadow-card);
+  --ant-box-shadow-secondary: var(--apple-shadow-modal);
+  --ant-motion-duration-fast: 0.1s;
+  --ant-motion-duration-mid: 0.2s;
+  --ant-motion-duration-slow: 0.3s;
+  --ant-motion-ease: var(--apple-ease-out);
+  /* AntD 业务构件尺寸 */
+  --ui-layout-sider-width: 208px;
+  --ui-layout-sider-collapsed-width: 64px;
+  --ui-layout-header-height: 64px;
+  --ant-content-padding: 24px;
+  --ant-card-padding: 24px;
+  --ant-table-cell-padding-block: 16px;
+  --ant-table-cell-padding-inline: 16px;
+  --ant-table-header-bg: var(--apple-canvas); /* 表头 */
+  --ant-table-header-color: var(--apple-label);
+  --ant-table-row-hover-bg: color-mix(in srgb, var(--apple-primary) 9%, transparent);
+  --ant-form-label-width: 120px;
+  --ant-modal-width: 520px;
+  --ant-drawer-width: 480px;
+  --ant-drawer-width-lg: 736px;
+  --ant-grid-gutter: 24px;
+  --ant-z-index-modal: 1000;
+  --ant-z-index-message: 1010;
+  --ant-z-index-popover: 1030;
+  /* vxe-table 桥接 */
+  --vxe-ui-font-size-default: var(--ant-font-size);
+  --vxe-ui-table-header-background-color: var(--apple-canvas);
+  --vxe-ui-table-row-hover-background-color: var(--ant-table-row-hover-bg);
+  --vxe-ui-table-border-color: var(--apple-border-soft);
+  --ui-layout-bg: var(--apple-canvas);
+}
+
+.platform-antd-saas[data-antd-size=middle],
+.platform-antd-saas [data-antd-size=middle] {
+  --ant-table-cell-padding-block: 12px;
+}
+
+.platform-antd-saas[data-antd-size=small],
+.platform-antd-saas [data-antd-size=small] {
+  --ant-table-cell-padding-block: 8px;
+  --ui-control: 1.75rem; /* 表格内联紧凑控件 28px */
+}
+
+/* AntD 原版组件桥接（微前端与子应用跟随当前主题） */
+.platform-antd-saas .ant-btn,
+.platform-antd-saas .ant-input,
+.platform-antd-saas .ant-select-selector,
+.platform-antd-saas .ant-input-affix-wrapper,
+.platform-antd-saas .ant-picker,
+.platform-antd-saas .ant-input-number {
+  border-radius: var(--ant-border-radius) !important;
+  font-family: var(--ui-font-family);
+  box-shadow: none !important;
+}
+.platform-antd-saas .ant-btn-primary {
+  background: var(--apple-primary) !important;
+  border-color: var(--apple-primary) !important;
+  color: var(--apple-on-primary) !important;
+}
+.platform-antd-saas .ant-btn-primary:hover {
+  background: var(--apple-primary-hover) !important;
+  border-color: var(--apple-primary-hover) !important;
+}
+.platform-antd-saas .ant-card {
+  border-radius: 12px;
+  border-color: var(--apple-border-soft);
+  box-shadow: var(--apple-shadow-card);
+  background: var(--apple-card);
+}
+.platform-antd-saas .ant-table-thead > tr > th {
+  background: var(--ant-table-header-bg) !important;
+  color: var(--ant-table-header-color) !important;
+  font-weight: 600;
+}
+.platform-antd-saas .ant-table-tbody > tr:hover > td {
+  background: var(--ant-table-row-hover-bg) !important;
+}
+.platform-antd-saas .ant-modal-content,
+.platform-antd-saas .ant-drawer-content {
+  border-radius: 14px !important;
+  box-shadow: var(--apple-shadow-modal) !important;
+}
+.platform-antd-saas .ant-menu {
+  font-family: var(--ui-font-family);
+}
+.platform-antd-saas .ant-menu-item-selected {
+  background: var(--apple-tint) !important;
+  color: var(--apple-link) !important;
 }
 
 /* ---------------- 4. 方案配套通用构件类（可直接写在 TSX class 上） ---------------- */
-/* 雾白毛玻璃吸顶导航（官网 44px 高度自适应 --apple-nav-height） */
+/* 毛玻璃吸顶导航（官网 44px 高度自适应 --apple-nav-height） */
 .apple-material-nav {
   position: sticky;
   top: 0;
@@ -1058,7 +1035,7 @@
   border-radius: var(--apple-radius-pill) !important;
 }
 
-/* 雾白交替分区（官网浅灰白区块） */
+/* 官网交替分区 */
 .apple-section-alt {
   background: var(--apple-canvas);
   color: var(--apple-label);

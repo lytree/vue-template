@@ -62,22 +62,22 @@ export const platformOptions: ReadonlyArray<{
   {
     name: 'apple-android',
     label: '安卓端 · Apple',
-    description: '完整苹果移动方案（44pt 触控、17px 正文、inset-grouped 列表）+ 雾白/黑底淡紫令牌',
+    description: '完整苹果移动方案（44pt 触控、17px 正文、inset-grouped 列表）',
   },
   {
     name: 'apple-c',
     label: 'C 端 · Apple',
-    description: '完整苹果 C 端方案（44px 控件、980px 阅读容器、18px 圆角）+ 雾白/黑底淡紫令牌',
+    description: '完整苹果 C 端方案（44px 控件、980px 阅读容器、18px 圆角）',
   },
   {
     name: 'apple-web',
     label: '官网 · Apple',
-    description: '完整苹果官网方案（44px 雾白毛玻璃导航、大标题紧字距、1024/1440 栅格、胶囊 CTA）',
+    description: '完整苹果官网方案（44px 毛玻璃导航、大标题紧字距、1024/1440 栅格、胶囊 CTA）',
   },
   {
     name: 'antd-saas',
-    label: '后端 SaaS · AntD + 苹果令牌',
-    description: 'AntD 组件规范与度量（24/32/40px 控件、14px 正文、4px 间距）+ 雾白/黑底淡紫样式令牌',
+    label: '后端 SaaS · AntD',
+    description: 'AntD 组件规范与度量（24/32/40px 控件、14px 正文、4px 间距）',
   },
 ]
 

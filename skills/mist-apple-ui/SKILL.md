@@ -1,16 +1,16 @@
 ---
 name: mist-apple-ui
-description: 多端 UI 设计与样式落地方案：安卓端、C 端、官网完整使用苹果（Apple HIG / apple.com）设计方案与造型规范；后端 SaaS 管理系统使用 Ant Design（AntD）的设计方案和组件规范，但样式使用苹果令牌（雾白浅底 #F6F5F8、深色黑色暗底 #121212 + 淡紫强调色 #C0B2E5）。当用户提到「苹果设计方案 / Apple 风格 / HIG」「官网苹果风」「后端用 AntD 组件但样式用苹果令牌」「雾白 / 雾白紫 / 黑底淡紫」「setPlatform / mist-apple-ui / platforms.scss / antdAppleTheme」或需要为上述多端搭建、改造、审查页面与组件时使用。
+description: Android、C 端、官网和 SaaS 后台布局、组件与交互指南。Apple HIG 与 AntD 规范按平台选择。品牌色、画布和明暗色板由产品决定。
 agent_created: true
 ---
 
-# Mist × Apple × AntD 多端设计系统（雾白浅底 · 黑底淡紫）
+# MIST 多端布局与交互规范
+
+在 MIST 项目中，先读根目录 DESIGN.md 和 templates/README.md。优先复用同类页面和已有组件。独立项目从 `@mist/ui` 引入组件，从 `@mist/ui/table` 按需引入表格。主题与明暗设置挂到 html，避免弹层丢失样式。支持任意品牌色，粉笔截图样本只用作界面参考。使用 apple-design 检查视觉层级、键盘与触控、放大字体和降低透明度。Android 原生按 dp、sp 和窗口 Insets 适配。
 
 ## 一句话原则
 
-**造型与交互归平台，色彩令牌归雾白紫：**
-- **安卓端 / C 端 / 官网** → 完整苹果设计方案（Apple HIG 或 apple.com 视觉语言），套雾白紫令牌。
-- **后端 SaaS / 管理系统** → AntD 5 的设计方案（布局、页面范式、组件交互）和组件，**但视觉样式只用苹果令牌**（雾白浅底 `#F6F5F8`；深色黑底 `#121212` + 淡紫强调 `#C0B2E5`）。
+平台决定布局、操作方式和信息密度。颜色来自项目主题。用户未指定配色时沿用宿主主题，不自动应用示例色板。
 
 ## 第一步：先判断目标属于哪一端（强制）
 
@@ -20,20 +20,18 @@ agent_created: true
 |---|---|---|---|---|---|---|
 | 安卓端 | `apple-android` | `.platform-apple-android` | 32 / **44** / 50px（触控命中 ≥44px） | 17px / 28–34px | 14/16/18px | inset-grouped 分组列表、44px 导航、49px Tab Bar、安全区 |
 | C 端 H5/Web | `apple-c` | `.platform-apple-c` | 36 / **44** / 48px | 17px / 28px | 14/16/18px | 980px 阅读容器、18px 卡片圆角、44px 触控 |
-| 官网 | `apple-web` | `.platform-apple-web` | 32 / **40** / 44px | 17px / Hero 40–80px | 16px + 胶囊 999px | 44px 毛玻璃吸顶导航、紧字距大标题、1024/1440 栅格、白/雾白交替分区 |
+| 官网 | `apple-web` | `.platform-apple-web` | 32 / **40** / 44px | 17px / Hero 40–80px | 16px + 胶囊 999px | 44px 毛玻璃吸顶导航、紧字距大标题、1024/1440 栅格、分区留白 |
 | 后端 SaaS | `antd-saas` | `.platform-antd-saas` | **24 / 32 / 40px** | **14px** / 16–20px | **6 / 8 / 10px**（卡片 12、弹窗 14） | 208px 侧栏、64px 顶栏、4px 间距网格、Table/Form/Modal(520)/Drawer(480) 范式 |
 
 `none`（或不调用 `setPlatform`）= 不叠加平台预设，保留宿主项目原主题。
 
-## 不可违背的铁律（审查代码时逐条检查）
+## 设计检查
 
-1. **浅色是雾白不是纯白画布**：页面底色用 `--apple-canvas: #F6F5F8`（带微紫雾感），卡片才用 `#FFFFFF`；分组凹面用 `--apple-well: #EEEDF3`；选中淡紫底用 `--apple-tint: #F1ECFA`。
-2. **深色是黑色暗底 + 淡紫强调**（不是深紫底）：
-   - 画布 `--apple-canvas: #121212`、卡片 `#212121`、凹面 `#191919`、描边 `#3E3948`。
-   - 淡紫主色 `--apple-primary: #C0B2E5`、淡紫链接 `#D0C4ED`、深紫选中底 `#3E354E`。
-3. **淡紫/粉彩实底必须配深字**：浅色主按钮 `#7664A0` 配白字（5.12:1）；深色淡紫按钮 `#C0B2E5` 与粉彩语义色（`#7AD3B1` / `#F4C279` / `#FF9DB1`）**必须配深雾墨字 `#23212B`**（对比度 8.1–9.7:1），**严禁白字**。
-4. **后端不用 Apple 大控件与大圆角**：后端 `controlHeight` 固定 AntD 的 24/32/40px、`fontSize: 14`、4px 间距网格；只借苹果的色、圆角（6/8/10）、字体（SF Pro 栈）、柔和阴影与缓动。
-5. **Apple 三端不用 AntD 密集范式**：官网/安卓/C 端避免灰边框密表格堆叠与竖向菜单色条，改用留白分区、圆角分组卡、淡紫底选中。
+1. 主色、页面背景、卡片和选中态由产品定义。雾白紫与粉笔取样都仅为可选参考。
+2. 明暗模式分别验证内容层次和交互状态，提供文字与图标提示。
+3. 主按钮文字和背景成对选择，正文与按钮文字对比度目标至少 4.5∶1。
+4. **后端不用 Apple 大控件与大圆角**：后端 `controlHeight` 固定 AntD 的 24/32/40px、`fontSize: 14`、4px 间距网格；可参考其圆角（6/8/10）、字体（SF Pro 栈）、柔和阴影与缓动。
+5. **Apple 三端不用 AntD 密集范式**：官网/安卓/C 端避免灰边框密表格堆叠与竖向菜单色条，改用留白分区、圆角分组卡、清晰的选中态。
 6. **不写死颜色与控件尺寸**：组件与业务 CSS 消费 `var(--ui-*)` / `var(--apple-*)`；高度绑 `var(--ui-control)` 而非写死 `44px` 或 `32px`（否则切平台不生效）。
 
 ## 路径解析规则（先读）
@@ -55,7 +53,7 @@ agent_created: true
    // 明暗切换（不会改变平台）：
    const { toggleTheme } = useTheme()
    await toggleTheme({ animate: false })
-   // 纯调色板（不带平台尺寸约束）：setTheme('apple')；平台自带 Apple 令牌也可直接用 setPlatform
+   // 纯调色板（不带平台尺寸约束）：setTheme('apple')；单用 setPlatform 时保留宿主配色
    ```
 3. 局部子树隔离（`u` 指 `utility.ts` 导出的样式工具命名空间，不影响全局；Portal 类弹层需配合全局预设）：
    ```tsx
@@ -70,7 +68,7 @@ agent_created: true
 2. 在根容器或 `<html>` 上写 `class="platform-antd-saas" data-platform="antd-saas"`（或换成 `platform-apple-c` 等），切换明暗时增删祖先 `.dark` 类。
 3. 组件按 `./references/component-usage.md`（相对 `<skill-dir>`）消费 `var(--ui-*)`、`var(--apple-*)`、`var(--ant-*)` 变量；也可直接复用 `.apple-material-nav`、`.apple-pill`、`.apple-section-alt`、`.apple-display`、`.apple-glass-card`、`.apple-inset-group`、`.apple-tap-target`、`.antd-page-card`。
 
-### 方式 C：React 后端直接使用 AntD v5 组件库
+### 方式 C：React 后端选择使用 AntD v5 的 MIST 示例色板时
 1. 把 `<skill-dir>/assets/antd-apple-theme.ts`（纯 TS，含 `antdAppleTheme` 与 `antdAppleDarkOverrides`、`getAntdAppleTheme`）复制到工程内合适目录，业务文件按实际相对路径（如 `./theme/antd-apple-theme`）导入。
 2. 用 `<ConfigProvider theme={...}>` 注入：**深色时必须先用 `theme.darkAlgorithm`，再展开合并 `antdAppleDarkOverrides` 的 `token` 和 `components`**（否则浅淡紫 `#C0B2E5` 按钮会被算法配白字）。
 3. 完整合并代码与组件级 token 覆盖表见 `./references/component-usage.md`（相对 `<skill-dir>`）。
@@ -91,7 +89,7 @@ agent_created: true
 ## 自检清单（交付前过一遍）
 
 - [ ] 目标端用了对应的平台预设，且页面 `background` 绑定的是画布令牌而非写死 `#fff`。
-- [ ] 后端页面正文 14px、控件 32px（或显式 small/lg），圆角 6/8/10px；Apple 三端主控件 44px、圆角 14–18px。
-- [ ] 深色下背景为 `#121212` / 卡片 `#212121`，主按钮淡紫底 `#C0B2E5` 且文字为 `#23212B`。
+- [ ] 后台页面正文 14px、控件 32px，圆角 6/8/10px。官网普通控件 40px，C 端与 Android 预览 44px。以上按 16px 根字号检查。
+- [ ] 切换平台时保留当前产品配色，并检查浅色、深色下的文字与焦点对比度。
 - [ ] 弹窗、抽屉、消息提示（Portal 渲染到 body）在局部演示时没有被漏掉平台作用域（必要时平台预设挂到 `<html>`）。
 - [ ] 若项目支持测试，补一条平台切换测试（验证 class / `data-platform` 属性与互斥清理）并跑通测试和构建。

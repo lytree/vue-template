@@ -35,7 +35,7 @@ describe('平台方案与组件演示页', () => {
     await flushPromises()
 
     const buttons = wrapper.findAll('button')
-    const antdBtn = buttons.find((b) => b.text() === '后端 SaaS · AntD + 苹果令牌')
+    const antdBtn = buttons.find((b) => b.text() === '后端 SaaS · AntD')
     expect(antdBtn).toBeTruthy()
 
     await antdBtn!.trigger('click')

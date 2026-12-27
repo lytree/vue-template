@@ -6,6 +6,11 @@
   "description": "Vue 3 + TSX + Vite admin template, styled with shadcn/ui tokens",
   "packageManager": "pnpm@11.24.0",
   "scripts": {
+    "pack:mist": "pnpm run build:ui && pnpm --dir packages/tokens pack --pack-destination ../../artifacts/dist && pnpm --dir packages/ui pack --pack-destination ../../artifacts/dist",
+    "preview:docs": "vite preview apps/docs --config apps/docs/vite.config.ts --host 127.0.0.1 --port 5181",
+    "build:ui": "vite build --config packages/ui/vite.config.ts && tsc -p packages/ui && node packages/tokens/build.mjs",
+    "docs": "pnpm run build:ui && vite apps/docs --config apps/docs/vite.config.ts",
+    "build:docs": "pnpm run build:ui && tsc -p apps/docs && vite build apps/docs --config apps/docs/vite.config.ts",
     "dev": "vite",
     "build": "node scripts/check-no-vue.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
@@ -28,6 +33,8 @@
     "vxe-table": "^4.24.16"
   },
   "devDependencies": {
+    "@mist/ui": "workspace:*",
+    "@mist/tokens": "workspace:*",
     "@types/node": "^26.6.12",
     "@vue/test-utils": "^2.6.0",
     "happy-dom": "^21.0.4",

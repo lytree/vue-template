@@ -1,4 +1,6 @@
-# 端与平台样式设计方案（Apple HIG × 雾白紫色调 × AntD 组件范式）
+# 端与平台样式设计方案（Apple HIG × 宿主主题 × AntD 组件范式）
+
+MIST 1.1 的品牌取样、可访问性和 Android 原生单位见 [设计手册](DESIGN.md)。跨项目使用 `@mist/tokens/theme.css` 和 `@mist/ui/style.css`。在 html 上添加下表的平台 class，颜色跟随宿主。需要雾白紫示例时再添加 `theme-mist`，深色再添加 `dark`。平台模式恢复浏览器默认根字号，表中 px 值以 16px 根字号计算。Android 样式预设是 Web 演示。
 
 > 适用范围：安卓端、C 端（H5 / Web）、官网、后端 SaaS 管理系统。
 > 实现位置：`src/styles/platforms.scss`（平台令牌与构件类）、`src/styles/antdAppleTheme.ts`（AntD v5 `ConfigProvider` 主题对象）、`src/styles/useTheme.ts`（`setPlatform` / `setTheme`）。
@@ -15,19 +17,21 @@
 
 | 端 / 场景 | 设计方案（结构与交互语言） | 组件体系 | 视觉样式令牌 | 平台预设值 | CSS class / 属性 |
 |---|---|---|---|---|---|
-| **安卓端** | **完整 Apple HIG 移动方案** | Apple 规范组件（分组列表、底部 Tab、原生感控件） | 浅色雾白 / 深色黑底+淡紫 | `apple-android` | `.platform-apple-android` |
-| **C 端（H5 / Web）** | **完整苹果 C 端方案** | 大触控、大圆角卡片、轻层级组件 | 浅色雾白 / 深色黑底+淡紫 | `apple-c` | `.platform-apple-c` |
-| **官网** | **完整苹果官网方案**（apple.com 语言） | 营销区块、胶囊 CTA、毛玻璃导航 | 浅色雾白 / 深色黑底+淡紫 | `apple-web` | `.platform-apple-web` |
-| **后端 SaaS 管理系统** | **Ant Design 5 设计方案**（页面骨架、表格/表单范式、密度） | **AntD 组件**（或按 AntD 规格映射的自研组件 / vxe-table） | **苹果样式令牌**（雾白浅底 / 黑底淡紫、苹果圆角阴影字体） | `antd-saas` | `.platform-antd-saas` |
+| **安卓端** | **完整 Apple HIG 移动方案** | Apple 规范组件（分组列表、底部 Tab、原生感控件） | 跟随宿主主题 | `apple-android` | `.platform-apple-android` |
+| **C 端（H5 / Web）** | **完整苹果 C 端方案** | 大触控、大圆角卡片、轻层级组件 | 跟随宿主主题 | `apple-c` | `.platform-apple-c` |
+| **官网** | **完整苹果官网方案**（apple.com 语言） | 营销区块、胶囊 CTA、毛玻璃导航 | 跟随宿主主题 | `apple-web` | `.platform-apple-web` |
+| **后端 SaaS 管理系统** | **Ant Design 5 设计方案**（页面骨架、表格/表单范式、密度） | **AntD 组件**（或按 AntD 规格映射的自研组件 / vxe-table） | 跟随宿主主题 | `antd-saas` | `.platform-antd-saas` |
 
 核心原则：
-- 平台预设**自带浅/深两套令牌**，不依赖先切 `setTheme`；明暗跟随全局 `.dark`（或局部祖先 `.dark`）。
+- 默认颜色取自宿主的 `--ui-*` 语义变量。明暗模式由宿主控制。
 - 平台预设与 `ThemeName` 解耦：`setPlatform` 只切换平台 class、`data-platform` 属性与响应式状态，不改 `darkMode`。
-- 每个平台预设内部令牌以 `.platform-*` 单类承载，且在 `platforms.scss`（于 `mist.scss` 之后引入）中定义，激活时稳定覆盖同名基础主题变量；`setPlatform('none')` 立即还原。
+- 在根元素配置 `--primary` 和 `--primary-foreground` 的 HSL 三元组即可自定主色和按钮文字，切换平台不会重置它们。
 
 ---
 
-## 2. 统一色彩基调（最终确认版）
+## 2. 可选示例色板
+
+以下色值和对比度仅描述 MIST 示例。新产品可自行定义配色，请复核实际颜色组合。
 
 ### 2.1 浅色：雾白色调 + 雾紫主色
 
@@ -66,7 +70,7 @@
 | `--apple-border` / `border-soft` | `#3E3948` / `#2B2930` | 控件描边 / 弱分隔线 | — |
 | `--apple-green` / `orange` / `red` | `#7AD3B1` / `#F4C279` / `#FF9DB1` | 粉彩语义色（实色填充时必须配深字 `#23212B`） | 深字 **8.90 / 9.70 / 8.09:1** |
 
-> **深色铁律**：淡紫 `#C0B2E5` 与粉彩语义色都是浅亮色，做按钮实底时文字必须用深雾墨 `#23212B`，**严禁配白字**（对比度不足 2:1）。项目 Button 已消费 `--ui-primary-foreground`，切换主题自动适配；接 AntD 原版组件时由 `antdAppleDarkOverrides` 的 `Button.primaryColor` 显式指定。
+> **示例对比度**：淡紫 `#C0B2E5` 与粉彩语义色都是浅亮色，做按钮实底时文字必须用深雾墨 `#23212B`，**严禁配白字**（对比度不足 2:1）。项目 Button 已消费 `--ui-primary-foreground`，切换主题自动适配；接 AntD 原版组件时由 `antdAppleDarkOverrides` 的 `Button.primaryColor` 显式指定。
 
 ---
 
@@ -93,7 +97,7 @@
 - **触控与命中**：最小触控目标 **44×44dp**（`--apple-tap-size: 44px`，小图标按钮外包 `.apple-tap-target`）；主输入框/主按钮高 **44px**、大 CTA **50px**、次级按钮 32px。
 - **圆角**：基准 `--radius: 18px`（卡片 18px、输入框 16px、小控件 14px）；分组列表容器圆角 18px（`.apple-inset-group`）。
 - **布局与字号**：正文 **17px**、页面左右边距 **20px**（≤360px 窄屏自动降为 16px，`--apple-page-gutter`）。
-- **导航与底部栏**：导航栏标准高 **44px**（配 `.apple-material-nav` 雾白毛玻璃），大标题页用 34px Large Title 展开、滚动收缩为居中标题；底部 Tab Bar 高 **49px**（`--apple-tabbar-height`）+ 底部手势安全区 `env(safe-area-inset-bottom)`。
+- **导航与底部栏**：导航栏标准高 **44px**（配 `.apple-material-nav` 半透明），大标题页用 34px Large Title 展开、滚动收缩为居中标题；底部 Tab Bar 高 **49px**（`--apple-tabbar-height`）+ 底部手势安全区 `env(safe-area-inset-bottom)`。
 - **列表**：使用 inset-grouped 圆角分组列表（灰白凹面底 `--apple-well` + 白色圆角卡 `--apple-card`），行最小高 `--apple-list-row-min: 44px`。
 - **手势**：侧滑返回热区避开左边缘 20px 自定义滑动组件；卡片/通知支持拖动关闭（沿用已实现的 sonner 风格 Toast 手势，阻尼曲线使用 `--apple-ease-out`）。
 
@@ -104,19 +108,19 @@
 - 主控件高 **44px**（sm 36 / lg 48），圆角 **18px**，卡片柔和阴影 `--apple-shadow-card`、边框极简。
 - 阅读容器最大宽 `--apple-content-width: 980px`，左右边距 24px，移动端自适应流式。
 - 按钮文案短促动词化；操作反馈优先用内联状态或 sonner Toast，减少打断式弹窗。
-- 键盘可达：所有可交互元素保留 `:focus-visible` 雾紫焦点环（`--apple-focus-ring`）。
+- 键盘可达：所有可交互元素保留 `:focus-visible` 焦点环（`--apple-focus-ring`）。
 
 ### 4.3 官网（`apple-web` / `.platform-apple-web`）
 
-完整复刻苹果官网的设计语言，色板换为雾白紫：
+完整复刻苹果官网的设计语言，色板由产品决定：
 
 - **全局导航**：`.apple-material-nav` —— 高度 **44px**（`--apple-nav-height`）、`saturate(180%) blur(20px)` 毛玻璃、浅色底 `rgba(246,245,248,0.8)`、深色底 `rgba(18,18,18,0.8)`，底部 1px 半透明分隔线，吸顶常驻。
-- **分区节奏**：纯白 `#FFFFFF` 区块与雾白 `#F6F5F8` 区块（`.apple-section-alt`）交替；深色专题段落切 `.dark` 子树（黑底 `#121212` + 淡紫标题/按钮），形成发布会式段落反差。
+- **分区节奏**使用画布和卡片表面色区分内容层级。
 - **排版**：
   - Hero 大标题 `.apple-display`：`clamp(40px, 6vw, 80px)`、字重 600、行高 1.07、字距 `-0.022em`。
   - 章节标题 40px / 副标题 24–28px；正文 **17px / 行高 1.47**，字色 `--apple-label`，辅助文案 `--apple-label-secondary`。
 - **栅格**：主内容栅格 `--apple-content-width: 1024px`，宽屏 Hero 媒体容器 `--apple-content-wide: 1440px`，栅格左右边距 `--apple-page-gutter: 22px`。
-- **CTA**：胶囊形（给 Button 加 `class="apple-pill"` 或内联 style 圆角 999px），主按钮雾紫 `#7664A0` 白字（深色 `#C0B2E5` 配深字），次级 CTA 用链接样式 + 右箭头 `>` 与 `--apple-link` 色。
+- **CTA** 主按钮采用主题主色与对应的文字色，次级 CTA 使用链接样式。
 - **产品图/卡片**：大留白、产品图居中放大、少边框多层级阴影；悬浮卡片可轻抬升（位移 ≤4px，避免夸张缩放）。
 
 ---
@@ -127,7 +131,7 @@
 
 | 层面 | 采用来源 | 具体值 |
 |---|---|---|
-| 页面骨架与导航 | **AntD** | Sider 宽 208px / 折叠 64px，Header 高 64px，内容区背景 `var(--apple-canvas)`（雾白）/ 深色 `#121212`，页面内边距 24px，卡片内边距 24px |
+| 页面骨架与导航 | **AntD** | Sider 宽 208px / 折叠 64px，Header 高 64px，内容区背景 `var(--apple-canvas)`，页面内边距 24px，卡片内边距 24px |
 | 控件高度 | **AntD** | **small 24px / middle（默认）32px / large 40px**（`--ui-control-sm/--ui-control/--ui-control-lg`），不套用 Apple 44px |
 | 字号与行高 | **AntD** | 正文 **14px**、辅助 12px、大号 16px、卡片/页头标题 20px、行高 `1.5714`（22/14） |
 | 间距网格 | **AntD** | **4px 基准**：`4 / 8 / 12 / 16 / 20 / 24 / 32px`（`--ant-padding-*`、`--ant-margin-*`） |
@@ -135,15 +139,15 @@
 | 弹窗与抽屉 | **AntD** | Modal 默认宽 **520px**；Drawer 常规宽 **480px**、大抽屉 **736px**（`--ant-modal-width`、`--ant-drawer-width[-lg]`） |
 | 表单布局 | **AntD** | Label 宽 **120px** 右对齐（`--ant-form-label-width`）或垂直表单；表单项底部间距 **24px**；12 栅格 gutter **24px** |
 | 反馈分层 | **AntD** | 轻提示 `message`（顶部居中短反馈）、操作结果 `toast`、不可逆操作 `Modal.confirm`（对应自研 `Dialog` 确认框）、系统公告 `notification` |
-| **色彩令牌** | **苹果（雾白紫）** | 主色雾紫 `#7664A0`（深 `#C0B2E5`）、画布 `#F6F5F8`（深 `#121212`）、文字 `#23212B`/`#625C71`（深 `#EDEDED`/`#B8B3C4`）、边框 `#DED9E6`（深 `#3E3948`） |
+| **色彩令牌** | 宿主主题 | 使用语义令牌映射主操作、文字、背景和描边 |
 | **圆角令牌** | **苹果阶梯** | 控件 **8px**（`--apple-radius-md`）、小控件 **6px**、大控件 **10px**（lg 10 / md 8 / sm 6 由 `--radius: 10px` 派生），卡片 **12px**、弹窗/抽屉 **14px** |
 | **字体 / 阴影 / 动效** | **苹果令牌** | SF Pro / -apple-system 字体栈；按钮与输入框无硬投影（`box-shadow: none`）；卡片柔和大扩散阴影；动效缓动 `cubic-bezier(0.22, 1, 0.36, 1)`，时长 `0.1 / 0.2 / 0.3s` |
 
 ### 5.2 AntD 交互范式（后端必须遵守）
 
 1. **标准列表页**：PageHeader（面包屑 + 20px 标题 + 右侧主操作按钮）→ 筛选区 Card（常用 3–4 项平铺 +「展开更多」，查询/重置右对齐）→ 表格 Card（工具栏左侧批量操作、右侧刷新/密度/列设置 → Table → 右下 Pagination）。一屏只保留 **一个主按钮**。
-2. **表格视觉**：表头底色雾白 `--apple-canvas`（深 `#121212`）、字重 600；行 hover 使用 **6% 雾紫淡色**（`rgba(118,100,160,0.06)`，深 `rgba(192,178,229,0.12)`）而非纯灰；选中行使用 `--apple-tint`；操作列用链接紫 `--apple-link` 文字按钮，删除用 `--apple-red` 文字按钮并二次确认。
-3. **菜单选中**：去掉 AntD 默认竖向色条，改用 **8px 圆角 + 淡紫底 `--apple-tint` + 深紫字 `--apple-link`**（`#5B4A83` / 深 `#D0C4ED`），更贴近 macOS / Apple 侧栏手感。
+2. **表格视觉**表头使用画布色，悬停色从主题主色混合生成。选中行使用 `--apple-tint`，操作列使用链接色。
+3. **菜单选中**采用圆角背景与可读文字颜色。
 4. **表单页 vs 弹窗 vs 抽屉**：
    - 新建/编辑字段 ≤6 个：Modal（520px）；
    - 字段 6–15 个或需要边填边看详情：右侧 Drawer（480px），复杂业务 736px；
@@ -158,7 +162,7 @@
 | Input / Input.Search / TextArea | `Input` / `Textarea` | 高度与圆角自动适配；focus 用苹果雾紫环 |
 | Select / AutoComplete / Cascader | `Select` / `Combobox` / `Autocomplete` | 浮层圆角 `--ui-radius-lg`、popover 背景与阴影自动继承 |
 | Form / Form.Item | `Form` / `Field` / `Fieldset` | Label 间距与字号遵循 AntD 度量 |
-| Table / Pagination | `Table` / `vxe-table` / `Pagination` | 已在 `.platform-antd-saas` 内桥接 `--vxe-ui-table-*`（雾白表头、淡紫行 hover、14px 字号） |
+| Table / Pagination | `Table` / `vxe-table` / `Pagination` | 已在 `.platform-antd-saas` 内桥接 `--vxe-ui-table-*`（主题表头、主题行 hover、14px 字号） |
 | Modal / Drawer | `Dialog` / `Drawer` | 宽度规范按 `--ant-modal-width` / `--ant-drawer-width` 传参 |
 | Menu / Breadcrumb / Steps / Tabs | `Menu` / `Breadcrumb` / `Steps` / `Tabs` | 选中色走 `--apple-tint` + `--apple-link` |
 | Tag / Badge / Alert / message | `Tag` / `Badge` / `Alert` / `message`（`toast` 门面） | 深色浅粉彩底自动配深字前景 |
@@ -177,7 +181,7 @@
 import { setPlatform, setTheme, useTheme } from './styles/useTheme'
 import * as u from './styles/utility'
 
-// 全局切到后端 SaaS 方案（AntD 度量 + 雾白/黑底淡紫令牌）
+// 全局切到后端 SaaS 方案（AntD 度量 + 宿主配色）
 setPlatform('antd-saas')
 
 // 切到安卓端完整 Apple 方案
@@ -189,7 +193,7 @@ setPlatform('apple-web')
 // 恢复默认（清除平台预设，回到当前 ThemeName）
 setPlatform('none')
 
-// 配合顶栏日月按钮切明/暗：浅色为雾白 #F6F5F8，深色自动切黑色暗底 #121212 + 淡紫 #C0B2E5
+// 顶栏日月按钮切换明暗模式。
 const { toggleTheme } = useTheme()
 await toggleTheme({ animate: false })
 ```
@@ -249,7 +253,7 @@ function BackendApp({ isDark }: { isDark: boolean }) {
 |---|---|
 | `.apple-material-nav` | 44px 吸顶毛玻璃导航（背景随浅雾白 / 深黑底切换） |
 | `.apple-pill` | 胶囊圆角按钮 / 标签 |
-| `.apple-section-alt` | 官网雾白交替分区背景 |
+| `.apple-section-alt` | 官网交替分区背景 |
 | `.apple-display` | 官网大标题（紧字距、600 字重） |
 | `.apple-glass-card` | 毛玻璃浮层卡片（18px 圆角） |
 | `.apple-inset-group` | 移动端 inset-grouped 分组列表容器 |
@@ -258,13 +262,13 @@ function BackendApp({ isDark }: { isDark: boolean }) {
 
 ### 6.4 演示入口
 
-打开 `/components/theme`（主题动画演示页），底部新增「平台样式方案切换」区块，可一键切换默认 / 安卓端 Apple / C 端 Apple / 官网 Apple / 后端 SaaS AntD+苹果令牌，实时观察按钮尺寸与圆角变化；点顶栏日月按钮可验证浅色雾白与深色黑底淡紫的切换。
+打开 `/components/theme`（主题动画演示页），底部新增「平台样式方案切换」区块，可一键切换默认 / 安卓端 Apple / C 端 Apple / 官网 Apple / 后端 SaaS AntD+苹果令牌，实时观察按钮尺寸与圆角变化；点顶栏日月按钮可验证浅色与深色的切换。
 
 ---
 
 ## 7. 设计红线（Do / Don't）
 
 - **不要跨端混用密度**：后端工具栏/表格里不要出现 44px 控件；安卓/C 端主 CTA 不要压成 32px。
-- **不要给深淡紫按钮配白字**：深色 `#C0B2E5` 主按钮文字固定 `#23212B`。
-- **不要在 Apple 三端使用 AntD 式密集灰边框卡片堆叠**：移动端用分组留白（雾白底 + 圆角白卡），官网用大区块留白与浅灰分区。
+- **检查按钮对比度**。文字颜色与背景配套选择。
+- **不要在 Apple 三端使用 AntD 式密集灰边框卡片堆叠**：移动端用分组留白（画布 + 圆角卡片），官网用大区块留白与浅灰分区。
 - **不要硬编码 `#fff` / `#000` 文字色**：统一使用 `var(--apple-label)`、`var(--ui-foreground)`、`var(--apple-on-primary)`，保证深浅色与 MIST 兼容主题无缝换肤。

@@ -1,0 +1,20 @@
+{
+  "name": "@mist/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": { "types": "./dist/types/public.d.ts", "import": "./dist/index.js" },
+    "./table": { "types": "./dist/types/components/Table.d.ts", "import": "./dist/table.js" },
+    "./style.css": "./dist/style.css",
+    "./table.css": "./dist/table.css"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.0",
+    "@floating-ui/vue": "^2.0.1",
+    "@lucide/vue": "^1.91.0"
+  },
+  "peerDependencies": { "vue": "3.6.0-rc.19", "vue-jsx": "3.3.0-rc.8", "vxe-table": "^4.24.16", "vxe-pc-ui": "^4.21.28" },
+  "peerDependenciesMeta": { "vxe-table": { "optional": true }, "vxe-pc-ui": { "optional": true } }
+}

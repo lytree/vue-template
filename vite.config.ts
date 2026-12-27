@@ -10,7 +10,7 @@ export default defineConfig(({ command }) => ({
       // SCSS Modules 默认行为：
       //   • camelCase 转换（foo-bar → fooBar），
       //     同时也允许直接用 class="foo-bar"
-      localsConvention: 'camelCaseOnly',
+      localsConvention: 'camelCase',
       // 生成 TypeScript 友好的 default export（import styles from './x.module.scss'）
       namedExports: true,
       // 类名加前缀便于在 DevTools 识别

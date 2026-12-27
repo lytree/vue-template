@@ -208,6 +208,11 @@ const Popup = defineComponent({
               ctx.popupRef.value = el as HTMLElement | null
             }}
             role="dialog"
+            onKeydown={(event: KeyboardEvent) => {
+              if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return
+              event.stopPropagation()
+              ctx.setOpen(false, event, 'escape-key')
+            }}
             aria-modal={ctx.modal.value || undefined}
             aria-labelledby={ctx.hasTitle.value ? ctx.titleId : undefined}
             aria-describedby={ctx.hasDescription.value ? ctx.descriptionId : undefined}

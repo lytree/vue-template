@@ -444,7 +444,7 @@ export default defineComponent({
                   平台样式方案切换（安卓端 / C 端 / 官网 / 后端 SaaS）
                 </h3>
                 <p class={cx(u.textSm, u.textTextTertiary, u.mb3)}>
-                  完整方案见根目录 STYLE-SYSTEM.md。亮色为雾白（#F6F5F8），深色为黑色暗底（#121212）+ 淡紫强调色（#C0B2E5）。
+                  平台只调整布局与密度，配色随当前主题变化。详见 STYLE-SYSTEM.md。
                   平台预设直接改变下方按钮高度与圆角（后端 32px/8px vs 移动/C端 44px/16px）。局部隔离可在子树使用 class：{u.platformAppleC} / {u.platformAntdSaas}。
                 </p>
                 <Space wrap class={u.mb3}>

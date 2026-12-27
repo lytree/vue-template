@@ -16,7 +16,7 @@
    - `Dialog`、`Drawer`、`Select` 下拉、`Popover`、命令式 `toast` / `message` 默认通过 Portal 挂载到 `<body>`。
    - 若把 `.platform-antd-saas` 只写在一个局部 `<div>` 上，弹出的 Modal/Select/Toast 会落到 `<body>` 下而**丢失平台令牌**。
    - 规则：页面级方案一律用 `setPlatform(...)` 挂到 `<html>`（推荐）；只有不含 Portal 弹层的纯展示片段才用局部子树 class 隔离。
-2. **尺寸不要写死**：控件高度来自 `--ui-control`（后端自动 32px，Apple 三端自动 44px）。业务自定义样式里写 `height: var(--ui-control)`，不要写 `height: 44px`。
+2. **尺寸不要写死**：控件高度来自 `--ui-control`（后台 32px，官网 40px，移动预览与 C 端 44px）。业务自定义样式里写 `height: var(--ui-control)`，不要写 `height: 44px`。
 3. **组件库复合 API 与 AntD 的差异**：
    - `Select`、`Dialog`、`Drawer` 采用命名空间复合写法（`Select.Root` / `Dialog.Root`），不是 `<Select options={...} />`。
    - 自研 `Table` 列配置字段是 **`field` / `title` / `slot`**（见下文），不是 AntD 的 `dataIndex` / `render`。
@@ -449,8 +449,8 @@ export default function AdminPage() {
 |---|---|---|
 | 后端输入框写死 `style={{ height: '44px' }}` | 不写死，让 `--ui-control` 生效（后端自动 32px） | 44px 是 Apple 移动端触控尺寸，后端会臃肿 |
 | 深色主按钮背景设成 `#C0B2E5` 又手动写 `color: #fff` | 文字用 `var(--apple-on-primary)`（深 `#23212B`） | 浅淡紫配白字对比度不足 2:1 |
-| 把页面底色直接写成 `#fff` 或 `#F5F5F7` | `background: var(--apple-canvas)`（浅 `#F6F5F8` 雾白 / 深 `#121212`） | 忽略雾白与黑底主题切换 |
+| 把页面底色直接写成 `#fff` 或 `#F5F5F7` | `background: var(--apple-canvas)` | 忽略宿主主题切换 |
 | 官网 Hero 标题用默认正文字号加粗、字距 0 | `.apple-display`（56px 基准、600 字重、-0.022em 紧字距） | 苹果官网标志性版式 |
 | 在局部 `<div class="platform-antd-saas">` 里直接弹 `Dialog` / `Select` 下拉并疑惑样式没生效 | 改用 `setPlatform('antd-saas')` 挂到 `<html>` | Portal 弹层挂载到 `body`，脱离了局部 class 祖先链 |
 | 自研 `Table` 列配置照抄 AntD `{ dataIndex: 'name', render: ... }` | `{ field: 'name', title: '名称' }` + 具名插槽 `status: ({ row }) => ...` | 两套组件列契约不同 |
-| AntD 原版菜单保留左侧竖向蓝条 | 主题 token 里 `Menu.activeBarBorderWidth: 0` + 淡紫圆角底 | 苹果侧栏用色块选中而非亮条 |
+| AntD 原版菜单保留左侧竖向蓝条 | 主题 token 里 `Menu.activeBarBorderWidth: 0` + 主题选中底色 | 苹果侧栏用色块选中而非亮条 |

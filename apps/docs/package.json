@@ -1,0 +1,13 @@
+{
+  "name": "@mist/docs",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mist/ui": "workspace:*",
+    "@mist/tokens": "workspace:*",
+    "@lucide/vue": "^1.91.0",
+    "vue": "3.6.0-rc.19",
+    "vxe-table": "^4.24.16",
+    "vxe-pc-ui": "^4.21.28"
+  }
+}

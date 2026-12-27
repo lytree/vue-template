@@ -2,7 +2,7 @@
 
 ## 1. 安卓端 Apple 方案（`apple-android`）
 
-在 Android（原生 Compose 定制、WebView H5 或跨端容器）中完整执行 Apple HIG 移动规范，色板为雾白浅底 / 黑底淡紫。
+在 Android（原生 Compose 定制、WebView H5 或跨端容器）中完整执行 Apple HIG 移动规范，色板跟随宿主。
 
 ### 尺寸与安全区
 - 最小触控目标 **44×44pt**：视觉较小的图标按钮（如 24px 图标）外层必须加 `.apple-tap-target` 或 padding 撑到 44px。
@@ -32,29 +32,29 @@
 
 - **容器**：最大阅读宽度 `--apple-content-width: 980px` 居中；左右内边距 `--apple-page-gutter: 24px`（手机端媒体查询降到 16–20px）。
 - **控件**：主按钮/输入框高 **44px**（sm 36 / lg 48），圆角 16–18px；主按钮文案 15–17px、字重 500–600。
-- **卡片**：白卡（`--apple-card`）置于雾白底（`--apple-canvas`）上，18px 圆角、弱边框（`--apple-border-soft`）或 `--apple-shadow-card` 柔和阴影二选一为主，不叠加重边框+重阴影。
+- **卡片**：卡片（`--apple-card`）置于画布（`--apple-canvas`）上，18px 圆角、弱边框（`--apple-border-soft`）或 `--apple-shadow-card` 柔和阴影二选一为主，不叠加重边框+重阴影。
 - **层级**：减少分割线，用留白分组；强调信息靠字号阶梯（20/22/28px）和字重，不滥用彩色背景。
-- **可访问性**：正文与按钮文字对比度 ≥4.5:1；键盘焦点统一 4px 雾紫外环 `box-shadow: 0 0 0 4px var(--apple-focus-ring)`。
+- **可访问性**：正文与按钮文字对比度 ≥4.5:1；键盘焦点统一 4px 焦点环 `box-shadow: 0 0 0 4px var(--apple-focus-ring)`。
 
 ---
 
 ## 3. 官网方案（`apple-web`）
 
-完整对齐 apple.com 的信息节奏与版式，主色用雾白紫：
+完整对齐 apple.com 的信息节奏与版式，主色由产品决定：
 
 ### 页面骨架
 1. **44px 全局毛玻璃导航**（`.apple-material-nav`）：高度 `var(--apple-nav-height)`，内容最大宽 `--apple-content-width`（1024px）居中，链接 12–14px、字重 400、间距 28–32px；背景 `var(--apple-material-nav-bg)`。
 2. **Hero 区块**：
-   - 居中排版，上下 padding 80–120px，背景纯白 `#FFFFFF` 或雾白 `#F6F5F8`。
+   - 居中排版，上下 padding 80–120px，背景使用表面令牌。
    - 眉标（Eyebrow）20–24px / 500；主标题 `.apple-display` 设置 `--apple-display-size: var(--apple-hero-size)`（`clamp(40px, 6vw, 80px)`）；副标题 21–28px、次要色 `#625C71`、最大宽 680px 居中。
    - CTA 行：主 CTA 用 `<Button variant="solid" tone="primary" class="apple-pill">`，次 CTA 用 `<Button variant="link">`（`--apple-link` 色）或带 `→` 箭头链接。
    - 产品主视觉大图置于 CTA 下方，容器宽可达 `--apple-content-wide`（1440px）。
 3. **交替内容分区**：
-   - 分区之间不留传统 gap，而是用整区块背景交替（白 `#FFFFFF` 与 `.apple-section-alt` 雾白 `#F6F5F8`）。
+   - 分区之间不留传统 gap，而是用整区块背景交替。
    - 章节标题 40px / 600（`--apple-section-title-size`）、紧字距 `--apple-tracking-heading`。
    - Bento 网格功能卡：2–3 列、18–28px 圆角、大内边距（32–48px）、卡片内标题 24–28px，卡片内图片贴底出血展示。
-4. **深色专题段落**：对重点技术/旗舰特性，可在该 `<section class="dark ...">` 局部包 `.dark` 祖先类，切换为黑底 `#121212` + 淡紫文字/按钮 `#C0B2E5`（深字按钮文字 `#23212B`），其余区块保持雾白，形成强烈对比。
-5. **页脚**：雾白底 `--apple-well`（`#EEEDF3`）或 `--apple-canvas`，小字 12px 次要色，分栏链接 + 底部版权与分隔线。
+4. **专题段落**可以使用主题内的对比表面，保证标题和按钮可读。
+5. **页脚**：`--apple-well`或 `--apple-canvas`，小字 12px 次要色，分栏链接 + 底部版权与分隔线。
 
 ### 栅格与断点
 - 主栅格宽 `1024px`，宽屏媒体 `1440px`，栅格左右边距 `22px`。
@@ -64,11 +64,11 @@
 
 ## 4. 后端 SaaS 方案（`antd-saas`）
 
-使用 AntD 5 的设计方案、组件与密度规范，视觉全部替换为苹果令牌（雾白紫）。
+使用 AntD 5 的设计方案、组件与密度规范，颜色跟随产品主题。
 
 ### 4.1 布局骨架
-- **左侧导航 Sider**：展开宽 `208px`（`--ui-layout-sider-width`），折叠 `64px`；浅色用白卡/白底（`--apple-card`），右侧 1px `--apple-border-soft` 分隔；选中项为 8px 圆角矩形 + `--apple-tint` 淡紫底 + `--apple-link` 文字，**不显示左侧竖向亮条**。
-- **顶部 Header**：高 `64px`（`--ui-layout-header-height`），白底或雾白毛玻璃，左侧面包屑 `Breadcrumb` 或折叠按钮，右侧全局搜索、通知 `Badge`、用户 `Avatar` + `Dropdown`。
+- **左侧导航 Sider**：展开宽 `208px`（`--ui-layout-sider-width`），折叠 `64px`；使用表面色（`--apple-card`），右侧 1px `--apple-border-soft` 分隔；选中项为 8px 圆角矩形 + `--apple-tint` 选中底色 + `--apple-link` 文字，**不显示左侧竖向亮条**。
+- **顶部 Header**：高 `64px`（`--ui-layout-header-height`），表面色或半透明材质，左侧面包屑 `Breadcrumb` 或折叠按钮，右侧全局搜索、通知 `Badge`、用户 `Avatar` + `Dropdown`。
 - **内容区**：背景 `--ant-color-bg-layout`（`--apple-canvas`），内边距 `--ant-content-padding`（24px），模块间距 16–24px（4px 网格）。
 
 ### 4.2 标准查询列表页（黄金模板）
@@ -77,7 +77,7 @@
 2. **筛选卡片**（`.antd-page-card`）：3–4 个常用筛选项横排（Input、Select），label 与控件水平或垂直对齐保持一致，右侧「重置（outline/text）」+「查询（solid primary）」；超过 4 项折叠为「展开/收起」。
 3. **数据卡片**（`.antd-page-card`）：
    - 工具栏：左侧批量操作（仅勾选行后出现或可用）+ 已选提示；右侧新增按钮、刷新图标、密度切换 `Segmented`（默认 / 中等 / 紧凑 → 切 `data-antd-size`）、列设置。
-   - `Table`（或 `vxe-table`）：表头雾白底 `--ant-table-header-bg`（`#F6F5F8` / 深 `#121212`）、字重 600；状态列用 `Tag` 语义色；操作列用 `variant="link"` 或 `text` 按钮（查看/编辑用 `--apple-link`，删除用 danger 色并弹确认）。行 hover 自动为 6% 淡紫。
+   - `Table`（或 `vxe-table`）：表头使用 `--ant-table-header-bg`、字重 600；状态列用 `Tag` 语义色；操作列用 `variant="link"` 或 `text` 按钮（查看/编辑用 `--apple-link`，删除用 danger 色并弹确认）。行悬停使用主色混合的背景。
    - 分页：卡片右下 `Pagination`（与表格间距 16px），默认 10/20/50 条每页。
 
 ### 4.3 表单与详情规范

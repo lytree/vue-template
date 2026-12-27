@@ -1,0 +1,321 @@
+.mt {
+  --accent: var(--mist-primary);
+  --soft: var(--mist-tint);
+  --edge: var(--mist-border);
+  font:
+    1rem/1.65 system-ui,
+    'Microsoft YaHei',
+    sans-serif;
+  color: var(--mist-text);
+  background: var(--mist-canvas);
+  min-height: 100dvh;
+  overflow-wrap: anywhere;
+  padding: max(1.5rem, env(safe-area-inset-top)) max(5%, env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom)) max(5%, env(safe-area-inset-left));
+}
+.mt *,
+.mt {
+  box-sizing: border-box;
+}
+.mt > * {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+.mt h1,
+.mt h2,
+.mt h3 {
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  margin-block: 1.35rem 0.8rem;
+  text-wrap: balance;
+}
+.mt h1 {
+  font-size: clamp(1.85rem, 4vw, 3rem);
+}
+.mt p {
+  color: var(--mist-muted);
+  margin-block: 0.55rem 1.25rem;
+}
+.mt .mt-big {
+  font-size: clamp(2.4rem, 6.2vw, 5.5rem);
+  letter-spacing: -0.055em;
+}
+.mt .mt-value {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.mt .mt-kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--mist-link);
+  font-weight: 650;
+}
+.mt input:not([type='checkbox'], [type='radio']),
+.mt select,
+.mt textarea {
+  background: var(--mist-card);
+  border: 1px solid var(--mist-outline);
+  border-radius: 10px;
+  min-height: var(--ui-control);
+  padding: 0.55em 0.8em;
+  min-width: 0;
+  width: 100%;
+  color: inherit;
+  font: inherit;
+}
+.mt label {
+  display: block;
+  margin-block: 0.8rem;
+}
+.mt :focus-visible,
+.mt-action:focus-visible {
+  outline: 3px solid var(--mist-focus);
+  outline-offset: 3px;
+}
+.mt-row,
+.mt-line,
+.mt-action,
+.mt-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.mt-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-block: 1rem;
+}
+.mt-line {
+  min-width: 0;
+}
+.mt-line > svg,
+.mt-item svg {
+  flex: none;
+}
+.mt-action,
+.mt-item {
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  min-height: 2.75rem;
+  text-align: left;
+  background: none;
+}
+.mt-action {
+  display: inline-flex;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--mist-on-primary);
+  padding: 0.5em 1.1em;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 100px;
+  text-decoration: none;
+}
+.mt-action:hover {
+  background: var(--mist-hover);
+}
+.mt-item {
+  padding: 0.65rem 0.25rem;
+  width: 100%;
+  border-bottom: 1px solid var(--edge);
+}
+.mt-item[aria-pressed='true'] {
+  color: var(--mist-link);
+  font-weight: 650;
+}
+.mt-item:hover {
+  background: var(--soft);
+}
+.mt-item:last-child {
+  border-bottom: 0;
+}
+.mt-item + form {
+  margin-top: 1rem;
+}
+.mt-card,
+.mt-feature {
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--mist-card);
+  margin-block: 1rem;
+  min-width: 0;
+}
+.mt-feature {
+  background: var(--soft);
+}
+.mt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.mt-grid > * {
+  margin: 0;
+}
+.mt progress,
+.mt [type='checkbox'],
+.mt [type='radio'] {
+  accent-color: var(--accent);
+}
+.mt progress {
+  width: 100%;
+  height: 0.8rem;
+}
+.mt [type='checkbox'] {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.mt [role='alert'] {
+  color: var(--mist-danger);
+}
+.mt [role='status'] {
+  color: var(--mist-success);
+}
+.mt .mt-narrow {
+  max-width: 32rem;
+}
+.mt .mt-story {
+  max-width: 44rem;
+  line-height: 1.95;
+}
+.mt .mt-art {
+  background: var(--soft) url('./hills.svg') center/cover;
+  border-radius: 1rem;
+  min-height: clamp(11rem, 30vw, 24rem);
+}
+.mt .mt-cover {
+  height: 9rem;
+  min-height: 0;
+}
+.mt .mt-center {
+  text-align: center;
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+.mt .mt-bars {
+  display: flex;
+  align-items: end;
+  gap: 4%;
+  height: 14rem;
+  padding-top: 2rem;
+}
+.mt .mt-bars div {
+  flex: 1;
+  text-align: center;
+  background: var(--accent);
+  border-radius: 6px 6px 0 0;
+  min-width: 0;
+}
+.mt .mt-bars span {
+  display: block;
+  transform: translateY(-1.8rem);
+  font-size: 0.85rem;
+}
+.mt .mt-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+.mt .mt-scroll {
+  overflow: auto;
+}
+.platform-antd-saas .mt {
+  font-size: 0.875rem;
+}
+.platform-antd-saas .mt input:not([type='checkbox'], [type='radio']),
+.platform-antd-saas .mt select {
+  height: var(--ui-control);
+  padding-block: 0;
+  border-radius: var(--ui-radius);
+}
+.platform-antd-saas .mt h1 {
+  font-size: 1.75rem;
+}
+.platform-antd-saas .mt-card {
+  padding: 1.25rem;
+}
+@media (max-width: 680px) {
+  .mt .mt-split {
+    grid-template-columns: 1fr;
+  }
+  .mt .mt-row {
+    gap: 0.6rem;
+  }
+  .mt .mt-action {
+    font-size: 0.86rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt *,
+  .theme-mist [role='dialog'] {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.mt-tools {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 4rem);
+}
+.mt-tabs {
+  display: flex;
+  position: sticky;
+  bottom: 0;
+  background: var(--mist-card);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 0.35rem;
+  margin-top: auto;
+  gap: 0.25rem;
+}
+.mt-tabs .mt-item {
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: center;
+  flex: 1;
+  font-size: 0.85rem;
+  border: 0;
+  border-radius: 14px;
+}
+.mt-tabs .mt-item[aria-pressed='true'] {
+  background: var(--soft);
+}
+.mt :is(input, textarea)::placeholder {
+  color: var(--mist-muted);
+  opacity: 1;
+}
+@media (prefers-contrast: more) {
+  .mt {
+    --edge: var(--mist-outline);
+    --mist-muted: var(--mist-text);
+  }
+  .mt-card,
+  .mt-feature {
+    outline: 1px solid var(--edge);
+  }
+}
+@media (min-width: 720px) {
+  .mt .mt-tools {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    max-width: 52rem;
+    align-content: start;
+    gap: 1rem;
+  }
+  .mt-tools h1 {
+    grid-column: 1/-1;
+  }
+  .mt-tools .mt-tabs {
+    grid-area: 2/1;
+    flex-direction: column;
+    align-self: start;
+    margin: 0;
+  }
+  .mt-tools .mt-card {
+    margin: 0;
+  }
+}

@@ -2,7 +2,7 @@
  * 平台方案与组件使用演示页（/components/platform）
  *
  * 覆盖 STYLE-SYSTEM.md 与 COMPONENT-GUIDE.md 的四个平台预设：
- *   • apple-android / apple-c / apple-web：完整 Apple 设计方案 + 雾白浅底/黑底淡紫令牌
+ *   • apple-android / apple-c / apple-web：完整 Apple 设计方案，配色跟随宿主
  *   • antd-saas：AntD 组件规范与度量（24/32/40px、14px 正文）+ 苹果样式令牌
  *
  * 平台预设通过 setPlatform 挂在 <html> 上，确保 Dialog / Drawer / Select / Toast
@@ -119,7 +119,7 @@ export default defineComponent({
     return () => (
       <PageContainer
         title="平台方案与组件使用"
-        subtitle="安卓 / C 端 / 官网完整使用苹果设计方案；后端 SaaS 用 AntD 设计方案与组件规范、样式用苹果令牌。浅色为雾白，深色为黑色暗底 + 淡紫强调。完整规范见根目录 STYLE-SYSTEM.md 与 COMPONENT-GUIDE.md。"
+        subtitle="Android、C 端和官网采用 Apple 交互规范，SaaS 使用 AntD 布局和密度。各端颜色由当前主题决定。"
       >
         <div class={u.flexCol} style={{ gap: '20px' }}>
           {/* 顶部控制面板 */}
@@ -155,7 +155,7 @@ export default defineComponent({
             >
               <Space align="center">
                 <Switch checked={darkMode.value} onCheckedChange={onToggleDark} />
-                <span class={u.textSm}>{darkMode.value ? '深色（#121212 + 淡紫）' : '浅色（雾白 #F6F5F8）'}</span>
+                <span class={u.textSm}>{darkMode.value ? '深色' : '浅色'}</span>
                 <Button
                   size="sm"
                   variant="text"

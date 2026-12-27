@@ -122,6 +122,7 @@ export function useFocusTrap(options: {
       previouslyFocused = document.activeElement as HTMLElement | null
       // 等弹层内容渲染完成
       requestAnimationFrame(() => {
+          if (!open.value) return
         const target =
           initialFocus?.value ??
           (container.value ? getTabbable(container.value)[0] : null) ??

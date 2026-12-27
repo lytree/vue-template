@@ -1,17 +1,31 @@
 # Vue shadcn Template
 
+## MIST 设计系统
+
+在项目根目录运行 `pnpm install --frozen-lockfile`，再运行 `pnpm run docs` 打开 [组件与模板中心](http://127.0.0.1:5180/)。`pnpm dev` 仍启动后台模板。工作区使用 Vue TSX 和 SCSS Modules。
+
+| 入口 | 用途 |
+| --- | --- |
+| [产品设计与品牌手册](DESIGN.md) | 粉笔样本、MIST 用色、布局、动效和 Android 设计交接 |
+| [组件接入](COMPONENT-GUIDE.md) | 安装、样式、表格和事件 |
+| [页面模板索引](templates/README.md) | 19 页的最小复制范围与数据替换点 |
+| [迁移说明](MIGRATION.md) | 从项目内置组件过渡到独立包 |
+| [验收记录](VALIDATION.md) | 本地复用与浏览器检查 |
+
+`pnpm run build:ui` 生成组件与令牌。修改源组件后重新运行该命令并刷新文档页。`pnpm run build:docs` 输出可静态托管的 `apps/docs/dist`，使用 HTTP 服务访问。`pnpm run pack:mist` 将两份内部安装包放到 `artifacts/dist`，不发布到注册表。
+
 一个 **Vue 3.6 + 纯 TSX（无 `.vue` 单文件组件）+ Vite** 的中后台模板：
 
 - 视觉体系使用 **shadcn/ui 设计令牌**（不引入 Tailwind，样式走 SCSS Modules）
 - 组件层是**手写的 Base UI 契约转译层**（`src/ui`），无 headless 运行时依赖
 - 表格使用 **vxe-table 4**，图标使用 **Lucide**（shadcn/ui 默认图标集）
-- 多端样式方案（安卓 / C 端 / 官网完整 Apple；后端 SaaS 用 AntD 规范与组件 + 苹果令牌，雾白浅底 / 黑底淡紫）：见 [STYLE-SYSTEM.md](./STYLE-SYSTEM.md)、组件用法见 [COMPONENT-GUIDE.md](./COMPONENT-GUIDE.md)（在线演示 `/components/platform`，全局 Skill：`mist-apple-ui`，完整包已收录于仓库 [skills/mist-apple-ui](./skills/mist-apple-ui/SKILL.md)，需要跨项目触发时复制到所用客户端的全局 skills 目录即可）
+- 多端样式方案（安卓 / C 端 / 官网完整 Apple；后端 SaaS 用 AntD 规范与组件，配色由宿主决定）：见 [STYLE-SYSTEM.md](./STYLE-SYSTEM.md)、组件用法见 [COMPONENT-GUIDE.md](./COMPONENT-GUIDE.md)（在线演示 `/components/platform`，全局 Skill：`mist-apple-ui`，完整包已收录于仓库 [skills/mist-apple-ui](./skills/mist-apple-ui/SKILL.md)，需要跨项目触发时复制到所用客户端的全局 skills 目录即可）
 
 ## 技术栈
 
 | 领域 | 选型 |
 | --- | --- |
-| 框架 | `vue@3.6.0-rc.14` |
+| 框架 | `vue@3.6.0-rc.19` |
 | 语言 | TypeScript + **TSX only**（禁止 `.vue`） |
 | 构建 | Vite 8 |
 | JSX 编译器 | **`vue-jsx`**（Oxc 驱动，虚拟 DOM 模式） |
