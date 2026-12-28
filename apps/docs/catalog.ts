@@ -26,7 +26,7 @@ export const groups = [
   {
     id: 'saas',
     name: 'SaaS',
-    preset: 'antd-saas',
+    preset: 'apple-saas',
     pages: {
       dashboard: '工作台',
       table: '查询列表',
@@ -56,6 +56,7 @@ export const links = {
   brand: '设计基础',
   components: '组件',
   templates: '页面模板',
+  cases: '项目案例',
   guide: '接入指南',
 }
 export const selection = (id: string) => pages.find((p) => p.id === id) || pages[0]

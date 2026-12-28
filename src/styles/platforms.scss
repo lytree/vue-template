@@ -1,3 +1,5 @@
+@use './apple-hig' as hig;
+
 /* ============================================================================
    平台负责布局和交互，颜色跟随宿主。MIST 色板仅供显式选择。
    使用方式（与明暗模式、ThemeName 正交，作用在 <html> 或任意子树）：
@@ -211,19 +213,22 @@
   --apple-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --apple-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
   --apple-duration-fast: 0.16s;
-  --apple-duration-base: 0.28s;
+  --apple-duration-base: 0.3s;
+  --ui-duration-fast: 0.15s;
+  --ui-duration: 0.3s;
+  --ui-ease-out: cubic-bezier(0.32, 0.72, 0, 1);
   --apple-duration-slow: 0.45s;
 
   /* Apple 文本样式阶梯 */
-  --apple-text-large-title: 34px;
-  --apple-text-title1: 28px;
-  --apple-text-title2: 22px;
-  --apple-text-title3: 20px;
-  --apple-text-body: 17px;
-  --apple-text-callout: 16px;
-  --apple-text-subhead: 15px;
-  --apple-text-footnote: 13px;
-  --apple-text-caption: 12px;
+  --apple-text-large-title: 2.125rem;
+  --apple-text-title1: 1.75rem;
+  --apple-text-title2: 1.375rem;
+  --apple-text-title3: 1.25rem;
+  --apple-text-body: 1.0625rem;
+  --apple-text-callout: 1rem;
+  --apple-text-subhead: .9375rem;
+  --apple-text-footnote: .8125rem;
+  --apple-text-caption: .75rem;
   --apple-tracking-display: -0.022em;
   --apple-tracking-heading: -0.015em;
   --apple-tracking-body: -0.004em;
@@ -242,16 +247,16 @@
 .theme-apple {
   color-scheme: light;
   @include apple-base-shape;
-  @include mist-apple-palette-light;
+  @include hig.palette(light);
 }
 
 .dark.theme-apple,
 .dark .theme-apple {
-  @include mist-apple-palette-dark;
+  @include hig.palette(dark);
 }
 
 /* 平台样式默认消费宿主语义变量。只有明确选中示例主题才引入其色板。 */
-:is(.platform-apple-android, .platform-apple-c, .platform-apple-web, .platform-antd-saas) {
+:is(.platform-apple-android, .platform-apple-c, .platform-apple-web, .platform-apple-saas, .platform-antd-saas) {
   @include apple-base-shape;
 
   &.theme-mist {
@@ -299,7 +304,7 @@
     --apple-shadow-modal: 0 16px 44px rgb(0 0 0 / 18%);
   }
 
-  &:not(.theme-mist) {
+  &:not(.theme-mist, .theme-apple) {
     --mist-primary: var(--apple-primary);
     --mist-on-primary: var(--apple-on-primary);
     --mist-hover: var(--apple-primary-hover);
@@ -325,13 +330,13 @@
 /* 3.1 安卓端 Apple 方案：Apple HIG 移动体验，44pt 触控、inset-grouped 列表 */
 .platform-apple-android {
   --radius: 1.125rem; /* 18px → lg 18 / md 16 / sm 14 */
-  --ui-control-sm: 2rem; /* 32px 次级紧凑按钮（图标按钮仍需命中 44px 触控框） */
-  --ui-control: 2.75rem; /* 44px 主控件 */
-  --ui-control-lg: 3.125rem; /* 50px 大 CTA */
-  --apple-tap-size: 44px; /* HIG 最小触控目标 44pt */
-  --apple-list-row-min: 44px;
+  --ui-control-sm: 3rem; /* Android 48dp */
+  --ui-control: 3rem; /* Android 48dp */
+  --ui-control-lg: 3.25rem; /* 52dp */
+  --apple-tap-size: 48px; /* Android 适配：HIG 44pt */
+  --apple-list-row-min: 48px;
   --apple-tabbar-height: 49px; /* 底部 Tab Bar 内容高度（不含安全区） */
-  --apple-navbar-height: 44px;
+  --apple-navbar-height: 48px;
   --apple-page-gutter: 20px; /* 页面左右安全边距（窄屏 360px 以下降为 16px） */
   --apple-content-width: 100%;
   --apple-body-size: var(--apple-text-body); /* 正文 17px */
@@ -368,7 +373,59 @@
   --ui-layout-header-height: 44px;
 }
 
-/* 3.4 后端 SaaS：AntD 组件规范与交互范式 */
+/* macOS HIG 后台：工具栏、侧栏、分段切换、紧凑列表。 */
+.platform-apple-saas {
+  --radius: .75rem;
+  --ui-control-sm: 1.75rem;
+  --ui-control: 2rem;
+  --ui-control-lg: 2.5rem;
+  --apple-tap-size: 28px;
+  --apple-body-size: .875rem;
+  --apple-list-row-min: 36px;
+  --apple-content-padding: 20px;
+  --apple-card-padding: 16px;
+  --apple-modal-width: 480px;
+  --apple-drawer-width: 440px;
+  --apple-table-row-height: 36px;
+  --apple-table-cell-padding-block: 8px;
+  --ui-layout-sider-width: 216px;
+  --ui-layout-sider-collapsed-width: 56px;
+  --ui-layout-header-height: 48px;
+  --ui-layout-bg: var(--apple-canvas);
+  --ui-shadow: var(--apple-shadow-xs);
+  --ui-shadow-lg: var(--apple-shadow-lg);
+  --vxe-ui-font-size-default: 13px;
+  --vxe-ui-table-header-background-color: var(--apple-canvas);
+  --vxe-ui-table-row-striped-background-color: var(--apple-well);
+  --vxe-ui-table-row-hover-background-color: var(--apple-tint);
+  --vxe-ui-table-border-color: var(--apple-border-soft);
+  --vxe-ui-table-row-height-default: var(--apple-table-row-height);
+  --vxe-ui-table-row-height-medium: var(--apple-table-row-height);
+  --vxe-ui-table-cell-padding-default: 8px;
+  --vxe-ui-table-cell-padding-medium: 8px;
+  --vxe-ui-table-row-height-small: 32px;
+  --vxe-ui-table-cell-padding-small: 6px;
+  --vxe-ui-table-row-height-mini: 28px;
+}
+.platform-apple-saas[data-apple-density='comfortable'],
+.platform-apple-saas [data-apple-density='comfortable'] {
+  --apple-table-row-height: 44px;
+  --apple-table-cell-padding-block: 12px;
+}
+.platform-apple-saas[data-apple-density='compact'],
+.platform-apple-saas [data-apple-density='compact'] {
+  --apple-table-row-height: 32px;
+  --apple-table-cell-padding-block: 6px;
+}
+.apple-panel {
+  background: var(--apple-card, var(--ui-card));
+  border: 1px solid var(--apple-border-soft, var(--ui-border));
+  border-radius: var(--apple-radius-xl, 14px);
+  padding: var(--apple-card-padding, 16px);
+  box-shadow: var(--apple-shadow-xs, none);
+}
+
+/* 兼容旧端：AntD 适配仅供存量消费者显式使用，不再是默认方案。 */
 .platform-antd-saas {
 
   /* AntD 几何密度（控件 24/32/40，圆角用苹果阶梯 6/8/10px） */
@@ -592,7 +649,7 @@
 }
 
 // 项目旧壳的根字号为 14px，启用平台时恢复预设所依赖的用户默认字号。
-html:is(.platform-apple-android, .platform-apple-c, .platform-apple-web, .platform-antd-saas) {
+html:is(.platform-apple-android, .platform-apple-c, .platform-apple-web, .platform-apple-saas, .platform-antd-saas) {
   font-size: 100%;
 }
 
@@ -618,4 +675,11 @@ html:is(.platform-apple-android, .platform-apple-c, .platform-apple-web, .platfo
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+}
+
+/* Apple 新默认形态：尺寸独立于宿主颜色。触屏不牺牲点击区域。 */
+:is(.platform-apple-c, .platform-apple-android) { --apple-switch-width: 51px; --apple-switch-height: 31px; }
+.platform-apple-saas { --apple-switch-width: 38px; --apple-switch-height: 22px; }
+@media (pointer: coarse) {
+  :is(.platform-apple-android, .platform-apple-c) { --ui-control-sm: var(--apple-tap-size); }
 }

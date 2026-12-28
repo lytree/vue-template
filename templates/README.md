@@ -1,17 +1,17 @@
-# 19 个 MIST 页面模板
+# 19 个 Apple HIG 通用模板与项目案例
 
-在仓库执行 `pnpm run docs`，打开 [模板库](http://127.0.0.1:5180/#templates)，切换宽窄预览或打开独立页面。预览地址是 `/#preview/平台目录/文件名`，不含扩展名。模板之间没有路由依赖，交互状态仅在当次预览保留。
+在仓库执行 `pnpm run docs`，打开 [模板库](http://127.0.0.1:5180/#templates)，切换宽窄预览或打开独立页面。预览地址是 `/#preview/平台目录/文件名`，不含扩展名。模板独立且可复制，Android/SaaS 通过共享 platform-shells 实现真实案例导航，交互状态仅在当次预览保留。
 
 ## 接入一个页面
 
-按 [组件手册](../COMPONENT-GUIDE.md) 安装依赖。TSX 入口使用 `vue-jsx/vite`，TypeScript 设置 `jsx: preserve` 和 `jsxImportSource: vue-jsx`。复制所需页面、表中共用代码和根目录的 `shared.css`、`hills.svg`，保留相对目录。平台默认沿用宿主配色，可额外添加 `theme-mist` 预览示例色板。选择对应平台 class，使用本地路由或 createApp 挂载。
+按 [组件手册](../COMPONENT-GUIDE.md) 安装依赖。TSX 入口使用 `vue-jsx/vite`，TypeScript 设置 `jsx: preserve` 和 `jsxImportSource: vue-jsx`。复制所需页面、表中共用代码和根目录的 `shared.css`、`hills.svg`，保留相对目录。文档默认 `theme-apple` 双主题，产品可选 `theme-mist` 或由宿主定义配色。选择对应平台 class，使用本地路由或 createApp 挂载。
 
 ```tsx
 import { createApp } from 'vue'
 import '@mist/tokens/theme.css'
 import '@mist/ui/style.css'
 import Home from './website/home'
-document.documentElement.classList.add('platform-apple-web')
+document.documentElement.classList.add('theme-apple', 'platform-apple-web')
 createApp(Home).mount('#app')
 ```
 
@@ -31,10 +31,16 @@ createApp(Home).mount('#app')
 | apple-web | [产品介绍](website/product.tsx) | shared.tsx | 替换 items 与对应的展示内容 |
 | apple-web | [价格方案](website/pricing.tsx) | shared.tsx | 用真实价格与计费周期替换示例，无扣款 |
 | apple-web | [下载中心](website/download.tsx) | shared.tsx | 将本地示例指南替换为对应平台制品 |
-| antd-saas | [工作台](saas/dashboard.tsx) | shared.tsx、saas/metrics.tsx | 替换任务列表和交付数 |
-| antd-saas | [查询列表](saas/table.tsx) | 表格入口 | 用分页请求替代 rows 与模拟计时器，返回数据和总数 |
-| antd-saas | [编辑表单](saas/edit.tsx) | 无 | 读取 FormData 后调用业务提交接口 |
-| antd-saas | [数据分析](saas/analytics.tsx) | saas/metrics.tsx | 分别提供七天和六个月的统计序列 |
-| antd-saas | [系统设置](saas/settings.tsx) | 无 | 仅演示角色选择与通知开关，无实际权限变更 |
+| apple-saas | [工作台](saas/dashboard.tsx) | shared.tsx、saas/metrics.tsx | 替换任务列表和交付数 |
+| apple-saas | [查询列表](saas/table.tsx) | 表格入口 | 用分页请求替代 rows 与模拟计时器，返回数据和总数 |
+| apple-saas | [编辑表单](saas/edit.tsx) | 无 | 读取 FormData 后调用业务提交接口 |
+| apple-saas | [数据分析](saas/analytics.tsx) | saas/metrics.tsx | 分别提供七天和六个月的统计序列 |
+| apple-saas | [系统设置](saas/settings.tsx) | 无 | 仅演示角色选择与通知开关，无实际权限变更 |
 
 表格插件接入见 [apps/docs/table.ts](../apps/docs/table.ts)。统一图标为 Lucide。模板中的图片为仓库自带 SVG，不依赖外部图片服务器。
+
+## 真实项目设计案例（本地模拟数据）
+
+- [OpenList.Net](cases/openlist/README.md)：资源库与媒体库独立；资源预览、媒体播放及管理界面。
+- [Fenbi](cases/fenbi/README.md)：Android、学习 Web、编辑/讲解、Windows 管理及放映辅助工具。
+- 访问 `/#cases` 选择产品，或直接 `/?palette=host#case/openlist`、`/?palette=host#case/fenbi`。使用主题切换查看浅色、深色；案例不访问真实业务数据和服务。

@@ -35,17 +35,17 @@ describe('平台方案与组件演示页', () => {
     await flushPromises()
 
     const buttons = wrapper.findAll('button')
-    const antdBtn = buttons.find((b) => b.text() === '后端 SaaS · AntD')
+    const antdBtn = buttons.find((b) => b.text() === '后端 SaaS · Apple')
     expect(antdBtn).toBeTruthy()
 
     await antdBtn!.trigger('click')
-    expect(getPlatform()).toBe('antd-saas')
-    expect(document.documentElement.classList.contains('platform-antd-saas')).toBe(true)
-    expect(document.documentElement.getAttribute('data-platform')).toBe('antd-saas')
+    expect(getPlatform()).toBe('apple-saas')
+    expect(document.documentElement.classList.contains('platform-apple-saas')).toBe(true)
+    expect(document.documentElement.getAttribute('data-platform')).toBe('apple-saas')
 
     const resetBtn = buttons.find((b) => b.text() === '默认方案')
     await resetBtn!.trigger('click')
     expect(getPlatform()).toBe('none')
-    expect(document.documentElement.classList.contains('platform-antd-saas')).toBe(false)
+    expect(document.documentElement.classList.contains('platform-apple-saas')).toBe(false)
   })
 })

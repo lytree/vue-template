@@ -1,3 +1,5 @@
+> **现行规范**：四端采用 Apple HIG 新预设（后台 `apple-saas`）。组件契约及原来的业务 API 仍兼容。文中的 AntD 组件对照和迁移示例属于存量适配，不能当作新项目设计。新项目根使用 `theme-apple platform-apple-saas`，详情见 [STYLE-SYSTEM.md](STYLE-SYSTEM.md)。
+
 # 对应组件使用手册（Apple 三端 & AntD SaaS + 苹果令牌）
 
 ## 独立安装包

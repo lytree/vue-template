@@ -2,8 +2,8 @@
  * 平台方案与组件使用演示页（/components/platform）
  *
  * 覆盖 STYLE-SYSTEM.md 与 COMPONENT-GUIDE.md 的四个平台预设：
- *   • apple-android / apple-c / apple-web：完整 Apple 设计方案，配色跟随宿主
- *   • antd-saas：AntD 组件规范与度量（24/32/40px、14px 正文）+ 苹果样式令牌
+ *   • apple-android / apple-c / apple-web：Apple HIG，配色跟随宿主
+ *   • apple-saas：macOS HIG 紧凑工作台（28/32/40px、36px 列表）
  *
  * 平台预设通过 setPlatform 挂在 <html> 上，确保 Dialog / Drawer / Select / Toast
  * 等 Portal 弹层也能正确继承当前平台的令牌与尺寸。
@@ -69,7 +69,7 @@ export default defineComponent({
     const keyword = ref('')
     const city = ref<string | undefined>(undefined)
     const notifyOn = ref(true)
-    const density = ref<'default' | 'middle' | 'small'>('default')
+    const density = ref<'default' | 'comfortable' | 'compact'>('default')
     const page = ref(1)
     const pageSize = ref(10)
     const activeTab = ref('usage')
@@ -104,10 +104,11 @@ export default defineComponent({
       const name = platform.value
       const codeMap: Record<PlatformPreset, string> = {
         none: `// 默认方案：使用当前 ThemeName 的基础样式\nsetPlatform('none')`,
-        'apple-android': `// 安卓端完整 Apple 方案（44pt 触控、17px 正文）\nimport { setPlatform } from '@/styles/useTheme'\nsetPlatform('apple-android')\n\n// 局部子树也可用：<section class={u.platformAppleAndroid}>…</section>`,
+        'apple-android': `// 安卓端完整 Apple 方案（48dp 触控、17sp 正文）\nimport { setPlatform } from '@/styles/useTheme'\nsetPlatform('apple-android')\n\n// 局部子树也可用：<section class={u.platformAppleAndroid}>…</section>`,
         'apple-c': `// C 端完整 Apple 方案（44px 控件、18px 圆角、980px 容器）\nimport { setPlatform } from '@/styles/useTheme'\nsetPlatform('apple-c')\n\n// 局部子树也可用：<section class={u.platformAppleC}>…</section>`,
         'apple-web': `// 官网完整 Apple 方案（44px 毛玻璃导航、胶囊 CTA）\nimport { setPlatform } from '@/styles/useTheme'\nsetPlatform('apple-web')\n\n// <nav class="apple-material-nav">…</nav>\n// <Button variant="solid" tone="primary" class="apple-pill">立即体验</Button>`,
-        'antd-saas': `// 后端 SaaS：AntD 组件规范与度量 + 苹果样式令牌\nimport { setPlatform } from '@/styles/useTheme'\nsetPlatform('antd-saas')\n\n// React antd v5 工程直接复用主题对象：\nimport { ConfigProvider, theme } from 'antd'\nimport { getAntdAppleTheme } from './styles/antd-apple-theme'\n// <ConfigProvider theme={{ ...getAntdAppleTheme(isDark), algorithm: isDark ? theme.darkAlgorithm : undefined }}>`,
+        'apple-saas': `// macOS HIG 紧凑后台\nimport { setPlatform, setThemeSync } from '@/styles/useTheme'\nsetThemeSync('apple')\nsetPlatform('apple-saas')\n// <section class="apple-panel" data-apple-density="compact">…</section>`,
+        'antd-saas': `// 已弃用的兼容预设；新项目请迁移到 apple-saas。`,
       }
       return codeMap[name]
     })
@@ -119,11 +120,11 @@ export default defineComponent({
     return () => (
       <PageContainer
         title="平台方案与组件使用"
-        subtitle="Android、C 端和官网采用 Apple 交互规范，SaaS 使用 AntD 布局和密度。各端颜色由当前主题决定。"
+        subtitle="四端统一 Apple HIG，后台使用 macOS 紧凑工作台。品牌和深浅配色独立。"
       >
         <div class={u.flexCol} style={{ gap: '20px' }}>
           {/* 顶部控制面板 */}
-          <section class="antd-page-card" style={{ background: 'var(--ui-card)', padding: '20px' }}>
+          <section class="apple-panel" style={{ background: 'var(--ui-card)', padding: '20px' }}>
             <div class={u.textSm} style={{ marginBottom: '12px', fontWeight: 600 }}>
               切换平台预设（作用于全局 &lt;html&gt;，Portal 弹层同步生效）
             </div>
@@ -249,7 +250,7 @@ export default defineComponent({
                 key: 'table',
                 label: '表格 / 分页',
                 children: (
-                  <div class="antd-page-card" data-antd-size={density.value} style={{ background: 'var(--ui-card)' }}>
+                  <div class="apple-panel" data-apple-density={density.value} style={{ background: 'var(--ui-card)' }}>
                     <div
                       style={{
                         display: 'flex',
@@ -265,8 +266,8 @@ export default defineComponent({
                         <Button variant="outline">批量导出</Button>
                       </Space>
                       <Space align="center">
-                        <span class={u.textSm}>表格密度 data-antd-size：</span>
-                        {(['default', 'middle', 'small'] as const).map((size) => (
+                        <span class={u.textSm}>表格密度 data-apple-density：</span>
+                        {(['default', 'comfortable', 'compact'] as const).map((size) => (
                           <Button
                             key={size}
                             size="sm"
@@ -274,13 +275,13 @@ export default defineComponent({
                             tone={density.value === size ? 'primary' : 'neutral'}
                             onClick={() => (density.value = size)}
                           >
-                            {size === 'default' ? '默认 16' : size === 'middle' ? '中等 12' : '紧凑 8'}
+                            {size === 'default' ? '标准 36' : size === 'comfortable' ? '舒适 44' : '紧凑 32'}
                           </Button>
                         ))}
                       </Space>
                     </div>
 
-                    <Table columns={COLUMNS} data={ROWS} rowKey="id">
+                    <Table columns={COLUMNS} data={ROWS} rowKey="id" stripe size={density.value === 'compact' ? 'small' : 'medium'}>
                       {{
                         status: ({ row }: { row: DemoRow }) => (
                           <Tag tone={row.status === '已发布' ? 'success' : 'warning'}>{row.status}</Tag>
@@ -303,7 +304,7 @@ export default defineComponent({
                       />
                     </div>
                     <p class={u.textSm} style={{ marginTop: '12px', color: 'var(--apple-label-secondary, var(--ui-muted-foreground))' }}>
-                      提示：data-antd-size 的 16/12/8px 内边距密度规格在后端 antd-saas 预设中定义；切到 antd-saas 可完整体验 AntD 表格规范。
+                      提示：后台 Apple 预设使用标准 36、舒适 44、紧凑 32px 行高，隔行底色与选中态来自语义令牌。
                     </p>
                   </div>
                 ) as unknown as VNodeChild,
@@ -366,7 +367,7 @@ export default defineComponent({
         <Dialog.Root open={dialogOpen.value} onOpenChange={(open: boolean) => (dialogOpen.value = open)}>
           <Dialog.Portal>
             <Dialog.Backdrop />
-            <Dialog.Popup style={{ width: 'min(92vw, var(--ant-modal-width, 480px))' }}>
+            <Dialog.Popup style={{ width: 'min(92vw, var(--apple-modal-width, 480px))' }}>
               <Dialog.Title>确认发布试卷？</Dialog.Title>
               <Dialog.Description>
                 发布后学员将立即可见。当前弹窗圆角、按钮尺寸与色彩均取自平台预设。
@@ -392,7 +393,7 @@ export default defineComponent({
           open={drawerOpen.value}
           onOpenChange={(open: boolean) => (drawerOpen.value = open)}
           side="right"
-          size="var(--ant-drawer-width, 480px)"
+          size="var(--apple-drawer-width, 440px)"
         >
           <Drawer.Portal>
             <Drawer.Backdrop />

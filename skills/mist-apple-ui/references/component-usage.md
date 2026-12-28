@@ -1,3 +1,5 @@
+> 当前是四端 Apple HIG，后台使用 apple-saas；下列旧 AntD 对照与代码只用于明确的存量适配，组件 API 仍可参考。
+
 # 对应组件使用手册（Apple 三端 & AntD SaaS + 苹果令牌）
 
 > 本手册中的 Vue/TSX 示例对应设计系统宿主模板的自研组件库导出（Base UI 风格复合组件 API，**TSX only，无 `.vue` SFC**）。

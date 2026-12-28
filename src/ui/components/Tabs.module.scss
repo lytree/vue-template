@@ -191,3 +191,35 @@
   align-items: center;
   min-width: 0;
 }
+
+/* Apple segmented control; preserve existing Tabs keyboard and ARIA contracts. */
+:global(.theme-apple) .tabs:is([data-orientation='horizontal'],[data-position='top'],[data-position='bottom']) .list,
+:global(.platform-apple-saas) .tabs:is([data-orientation='horizontal'],[data-position='top'],[data-position='bottom']) .list {
+  background: var(--ui-muted);
+  border: 0;
+  border-radius: var(--ui-radius);
+  padding: 3px;
+  gap: 2px;
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-x: auto;
+}
+:global(.theme-apple) .tabs:is([data-orientation='horizontal'],[data-position='top'],[data-position='bottom']) .tab,
+:global(.platform-apple-saas) .tabs:is([data-orientation='horizontal'],[data-position='top'],[data-position='bottom']) .tab {
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  margin: 0;
+  background: transparent;
+}
+:global(.theme-apple) .tabs:is([data-orientation='horizontal'],[data-position='top'],[data-position='bottom']) .tab[data-selected],
+:global(.platform-apple-saas) .tabs:is([data-orientation='horizontal'],[data-position='top'],[data-position='bottom']) .tab[data-selected] {
+  background: var(--ui-card);
+  color: var(--ui-foreground);
+  box-shadow: var(--apple-shadow-xs, var(--ui-shadow));
+  font-weight: 600;
+  &::after { display: none; }
+}
+:global(.theme-apple) .tabs:is([data-orientation='vertical'],[data-position='left'],[data-position='right']) .tab {
+  border-radius: var(--ui-radius-sm);
+  &[data-selected] { background: var(--ui-accent); color: var(--ui-accent-foreground); &::after { display: none; } }
+}

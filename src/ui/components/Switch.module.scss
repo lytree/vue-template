@@ -1,9 +1,9 @@
-/* Switch —— AntD 5 开关 */
+/* Switch：原生感圆形把手与可访问状态。 */
 
 .root {
-  --switch-track-w: 44px;
-  --switch-track-h: 22px;
-  --switch-thumb: 18px;
+  --switch-track-w: var(--apple-switch-width, 44px);
+  --switch-track-h: var(--apple-switch-height, 22px);
+  --switch-thumb: calc(var(--switch-track-h) - 4px);
   --switch-gap: 2px;
   --switch-travel: calc(var(--switch-track-w) - var(--switch-thumb) - var(--switch-gap) * 2);
 
@@ -33,7 +33,7 @@
   width: var(--switch-track-w);
   height: var(--switch-track-h);
   border-radius: 999px;
-  background: var(--ui-muted);
+  background: var(--ui-switch-off, var(--ui-muted));
   transition: background-color var(--ui-duration-fast) ease;
 }
 
@@ -54,11 +54,12 @@
 
 .checked {
   .track {
-    background: var(--ui-primary);
+    background: var(--ui-switch-on, var(--ui-primary));
   }
 
   .thumb {
     transform: translateX(var(--switch-travel));
+    background: var(--ui-switch-thumb, var(--ui-card));
   }
 }
 
@@ -94,4 +95,9 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  :global(.platform-apple-android) .root,
+  :global(.platform-apple-c) .root { min-height: var(--apple-tap-size); min-width: var(--apple-tap-size); }
 }

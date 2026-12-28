@@ -1,0 +1,123 @@
+/* Apple HIG 示例调色板；色值为项目的可访问性适配，不声称是 Apple 系统私有颜色。
+   MIST 雾白紫独立可选，产品也可自定宿主配色。 */
+@use 'sass:map';
+@use 'sass:color';
+@use 'sass:math';
+$light: (
+  primary: #0062ce,
+  hover: #0055b8,
+  pressed: #00479e,
+  on-primary: #ffffff,
+  link: #005abf,
+  focus: #0062ce,
+  tint: #e3effd,
+  highlight: #d8e7fa,
+  text: #1c1c1e,
+  muted: #58585f,
+  canvas: #f2f2f7,
+  card: #ffffff,
+  well: #e5e5ea,
+  border: #d1d1d6,
+  outline: #76767f,
+  success: #176b40,
+  warning: #875300,
+  danger: #b42331,
+  info: #0062ce,
+);
+$dark: (
+  primary: #8fc4ff,
+  hover: #a6d1ff,
+  pressed: #79b6f1,
+  on-primary: #15202b,
+  link: #8fc4ff,
+  focus: #99c9ff,
+  tint: #263b51,
+  highlight: #35495d,
+  text: #f2f2f7,
+  muted: #b9b9c0,
+  canvas: #1c1c1e,
+  card: #2c2c2e,
+  well: #242426,
+  border: #48484a,
+  outline: #8d8d96,
+  success: #9ad5ac,
+  warning: #f3c687,
+  danger: #f3a7ad,
+  info: #a7c8ff,
+);
+@function hsl-triplet($value) {
+  @return #{math.div(color.channel($value, 'hue', $space: hsl), 1deg)} #{color.channel($value, 'saturation', $space: hsl)} #{color.channel($value, 'lightness', $space: hsl)};
+}
+@mixin palette($mode) {
+  $values: $light;
+  @if $mode == dark { $values: $dark; }
+  color-scheme: $mode;
+  @each $name, $value in $values { --mist-#{$name}: #{$value}; }
+  $aliases: (
+    primary: primary, "blue": primary, primary-hover: hover, primary-pressed: pressed,
+    on-primary: on-primary, system-purple: primary, link: link, label: text,
+    label-secondary: muted, label-tertiary: muted, canvas: canvas, card: card, bg: card,
+    well: well, tint: tint, highlight: highlight, fill: well, fill-secondary: canvas,
+    border: border, border-soft: border, separator: border, "green": success, "orange": warning,
+    "red": danger, info: info, focus-ring: focus
+  );
+  @each $name, $role in $aliases { --apple-#{$name}: var(--mist-#{$role}); }
+  $primitives: (
+    background: canvas, foreground: text, card: card, card-foreground: text,
+    popover: card, popover-foreground: text, primary: primary, primary-foreground: on-primary,
+    secondary: well, secondary-foreground: text, muted: well, muted-foreground: muted,
+    accent: tint, accent-foreground: link, destructive: danger, destructive-foreground: on-primary,
+    border: border, input: outline, ring: focus, sidebar: canvas, sidebar-foreground: text,
+    sidebar-primary: primary, sidebar-primary-foreground: on-primary, sidebar-accent: tint,
+    sidebar-accent-foreground: link, sidebar-border: border
+  );
+  @each $name, $role in $primitives {
+    --#{$name}: #{hsl-triplet(map.get($values, $role))};
+    --ui-#{$name}: var(--mist-#{$role});
+  }
+  --ui-primary-hover: var(--mist-hover);
+  --ui-primary-active: var(--mist-pressed);
+  --ui-destructive-hover: color-mix(in srgb, var(--mist-danger) 88%, var(--mist-text));
+  --ui-success: var(--mist-success);
+  --ui-warning: var(--mist-warning);
+  --ui-info: var(--mist-info);
+  --ui-success-foreground: var(--mist-on-primary);
+  --ui-warning-foreground: var(--mist-on-primary);
+  --ui-info-foreground: var(--mist-on-primary);
+  --ui-muted-foreground-70: var(--mist-muted);
+  --ui-muted-60: var(--mist-well);
+  --ui-well: var(--mist-well);
+  --ui-tint: var(--mist-tint);
+  --ui-highlight: var(--mist-highlight);
+  --ui-link: var(--mist-link);
+  --ui-switch-on: var(--mist-success);
+  --ui-switch-thumb: var(--mist-on-primary);
+  --ui-switch-off: var(--mist-outline);
+  --apple-material-nav-bg: color-mix(in srgb, var(--mist-card) 82%, transparent);
+  --apple-material-glass-bg: color-mix(in srgb, var(--mist-card) 86%, transparent);
+  --apple-shadow-xs: 0 1px 3px rgb(0 0 0 / 6%);
+  --apple-shadow-card: 0 1px 4px rgb(0 0 0 / 5%);
+  --apple-shadow-lg: 0 8px 28px rgb(0 0 0 / 14%);
+  --apple-shadow-modal: 0 18px 56px rgb(0 0 0 / 20%);
+  --apple-overlay: rgb(0 0 0 / 38%);
+  --ui-overlay: var(--apple-overlay);
+  @if $mode == dark {
+    --apple-shadow-xs: 0 1px 3px rgb(0 0 0 / 22%);
+    --apple-shadow-card: 0 1px 4px rgb(0 0 0 / 20%);
+    --apple-shadow-lg: 0 8px 28px rgb(0 0 0 / 40%);
+    --apple-shadow-modal: 0 18px 56px rgb(0 0 0 / 56%);
+    --apple-overlay: rgb(0 0 0 / 64%);
+  }
+  --theme-color: var(--mist-primary);
+  --theme-bg: var(--mist-card);
+  --theme-text: var(--mist-text);
+  --theme-text-secondary: var(--mist-muted);
+  --theme-border: var(--mist-border);
+  --theme-success: var(--mist-success);
+  --theme-warning: var(--mist-warning);
+  --theme-error: var(--mist-danger);
+  --theme-ring-color: var(--mist-focus);
+  --theme-gradient-from: var(--mist-primary);
+  --theme-gradient-via: var(--mist-link);
+  --theme-gradient-to: var(--mist-tint);
+}

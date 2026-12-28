@@ -1,4 +1,4 @@
-/* Button —— AntD 5 视觉：默认描边灰、primary 实心蓝、text/link 无底色 */
+/* Button：Apple HIG 语义状态，兼容原有组件 API。 */
 
 .button {
   position: relative;
@@ -6,14 +6,14 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  height: var(--ui-control);
+  min-height: var(--ui-control);
   padding: 0 15px;
   border: 1px solid transparent;
   border-radius: var(--ui-radius);
   background: transparent;
   color: var(--ui-foreground);
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
@@ -48,7 +48,7 @@
 }
 
 .size-md {
-  height: var(--ui-control);
+  min-height: var(--ui-control);
 }
 
 .size-lg {
@@ -282,4 +282,9 @@
       border-radius: 0 0 var(--ui-radius) var(--ui-radius);
     }
   }
+}
+
+@media (pointer: coarse) {
+  :global(.platform-apple-android) .button,
+  :global(.platform-apple-c) .button { min-height: var(--apple-tap-size); min-width: var(--apple-tap-size); }
 }

@@ -2,10 +2,7 @@
   --accent: var(--mist-primary);
   --soft: var(--mist-tint);
   --edge: var(--mist-border);
-  font:
-    1rem/1.65 system-ui,
-    'Microsoft YaHei',
-    sans-serif;
+  font: var(--apple-body-size, 1rem)/1.47 var(--ui-font-family, system-ui);
   color: var(--mist-text);
   background: var(--mist-canvas);
   min-height: 100dvh;
@@ -47,8 +44,8 @@
   font-variant-numeric: tabular-nums;
 }
 .mt .mt-kicker {
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
   color: var(--mist-link);
   font-weight: 650;
 }
@@ -100,7 +97,7 @@
   border: 0;
   font: inherit;
   color: inherit;
-  min-height: 2.75rem;
+  min-height: var(--apple-tap-size, 44px);
   text-align: left;
   background: none;
 }
@@ -223,19 +220,19 @@
 .mt .mt-scroll {
   overflow: auto;
 }
-.platform-antd-saas .mt {
+:is(.platform-apple-saas,.platform-antd-saas) .mt {
   font-size: 0.875rem;
 }
-.platform-antd-saas .mt input:not([type='checkbox'], [type='radio']),
-.platform-antd-saas .mt select {
+:is(.platform-apple-saas,.platform-antd-saas) .mt input:not([type='checkbox'], [type='radio']),
+:is(.platform-apple-saas,.platform-antd-saas) .mt select {
   height: var(--ui-control);
   padding-block: 0;
   border-radius: var(--ui-radius);
 }
-.platform-antd-saas .mt h1 {
+:is(.platform-apple-saas,.platform-antd-saas) .mt h1 {
   font-size: 1.75rem;
 }
-.platform-antd-saas .mt-card {
+:is(.platform-apple-saas,.platform-antd-saas) .mt-card {
   padding: 1.25rem;
 }
 @media (max-width: 680px) {
@@ -318,4 +315,22 @@
   .mt-tools .mt-card {
     margin: 0;
   }
+}
+
+/* Shared Apple HIG adaptation. Content stays solid; only navigation uses material. */
+.mt h1 { letter-spacing: -.02em; font-weight: 700; }
+.mt h2 { letter-spacing: -.015em; font-weight: 650; }
+.mt .mt-card { border: 1px solid color-mix(in srgb, var(--mist-border) 60%, transparent); }
+.platform-apple-android .mt { padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
+.platform-apple-android .mt h1 { font-size: var(--apple-text-large-title); }
+.platform-apple-android .mt-card { border-radius: 18px; padding: 16px; }
+.platform-apple-android .mt-item { min-height: 48px; }
+.platform-apple-android .mt .mt-action { min-height: 48px; }
+.platform-apple-saas .mt { padding: var(--apple-content-padding); font-size: .875rem; }
+.platform-apple-saas .mt h1 { margin-block: 0 12px; font-size: 1.5rem; }
+.platform-apple-saas .mt-card { border-radius: 12px; padding: var(--apple-card-padding); margin-block: 12px; }
+.platform-apple-saas .mt-item { min-height: 36px; }
+.platform-apple-saas .mt-action { min-height: 32px; border-radius: 8px; }
+@media(pointer: coarse) {
+  .platform-apple-android .mt :is(button,a,input,select,textarea):not([type='checkbox'], [type='radio']) { min-height: 48px; }
 }

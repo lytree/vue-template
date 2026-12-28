@@ -18,7 +18,7 @@ import { useDark } from '@vueuse/core'
 export type ThemeName = 'light' | 'dark' | 'brand' | 'accent' | 'mist' | 'apple'
 
 /** 端与平台样式方案预设（与 ThemeName、darkMode 正交，作用于 <html> 或任意子树） */
-export type PlatformPreset = 'none' | 'apple-android' | 'apple-c' | 'apple-web' | 'antd-saas'
+export type PlatformPreset = 'none' | 'apple-android' | 'apple-c' | 'apple-web' | 'apple-saas' | 'antd-saas'
 export type ThemeAnimationName =
   | 'fade'
   | 'blur'
@@ -49,6 +49,7 @@ export const platformClasses: Record<Exclude<PlatformPreset, 'none'>, string> = 
   'apple-android': 'platform-apple-android',
   'apple-c': 'platform-apple-c',
   'apple-web': 'platform-apple-web',
+  'apple-saas': 'platform-apple-saas',
   'antd-saas': 'platform-antd-saas',
 }
 
@@ -62,7 +63,7 @@ export const platformOptions: ReadonlyArray<{
   {
     name: 'apple-android',
     label: '安卓端 · Apple',
-    description: '完整苹果移动方案（44pt 触控、17px 正文、inset-grouped 列表）',
+    description: 'Apple HIG 移动方案（Android 48dp 触控、17sp 正文、分组列表与底部导航）',
   },
   {
     name: 'apple-c',
@@ -75,9 +76,9 @@ export const platformOptions: ReadonlyArray<{
     description: '完整苹果官网方案（44px 毛玻璃导航、大标题紧字距、1024/1440 栅格、胶囊 CTA）',
   },
   {
-    name: 'antd-saas',
-    label: '后端 SaaS · AntD',
-    description: 'AntD 组件规范与度量（24/32/40px 控件、14px 正文、4px 间距）',
+    name: 'apple-saas',
+    label: '后端 SaaS · Apple',
+    description: 'macOS HIG 紧凑工作台（28/32/40px 控件、48px 工具栏、36px 列表）',
   },
 ]
 
@@ -110,7 +111,7 @@ export const themeOptions: ReadonlyArray<{
   { name: 'brand', label: '品牌', description: '渐变紫色，适合营销页面' },
   { name: 'accent', label: '强调', description: '紫红色，适合演示或内嵌卡片' },
   { name: 'mist', label: 'MIST 雾白紫', description: 'Fenbi × MIST 2.0 调色板，支持浅/深/跟随系统与 consumer/saas 密度' },
-  { name: 'apple', label: 'Apple 雾白紫', description: 'Apple 造型语言：浅色雾白画布、深色黑色暗底 + 淡紫强调色' },
+  { name: 'apple', label: 'Apple 标准', description: 'Apple HIG 中性色表面与可读系统蓝示例，支持深浅主题' },
 ]
 
 const currentTheme = ref<ThemeName>('light')
@@ -262,6 +263,8 @@ function getAnimMaxDuration(name: ThemeAnimationName | false): number {
 function applyThemeClass(root: HTMLElement, name: ThemeName): void {
   root.classList.remove(...Object.values(themes))
   if (name !== 'light') root.classList.add(themes[name])
+  // Light/dark are the Apple standard palette in the template; keep named brand palettes opt-in.
+  if (name === 'light' || name === 'dark') root.classList.add(themes.apple)
   // 暗色态交给 useDark 统一管理：写 ref 后类与 data-vxe-ui-theme 属性
   // 由其内部 watch 自动落到 <html>。
   // brand / accent 不含暗色语义 → 强制亮色；

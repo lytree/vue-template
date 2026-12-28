@@ -1,4 +1,4 @@
-# Vue shadcn Template
+# MIST · Apple HIG Vue Template
 
 ## MIST 设计系统
 
@@ -6,9 +6,9 @@
 
 | 入口 | 用途 |
 | --- | --- |
-| [产品设计与品牌手册](DESIGN.md) | 粉笔样本、MIST 用色、布局、动效和 Android 设计交接 |
+| [产品设计与品牌手册](DESIGN.md) | Apple HIG 语义、布局、动效和 Android 原生交接 |
 | [组件接入](COMPONENT-GUIDE.md) | 安装、样式、表格和事件 |
-| [页面模板索引](templates/README.md) | 19 页的最小复制范围与数据替换点 |
+| [页面模板索引](templates/README.md) | 19 个通用页面、Android 原生令牌与两个完整产品案例 |
 | [迁移说明](MIGRATION.md) | 从项目内置组件过渡到独立包 |
 | [验收记录](VALIDATION.md) | 本地复用与浏览器检查 |
 
@@ -16,10 +16,10 @@
 
 一个 **Vue 3.6 + 纯 TSX（无 `.vue` 单文件组件）+ Vite** 的中后台模板：
 
-- 视觉体系使用 **shadcn/ui 设计令牌**（不引入 Tailwind，样式走 SCSS Modules）
+- 视觉体系使用 **Apple HIG 语义令牌**（兼容原 shadcn HSL 变量）（不引入 Tailwind，样式走 SCSS Modules）
 - 组件层是**手写的 Base UI 契约转译层**（`src/ui`），无 headless 运行时依赖
 - 表格使用 **vxe-table 4**，图标使用 **Lucide**（shadcn/ui 默认图标集）
-- 多端样式方案（安卓 / C 端 / 官网完整 Apple；后端 SaaS 用 AntD 规范与组件，配色由宿主决定）：见 [STYLE-SYSTEM.md](./STYLE-SYSTEM.md)、组件用法见 [COMPONENT-GUIDE.md](./COMPONENT-GUIDE.md)（在线演示 `/components/platform`，全局 Skill：`mist-apple-ui`，完整包已收录于仓库 [skills/mist-apple-ui](./skills/mist-apple-ui/SKILL.md)，需要跨项目触发时复制到所用客户端的全局 skills 目录即可）
+- 多端样式方案（Android / C 端 / 官网 / SaaS 全部 Apple HIG，宿主自定义配色）：见 [STYLE-SYSTEM.md](./STYLE-SYSTEM.md)、组件用法见 [COMPONENT-GUIDE.md](./COMPONENT-GUIDE.md)（在线演示 `/components/platform`，全局 Skill：`mist-apple-ui`，完整包已收录于仓库 [skills/mist-apple-ui](./skills/mist-apple-ui/SKILL.md)，需要跨项目触发时复制到所用客户端的全局 skills 目录即可）
 
 ## 技术栈
 
@@ -90,7 +90,7 @@ src/
 
 ## 样式体系：shadcn/ui 令牌
 
-设计令牌的**唯一源**是 [`src/styles/tokens.scss`](src/styles/tokens.scss)：
+Apple 示例色板的**唯一源**是 [`src/styles/apple-hig.scss`](src/styles/apple-hig.scss)，兼容层见 [`src/styles/tokens.scss`](src/styles/tokens.scss)：
 
 ```css
 :root {

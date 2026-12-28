@@ -36,7 +36,7 @@ describe('setPlatform / getPlatform / usePlatform', () => {
       'apple-android',
       'apple-c',
       'apple-web',
-      'antd-saas',
+      'apple-saas',
     ])
   })
 
@@ -140,5 +140,21 @@ describe('antdAppleTheme（AntD 组件规范 + 苹果雾白/黑底淡紫样式�
     expect(dark.components).toHaveProperty(['Button', 'primaryColor'], '#23212b')
     expect(dark.components.Button.controlHeight).toBe(32)
     expect(dark.components.Input.controlHeight).toBe(32)
+  })
+})
+
+describe('Apple HIG canon', () => {
+  it('uses apple-saas for all new desktop consumers while legacy remains explicit', () => {
+    setThemeSync('apple')
+    setPlatform('apple-saas')
+    expect(platformOptions.map(o=>o.name)).toContain('apple-saas')
+    expect(platformOptions.map(o=>o.name)).not.toContain('antd-saas')
+    expect(document.documentElement.classList.contains('platform-apple-saas')).toBe(true)
+    expect(document.documentElement.classList.contains('theme-apple')).toBe(true)
+    darkMode.value = true
+    expect(document.documentElement.classList.contains('theme-apple')).toBe(true)
+    setPlatform('apple-android')
+    expect(document.documentElement.classList.contains('platform-apple-saas')).toBe(false)
+    expect(darkMode.value).toBe(true)
   })
 })

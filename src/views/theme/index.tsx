@@ -438,14 +438,14 @@ export default defineComponent({
                 </div>
               </section>
 
-              {/* 平台样式方案：安卓 / C 端 / 官网完整 Apple；后端 SaaS 用 AntD 组件规范 + 苹果令牌 */}
+              {/* 平台样式方案：四端 Apple HIG：移动、官网与 macOS 紧凑后台 */}
               <section class={cx(u.appCard, u.p5, u.mt3)}>
                 <h3 class={cx(u.fontSemibold, u.textBase, u.mb1)}>
                   平台样式方案切换（安卓端 / C 端 / 官网 / 后端 SaaS）
                 </h3>
                 <p class={cx(u.textSm, u.textTextTertiary, u.mb3)}>
                   平台只调整布局与密度，配色随当前主题变化。详见 STYLE-SYSTEM.md。
-                  平台预设直接改变下方按钮高度与圆角（后端 32px/8px vs 移动/C端 44px/16px）。局部隔离可在子树使用 class：{u.platformAppleC} / {u.platformAntdSaas}。
+                  平台预设直接改变下方按钮高度与圆角（后端 32px / Android 48dp / C 端 44px）。局部隔离可在子树使用 class：{u.platformAppleC} / {u.platformAppleSaas}。
                 </p>
                 <Space wrap class={u.mb3}>
                   {platformOptions.map((opt) => (

@@ -5,7 +5,7 @@ import { Button } from '@mist/ui'
 import '@mist/tokens/theme.css'
 import '@mist/ui/style.css'
 
-document.documentElement.classList.add('platform-apple-c')
+document.documentElement.classList.add('theme-apple', 'platform-apple-c')
 createApp({
   render: () => h(Button, {
     variant: 'solid', tone: 'primary',

@@ -600,3 +600,20 @@ pre {
     transition-duration: 0s !important;
   }
 }
+
+/* Documentation shares the HIG palette: solid content, restrained functional material. */
+html{font-family:var(--ui-font-family)}
+.top{position:sticky;top:0;z-index:10;background:var(--apple-material-nav-bg);backdrop-filter:blur(20px) saturate(160%)}
+.top .wrap{min-height:56px}.logo{font-weight:650;letter-spacing:-.025em}
+nav a{padding-block:1rem}nav a[aria-current]:after{height:2px;border-radius:2px}
+.hero,.dark .hero{background:var(--mist-card);border:1px solid var(--mist-border);border-radius:24px}
+.hero h1{color:var(--mist-text);letter-spacing:-.028em;font-weight:700}
+.sculpt{filter:grayscale(.9)}.theme-mist .sculpt{filter:none}.eyebrow{letter-spacing:.04em}
+.door{border-radius:22px}.art.brand,.art.components,.art.templates{background:var(--mist-well)}
+pre{background:var(--mist-well);color:var(--mist-text);font-family:var(--apple-font-mono)}
+@media(max-width:830px){.top .wrap{padding-top:.5rem}nav a{padding-block:.7rem}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.top{background:var(--mist-card);backdrop-filter:none}}
+@supports not (backdrop-filter:blur(1px)){.top{background:var(--mist-card)}}
+.case-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.case-card{min-width:0;padding:24px}.case-card>svg{color:var(--mist-link)}.case-card .buttons{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:720px){.case-cards{grid-template-columns:1fr}}

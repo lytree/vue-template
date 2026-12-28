@@ -9,6 +9,7 @@ import 'vxe-pc-ui/es/pager'
 import App from './App'
 import router from './router'
 import pinia from './stores'
+import { setPlatform, setThemeSync } from './styles/useTheme'
 
 // 样式引入顺序（顺序有语义，别随意调换）：
 //   1. vxe-pc-ui / vxe-table 官方样式 —— 先把引擎自己的默认值铺好
@@ -32,6 +33,9 @@ import './styles/mist.scss'
 import './styles/platforms.scss'
 import './styles/animations.scss'
 import './styles/utility.scss'
+
+setThemeSync('apple')
+setPlatform('apple-saas')
 
 createApp(App)
   .use(pinia)

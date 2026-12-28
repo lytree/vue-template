@@ -1,5 +1,5 @@
 import { defineComponent, ref } from 'vue'
-import { Button } from '@mist/ui'
+import { Button, Switch } from '@mist/ui'
 import '../shared.css'
 
 export default defineComponent({
@@ -12,15 +12,10 @@ export default defineComponent({
           <p>设置仅在本次预览期间有效。</p>
           <div class="mt-card">
             {['每日提醒', '每周小结', '专注期间静音'].map((text, i) => (
-              <label class="mt-item">
-                <input
-                  type="checkbox"
-                  role="switch"
-                  checked={flags.value[i]}
-                  onChange={() => (flags.value[i] = !flags.value[i])}
-                />
-                {text}
-              </label>
+              <div class="mt-item">
+                <span>{text}</span>
+                <Switch aria-label={text} checked={flags.value[i]} onCheckedChange={(checked: boolean) => flags.value[i] = checked} />
+              </div>
             ))}
           </div>
           <Button onClick={() => (flags.value = [true, true, false])}>恢复默认值</Button>

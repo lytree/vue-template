@@ -1,4 +1,4 @@
-import { computed, defineComponent, h } from 'vue'
+import { computed, defineComponent, h, onMounted, onUnmounted } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import {
   Bell,
@@ -24,6 +24,10 @@ export default defineComponent({
     const router = useRouter()
     const appStore = useAppStore()
     const userStore = useUserStore()
+    const compact = window.matchMedia('(max-width: 760px)')
+    const fit = () => { if (compact.matches) appStore.setCollapsed(true) }
+    onMounted(() => { fit(); compact.addEventListener('change', fit) })
+    onUnmounted(() => compact.removeEventListener('change', fit))
 
     const menuItems = computed(() => buildMenu(router.options.routes))
 
@@ -109,7 +113,7 @@ export default defineComponent({
     }
 
     return () => (
-      <div class={`${u.flex} ${u.hFull} ${u.minHScreen} ${u.bgLayout}`}>
+      <div class={`${s.shell} ${u.flex} ${u.hFull} ${u.minHScreen} ${u.bgLayout}`}>
         {/* ============ 侧边栏 ============ */}
         <aside
           class={[
@@ -118,8 +122,8 @@ export default defineComponent({
           ]}
         >
           <div class={s.brand}>
-            <div class={s.logoBlock}>V</div>
-            {appStore.collapsed ? null : <span class={s.brandName}>Vue shadcn</span>}
+            <div class={s.logoBlock} aria-hidden="true">M</div>
+            {appStore.collapsed ? null : <span class={s.brandName}>MIST 工作台</span>}
           </div>
 
           <nav class={s.nav} aria-label="主导航">
@@ -163,7 +167,7 @@ export default defineComponent({
             <div class={u.flex1} />
 
             <Tooltip.Root side="bottom">
-              <Tooltip.Trigger as="button" class={u.iconButton} aria-label="切换主题">
+              <Tooltip.Trigger as="button" class={u.iconButton} aria-label="切换主题" {...{ onClick: appStore.toggleDark }}>
                 {appStore.dark ? <Sun size={18} /> : <Moon size={18} />}
               </Tooltip.Trigger>
               <Tooltip.Portal>
@@ -197,12 +201,12 @@ export default defineComponent({
             />
           </header>
 
-          <main class={`${u.minH0} ${u.flex1} ${u.overflowYAuto} ${u.p6}`}>
+          <main class={`${s.content} ${u.minH0} ${u.flex1} ${u.overflowYAuto}`}>
             <RouterView />
           </main>
 
           <footer class={s.footerText}>
-            Vue 3.6 · TSX · Base UI 转译层 · shadcn/ui 令牌
+            MIST · Apple HIG · Vue TSX
           </footer>
         </div>
       </div>

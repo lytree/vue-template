@@ -211,6 +211,8 @@ export const appleTheme  = themes.apple
 export const platformAppleAndroid = 'platform-apple-android'
 export const platformAppleC       = 'platform-apple-c'
 export const platformAppleWeb     = 'platform-apple-web'
+export const platformAppleSaas    = 'platform-apple-saas'
+/** @deprecated 仅用于旧宿主兼容 */
 export const platformAntdSaas     = 'platform-antd-saas'
 
 /* ---------- 8 套整页动画 ---------- */

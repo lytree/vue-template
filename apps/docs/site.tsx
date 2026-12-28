@@ -27,7 +27,7 @@ const views = Object.fromEntries(
   ]),
 )
 const samples = import.meta.glob<string>(
-  ['../../templates/**/*.{tsx,css,svg}', '../../src/views/components/*.tsx'],
+  ['../../templates/*.{tsx,css,svg}', '../../templates/{android,consumer,website,saas}/*.{tsx,css,svg}', '../../src/views/components/*.tsx'],
   { query: '?raw', import: 'default', eager: true },
 )
 const deps = (id: string) => {
@@ -43,6 +43,7 @@ const deps = (id: string) => {
       .map((file) => '../../templates/' + file + '.tsx'),
     '../../templates/shared.css',
     '../../templates/hills.svg',
+    ...(id.startsWith('android/') || id.startsWith('saas/') ? ['../../templates/platform-shells.tsx','../../templates/platform-shells.css'] : []),
   ]
 }
 const files = import.meta.glob<string>('../../src/ui/components/*.tsx', {
@@ -88,11 +89,11 @@ const home = () => (
     <section class="hero">
       <div>
         <div class="eyebrow">
-          <i /> MIST DESIGN SYSTEM　/　1.1
+          <i /> MIST　/　APPLE HIG
         </div>
         <h1>MIST 设计系统</h1>
         <p>
-          共享组件与交互规范，配色由每个产品自主定义。
+          一套 Apple HIG 设计语言，色彩由每个产品自主定义。
           <br />
           为移动端、Web、官网与管理后台而设计。
         </p>
@@ -100,6 +101,7 @@ const home = () => (
           <a class="doc-btn filled" href="#guide">
             快速开始 <ArrowRight size={17} />
           </a>
+          <a class="doc-btn" href="#cases">项目案例</a>
           <a class="doc-btn" href="#components">
             浏览组件
           </a>
@@ -115,13 +117,13 @@ const home = () => (
       {[
         ['brand', '设计基础', '色彩、排版、间距与动效', Palette],
         ['components', '组件库', 'Vue TSX 组件与交互示例', Shapes],
-        ['templates', '页面模板', '4 个平台 · 19 个可复用页面', LayoutGrid],
+        ['templates', '页面模板', '4 个 Apple HIG 平台 · 19 个可复用页面', LayoutGrid],
       ].map(([to, label, desc, Icon]) => (
         <a href={'#' + to} class="door">
           <div class={'art ' + to}>
             {to === 'brand' ? (
               <div class="fan">
-                {['#67538F', '#8C76B9', '#AC98D8', '#CDBDEB', '#E3DBF6'].map((color, i) => (
+                {['var(--mist-primary)', 'var(--mist-link)', 'var(--mist-highlight)', 'var(--mist-tint)', 'var(--mist-card)'].map((color, i) => (
                   <i style={{ background: color, transform: 'rotate(' + (i * 17 - 34) + 'deg)' }} />
                 ))}
               </div>
@@ -161,17 +163,17 @@ const home = () => (
 const foundation = () => (
   <section>
     <h1>设计基础</h1>
-    <p>产品可以使用自己的品牌色。以下为可选的 MIST 示例色板，左侧为浅色，右侧为深色。</p>
+    <p>Apple HIG 语义色可读示例；左侧浅色、右侧深色。产品可覆盖品牌色，MIST 雾白紫可选。</p>
     <div class="swatches">
-      {Object.entries(tokens.light).map(([key, value]) => (
+      {Object.entries(tokens.apple.light).map(([key, value]) => (
         <article>
           <div>
             <i style={{ background: value }} />
-            <i style={{ background: tokens.dark[key as keyof typeof tokens.dark] }} />
+            <i style={{ background: tokens.apple.dark[key as keyof typeof tokens.apple.dark] }} />
           </div>
           <strong>{key}</strong>
           <small>
-            {value}　{tokens.dark[key as keyof typeof tokens.dark]}
+            {value}　{tokens.apple.dark[key as keyof typeof tokens.apple.dark]}
           </small>
         </article>
       ))}
@@ -208,7 +210,7 @@ const foundation = () => (
         </p>
       ))}
       <p>
-        间距以 4 为单位。移动预览的主控件为 44px，官网为 40px，后台为 32px。Android 触控建议至少 48dp。
+        间距以 4 为单位。移动 Web 44px、Android 48dp、官网 40–44px、macOS 后台 28–40px。
       </p>
       <p>反馈 150ms，面板 300ms。开启减少动态效果时跳过装饰动画。仅导航和工具区可使用半透明材质。</p>
     </div>
@@ -255,8 +257,8 @@ const Templates = defineComponent({
                     localStorage.setItem('mist-palette', palette.value)
                   }}
                 >
-                  <option value="host">跟随宿主</option>
-                  <option value="mist">雾白紫示例</option>
+                  <option value="host">Apple 标准示例</option>
+                  <option value="mist">MIST 雾白紫（可选）</option>
                 </select>
                 <button class="doc-btn" onClick={() => (mobile.value = !mobile.value)}>
                   {mobile.value ? '默认宽度' : '窄屏预览'}
@@ -269,7 +271,7 @@ const Templates = defineComponent({
                 <iframe
                   title={page.name}
                   src={url}
-                  key={page.id}
+                  key={url}
                   style={{ maxWidth: mobile.value || page.group === 'Android' ? '390px' : '100%' }}
                 />
               </div>
@@ -375,6 +377,25 @@ const Components = defineComponent({
   },
 })
 
+const projectCases = () => (
+  <section class="guide">
+    <h1>Apple HIG 项目案例</h1>
+    <p>按真实项目的入口与业务布局重新设计。案例数据均为模拟，保留各自业务边界；不连接正式服务。</p>
+    <div class="case-cards">
+      {[
+        ['openlist', 'OpenList.Net', '资源库、媒体库、文件与播放预览、系统管理'],
+        ['fenbi', 'Fenbi', 'Android 原生布局、学习 Web、题库编辑、讲解、桌面管理'],
+      ].map(([id, title, desc]) => <article class="paper case-card">
+        <LayoutGrid size={28} />
+        <h2>{title}</h2><p>{desc}</p>
+        <div class="buttons">
+          <a class="doc-btn filled" href={'?palette=host#case/'+id} target="_blank" rel="noopener">打开 Apple HIG 案例 <ArrowUpRight size={16}/></a>
+          <a class="doc-btn" href={'?palette=mist#case/'+id} target="_blank" rel="noopener">可选 MIST 配色</a>
+        </div>
+      </article>)}
+    </div>
+  </section>
+)
 const guide = () => (
   <section class="guide">
     <h1>接入指南</h1>
@@ -399,8 +420,7 @@ const guide = () => (
     <Clip code={table} />
     <h2>04　Android 设计映射</h2>
     <p>
-      从 @mist/tokens/android.json 读取色板与 dp、sp
-      数值。尊重系统字号、返回手势、安全区与减少动效设置。这里提供设计参考与 Web 预览。
+      从 @mist/tokens/android.json 的 apple 读取语义角色与 Android dp/sp；构建产物还包含原生日夜 resources 和 Compose 令牌。尊重系统字号、返回手势、安全区与减少动效设置。
     </p>
     <Clip code={JSON.stringify(tokens.android, null, 2)} />
   </section>
@@ -449,6 +469,8 @@ export default defineComponent({
               <Components />
             ) : id === 'brand' ? (
               foundation()
+            ) : id === 'cases' ? (
+              projectCases()
             ) : id === 'guide' ? (
               guide()
             ) : (
@@ -456,7 +478,7 @@ export default defineComponent({
             )}
           </main>
           <footer class="wrap">
-            MIST Design System <span>Vue TSX　/　v1.1</span>
+            MIST Design System <span>Vue TSX · Apple HIG</span>
           </footer>
         </div>
       )

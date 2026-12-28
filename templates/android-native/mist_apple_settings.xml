@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI design sample: the host Activity supplies actual settings and navigation callbacks. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/mist_apple_canvas"
+    android:paddingStart="@dimen/mist_apple_gutter" android:paddingEnd="@dimen/mist_apple_gutter">
+    <TextView android:layout_width="match_parent" android:layout_height="@dimen/mist_apple_nav"
+        style="@style/MistAppleText_headline" android:text="偏好设置" android:gravity="center_vertical"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MistAppleText_display" android:text="设置" android:paddingTop="@dimen/mist_apple_space_16" android:paddingBottom="@dimen/mist_apple_space_16"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/mist_apple_card" android:padding="@dimen/mist_apple_space_16">
+                <Switch android:id="@+id/mist_apple_reminder" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/mist_apple_touch" android:thumbTint="@color/mist_apple_switch_thumb" android:trackTint="@color/mist_apple_switch_track" android:text="每日提醒" android:textColor="@color/mist_apple_text" android:textSize="@dimen/mist_apple_font_body"/>
+                <View android:layout_width="match_parent" android:layout_height="@dimen/mist_apple_hairline" android:background="@color/mist_apple_border"/>
+                <Switch android:id="@+id/mist_apple_focus" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/mist_apple_touch" android:thumbTint="@color/mist_apple_switch_thumb" android:trackTint="@color/mist_apple_switch_track" android:text="专注静音" android:textColor="@color/mist_apple_text" android:textSize="@dimen/mist_apple_font_body"/>
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MistAppleText_footnote" android:text="可在系统设置中调整通知权限。字号与主题跟随系统。" android:padding="@dimen/mist_apple_space_12"/>
+            <Button android:id="@+id/mist_apple_save" style="@style/MistApplePrimaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="完成"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

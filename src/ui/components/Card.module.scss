@@ -1,4 +1,4 @@
-/* Card —— AntD 5 卡片视觉 */
+/* Card：语义表面与轻分隔，不依赖高饱和边框。 */
 
 .card {
   position: relative;
@@ -37,7 +37,7 @@
 }
 
 .size-md {
-  --card-padding: var(--space-6);
+  --card-padding: var(--apple-card-padding, var(--space-6));
 }
 
 /* ---------------- 区块 ---------------- */

@@ -43,7 +43,7 @@ export default defineConfig({
     environment: 'happy-dom',
     globals: true,
     setupFiles: ['./src/__tests__/setup.ts'],
-    include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    include: ['src/**/*.{test,spec}.{ts,tsx}', 'templates/cases/**/*.{test,spec}.{ts,tsx}'],
     css: false, // 测试不引入 vanilla-extract CSS 编译
   },
   resolve: {
