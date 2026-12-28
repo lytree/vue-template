@@ -192,6 +192,7 @@ const Backdrop = defineComponent({
 
 const Popup = defineComponent({
   name: 'UIDialogPopup',
+  inheritAttrs: false,
   props: {
     /** 弹窗宽度预设 */
     size: { type: String as PropType<'sm' | 'md' | 'lg' | 'full'>, default: 'md' },
@@ -201,7 +202,7 @@ const Popup = defineComponent({
 
     return () =>
       ctx.mounted.value ? (
-        <div class={cx(s.wrapper, s[`size-${props.size}`])}>
+        <div class={s.wrapper}>
           <div
             {...attrs}
             ref={(el: unknown) => {
@@ -217,7 +218,7 @@ const Popup = defineComponent({
             aria-labelledby={ctx.hasTitle.value ? ctx.titleId : undefined}
             aria-describedby={ctx.hasDescription.value ? ctx.descriptionId : undefined}
             tabindex={-1}
-            class={cx(s.popup, attrs.class as string)}
+            class={cx(s.popup, s[`size-${props.size}`], attrs.class as string)}
             data-open={dataAttr(ctx.open.value)}
             data-closed={dataAttr(!ctx.open.value)}
             data-starting-style={dataAttr(ctx.status.value === 'starting')}

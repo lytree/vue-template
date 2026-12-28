@@ -32,6 +32,7 @@ import './styles/themes.scss'
 import './styles/mist.scss'
 import './styles/platforms.scss'
 import './styles/animations.scss'
+import './styles/hig-motion.scss'
 import './styles/utility.scss'
 
 setThemeSync('apple')

@@ -42,3 +42,13 @@ setPlatform('apple-saas') // 或 apple-c / apple-web / apple-android
 `pnpm run docs` 打开模板中心；现有 19 个通用页面继续保留，Android 和 SaaS 可独立导航的壳在 `templates/platform-shells.tsx`。OpenList.Net、Fenbi 真实源码映射的 Apple HIG 案例见项目案例入口，案例使用合成数据，并非生产业务或数据库。详细组件 API 见 [组件接入指南](COMPONENT-GUIDE.md)，本地/浏览器验收见 [VALIDATION.md](VALIDATION.md)。
 
 兼容层说明：`src/styles/antdAppleTheme.ts` 与 `platform-antd-saas` 只供已有宿主明确使用；不将 Ant Design 的视觉、默认密度、组件文案继续传播到新页面。
+
+## 通用产品交互状态
+
+通过 [产品交互状态样板](templates/patterns/README.md) 检查真实进入页面前后的状态：初次加载与搜索无匹配分开；错误保留既有数据，离线缓存标记只读，权限不足不泄露记录；校验错误定位字段，版本冲突保留草稿；明确确认对象和作用，只有可逆动作提供撤销；后台任务明确暂停、失败重试与完成证据。复用当前组件，不引入重复组件库。
+
+## 实时配色与状态动效
+
+文档站和案例预览顶部「配色与动效」统一控制 Apple / MIST / 自定义色。支持独立浅深强调色、HEX/系统选色器、快速预设、恢复默认、即时对比度及配色样例。自定义色在 Apple 中性表面基础上派生 hover、pressed、focus、tint 和 highlight；按钮文字及链接至少 4.5:1，焦点对表面至少 3:1，不覆盖成功/警告/错误的语义色。只保存选色偏好，不修改业务数据。原始选择与实际可访问色可能不同。
+
+`src/styles/hig-motion.scss` 的动效令牌为触控/选中反馈 120ms、内容切换 200ms、弹层 260ms，缓出曲线、小幅位移。仅内容区域动，导航、材料和工具栏保持位置。系统 prefers-reduced-motion 或根 .hig-motion-off 都立即显示；不强制播放整页闪烁、轮播或自动前进。动画不用于替代确认和业务状态反馈。

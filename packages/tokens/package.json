@@ -8,6 +8,7 @@
     ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
     "./theme.css": "./dist/theme.css",
     "./android.json": "./dist/android.json",
-    "./android/*": "./dist/android/*"
+    "./android/*": "./dist/android/*",
+    "./ios/*": "./dist/ios/*"
   }
 }

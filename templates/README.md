@@ -44,3 +44,13 @@ createApp(Home).mount('#app')
 - [OpenList.Net](cases/openlist/README.md)：资源库与媒体库独立；资源预览、媒体播放及管理界面。
 - [Fenbi](cases/fenbi/README.md)：Android、学习 Web、编辑/讲解、Windows 管理及放映辅助工具。
 - 访问 `/#cases` 选择产品，或直接 `/?palette=host#case/openlist`、`/?palette=host#case/fenbi`。使用主题切换查看浅色、深色；案例不访问真实业务数据和服务。
+
+## 产品交互状态
+
+[状态样板](patterns/README.md)（/#patterns）：列表检索、表单冲突、批量确认撤销、后台任务，各自展示成功、失败、空状态等真实操作。使用合成数据、共享组件及主题。
+
+## 三端组件与第三方组件
+
+- [三端组件实验室](native-components/README.md)（/#native）：Web、Android、iOS 同组组件与平台布局。
+- [第三方组件适配](integrations/README.md)（/#integrations）：实际 VXE PC UI 日期、搜索选择、树、级联、颜色选择、数值输入与声明式 VxeGrid。
+- [Android 原生组件](android-native/README.md)；[iOS SwiftUI 原生组件](ios-native/README.md)。构建 UI 后从 tokens/dist/android 和 tokens/dist/ios 取原生源码与 token。

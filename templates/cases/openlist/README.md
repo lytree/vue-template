@@ -68,3 +68,31 @@
 - `case.test.ts`：42 项目录渲染、合成文件关联/取消且源文件保留、自然结束不跳转、共同工具栏；从 template 根运行 `pnpm exec vitest run --config templates/cases/openlist/vitest.config.ts templates/cases/openlist/case.test.ts`。
 - `edge-test.mjs`：独立 docs Vite 服务（例如 49105）及独立 Edge CDP（例如 49114），打开实际 `#case/openlist` 入口。验证 1440/390px、双主题、所有视图无整页横溢、无 JS 异常，媒体关联/取消、手动切换、父目录确认/取消。环境变量 `OPENLIST_APP`、`OPENLIST_CDP` 可调整，`OPENLIST_CAPTURE=1` 可生成合成界面截图。
 - 未连接正式服务：认证、权限、安全确认、真实媒体解码、导入/导出、任务进度、备份恢复、实际存储配置以及原生桌面 WebView 环境均须在产品实施后重新验证。部分稀有管理/个人视图复用列表骨架和合成记录，未细化每个原始页面中的全部内嵌弹窗/状态；设计视图不可视为完整业务替代。
+
+## 第二轮深化：管理与真实功能结构
+
+在 2a34d5b 案例基础上的补充，仍然只使用合成数据。
+
+| 源码对照 | 新增设计及交互 |
+|---|---|
+| pages/manage/users/Users.tsx | ID、账号状态、2FA、LDAP、创建时间；仅编辑用户名、密码与 LDAP，密码仅临时输入并清除。实际 SHOW_CREATE/SHOW_DISABLE=false，严禁示意未实现的新增、删除、禁用及角色权限编辑 |
+| pages/manage/storages/StorageEdit.tsx、LocalDriver.cs、WebDavDriver.cs | 挂载列表、启停确认、驱动切换；基础字段、Local 缩略图/按需转码、WebDAV endpoint/根路径/账号/Basic 认证、通用签名/代理/WebDAV 策略/排序；必填校验。仅两种实际驱动样例，尚未枚举其他驱动动态字段 |
+| pages/manage/metas/Metas.tsx | 独立创建/编辑布局，路径、访问密码、隐藏规则、README、页头及四个子目录继承开关、删除确认 |
+| pages/manage/tasks/Tasks.tsx | 未完成/已完成/需确认分组，类型筛选、进度、耗时、错误、详情；重试、取消、完成确认与清理成功记录 |
+| pages/manage/backup/BackupRestore.tsx | 备份计划与编辑（时区、时间、保留、目录、加密、异地备份），执行记录、手动执行确认、手动备份/恢复及汇总 |
+| pages/manage/media/MediaLibraries.tsx | 扫描来源、类型、可见性、自动扫描、语言、包含/排除规则、扫描状态、历史 |
+| pages/manage/indexes/Indexes.tsx、settings/Settings.tsx | 独立索引范围、构建/清空样例；站点/访问/搜索设置分组、搜索、保存及重置确认 |
+| pages/home/toolbar/dialogs | 新建文件/目录、单文件重命名、选中文件移动/复制的合成变更；目标目录、冲突和同源校验，打包、解压、离线下载等表单参数仅演示，不执行真实文件任务 |
+| pages/media/index.tsx、ItemDetail.tsx | 类型/年份/类别/观看状态/名称排序组合筛选，空结果/错误/加载/重试；详情概览/文件/元数据分区，评分、标记、加入合成播放列表。播放结束不切项 |
+| 管理列表、资源/媒体列表 | 可切换正常、加载中、空列表、请求失败四种展示状态，重试和清除筛选均可交互 |
+
+本轮使用独立组件 \`management.tsx\`，案例入口保留原有 42 项视图；管理组内的草稿、变更和确认状态可切换页面，离开管理组后恢复样例。所有参数包括密码均为临时合成输入，不能提交真实凭据。各驱动真实连通性、实际索引、定时备份、恢复文件内容、任务调度及后端权限仍未测试；不模拟真实后端成功。管理的媒体审核、项目、清理、标签/统计等仍沿用共享列表或信息布局，下一轮可继续深化具体操作。
+
+\`case.test.ts\`：新增 5 组，共 8/8 合成回归。Edge 脚本补充新增管理/资源/媒体交互断言。案例静态数据与实际语义字段仅为界面设计参考，不得视为服务运行记录。
+
+### 动效补充
+
+- 使用根语义时长令牌 --ui-duration-fast / --ui-duration 和 Apple ease-out，资源列表/网格切换仅淡入内容，图片与媒体前后项仅内容轻微 10px 定向移动和淡入。
+- 批量工具条与确认弹层只做轻量入场；所有固定导航、预览/播放功能工具栏不使用尺寸/位置动画。媒体详情淡入，不改变播放结束逻辑，无自动联播。
+- 同时尊重浏览器 prefers-reduced-motion: reduce 与文档根 .hig-motion-off，均禁用动画和过渡；仍可以正常切换及确认。
+- Edge 脚本在 168 页面、14 组交互回归上补充 6 组动效检查（列表/网格、正反向、关联工具栏坐标、系统减弱动效、全局减弱动效）。

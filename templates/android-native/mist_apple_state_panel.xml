@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mist_apple_state_panel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/mist_apple_space_16"
+    android:background="@drawable/mist_apple_card">
+    <TextView
+        android:id="@+id/mist_apple_state_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/MistAppleText_heading"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/mist_apple_state_error" />
+    <TextView
+        android:id="@+id/mist_apple_state_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/mist_apple_space_8"
+        android:textAppearance="@style/MistAppleText_body"
+        android:text="@string/mist_apple_state_retry_detail" />
+    <ProgressBar
+        android:id="@+id/mist_apple_state_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/mist_apple_space_12"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/mist_apple_primary"
+        android:visibility="gone" />
+    <Button
+        android:id="@+id/mist_apple_state_action"
+        style="@style/MistApplePrimaryButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/mist_apple_space_12"
+        android:text="@string/mist_apple_state_retry" />
+</LinearLayout>

@@ -1,0 +1,28 @@
+/* Shared Apple HIG motion: stable layout, restrained transitions, reduced-motion override. */
+:root{
+  --hig-motion-feedback:120ms;
+  --hig-motion-content:200ms;
+  --hig-motion-panel:260ms;
+  --hig-motion-easing:cubic-bezier(.22,1,.36,1);
+  --hig-motion-distance:12px;
+  --hig-motion-duration-fast:var(--hig-motion-feedback);
+  --hig-motion-duration-standard:var(--hig-motion-content);
+  --hig-motion-ease:var(--hig-motion-easing);
+}
+.theme-apple,.theme-mist{--ui-duration:var(--hig-motion-panel);--ui-duration-fast:var(--hig-motion-feedback)}
+@keyframes higContentEnter{from{opacity:.72;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes higPanelEnter{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes higSlideNext{from{opacity:.65;transform:translateX(var(--hig-motion-distance))}to{opacity:1;transform:translateX(0)}}
+@keyframes higSlidePrevious{from{opacity:.65;transform:translateX(calc(-1 * var(--hig-motion-distance)))}to{opacity:1;transform:translateX(0)}}
+.hig-content-enter{animation:higContentEnter var(--hig-motion-content) var(--hig-motion-easing) both}
+.hig-panel-enter{animation:higPanelEnter var(--hig-motion-panel) var(--hig-motion-easing) both;transform-origin:top center}
+.hig-slide-next{animation:higSlideNext var(--hig-motion-content) var(--hig-motion-easing) both}
+.hig-slide-previous{animation:higSlidePrevious var(--hig-motion-content) var(--hig-motion-easing) both}
+.hig-feedback{transition:background-color var(--hig-motion-feedback) ease,color var(--hig-motion-feedback) ease,border-color var(--hig-motion-feedback) ease,box-shadow var(--hig-motion-feedback) ease,opacity var(--hig-motion-feedback) ease}
+.hig-motion-off{--hig-motion-feedback:0ms;--hig-motion-content:0ms;--hig-motion-panel:0ms;--hig-motion-distance:0px;--ui-duration:0ms;--ui-duration-fast:0ms;--apple-duration-fast:0ms;--apple-duration-base:0ms}
+.hig-motion-off *, .hig-motion-off *::before,.hig-motion-off *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){
+  :root{--hig-motion-feedback:0ms;--hig-motion-content:0ms;--hig-motion-panel:0ms;--hig-motion-distance:0px;--ui-duration:0ms;--ui-duration-fast:0ms}
+  .hig-content-enter,.hig-panel-enter,.hig-slide-next,.hig-slide-previous{animation:none!important}
+  .hig-feedback{transition:none!important}
+}

@@ -481,3 +481,7 @@ export default function AdminPage() {
 | 在局部 `<div class="platform-antd-saas">` 里直接弹 `Dialog` / `Select` 下拉并疑惑样式没生效 | 改用 `setPlatform('antd-saas')` 挂到 `<html>` | Portal 弹层挂载到 `body`，脱离了局部 class 祖先链 |
 | 自研 `Table` 列配置照抄 AntD `{ dataIndex: 'name', render: ... }` | `{ field: 'name', title: '名称' }` + 具名插槽 `status: ({ row }) => ...` | 两套组件列契约不同 |
 | AntD 原版菜单保留左侧竖向蓝条 | 主题 token 里 `Menu.activeBarBorderWidth: 0` + 主题选中底色 | 苹果侧栏用色块选中而非亮条 |
+
+## 三端组件及第三方适配
+
+文档站 #native 以真实 Web 组件展示三端设备尺寸和同一组业务状态；#integrations 使用实际 VXE 4.21.28 / 4.24.16 组件。Android 与 iOS 使用宿主原生 Compose / SwiftUI 源文件，不以 WebView 替代。详见 [三端组件](templates/native-components/README.md)、[VXE 样式桥接](templates/integrations/README.md)、[Android](templates/android-native/README.md)、[iOS](templates/ios-native/README.md)。构建后原生交接集中 tokens/dist/android 与 tokens/dist/ios。动态颜色与减少动画由宿主语义 token 驱动，而不是写死第三方主题。

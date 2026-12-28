@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle"><solid android:color="@color/mist_apple_well"/><stroke android:width="1dp" android:color="@color/mist_apple_border"/><corners android:radius="@dimen/mist_apple_radius_14"/></shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle"><solid android:color="@color/mist_apple_tint"/><stroke android:width="1dp" android:color="@color/mist_apple_primary"/><corners android:radius="@dimen/mist_apple_radius_14"/></shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="rectangle"><solid android:color="@color/mist_apple_card"/><stroke android:width="2dp" android:color="@color/mist_apple_focus"/><corners android:radius="@dimen/mist_apple_radius_14"/></shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle"><solid android:color="@color/mist_apple_card"/><stroke android:width="1dp" android:color="@color/mist_apple_outline"/><corners android:radius="@dimen/mist_apple_radius_14"/></shape>
+    </item>
+</selector>

@@ -14,3 +14,10 @@ description: Android、C 端、官网、SaaS 与桌面全平台的 Apple HIG 设
 - 从 `assets/mist-apple-tokens.css` 加载主题、再加载项目组件 CSS（不要另装重复组件库）；根节点 `theme-apple platform-apple-saas` 或其他预设，`theme-mist` 可选。宿主配色自定义保持语义变量不变。
 - Legacy `antd-saas` 和 `assets/antd-apple-theme.ts` 仅供迁移兼容，不再是推荐设计。
 - 参考：`references/platform-specs.md`、`references/design-tokens.md`、`references/component-usage.md`、`references/android-native.md`；使用组件先检查真实接口，做实际明暗、触屏、键盘、焦点和边界验收。
+
+## 跨端原生与第三方组件
+
+- Android [原生交接](references/android-native.md)：原生 XML + Compose，48dp。
+- iOS [SwiftUI 交接](references/ios-native.md)：44pt、Dynamic Type、VoiceOver；由宿主 Mac/Xcode 验收。
+- Web 已有 VXE PC UI / VxeGrid 使用实际版本适配，共享 --mist 与 --ui 色板；不要以模拟控件冒充实际第三方组件。
+- 统一动效资源 assets/hig-motion.scss（120/200/260ms），支持系统减少动画和根 .hig-motion-off。

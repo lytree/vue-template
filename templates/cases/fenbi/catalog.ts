@@ -59,6 +59,7 @@ add(w,'题库、作答及报告',[
 '试卷详情|library|LearningLibrary|套卷、试卷、开始练习、记录',
 '练习配置|dialog|ExamSetupDialog / PaceSetup|练习模式、计时、模块配速',
 '普通作答|exam|LearningExam / AnswerBlock|答题、标记、下一题、答题卡',
+'混合卷练习|essay|LearningExam / AnswerBlock / PrivatePageUploader|客观题、主观题、原稿、交卷',
 '材料左右分屏|exam|LearningExam / SplitPane|固定材料、题目、标注、收起',
 '答题卡与交卷|dialog|ExamOverlay / PaperDock|已答、未答、标记、交卷',
 '全卷解析|review|LearningReport / ReviewPane|正确答案、你的答案、笔记、解析',

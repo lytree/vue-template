@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { compile } from 'sass'
 import { writeNativeAndroid } from './native-android.mjs'
+import { writeNativeIos } from './native-ios.mjs'
 
 const out = 'packages/tokens/dist/'
 mkdirSync(out, { recursive: true })
@@ -32,17 +33,18 @@ const tokens = {
     fontSp: { caption: 12, footnote: 13, subhead: 15, body: 17, headline: 17, heading: 22, title: 28, display: 34 },
     lineHeightSp: { caption: 16, footnote: 18, subhead: 20, body: 22, headline: 22, heading: 28, title: 34, display: 41 },
     minTouchDp: 48, navBarDp: 52, tabBarDp: 60, gutterDp: 16,
-    motionMs: { feedback: 150, panel: 300, reduced: 0 },
+    motionMs: { feedback: 120, content: 200, panel: 260, reduced: 0 },
   },
 }
 const json = JSON.stringify(tokens, null, 2)
 writeFileSync(out + 'android.json', json)
 writeNativeAndroid(out, tokens.apple, tokens.android)
+writeNativeIos(out, tokens.apple, {light,dark}, tokens.android)
 writeFileSync(out + 'index.js', 'export const tokens = ' + json)
 writeFileSync(out + 'index.d.ts', 'export declare const tokens: ' + json)
 writeFileSync(
   out + 'theme.css',
-  [css('styles/tokens'), css('ui/styles/base'), mist, platformCss].join('\n'),
+  [css('styles/tokens'), css('ui/styles/base'), mist, platformCss, css('styles/hig-motion')].join('\n'),
 )
 writeFileSync('packages/ui/dist/table.css', css('ui/styles/vxe-theme'))
 const luminance = (hex) =>

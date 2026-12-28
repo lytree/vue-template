@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mist_apple_component_title">Android 原生组件示例</string>
+    <string name="mist_apple_component_description">Material3 / Android View 设计交接；仅合成内容。</string>
+    <string name="mist_apple_component_forms">表单与按钮</string>
+    <string name="mist_apple_component_search_label">搜索</string>
+    <string name="mist_apple_component_search_hint">输入示例关键词</string>
+    <string name="mist_apple_component_name_label">名称</string>
+    <string name="mist_apple_component_name_hint">输入示例名称</string>
+    <string name="mist_apple_component_submit">主要操作</string>
+    <string name="mist_apple_component_secondary">次要操作</string>
+    <string name="mist_apple_component_choices">选择与设置</string>
+    <string name="mist_apple_component_toggle">示例开关</string>
+    <string name="mist_apple_component_choice_a">每日训练</string>
+    <string name="mist_apple_component_choice_b">每周复习</string>
+    <string name="mist_apple_component_filter">显示收藏</string>
+    <string name="mist_apple_component_feedback">进度与反馈</string>
+    <string name="mist_apple_component_progress">示例进度 35%</string>
+    <string name="mist_apple_component_progress_label">示例进度</string>
+    <string name="mist_apple_component_ready">已就绪 · 不会调用实时服务。</string>
+</resources>

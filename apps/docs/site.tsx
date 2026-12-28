@@ -2,8 +2,6 @@ import { defineComponent, h, defineAsyncComponent, ref, onUnmounted, type Compon
 import {
   ArrowRight,
   ArrowUpRight,
-  Moon,
-  Sun,
   Copy,
   Check,
   ExternalLink,
@@ -18,6 +16,8 @@ import { demos, groups, links, pages, selection } from './catalog'
 import { basic, table } from './guide'
 import '@/styles/utility.scss'
 import './site.css'
+import { PreviewControls, StudioThemeToggle } from './preview-controls'
+import { previewDark } from './preview-preferences'
 
 const examples = import.meta.glob<{ default: Component }>('../../src/views/components/*.tsx')
 const views = Object.fromEntries(
@@ -263,7 +263,7 @@ const Templates = defineComponent({
                 <button class="doc-btn" onClick={() => (mobile.value = !mobile.value)}>
                   {mobile.value ? '默认宽度' : '窄屏预览'}
                 </button>
-                <a class="doc-btn" href={url} target="_blank" rel="noopener">
+                <a class="doc-btn" href={url.replace("#","&studio=1#")} target="_blank" rel="noopener">
                   独立打开 <ExternalLink size={15} />
                 </a>
               </div>
@@ -396,6 +396,9 @@ const projectCases = () => (
     </div>
   </section>
 )
+const Patterns = defineAsyncComponent(()=>import('../../templates/patterns/index'))
+const Integrations = defineAsyncComponent(()=>import('../../templates/integrations/index'))
+const NativeComponents = defineAsyncComponent(()=>import('../../templates/native-components/index'))
 const guide = () => (
   <section class="guide">
     <h1>接入指南</h1>
@@ -429,18 +432,14 @@ const guide = () => (
 export default defineComponent({
   setup() {
     const hash = ref(location.hash)
-    const dark = ref(document.documentElement.classList.contains('dark'))
+    const dark = previewDark
     const update = () => {
       hash.value = location.hash
       window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', update)
     onUnmounted(() => window.removeEventListener('hashchange', update))
-    function toggle() {
-      dark.value = !dark.value
-      document.documentElement.classList.toggle('dark', dark.value)
-      localStorage.setItem('mist-demo', dark.value ? 'dark' : 'light')
-    }
+
     return () => {
       const id = hash.value.slice(1).split('/')[0] || 'home'
       return (
@@ -457,12 +456,10 @@ export default defineComponent({
                   </a>
                 ))}
               </nav>
-              <button class="mode" aria-label="切换明暗预览" onClick={toggle}>
-                {dark.value ? <Sun /> : <Moon />}
-              </button>
+              <div class="hig-studio-actions"><PreviewControls/><StudioThemeToggle/></div>
             </div>
           </header>
-          <main class="wrap" key={hash.value}>
+          <main class="wrap hig-content-enter" key={hash.value}>
             {id === 'templates' ? (
               <Templates key={String(dark.value)} />
             ) : id === 'components' ? (
@@ -471,6 +468,12 @@ export default defineComponent({
               foundation()
             ) : id === 'cases' ? (
               projectCases()
+            ) : id === 'patterns' ? (
+              <Patterns />
+            ) : id === 'integrations' ? (
+              <Integrations />
+            ) : id === 'native' ? (
+              <NativeComponents />
             ) : id === 'guide' ? (
               guide()
             ) : (

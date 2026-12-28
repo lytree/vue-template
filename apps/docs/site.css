@@ -617,3 +617,4 @@ pre{background:var(--mist-well);color:var(--mist-text);font-family:var(--apple-f
 .case-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
 .case-card{min-width:0;padding:24px}.case-card>svg{color:var(--mist-link)}.case-card .buttons{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:720px){.case-cards{grid-template-columns:1fr}}
+.top nav{min-width:0;flex:1 1 auto;gap:clamp(.65rem,1.6vw,1.6rem);overflow-x:auto;justify-content:center}.top .hig-studio-actions{flex:none}@media(max-width:830px){.top nav{justify-content:flex-start;flex-basis:100%}}

@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict'
+import {writeFile} from 'node:fs/promises'
+const debug=process.env.INTEGRATION_CDP||'http://127.0.0.1:49141',url=process.env.INTEGRATION_URL||'http://127.0.0.1:49138/#integrations'
+const newPage=await (await fetch(debug+'/json/new?about:blank',{method:'PUT'})).json(); const targets=await (await fetch(debug+'/json/list')).json()
+const target=targets.find(t=>t.id===newPage.id)
+const ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j})
+let id=0;const pending=new Map(),errors=[]
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const f=pending.get(m.id);pending.delete(m.id);f?.(m)}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text)}
+const send=(method,params={})=>new Promise((r,j)=>{const n=++id;const timer=setTimeout(()=>{pending.delete(n);j(Error('CDP timeout: '+method))},12000);pending.set(n,m=>{clearTimeout(timer);m.error?j(m.error):r(m.result)});ws.send(JSON.stringify({id:n,method,params}))})
+const wait=ms=>new Promise(r=>setTimeout(r,ms))
+const js=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value}
+const click=async selector=>{const a=await js('(()=>{const x=document.querySelector('+JSON.stringify(selector)+');if(!x)throw Error("Not found: "+'+JSON.stringify(selector)+');x.scrollIntoView({block:"center",inline:"center"});const r=x.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');await wait(80);await send("Input.dispatchMouseEvent",{type:"mousePressed",button:"left",clickCount:1,...a});await send("Input.dispatchMouseEvent",{type:"mouseReleased",button:"left",clickCount:1,...a});await wait(180)}
+const key=async(k,code=0)=>{await send('Input.dispatchKeyEvent',{type:'keyDown',key:k,windowsVirtualKeyCode:code,nativeVirtualKeyCode:code});await send('Input.dispatchKeyEvent',{type:'keyUp',key:k,windowsVirtualKeyCode:code,nativeVirtualKeyCode:code});await wait(70)}
+const focus=async sel=>{await js('document.querySelector('+JSON.stringify(sel)+').focus()');await wait(60)}
+const visible=sel=>js('(()=>{const x=document.querySelector('+JSON.stringify(sel)+');return !!x&&x.getBoundingClientRect().width>0&&getComputedStyle(x).visibility!=="hidden"})()')
+const set=async(sel,val)=>{await js('(()=>{const x=document.querySelector('+JSON.stringify(sel)+');x.value='+JSON.stringify(val)+';x.dispatchEvent(new Event("input",{bubbles:true}))})()');await wait(80)}
+await send('Runtime.enable');await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url});await wait(1500)
+for(let i=0;i<80&&!await js('!!document.querySelector(".mt-integrations")');i++)await wait(200)
+assert(await js('!!document.querySelector(".mt-integrations")'))
+const active=sel=>js('[...document.querySelectorAll('+JSON.stringify(sel)+')].filter(x=>x.classList.contains("ani--enter")).length')
+const textClick=async(sel,label)=>{const ok=await js('(()=>{const x=[...document.querySelectorAll('+JSON.stringify(sel)+')].find(x=>x.textContent.trim()==='+JSON.stringify(label)+');if(!x)return false;x.click();return true})()');assert(ok,label);await wait(200)}
+const palette=()=>js('(()=>{const s=getComputedStyle(document.documentElement);return [s.getPropertyValue("--vxe-ui-font-primary-color").trim(),s.getPropertyValue("--ui-primary").trim(),s.getPropertyValue("--vxe-ui-layout-background-color").trim(),s.getPropertyValue("--ui-card").trim()]})()')
+const colors=await palette();assert.equal(colors[0],colors[1]);assert.equal(colors[2],colors[3])
+await click('.mt-vxe-date input')
+assert.equal(await active('.vxe-date-picker--panel'),1)
+assert(await js('!![...document.querySelectorAll(".vxe-date-picker--panel.ani--enter")].find(x=>x.parentElement===document.body)'))
+assert(await js('getComputedStyle(document.querySelector(".mt-vxe-date")).outlineWidth==="2px"'))
+await key('Escape',27);await wait(300)
+assert.equal(await active('.vxe-date-picker--panel'),0)
+await click('.mt-vxe-select input')
+assert.equal(await active('.vxe-select--panel'),1)
+await key('ArrowDown',40);await key('Enter',13);await wait(300)
+assert.equal(await js('document.querySelector(".mt-vxe-select input").value'),'完成')
+await click('.mt-vxe-select input');await key('Escape',27);await wait(250)
+assert.equal(await active('.vxe-select--panel'),0)
+await click('.mt-vxe-number .vxe-number-input--plus-btn')
+assert.equal(await js('document.querySelector(".mt-vxe-number input").value'),'9')
+assert(await js('[...document.querySelectorAll(".mt-integrations input")].filter(x=>x.disabled).length>=3'))
+await click('.vxe-header--column.col--filter .vxe-filter--btn')
+await click('.vxe-table--filter-body [title="完成"]')
+await textClick('.vxe-table--filter-footer button','筛选')
+assert.equal(await js('document.querySelectorAll(".vxe-body--row").length'),1)
+assert(await js('document.querySelector(".vxe-body--row").innerText.includes("组件验收")'))
+await click('.vxe-body--row:first-child td.col--edit')
+
+assert(await js('!!document.querySelector(".vxe-body--row input")'))
+await set('.vxe-body--row input','17')
+await key('Enter',13);await click('.mt-integration-heading h1')
+assert(await js('document.querySelector(".vxe-body--row").innerText.includes("17")'))
+await click('.vxe-header--column.col--filter .vxe-filter--btn')
+await textClick('.vxe-table--filter-footer button','重置')
+assert.equal(await js('document.querySelectorAll(".vxe-body--row").length'),4)
+await click('.mt-vxe-range input')
+assert.equal(await active('.vxe-date-range-picker--panel'),1)
+await key('Escape',27);await wait(250);assert.equal(await active('.vxe-date-range-picker--panel'),0)
+await click('.mt-vxe-multi input');assert.equal(await active('.vxe-select--panel'),1);await key('Escape',27)
+await click('.mt-vxe-cascader input');assert.equal(await active('.vxe-cascader--panel'),1);await key('Escape',27)
+await click('button[aria-label="配色与动效"]');await click('.hig-studio-presets button:not([aria-label="强调色 森林绿"])');const beforeGreen=await palette()
+await click('button[aria-label="强调色 森林绿"]')
+const custom=await palette();assert.equal(custom[0],custom[1]);assert.notEqual(custom[0],beforeGreen[0]);assert.equal(custom[2],custom[3])
+console.log('colors',colors,custom)
+await key('Escape',27);await wait(300)
+await click('button[aria-label="切换明暗预览"]')
+const other=await palette();assert.equal(other[0],other[1]);assert.equal(other[2],other[3]);assert.notEqual(other[2],colors[2]);await click('.mt-vxe-select input');const actual=await js('(()=>{const x=document.querySelector(".vxe-select--panel.ani--enter");const selected=x?.querySelector(".vxe-select-option.is--selected");const wrap=x?.querySelector(".vxe-select--panel-wrapper");return {selected:selected?getComputedStyle(selected).color:null,background:wrap?getComputedStyle(wrap).backgroundColor:null,primary:getComputedStyle(document.documentElement).getPropertyValue("--ui-primary"),card:getComputedStyle(document.documentElement).getPropertyValue("--ui-card")}})()');const rgb=async x=>js('(()=>{const e=document.createElement("span");e.style.color='+JSON.stringify(x.trim())+';document.body.appendChild(e);const color=getComputedStyle(e).color;e.remove();return color})()');assert.equal(actual.selected,await rgb(actual.primary));assert.equal(actual.background,await rgb(actual.card));console.log('actual popup',actual);await key('Escape',27)
+if(process.env.INTEGRATION_CAPTURE){await js('window.scrollTo(0,0)');await wait(200);const img=await send('Page.captureScreenshot',{format:'png'});await writeFile(new URL('./qa-integrations-desktop.png',import.meta.url),Buffer.from(img.data,'base64'))};await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});await wait(300)
+assert(await js('document.documentElement.scrollWidth<=innerWidth+1'))
+assert(await js('document.querySelector(".mt-vxe-date").getBoundingClientRect().width<=innerWidth'))
+assert.equal(errors.length,0,errors.join('\n'))
+if(process.env.INTEGRATION_CAPTURE){const img=await send('Page.captureScreenshot',{format:'png'});await writeFile(new URL('./qa-integration.png',import.meta.url),Buffer.from(img.data,'base64'))}
+console.log(JSON.stringify({views:2,interactionChecks:12,errors:errors.length}))
+ws.close()

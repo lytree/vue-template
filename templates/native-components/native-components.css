@@ -1,0 +1,71 @@
+.nc-root{color:var(--mist-text);font-family:var(--ui-font-family,system-ui);min-width:0}
+.nc-root *{box-sizing:border-box}
+.nc-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.nc-intro small{font-size:11px;font-weight:650;letter-spacing:.1em;color:var(--mist-link)}
+.nc-intro h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em;line-height:1.12;margin:6px 0 10px}
+.nc-intro p{max-width:750px;margin:0;color:var(--mist-muted);line-height:1.5}
+.nc-platforms{display:flex;gap:5px;background:var(--mist-well);padding:4px;border-radius:12px}
+.nc-platforms button,.nc-webnav button,.nc-tabbar button{border:0;background:transparent;color:var(--mist-text);cursor:pointer;font:inherit}
+.nc-platforms button{min-width:86px;min-height:38px;border-radius:9px;padding:7px 12px}
+.nc-platforms button[aria-pressed=true],.nc-webnav button[aria-current=page]{background:var(--mist-card);color:var(--mist-link);font-weight:650}
+.nc-layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px;align-items:start}
+.nc-spec{background:var(--mist-card);padding:16px;border:1px solid var(--mist-border);border-radius:14px;display:grid;gap:14px;min-width:0}
+.nc-spec h2{font-size:17px;margin:0}
+.nc-spec small,.nc-spec strong{display:block;font-size:13px}
+.nc-spec small,.nc-spec p{color:var(--mist-muted)}
+.nc-spec p{font-size:12px;line-height:1.7;margin:0}
+.nc-spec a{font-size:13px;color:var(--mist-link)}
+.nc-device{border:1px solid var(--mist-border);border-radius:18px;min-width:0;width:100%;background:var(--mist-canvas);overflow:hidden;max-width:100%;margin-inline:auto}
+.nc-device.nc-mobile{max-width:430px}
+.nc-appbar{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:56px;padding:5px 12px;background:var(--mist-card);border-bottom:1px solid var(--mist-border)}
+.nc-appbar>div{display:flex;gap:2px}
+.nc-appbar strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nc-appbar button{padding:5px;min-width:var(--ui-control);min-height:var(--ui-control)}
+.nc-webnav,.nc-tabbar{display:flex;gap:4px;background:var(--mist-card);border-bottom:1px solid var(--mist-border);padding:5px 10px}
+.nc-webnav button,.nc-tabbar button{display:flex;align-items:center;gap:6px;border-radius:9px;padding:8px 12px;min-height:var(--ui-control)}
+.nc-webnav button[aria-current=page]{background:var(--mist-tint)}
+.nc-tabbar{border-top:1px solid var(--mist-border);border-bottom:0;justify-content:space-around}
+.nc-tabbar button{flex-direction:column;flex:1;min-height:52px;justify-content:center;font-size:11px;color:var(--mist-muted)}
+.nc-tabbar button[aria-current=page]{color:var(--mist-link);background:var(--mist-tint)}
+.nc-body{padding:14px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nc-mobile .nc-body{grid-template-columns:1fr}
+.nc-title{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.nc-title small{color:var(--mist-muted);font-size:12px}
+.nc-title h2{font-size:25px;letter-spacing:-.03em;margin:3px 0}
+.nc-card{border:1px solid var(--mist-border);background:var(--mist-card);border-radius:12px;padding:13px;display:grid;gap:10px;min-width:0;align-content:start}
+.nc-card h3{font-size:14px;margin:0;color:var(--mist-text)}
+.nc-card p{margin:0;color:var(--mist-muted);font-size:12px}
+.nc-controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.nc-search{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:7px;color:var(--mist-muted)}
+.nc-list{min-width:0;border:1px solid var(--mist-border);border-radius:9px;overflow:hidden}
+.nc-row{display:flex;align-items:center;gap:8px;padding:5px 7px;min-height:var(--ui-control);min-width:0}
+.nc-list .nc-row+.nc-row,.nc-card>.nc-row+.nc-row{border-top:1px solid var(--mist-border)}
+.nc-row>i{display:grid;place-items:center;flex:none;width:32px;height:32px;color:var(--mist-link);background:var(--mist-tint);border-radius:8px}
+.nc-row>span{flex:1;min-width:0}
+.nc-row strong,.nc-row small{display:block}
+.nc-row strong{font-size:13px}.nc-row small{color:var(--mist-muted);font-size:11px;margin-top:2px}
+.nc-list-detail,.nc-native-check{background:transparent;border:0;color:var(--mist-text);font:inherit;cursor:pointer;min-height:var(--ui-control)}
+.nc-list-detail{display:grid;flex:1;min-width:0;justify-items:start;text-align:left;padding:6px;overflow-wrap:anywhere}
+.nc-list-detail:hover{background:var(--mist-well);border-radius:7px}
+.nc-native-check{display:grid;place-items:center;min-width:44px;color:var(--mist-link)}
+.nc-native-check span{width:19px;height:19px;border:1px solid var(--mist-outline);border-radius:50%}
+.nc-device[data-platform-preview=Android]{--ui-control:48px;--ui-control-sm:48px;--ui-control-lg:52px}
+.nc-device[data-platform-preview=iOS]{--ui-control:44px;--ui-control-sm:44px;--ui-control-lg:48px}
+.nc-device.nc-mobile .nc-controls button{min-height:var(--ui-control)}
+.nc-device.nc-mobile .nc-row{min-height:var(--ui-control)}
+.nc-device.nc-mobile .nc-row button[role=checkbox]{min-width:var(--ui-control);min-height:var(--ui-control)}
+.nc-slider{min-width:0;width:55%;flex:1}
+.nc-load{display:grid;gap:9px;padding:10px;color:var(--mist-muted);font-size:12px}
+.nc-detail{width:min(420px,calc(100vw - 32px))!important}
+.nc-detail-mobile .nc-controls button{min-height:44px}
+.nc-root button:focus-visible{outline:2px solid var(--mist-focus);outline-offset:2px}
+@media(max-width:760px){.nc-layout{grid-template-columns:1fr}.nc-spec{grid-template-columns:repeat(2,minmax(0,1fr))}.nc-spec h2,.nc-spec p{grid-column:1/-1}.nc-body{grid-template-columns:1fr}.nc-platforms{width:100%}.nc-platforms button{flex:1;min-height:44px}.nc-appbar{padding-inline:5px}.nc-appbar button{min-height:44px}}
+.nc-retry{display:grid;gap:8px;justify-items:start}.nc-retry>*:first-child{width:100%}
+.nc-device[data-platform-preview=iOS] .nc-row button[role=checkbox]{border-radius:50%}
+.nc-device[data-platform-preview=Android] .nc-appbar button{min-height:48px;min-width:48px}
+/* Keep icon affordance 20px while preserving native-sized hit target. */
+.nc-device.nc-mobile .nc-row button[role=checkbox]{background:transparent;border-color:transparent;position:relative}
+.nc-device.nc-mobile .nc-row button[role=checkbox]::before{content:"";position:absolute;width:20px;height:20px;border:1px solid var(--mist-outline);background:var(--mist-card);border-radius:5px;transition:background-color var(--hig-motion-feedback) ease,border-color var(--hig-motion-feedback) ease}
+.nc-device[data-platform-preview=iOS] .nc-row button[role=checkbox]::before{border-radius:50%}
+.nc-device.nc-mobile .nc-row button[role=checkbox][aria-checked=true]::before{background:var(--mist-primary);border-color:var(--mist-primary)}
+.nc-device.nc-mobile .nc-row button[role=checkbox] svg{position:relative;z-index:1}

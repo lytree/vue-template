@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mist_apple_state_error">无法加载，请重试</string>
+    <string name="mist_apple_state_retry_detail">保留本地内容，重试不会重复提交。</string>
+    <string name="mist_apple_state_retry">重试</string>
+</resources>

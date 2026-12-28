@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="MistAppleComponentInput" parent="android:style/Widget.Material.EditText">
+        <item name="android:minHeight">@dimen/mist_apple_touch</item>
+        <item name="android:textSize">@dimen/mist_apple_font_body</item>
+        <item name="android:textColor">@color/mist_apple_text</item>
+        <item name="android:textColorHint">@color/mist_apple_muted</item>
+        <item name="android:backgroundTint">@color/mist_apple_component_input_tint</item>
+    </style>
+    <style name="MistAppleComponentChoice">
+        <item name="android:minHeight">@dimen/mist_apple_touch</item>
+        <item name="android:minWidth">@dimen/mist_apple_touch</item>
+        <item name="android:textSize">@dimen/mist_apple_font_body</item>
+        <item name="android:textColor">@color/mist_apple_component_secondary_text</item>
+        <item name="android:buttonTint">@color/mist_apple_component_choice_tint</item>
+    </style>
+    <style name="MistAppleComponentSwitch" parent="android:style/Widget.Material.CompoundButton.Switch">
+        <item name="android:minHeight">@dimen/mist_apple_touch</item>
+        <item name="android:minWidth">@dimen/mist_apple_touch</item>
+        <item name="android:textSize">@dimen/mist_apple_font_body</item>
+        <item name="android:textColor">@color/mist_apple_component_secondary_text</item>
+        <item name="android:thumbTint">@color/mist_apple_switch_thumb</item>
+        <item name="android:trackTint">@color/mist_apple_switch_track</item>
+    </style>
+    <style name="MistAppleComponentSecondaryButton" parent="android:style/Widget.Material.Button">
+        <item name="android:minHeight">@dimen/mist_apple_touch</item>
+        <item name="android:minWidth">@dimen/mist_apple_touch</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">@dimen/mist_apple_font_subhead</item>
+        <item name="android:textColor">@color/mist_apple_component_secondary_text</item>
+        <item name="android:background">@drawable/mist_apple_component_secondary_background</item>
+    </style>
+    <style name="MistAppleComponentProgress" parent="android:style/Widget.Material.ProgressBar.Horizontal">
+        <item name="android:progressTint">@color/mist_apple_primary</item>
+        <item name="android:progressBackgroundTint">@color/mist_apple_well</item>
+        <item name="android:indeterminateTint">@color/mist_apple_primary</item>
+    </style>
+</resources>

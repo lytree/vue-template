@@ -33,3 +33,18 @@ describe('对话框的键盘交互', () => {
     })
   }
 })
+
+it('自定义弹窗样式只落在内容节点，不限制固定遮罩包装层尺寸', async () => {
+  const wrapper = mount(Dialog.Root, {
+    attachTo: document.body,
+    props: { defaultOpen: true },
+    slots: { default: () => h(Dialog.Popup, { class: 'test-dialog-surface', size: 'lg' }, () => '内容') },
+  })
+  try {
+    await nextTick()
+    const popup = wrapper.get('[role=dialog]')
+    expect(popup.classes()).toContain('test-dialog-surface')
+    expect(popup.element.parentElement?.classList.contains('test-dialog-surface')).toBe(false)
+    expect(popup.element.parentElement?.className).not.toMatch(/size-lg/)
+  } finally { wrapper.unmount() }
+})

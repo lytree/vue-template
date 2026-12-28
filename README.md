@@ -9,6 +9,9 @@
 | [产品设计与品牌手册](DESIGN.md) | Apple HIG 语义、布局、动效和 Android 原生交接 |
 | [组件接入](COMPONENT-GUIDE.md) | 安装、样式、表格和事件 |
 | [页面模板索引](templates/README.md) | 19 个通用页面、Android 原生令牌与两个完整产品案例 |
+| [三端组件实验室](templates/native-components/README.md) | Web、Android、iOS 的组件规范和交互样板 |
+| [第三方组件适配](templates/integrations/README.md) | VXE 真组件和动态色板样式适配 |
+| [产品交互状态](templates/patterns/README.md) | 完整业务状态与错误恢复的交互样板 |
 | [迁移说明](MIGRATION.md) | 从项目内置组件过渡到独立包 |
 | [验收记录](VALIDATION.md) | 本地复用与浏览器检查 |
 

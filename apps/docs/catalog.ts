@@ -57,6 +57,9 @@ export const links = {
   components: '组件',
   templates: '页面模板',
   cases: '项目案例',
+  patterns: '交互状态',
+  integrations: '第三方组件',
+  native: '三端组件',
   guide: '接入指南',
 }
 export const selection = (id: string) => pages.find((p) => p.id === id) || pages[0]

@@ -36,6 +36,7 @@ export function writeNativeAndroid(out, apple, spec) {
     '        <item name="android:minHeight">@dimen/mist_apple_touch</item>\n        <item name="android:minWidth">@dimen/mist_apple_touch</item>\n'+
     '        <item name="android:textAllCaps">false</item>\n        <item name="android:background">@drawable/mist_apple_button_background</item>\n'+
     '        <item name="android:textColor">@color/mist_apple_button_text</item>\n    </style>'))
+  write('res/values/mist_apple_motion.xml', xml(Object.entries(spec.motionMs).map(([name,value])=>'    <integer name="'+resName('motion_'+name)+'">'+value+'</integer>').join('\n')))
   const wrap = (tag,body)=>'<?xml version="1.0" encoding="utf-8"?>\n<'+tag+' xmlns:android="http://schemas.android.com/apk/res/android">\n'+body+'\n</'+tag+'>\n'
   const shape = (role,radius)=>'<shape android:shape="rectangle"><solid android:color="@color/'+resName(role)+'"/><corners android:radius="@dimen/'+resName('radius_'+radius)+'"/></shape>'
   write('res/drawable/mist_apple_card.xml', '<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><solid android:color="@color/mist_apple_card"/><corners android:radius="@dimen/mist_apple_radius_18"/></shape>\n')
@@ -54,10 +55,21 @@ export function writeNativeAndroid(out, apple, spec) {
     palette('MistAppleLight',apple.light)+palette('MistAppleDark',apple.dark)+
     '\nobject MistAppleDimensions {\n    val minTouch = '+spec.minTouchDp+'.dp\n    val nav = '+spec.navBarDp+'.dp\n    val tabBar = '+spec.tabBarDp+'.dp\n    val gutter = '+spec.gutterDp+'.dp\n'+
     Object.entries(spec.fontSp).map(([k,n])=>'    val '+k+' = '+n+'.sp').join('\n')+'\n'+
-    spec.radiusDp.map(n=>'    val radius'+n+' = '+n+'.dp').join('\n')+'\n}\n'
+    spec.radiusDp.map(n=>'    val radius'+n+' = '+n+'.dp').join('\n')+'\n}\n\nobject MistAppleMotion {\n'+Object.entries(spec.motionMs).map(([k,n])=>'    const val '+k+'Ms = '+n).join('\n')+'\n}\n'
   write('compose/MistAppleTokens.kt', kotlin)
   copyFileSync('templates/android-native/MistAppleSettings.kt',join(root,'compose/MistAppleSettings.kt'))
+  copyFileSync('templates/android-native/MistAppleStatePanel.kt',join(root,'compose/MistAppleStatePanel.kt'))
   mkdirSync(join(root,'res/layout'),{recursive:true})
   copyFileSync('templates/android-native/mist_apple_settings.xml', join(root,'res/layout/mist_apple_settings.xml'))
+  copyFileSync('templates/android-native/mist_apple_state_panel.xml', join(root,'res/layout/mist_apple_state_panel.xml'))
+  copyFileSync('templates/android-native/mist_apple_state_strings.xml', join(root,'res/values/mist_apple_state_strings.xml'))
+  // Reusable native component gallery and independent framework View counterparts.
+  for (const name of ['MistAppleComponents.kt','MistAppleComponentDemo.kt']) copyFileSync('templates/android-native/'+name,join(root,'compose',name))
+  for (const [folder, names] of [
+    ['layout',['mist_apple_component_demo.xml']],
+    ['values',['mist_apple_component_strings.xml','mist_apple_component_styles.xml']],
+    ['drawable',['mist_apple_component_secondary_background.xml']],
+    ['color',['mist_apple_component_secondary_text.xml','mist_apple_component_input_tint.xml','mist_apple_component_choice_tint.xml']]
+  ]) for (const name of names) copyFileSync('templates/android-native/'+name,join(root,'res',folder,name))
   copyFileSync('templates/android-native/README.md',join(root,'README.md'))
 }

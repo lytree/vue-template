@@ -7,7 +7,7 @@
      • 暗色模式只需覆盖 shadcn 原始令牌，表格自动跟随，不用再写一遍 .dark 分支
    ============================================================================ */
 
-:root {
+html:root {
   /* 字体 */
   --vxe-ui-font-family: var(--ui-font-family, inherit);
   --vxe-ui-font-size-default: 14px;
@@ -48,7 +48,7 @@
   /* 输入 / 弹层 */
   --vxe-ui-input-border-color: var(--ui-border);
   --vxe-ui-input-disabled-color: var(--ui-muted-foreground-70);
-  --vxe-ui-input-disabled-background-color: var(--ui-accent);
+  --vxe-ui-input-disabled-background-color: var(--ui-muted-60);
   --vxe-ui-input-placeholder-color: var(--ui-muted-foreground-70);
   --vxe-ui-input-height-default: var(--ui-control);
   --vxe-ui-input-height-mini: 22px;
@@ -97,14 +97,14 @@
   --vxe-ui-status-info-darken-color: color-mix(in srgb, var(--ui-info) 85%, var(--ui-foreground));
   --vxe-ui-status-info-disabled-color: color-mix(in srgb, var(--ui-info) 50%, transparent);
   --vxe-ui-status-info-tinge-color: color-mix(in srgb, var(--ui-info) 15%, transparent);
-  --vxe-ui-status-danger-lighten-color: hsl(var(--destructive) / 0.75);
-  --vxe-ui-status-danger-darken-color: hsl(var(--destructive) / 0.9);
-  --vxe-ui-status-danger-disabled-color: hsl(var(--destructive) / 0.5);
-  --vxe-ui-status-danger-tinge-color: hsl(var(--destructive) / 0.15);
-  --vxe-ui-status-error-lighten-color: hsl(var(--destructive) / 0.75);
-  --vxe-ui-status-error-darken-color: hsl(var(--destructive) / 0.9);
-  --vxe-ui-status-error-disabled-color: hsl(var(--destructive) / 0.5);
-  --vxe-ui-status-error-tinge-color: hsl(var(--destructive) / 0.15);
+  --vxe-ui-status-danger-lighten-color: color-mix(in srgb,var(--ui-destructive) 75%,transparent);
+  --vxe-ui-status-danger-darken-color: color-mix(in srgb,var(--ui-destructive) 85%,var(--ui-foreground));
+  --vxe-ui-status-danger-disabled-color: color-mix(in srgb,var(--ui-destructive) 50%,transparent);
+  --vxe-ui-status-danger-tinge-color: color-mix(in srgb,var(--ui-destructive) 15%,transparent);
+  --vxe-ui-status-error-lighten-color: color-mix(in srgb,var(--ui-destructive) 75%,transparent);
+  --vxe-ui-status-error-darken-color: color-mix(in srgb,var(--ui-destructive) 85%,var(--ui-foreground));
+  --vxe-ui-status-error-disabled-color: color-mix(in srgb,var(--ui-destructive) 50%,transparent);
+  --vxe-ui-status-error-tinge-color: color-mix(in srgb,var(--ui-destructive) 15%,transparent);
 
   /* 复选框 / 单选：未选中底色跟卡片走；勾与点的颜色跟 primary-foreground 走
      （暗色下 primary 接近白色，写死 #fff 会让勾隐形） */
@@ -175,7 +175,7 @@
   --vxe-ui-table-row-radio-checked-background-color: var(--ui-accent);
   --vxe-ui-table-row-hover-radio-checked-background-color: var(--ui-accent);
   --vxe-ui-table-validate-error-color: var(--ui-destructive);
-  --vxe-ui-table-validate-error-cell-background-color: hsl(var(--destructive) / 0.1);
+  --vxe-ui-table-validate-error-cell-background-color: color-mix(in srgb,var(--ui-destructive) 10%,transparent);
   --vxe-ui-toolbar-custom-active-background-color: var(--ui-accent);
 }
 
@@ -191,8 +191,8 @@
        落回 vxe 官方暗色默认值，正好补齐盲区。
    下面只处理两种主题下都需要特殊化的个别值。
    ============================================================ */
-.dark,
-[data-vxe-ui-theme='dark'] {
+html:root.dark,
+html:root[data-vxe-ui-theme='dark'] {
   /* vxe 的固定列阴影色在暗底下几乎不可见，单独加深 */
   --vxe-ui-table-fixed-left-scrolling-box-shadow: 6px 0 6px -4px rgba(0, 0, 0, 0.6);
   --vxe-ui-table-fixed-right-scrolling-box-shadow: -6px 0 6px -4px rgba(0, 0, 0, 0.6);
@@ -213,4 +213,66 @@
 .vxe-pager {
   padding: var(--space-3) 0 0;
   font-size: 14px;
+}
+
+/* VXE 4.21.28 / Table 4.24.16: actual vendor variable names. Use root
+   specificity so the portaled popups inherit app colors regardless of VxeUI theme. */
+html:root {
+  --vxe-ui-base-border-radius: var(--ui-radius);
+  --vxe-ui-input-date-picker-hover-background-color: var(--ui-accent);
+  --vxe-ui-input-date-picker-selected-color: var(--ui-primary-foreground);
+  --vxe-ui-input-date-picker-festival-selected-color: var(--ui-primary-foreground);
+  --vxe-ui-input-date-notice-background-color: var(--ui-primary);
+  --vxe-ui-input-date-picker-notice-selected-background-color: var(--ui-primary-foreground);
+  --vxe-ui-input-date-time-confirm-button-color: var(--ui-primary-foreground);
+  --vxe-ui-input-date-extra-color: var(--ui-muted-foreground);
+  --vxe-ui-input-date-extra-important-color: var(--ui-warning);
+  --vxe-ui-input-date-festival-color: var(--ui-muted-foreground);
+  --vxe-ui-input-date-festival-important-color: var(--ui-destructive);
+  --vxe-ui-input-number-disabled-color: var(--ui-muted-foreground-70);
+  --vxe-ui-number-input-control-button-color: var(--ui-well, var(--ui-muted-60));
+  --vxe-ui-input-count-color: var(--ui-muted-foreground);
+  --vxe-ui-input-count-error-color: var(--ui-destructive);
+  --vxe-ui-select-title-color: var(--ui-foreground);
+  --vxe-ui-tree-node-current-background-color: var(--ui-accent);
+  --vxe-ui-tree-node-hover-background-color: var(--ui-accent);
+  --vxe-ui-tree-node-hover-current-background-color: var(--ui-accent);
+  --vxe-ui-tree-node-checkbox-checked-background-color: var(--ui-accent);
+  --vxe-ui-tree-node-hover-checkbox-checked-background-color: var(--ui-accent);
+  --vxe-ui-tree-node-radio-checked-background-color: var(--ui-accent);
+  --vxe-ui-tree-node-hover-radio-checked-background-color: var(--ui-accent);
+  --vxe-ui-tree-node-checkbox-checked-color: var(--ui-primary);
+  --vxe-ui-tree-node-checkbox-indeterminate-color: var(--ui-primary);
+  --vxe-ui-tree-node-line-color: var(--ui-border);
+  --vxe-ui-tree-drag-over-background-color: var(--ui-accent);
+  --vxe-ui-upload-drag-over-background-color: var(--ui-accent);
+  --vxe-ui-loading-color: var(--ui-primary);
+  --vxe-ui-checkbox-border-radius: 4px;
+}
+
+/* The VXE wrappers receive focus from their native input. Visible focus without
+   moving layout, shared hover/disabled surfaces, no replacement of internals. */
+:is(.vxe-date-picker,.vxe-date-range-picker,.vxe-select,.vxe-number-input,.vxe-cascader,.vxe-color-picker,.vxe-input):not(.is--disabled):focus-within {
+  outline: 2px solid var(--ui-ring, var(--ui-primary));
+  outline-offset: 2px;
+  border-radius: var(--ui-radius);
+}
+:is(.vxe-date-picker,.vxe-date-range-picker,.vxe-select,.vxe-number-input,.vxe-cascader,.vxe-color-picker,.vxe-input):not(.is--disabled) {
+  transition: outline-color var(--ui-duration-fast, 120ms), border-color var(--ui-duration-fast, 120ms);
+}
+/* Menus may be teleported outside individual examples. */
+:is(.vxe-select--panel,.vxe-date-picker--panel,.vxe-date-range-picker--panel,.vxe-cascader--panel,.vxe-color-picker--panel,.vxe-table--filter-wrapper) {
+  color: var(--ui-foreground);
+  font-family: var(--ui-font-family);
+  border-radius: var(--ui-radius);
+}
+.hig-motion-off :is(.vxe-date-picker,.vxe-date-range-picker,.vxe-select,.vxe-number-input,.vxe-cascader,.vxe-color-picker,.vxe-input),
+.hig-motion-off :is(.vxe-select--panel,.vxe-date-picker--panel,.vxe-date-range-picker--panel,.vxe-cascader--panel,.vxe-color-picker--panel,.vxe-table--filter-wrapper) {
+  transition: none !important; animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.vxe-date-picker,.vxe-date-range-picker,.vxe-select,.vxe-number-input,.vxe-cascader,.vxe-color-picker,.vxe-input),
+  :is(.vxe-select--panel,.vxe-date-picker--panel,.vxe-date-range-picker--panel,.vxe-cascader--panel,.vxe-color-picker--panel,.vxe-table--filter-wrapper) {
+    transition: none !important; animation: none !important;
+  }
 }
