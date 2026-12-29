@@ -484,4 +484,4 @@ export default function AdminPage() {
 
 ## 三端组件及第三方适配
 
-文档站 #native 以真实 Web 组件展示三端设备尺寸和同一组业务状态；#integrations 使用实际 VXE 4.21.28 / 4.24.16 组件。Android 与 iOS 使用宿主原生 Compose / SwiftUI 源文件，不以 WebView 替代。详见 [三端组件](templates/native-components/README.md)、[VXE 样式桥接](templates/integrations/README.md)、[Android](templates/android-native/README.md)、[iOS](templates/ios-native/README.md)。构建后原生交接集中 tokens/dist/android 与 tokens/dist/ios。动态颜色与减少动画由宿主语义 token 驱动，而不是写死第三方主题。
+文档站 #components/lab 以真实 Web 组件展示三端设备尺寸和同一组业务状态；#components/third-party 使用实际 VXE 4.21.28 / 4.24.16 组件。Android 与 iOS 使用宿主原生 Compose / SwiftUI 源文件，不以 WebView 替代。详见 [三端组件](templates/native-components/README.md)、[VXE 样式桥接](templates/integrations/README.md)、[Android](templates/android-native/README.md)、[iOS](templates/ios-native/README.md)。构建后原生交接集中 tokens/dist/android 与 tokens/dist/ios。动态颜色与减少动画由宿主语义 token 驱动，而不是写死第三方主题。

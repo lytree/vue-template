@@ -59,11 +59,9 @@ export const demos = {
 export const links = {
   home: '概览',
   brand: '设计基础',
-  components: '组件',
+  components: '组件库',
   templates: '页面模板',
   cases: '项目案例',
-  integrations: '第三方组件',
-  native: '三端组件',
   guide: '接入指南',
 }
 export const selection = (id: string) => pages.find((p) => p.id === id) || pages[0]

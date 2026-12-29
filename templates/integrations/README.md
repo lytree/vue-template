@@ -1,6 +1,6 @@
 # 第三方组件适配 · VXE
 
-文档中心入口：#integrations。复用现有 VXE PC UI 4.21.28 与 VXE Table 4.24.16，不新增依赖，不访问业务后端。
+统一组件库入口：#components（Web），其中 #components/third-party 为第三方 VXE 分类及 9 个独立介绍。旧 #integrations 网址自动重定向。复用现有 VXE PC UI 4.21.28 与 VXE Table 4.24.16，不新增依赖，不访问业务后端。
 
 ## 实际控件及用途
 
@@ -27,6 +27,6 @@
 ## 验收
 
 - 从 template 根：pnpm exec vitest run --config templates/integrations/vitest.config.ts templates/integrations/integration.test.ts，2/2 基础安装组件与检索恢复。
-- 真实 Edge 159，实际 #integrations 页面：1440 和 390 CSS px，无整页横向溢出，零 JS 异常；日期/范围弹层、BODY 传送、键盘 Escape、ArrowDown + Enter、数字步进、禁用状态、原生筛选及编辑（12 → 17，行搜索重置）、搜索型单/多选、级联、动态色板、明暗切换与 popup 计算颜色。
+- 真实 Edge 159，实际 #components/third-party 页面：1440 和 390 CSS px，无整页横向溢出，零 JS 异常；日期/范围弹层、BODY 传送、键盘 Escape、ArrowDown + Enter、数字步进、禁用状态、原生筛选及编辑（12 → 17，行搜索重置）、搜索型单/多选、级联、动态色板、明暗切换与 popup 计算颜色。
 - edge-test.mjs 需要独立 docs 服务与独立无头 Edge CDP：设置 INTEGRATION_URL 与 INTEGRATION_CDP；可选 INTEGRATION_CAPTURE=1 生成桌面/移动截图。测试只使用本地合成记录。
 - 未测试真实触笔/手机硬件、业务表单提交、远端数据或上传；本轮没有新增第三方上传组件，以免重复已有上传实现。其他高级 VXE 插件、数据量性能与全量 API 不属于此样例。

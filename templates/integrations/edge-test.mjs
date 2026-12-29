@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {writeFile} from 'node:fs/promises'
-const debug=process.env.INTEGRATION_CDP||'http://127.0.0.1:49141',url=process.env.INTEGRATION_URL||'http://127.0.0.1:49138/#integrations'
+const debug=process.env.INTEGRATION_CDP||'http://127.0.0.1:49141',url=process.env.INTEGRATION_URL||'http://127.0.0.1:49138/#components/third-party'
 const newPage=await (await fetch(debug+'/json/new?about:blank',{method:'PUT'})).json(); const targets=await (await fetch(debug+'/json/list')).json()
 const target=targets.find(t=>t.id===newPage.id)
 const ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j})
@@ -45,7 +45,7 @@ await click('.vxe-body--row:first-child td.col--edit')
 
 assert(await js('!!document.querySelector(".vxe-body--row input")'))
 await set('.vxe-body--row input','17')
-await key('Enter',13);await click('.mt-integration-heading h1')
+await key('Enter',13);await click('.cl-header h1')
 assert(await js('document.querySelector(".vxe-body--row").innerText.includes("17")'))
 await click('.vxe-header--column.col--filter .vxe-filter--btn')
 await textClick('.vxe-table--filter-footer button','重置')

@@ -12,7 +12,7 @@ async function until(expr){for(let i=0;i<80;i++){try{if(await ev(expr))return}ca
 await c('Runtime.enable');await c('Page.enable');await c('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false})
 await until('document.querySelectorAll(".cd-card").length>20')
 const cards=await ev('[...document.querySelectorAll(".cd-card")].map(a=>({href:a.getAttribute("href"),name:a.querySelector("strong").textContent.trim()}))')
-assert.equal(new Set(cards.map(a=>a.href)).size,cards.length)
+assert.equal(cards.length,80);assert.equal(cards.filter(a=>a.href.startsWith("#components/third-party/")).length,9);assert.equal(new Set(cards.map(a=>a.href)).size,cards.length)
 assert(!cards.some(a=>["Table","Tree","Select","Combobox","NumberField"].includes(a.name)))
 const fails=[]
 for(const card of cards){await ev('location.hash='+JSON.stringify(card.href));try{await until('document.querySelector(".cd-intro h2")?.textContent.trim()==='+JSON.stringify(card.name)+'&&document.querySelectorAll("[data-demo-title]").length===1&&!!document.querySelector(".cd-api")&&document.querySelectorAll(".cd-example").length===2')}catch(e){fails.push(card)}}

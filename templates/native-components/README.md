@@ -1,6 +1,6 @@
 # 三端组件实验室
 
-文档入口 `/#native`。真实 Web 组件提供可操作的平台预览：Web 32–40px 紧凑工具条、Android 48dp（浏览器近似 48CSS px）和 iOS 44pt（浏览器近似 44CSS px）触控目标；移动端用顶部导航与底部标签。跨端切换保留同一组输入、勾选、设置和进度。全局「配色与动效」可即时切换和自定义颜色。
+文档入口 `/#components/lab`。真实 Web 组件提供可操作的平台预览：Web 32–40px 紧凑工具条、Android 48dp（浏览器近似 48CSS px）和 iOS 44pt（浏览器近似 44CSS px）触控目标；移动端用顶部导航与底部标签。跨端切换保留同一组输入、勾选、设置和进度。全局「配色与动效」可即时切换和自定义颜色。
 
 | 分类 | 真实 Web 组件与场景 |
 |---|---|
@@ -16,7 +16,7 @@ Web 另有 [组件库](../../COMPONENT-GUIDE.md)、[VXE 第三方组件](../inte
 
 ## Ant Design Mobile 功能对照（保持 Apple HIG 视觉）
 
-公开目录：[#native/mobile](https://lytree.github.io/vue-template/#native/mobile)，参考 [Ant Design Mobile 官方组件](https://ant-design-mobile.antgroup.com/zh) 与 [公开组件出口](https://github.com/ant-design/ant-design-mobile/blob/master/src/index.ts)。82 项逐组件介绍覆盖通用与布局、导航列表、表单选择、弹层反馈及媒体。浏览器示例提供基本可操作的功能与 Android 48dp / iOS 44pt 触控布局；仅是设计预览，不是 React 组件移植或原生安装包。
+统一组件库中的原生平台目录：[Android](https://lytree.github.io/vue-template/#components/android) / [iOS](https://lytree.github.io/vue-template/#components/ios)，参考 [Ant Design Mobile 官方组件](https://ant-design-mobile.antgroup.com/zh) 与 [公开组件出口](https://github.com/ant-design/ant-design-mobile/blob/master/src/index.ts)。82 项逐组件介绍覆盖通用与布局、导航列表、表单选择、弹层反馈及媒体。浏览器示例提供基本可操作的功能与 Android 48dp / iOS 44pt 触控布局；仅是设计预览，不是 React 组件移植或原生安装包。
 
 - Android：[原生组件 API 和 Gallery](../android-native/README.md)，Material3/Foundation 及 Apple HIG 令牌；新增 32 个独立 Compose API，四组扩展示例，隔离原生编译及 27 个 JVM 逻辑断言通过。
 - iOS：[SwiftUI API 和 Gallery](../ios-native/README.md)，新增 25 个接口、5 个可操作 Gallery，静态源码校验通过。Windows 不具备 Xcode/iOS SDK，未执行原生编译或设备验证。

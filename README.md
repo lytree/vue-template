@@ -8,11 +8,11 @@
 | --- | --- |
 | [产品设计与品牌手册](DESIGN.md) | Apple HIG 语义、布局、动效和 Android 原生交接 |
 | [组件接入](COMPONENT-GUIDE.md) | 安装、样式、表格和事件 |
-| [逐组件介绍](https://lytree.github.io/vue-template/#components) | 71 个独立介绍；实际交互、接入片段、属性和事件，支持搜索 |
+| [逐组件介绍](https://lytree.github.io/vue-template/#components) | 80 个 Web 独立介绍（含 9 个 VXE）；实际交互、接入片段、属性和事件，支持搜索 |
 | [Fenbi 独立讲解](https://lytree.github.io/vue-template/?tool=lecture#lecture/fenbi) | 选卷自动生成、逐页人工配置、独立放映快照 |
 | [页面模板索引](templates/README.md) | 28 个通用页面、Android 原生令牌与两个完整产品案例 |
 | [三端组件实验室](templates/native-components/README.md) | Web、Android、iOS 的组件规范和交互样板 |
-| [移动端逐组件功能](https://lytree.github.io/vue-template/#native/mobile) | 82 个功能介绍、可操作 Web 预览以及 Android/iOS 原生接入指引 |
+| [移动端逐组件功能](https://lytree.github.io/vue-template/#components/android) | 统一组件库中的 Android/iOS 各 82 个功能介绍、可操作预览与原生接入指引 |
 | [第三方组件适配](templates/integrations/README.md) | VXE 真组件和动态色板样式适配 |
 | [迁移说明](MIGRATION.md) | 从项目内置组件过渡到独立包 |
 | [验收记录](VALIDATION.md) | 本地复用与浏览器检查 |

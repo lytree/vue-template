@@ -122,3 +122,9 @@
 - Android：新增 32 个公开 Compose 控件，四组 Gallery 接入；隔离 AGP 8.7.3 / Kotlin 2.0.21 / Foundation 1.7.5 / Material3 1.3.1 / Android 35 的 compileDebugKotlin --offline 编译通过，纯模型断言 27/27；未安装 APK、未实测 MuMu。
 - iOS：新增 25 个接口及 5 个 Gallery 页面；18 个语义颜色、7 个 token 字段及源码结构静态检查通过。无 Xcode、Swift/iOS SDK，未编译或执行 iOS 模拟器。
 - Web：159/159 Vitest，文档与实际管理端生产构建、TS 类型检查通过。示例使用合成数据，仅修改模板库，未更新 Fenbi/OpenList.Net 正式服务、生产数据或用户设备应用。
+
+## 2026-12-29 · 统一组件库入口
+
+- 顶部仅保留「组件库」入口；Web 80 项（71 项原有介绍及 9 项官方 VXE）、Android 82 项、iOS 82 项在同一平台切换栏，跨端实验室保留为子页。原 #native、#native/mobile、#integrations 自动重定向，原 Web 深链接不变。
+- VXE 继续复用同一真实示例，逐组件路由只加载所属控件；Web 检索可直接查找 VXE。接入代码、使用属性与交互、源代码保持独立，不新增第三方依赖。
+- Vitest 162/162，文档生产构建和类型校验通过。独立真实 Edge：80 个 Web 介绍逐一通过；214 项统一库验证（36 个 VXE 明暗/宽窄组合、164 个 Android/iOS 视图、实际键盘与触摸平台切换、旧链接重定向），无 JS 异常。原 VXE 完整示例 12 组交互和桌面/窄屏均通过。

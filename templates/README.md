@@ -47,8 +47,8 @@ createApp(Home).mount('#app')
 
 ## 三端组件与第三方组件
 
-- [三端组件实验室](native-components/README.md)（/#native）：Web、Android、iOS 同组组件与平台布局。
-- [第三方组件适配](integrations/README.md)（/#integrations）：实际 VXE PC UI 日期、搜索选择、树、级联、颜色选择、数值输入与声明式 VxeGrid。
+- [三端组件实验室](native-components/README.md)（/#components/lab）：Web、Android、iOS 同组组件与平台布局。
+- [第三方组件适配](integrations/README.md)（/#components/third-party）：实际 VXE PC UI 日期、搜索选择、树、级联、颜色选择、数值输入与声明式 VxeGrid。
 - [Android 原生组件](android-native/README.md)；[iOS SwiftUI 原生组件](ios-native/README.md)。构建 UI 后从 tokens/dist/android 和 tokens/dist/ios 取原生源码与 token。
 
 ## 新增界面模板与真实工作台
