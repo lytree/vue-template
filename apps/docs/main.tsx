@@ -15,7 +15,7 @@ async function start(){
   const params=new URLSearchParams(location.search), studioPreview=preview&&params.has('studio')
   html.classList.toggle('dark',(localStorage.getItem('mist-demo')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')
   initPreviewPreferences(html,(preview||!!caseId)&&params.get('palette')==='mist')
-  const pages=import.meta.glob<{default:Component}>('../../templates/*/*.tsx')
+  const pages=import.meta.glob<{default:Component}>('../../templates/{android,consumer,website,saas}/*.tsx')
   const cases=import.meta.glob<{default:Component}>('../../templates/cases/*/index.tsx')
   const Root=shallowRef<Component>();let serial=0
   async function loadPreview(){
@@ -23,7 +23,7 @@ async function start(){
     const selected=(await pages['../../templates/'+candidate.id+'.tsx']()).default
     if(version!==serial)return
     for(const cls of [...html.classList])if(cls.startsWith('platform-'))html.classList.remove(cls)
-    html.classList.add('platform-'+candidate.preset);html.dataset.platform=candidate.preset
+    html.classList.add('platform-'+candidate.preset);html.dataset.platform=candidate.preset;html.dataset.template=candidate.id
     page.value=candidate;Root.value=selected;window.scrollTo(0,0)
   }
   if(lecture){Root.value=(await import('../../templates/cases/fenbi/lecture-studio')).default;document.title=rest[0]==='play'?'Fenbi · 独立放映':'Fenbi · 独立讲解工作台'}

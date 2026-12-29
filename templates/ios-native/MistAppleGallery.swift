@@ -1,7 +1,8 @@
 import SwiftUI
 import Foundation
+import UIKit
 
-// Demo fixture. Copy the two source files and generated MistAppleTokens.swift to
+// Demo fixture. Copy the two native source files and generated MistAppleTokens.swift to
 // an iOS 17+ app target; this gallery can be mounted as a normal SwiftUI View.
 struct MistAppleGallery: View {
     @Environment(\.colorScheme) private var colorScheme
@@ -40,6 +41,31 @@ struct MistAppleGallery: View {
                 MistAppleSurface {
                     List {
                         Section("组件") {
+                            NavigationLink {
+                                MistAppleMobileFormsGallery()
+                            } label: {
+                                MistAppleRow(title: "高级输入", subtitle: "多选 · 级联 · 日期区间 · 验证码 · 评分", systemImage: "slider.vertical.3")
+                            }
+                            NavigationLink {
+                                MistAppleMobileDisplayGallery()
+                            } label: {
+                                MistAppleRow(title: "展示与反馈", subtitle: "头像 · 网格 · 轮播 · 步骤 · Toast", systemImage: "square.stack")
+                            }
+                            NavigationLink {
+                                MistAppleMobileIndexGallery()
+                            } label: {
+                                MistAppleRow(title: "按索引定位", subtitle: "索引跳转 · 可选联系人", systemImage: "list.bullet.rectangle")
+                            }
+                            NavigationLink {
+                                MistAppleMobilePagingGallery()
+                            } label: {
+                                MistAppleRow(title: "列表与分页", subtitle: "下拉刷新 · 无限加载 · 侧滑动作", systemImage: "arrow.down.circle")
+                            }
+                            NavigationLink {
+                                MistAppleMobileImageGallery()
+                            } label: {
+                                MistAppleRow(title: "图像操作", subtitle: "照片选择 · 预览 · 缩放", systemImage: "photo")
+                            }
                             NavigationLink {
                                 MistAppleInputGallery()
                             } label: {
@@ -376,6 +402,347 @@ struct MistApplePresentationGallery: View {
                 Button("取消", role: .cancel) {}
             } message: {
                 Text("不影响任何实际业务数据；可以通过恢复示例记录重置。")
+            }
+        }
+    }
+}
+
+ // MARK: - Extended mobile gallery (all examples are local, synthetic state)
+
+struct MistAppleMobileFormsGallery: View {
+    @State private var selection: Set<String> = ["图片"]
+    @State private var path: [String] = []
+    @State private var from = Date()
+    @State private var until = Date()
+    @State private var singleDate = Date()
+    @State private var priority = "普通"
+    @State private var notes = ""
+    @State private var pin = ""
+    @State private var rating = 3
+    @State private var count = 1
+    @State private var level = 0.5
+    @State private var lower = 20.0
+    @State private var upper = 80.0
+    @State private var checked = false
+    @State private var attempted = false
+    private let tree = [
+        MistAppleCascadeOption(id: "zj", title: "浙江", children: [
+            MistAppleCascadeOption(id: "hz", title: "杭州", children: [
+                MistAppleCascadeOption(id: "xh", title: "西湖区"),
+                MistAppleCascadeOption(id: "gh", title: "拱墅区")]),
+            MistAppleCascadeOption(id: "nb", title: "宁波")]),
+        MistAppleCascadeOption(id: "js", title: "江苏", children: [
+            MistAppleCascadeOption(id: "nj", title: "南京"),
+            MistAppleCascadeOption(id: "sz", title: "苏州")])
+    ]
+    @MistApplePaletteValue private var palette
+    var body: some View {
+        MistAppleSurface {
+            ScrollView {
+                VStack(spacing: 16) {
+                    MistAppleCard("多选 / Selector / CheckList") {
+                        MistAppleMultiSelector(title: "资源类型（最多两项）",
+                                               options: ["图片", "视频", "文档", "音频"],
+                                               selection: $selection, maximum: 2)
+                    }
+                    MistAppleCard("级联 / Cascader / TreeSelect") {
+                        MistAppleCascadePicker(title: "地区", options: tree, path: $path)
+                        Text(path.isEmpty ? "尚未选择" : path.joined(separator: " / "))
+                            .font(.footnote).foregroundStyle(palette.muted)
+                    }
+                    MistAppleCard("Picker / Calendar / DatePicker") {
+                        Picker("优先级", selection: $priority) {
+                            ForEach(["普通", "重要", "紧急"], id: \.self) { Text($0).tag($0) }
+                        }.pickerStyle(.wheel).frame(height: 132)
+                        DatePicker("日历", selection: $singleDate, displayedComponents: .date)
+                            .datePickerStyle(.graphical)
+                        DatePicker("日期时间", selection: $singleDate)
+                            .datePickerStyle(.compact).frame(minHeight: MistAppleTokens.minTouch)
+                        Divider()
+                        MistAppleDateRange(start: $from, end: $until)
+                    }
+                    MistAppleCard("Form / TextArea / PasscodeInput") {
+                        MistAppleTextArea(title: "备注", text: $notes, limit: 80,
+                                          error: attempted && notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "请填写备注" : nil)
+                        MistApplePasscode(title: "演示验证码（仅本机）", code: $pin, length: 6)
+                        MistAppleToggle(title: "确认使用示例数据", isOn: $checked)
+                        Button("检查表单") { attempted = true }
+                            .buttonStyle(MistAppleButtonStyle())
+                        if attempted {
+                            let valid = !notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && pin.count == 6 && checked
+                            MistAppleNotice(status: valid ? .success : .warning,
+                                            title: valid ? "校验通过" : "请完成必要字段",
+                                            message: valid ? "仅演示校验，不提交任何内容。" : "填写备注、六位数字并确认示例范围。")
+                        }
+                        Button("清空验证码及文本") { notes = ""; pin = ""; attempted = false; checked = false }
+                            .buttonStyle(MistAppleButtonStyle(tone: .neutral))
+                    }
+                    MistAppleCard("Rating / Stepper / Slider") {
+                        MistAppleRating(value: $rating)
+                        Stepper("数量：\(count)", value: $count, in: 1...10)
+                            .frame(minHeight: MistAppleTokens.minTouch)
+                        Text("音量 \(Int(level * 100))%").font(.subheadline)
+                        Slider(value: $level).accessibilityLabel("音量")
+                        MistAppleRangeSlider(title: "分数范围", bounds: 0...100, lower: $lower, upper: $upper)
+                    }
+                }.padding(16)
+            }
+            .navigationTitle("高级输入")
+            .navigationBarTitleDisplayMode(.inline)
+            .scrollDismissesKeyboard(.interactively)
+        }
+    }
+}
+
+struct MistAppleMobileDisplayGallery: View {
+    @State private var expanded = true
+    @State private var count = 2
+    @State private var page = 0
+    @State private var currentStep = 1
+    @State private var notice = true
+    @State private var toast: MistAppleToastMessage? = nil
+    @State private var skeleton = true
+    @State private var showPopover = false
+    @State private var showTag = true
+    @State private var fullText = false
+    private let steps = [
+        MistAppleStep(id: "draft", title: "草稿", detail: "已完成资料录入"),
+        MistAppleStep(id: "review", title: "复核", detail: "人工确认"),
+        MistAppleStep(id: "done", title: "完成", detail: "归档")
+    ]
+    private let pageTitles = ["题库资料", "学习记录", "偏好设置"]
+    private let symbols = ["book.closed", "clock.arrow.circlepath", "gearshape"]
+    @MistApplePaletteValue private var palette
+    var body: some View {
+        MistAppleSurface {
+            ScrollView {
+                VStack(spacing: 16) {
+                    MistAppleCard("Avatar / Badge / Grid") {
+                        ViewThatFits {
+                            HStack {
+                                MistAppleAvatar(name: "示例用户")
+                                MistAppleAvatar(name: "管理员", systemImage: "person.crop.circle.badge.checkmark")
+                                MistAppleCountBadge(count: count)
+                            }
+                            VStack(alignment: .leading) {
+                                MistAppleAvatar(name: "示例用户")
+                                MistAppleCountBadge(count: count)
+                            }
+                        }
+                        HStack {
+                            Button("增加") { count = min(110, count + 1) }.buttonStyle(MistAppleButtonStyle())
+                            Button("清零") { count = 0 }.buttonStyle(MistAppleButtonStyle(tone: .neutral))
+                        }
+                        MistAppleGrid {
+                            ForEach(Array(pageTitles.enumerated()), id: \.offset) { index, label in
+                                Button {
+                                    toast = MistAppleToastMessage(title: "选择了 " + label, status: .info)
+                                } label: {
+                                    VStack(spacing: 6) {
+                                        Image(systemName: symbols[index]).font(.title2)
+                                        Text(label).font(.subheadline)
+                                    }
+                                    .frame(maxWidth: .infinity, minHeight: 68)
+                                }
+                                .buttonStyle(MistAppleButtonStyle(tone: .neutral))
+                            }
+                        }
+                    }
+                    MistAppleCard("Tag / Ellipsis / WaterMark") {
+                        if showTag {
+                            MistAppleTag(title: "示例标签", onRemove: { showTag = false })
+                        } else {
+                            Button("恢复标签") { showTag = true }.buttonStyle(MistAppleButtonStyle(tone: .neutral))
+                        }
+                        MistAppleExpandableText(text: "这里展示可展开的中文说明内容。文本通过系统行高适应动态字号与窄屏；用户可以通过按钮展开长内容，不需要点击不可访问的小图标。使用水印仅作为来源标识，不改变内容权限，也不阻止复制或截图。", lines: 2, expanded: $fullText)
+                            .padding(8)
+                            .mistAppleWatermark("Demo")
+                    }
+                    MistAppleCard("Collapse / Popover") {
+                        MistAppleDisclosure(title: "显示详细信息", expanded: $expanded) {
+                            Text("系统 DisclosureGroup 会保留展开/收起的无障碍状态。")
+                        }
+                        Button("打开说明浮层") { showPopover = true }
+                            .buttonStyle(MistAppleButtonStyle(tone: .neutral))
+                            .popover(isPresented: $showPopover) {
+                                MistAppleSurface {
+                                    VStack(spacing: 14) {
+                                        Text("原生 Popover").font(.headline)
+                                        Text("窄屏上由系统自适应呈现。").font(.subheadline)
+                                        Button("关闭") { showPopover = false }.buttonStyle(MistAppleButtonStyle())
+                                    }.padding(20)
+                                }
+                            }
+                    }
+                    MistAppleCard("Swiper / PageIndicator") {
+                        MistApplePager(count: pageTitles.count, page: $page) { index in
+                            VStack(spacing: 12) {
+                                Image(systemName: symbols[index]).font(.largeTitle).foregroundStyle(palette.primary)
+                                Text(pageTitles[index]).font(.title3.weight(.medium))
+                            }
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(palette.well, in: RoundedRectangle(cornerRadius: 12))
+                        }
+                    }
+                    MistAppleCard("Steps / ProgressCircle") {
+                        MistAppleSteps(steps: steps, current: currentStep)
+                        MistAppleProgressRing(title: "处理进度", value: Double(currentStep), total: Double(steps.count))
+                        HStack {
+                            Button("上一步") { currentStep = max(0, currentStep - 1) }.buttonStyle(MistAppleButtonStyle(tone: .neutral))
+                                .disabled(currentStep == 0)
+                            Button("下一步") { currentStep = min(steps.count, currentStep + 1) }.buttonStyle(MistAppleButtonStyle())
+                                .disabled(currentStep == steps.count)
+                        }
+                    }
+                    MistAppleCard("NoticeBar / Skeleton / Toast") {
+                        if notice {
+                            MistAppleNoticeBar(title: "这里是可关闭的本地通知。", onClose: { notice = false })
+                        } else {
+                            Button("恢复通知") { notice = true }.buttonStyle(MistAppleButtonStyle(tone: .neutral))
+                        }
+                        MistAppleToggle(title: "显示骨架状态", isOn: $skeleton)
+                        if skeleton { MistAppleSkeleton(rows: 4) }
+                        else { MistAppleRow(title: "内容已加载", subtitle: "没有动画闪烁", systemImage: "checkmark") }
+                        Button("显示 Toast") {
+                            toast = MistAppleToastMessage(title: "本地操作成功", status: .success)
+                        }.buttonStyle(MistAppleButtonStyle())
+                    }
+                }.padding(16)
+            }.navigationTitle("展示与反馈")
+                .navigationBarTitleDisplayMode(.inline)
+                .mistAppleToast($toast)
+        }
+        .onDisappear { toast = nil }
+    }
+}
+
+struct MistAppleMobileIndexGallery: View {
+    @State private var chosen = "尚未选择"
+    @MistApplePaletteValue private var palette
+    private let sections = [
+        MistAppleIndexSection(id: "a", title: "A", items: ["安宁", "安然", "阿林"]),
+        MistAppleIndexSection(id: "b", title: "B", items: ["白云", "柏松", "北辰"]),
+        MistAppleIndexSection(id: "c", title: "C", items: ["陈墨", "程新", "常青"]),
+        MistAppleIndexSection(id: "d", title: "D", items: ["丁然", "董宁", "段云"]),
+        MistAppleIndexSection(id: "l", title: "L", items: ["林晚", "陆遥", "李木"]),
+        MistAppleIndexSection(id: "z", title: "Z", items: ["周予安", "赵新", "郑川"])
+    ]
+    var body: some View {
+        MistAppleSurface {
+            VStack(spacing: 10) {
+                Text("IndexBar · 当前选择：\(chosen)").font(.headline).frame(maxWidth: .infinity, alignment: .leading)
+                MistAppleIndexedList(sections: sections, onSelect: { chosen = $0 })
+            }.padding(16).navigationTitle("按索引定位")
+                .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+}
+
+private struct MistAppleDemoPageRow: Identifiable { var id: Int; var pinned = false }
+struct MistAppleMobilePagingGallery: View {
+    @State private var rows = (1...12).map { MistAppleDemoPageRow(id: $0) }
+    @State private var cursor = 13
+    @State private var error: String? = nil
+    @State private var failNext = false
+    @State private var pending: Int? = nil
+    @State private var confirm = false
+    @State private var deleted: MistAppleDemoPageRow? = nil
+    @MistApplePaletteValue private var palette
+    @MainActor private func refresh() async {
+        try? await Task.sleep(for: .milliseconds(400))
+        guard !Task.isCancelled else { return }
+        rows = (1...12).map { MistAppleDemoPageRow(id: $0) }
+        cursor = 13; error = nil; failNext = false; deleted = nil
+    }
+    @MainActor private func loadMore() async {
+        guard cursor <= 36 else { return }
+        try? await Task.sleep(for: .milliseconds(400))
+        guard !Task.isCancelled else { return }
+        if failNext {
+            failNext = false
+            error = "模拟加载失败，重试不会丢失已加载记录。"
+            return
+        }
+        error = nil
+        let end = min(36, cursor + 11)
+        rows.append(contentsOf: (cursor...end).map { MistAppleDemoPageRow(id: $0) })
+        cursor = end + 1
+    }
+    var body: some View {
+        MistAppleSurface {
+            VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 4) {
+                    MistAppleToggle(title: "下一批次模拟失败", isOn: $failNext)
+                    Text("下拉刷新、滚至底部自动分页。左滑操作，右滑置顶（只变更当前示例）。")
+                        .font(.footnote).foregroundStyle(palette.muted)
+                    if let deleted {
+                        Button("撤销删除记录 \(deleted.id)") {
+                            rows.append(deleted); rows.sort { $0.id < $1.id }; self.deleted = nil
+                        }.buttonStyle(MistAppleButtonStyle(tone: .neutral))
+                    }
+                }.padding(.horizontal, 16)
+                MistApplePagingList(items: rows, hasMore: cursor <= 36, error: error,
+                                    onRefresh: refresh, onLoadMore: loadMore) { item in
+                    MistAppleRow(title: "示例记录 \(item.id)",
+                                 subtitle: item.pinned ? "已置顶标记" : "可侧滑操作",
+                                 systemImage: item.pinned ? "pin.fill" : "doc")
+                    .swipeActions(edge: .leading, allowsFullSwipe: false) {
+                        Button(item.pinned ? "取消标记" : "置顶标记") {
+                            if let index = rows.firstIndex(where: { $0.id == item.id }) { rows[index].pinned.toggle() }
+                        }.tint(palette.primary)
+                    }
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button("删除", role: .destructive) { pending = item.id; confirm = true }
+                    }
+                    .accessibilityAction(named: Text(item.pinned ? "取消标记" : "置顶标记")) {
+                        if let index = rows.firstIndex(where: { $0.id == item.id }) { rows[index].pinned.toggle() }
+                    }
+                    .accessibilityAction(named: Text("删除")) { pending = item.id; confirm = true }
+                }
+            }.navigationTitle("列表与分页")
+                .navigationBarTitleDisplayMode(.inline)
+                .confirmationDialog("移除这条示例记录？", isPresented: $confirm, titleVisibility: .visible) {
+                    Button("移除", role: .destructive) {
+                        if let id = pending, let index = rows.firstIndex(where: { $0.id == id }) { deleted = rows.remove(at: index) }
+                        pending = nil
+                    }
+                    Button("取消", role: .cancel) { pending = nil }
+                }
+        }
+    }
+}
+
+struct MistAppleMobileImageGallery: View {
+    @State private var selected: UIImage? = nil
+    @State private var viewer = false
+    var body: some View {
+        MistAppleSurface {
+            ScrollView {
+                VStack(spacing: 16) {
+                    MistAppleCard("Image / ImageUploader") {
+                        MistApplePhotoInput(image: $selected)
+                    }
+                    MistAppleCard("ImageViewer") {
+                        Button("打开示例 / 已选图像") { viewer = true }.buttonStyle(MistAppleButtonStyle())
+                        Text("系统图片预览支持双指缩放、拖动和可访问放大/缩小按钮。")
+                            .font(.subheadline)
+                    }
+                }.padding(16)
+            }
+            .navigationTitle("图像操作")
+            .navigationBarTitleDisplayMode(.inline)
+            .sheet(isPresented: $viewer) {
+                NavigationStack {
+                    MistAppleSurface {
+                        if let image = selected ?? UIImage(systemName: "photo.on.rectangle.angled") {
+                            MistAppleImageViewer(image: image, title: selected == nil ? "示例图像" : "选中的图像").padding(16)
+                        } else {
+                            MistAppleStatePanel(state: .empty)
+                        }
+                    }
+                    .navigationTitle("图像查看")
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("关闭") { viewer = false } } }
+                }
             }
         }
     }

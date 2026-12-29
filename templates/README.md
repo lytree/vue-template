@@ -1,4 +1,4 @@
-# 19 个 Apple HIG 通用模板与项目案例
+# 28 个 Apple HIG 通用模板与项目案例
 
 在仓库执行 `pnpm run docs`，打开 [模板库](http://127.0.0.1:5180/#templates)，切换宽窄预览或打开独立页面。预览地址是 `/#preview/平台目录/文件名`，不含扩展名。模板独立且可复制，Android/SaaS 通过共享 platform-shells 实现真实案例导航，交互状态仅在当次预览保留。
 
@@ -31,7 +31,7 @@ createApp(Home).mount('#app')
 | apple-web | [产品介绍](website/product.tsx) | shared.tsx | 替换 items 与对应的展示内容 |
 | apple-web | [价格方案](website/pricing.tsx) | shared.tsx | 用真实价格与计费周期替换示例，无扣款 |
 | apple-web | [下载中心](website/download.tsx) | shared.tsx | 将本地示例指南替换为对应平台制品 |
-| apple-saas | [工作台](saas/dashboard.tsx) | shared.tsx、saas/metrics.tsx | 替换任务列表和交付数 |
+| apple-saas | [当前工作台](saas/dashboard.tsx) | saas/workbench.tsx、saas/workbench.css | 替换任务列表和交付数 |
 | apple-saas | [查询列表](saas/table.tsx) | 表格入口 | 用分页请求替代 rows 与模拟计时器，返回数据和总数 |
 | apple-saas | [编辑表单](saas/edit.tsx) | 无 | 读取 FormData 后调用业务提交接口 |
 | apple-saas | [数据分析](saas/analytics.tsx) | saas/metrics.tsx | 分别提供七天和六个月的统计序列 |
@@ -45,12 +45,19 @@ createApp(Home).mount('#app')
 - [Fenbi](cases/fenbi/README.md)：Android、学习 Web、编辑/讲解、Windows 管理及放映辅助工具。
 - 访问 `/#cases` 选择产品，或直接 `/?palette=host#case/openlist`、`/?palette=host#case/fenbi`。使用主题切换查看浅色、深色；案例不访问真实业务数据和服务。
 
-## 产品交互状态
-
-[状态样板](patterns/README.md)（/#patterns）：列表检索、表单冲突、批量确认撤销、后台任务，各自展示成功、失败、空状态等真实操作。使用合成数据、共享组件及主题。
-
 ## 三端组件与第三方组件
 
 - [三端组件实验室](native-components/README.md)（/#native）：Web、Android、iOS 同组组件与平台布局。
 - [第三方组件适配](integrations/README.md)（/#integrations）：实际 VXE PC UI 日期、搜索选择、树、级联、颜色选择、数值输入与声明式 VxeGrid。
 - [Android 原生组件](android-native/README.md)；[iOS SwiftUI 原生组件](ios-native/README.md)。构建 UI 后从 tokens/dist/android 和 tokens/dist/ios 取原生源码与 token。
+
+## 新增界面模板与真实工作台
+
+| 平台 | 新增页面 | 可验证交互 |
+|---|---|---|
+| Android | [通知中心](android/notifications.tsx)、[离线与下载](android/offline.tsx) | 未读筛选、全部已读、模拟断网/联网和手动重试 |
+| C 端 | [我的收藏](consumer/collection.tsx)、[订单记录](consumer/orders.tsx) | 搜索、分类、取消收藏撤销、只读订单详情 |
+| 官网 | [帮助中心](website/help.tsx)、[更新日志](website/changelog.tsx) | 问题检索、展开、版本类型筛选 |
+| SaaS | [成员管理](saas/members.tsx)、[操作日志](saas/audit.tsx)、[任务中心](saas/jobs.tsx) | 成员状态确认、审计筛选、暂停/继续/重试 |
+
+新增模板共用 `extra-pages.tsx` 与 `extra-pages.css`，真实管理端与 SaaS 当前工作台共用 `saas/workbench.tsx`，保持现有查询、表单、设置入口；示例统计、搜索和筛选不会访问业务服务。

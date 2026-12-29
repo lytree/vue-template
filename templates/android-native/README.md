@@ -18,7 +18,7 @@
 
 ## 可复用组件 API（Material3 Compose）
 
-将构建输出 `compose/MistAppleTokens.kt`、`MistAppleComponents.kt`、`MistAppleComponentDemo.kt` 复制至宿主 Kotlin source set，保留 package `mist.apple.design`（或统一修改包名）。推荐宿主已使用 Compose Material3 1.2+、Compose Foundation/UI/Runtime（含 runtime-saveable）；不增加第三方图标、Apple 私有资源、WebView 或另一个 Gradle app。
+将构建输出 `compose/MistAppleTokens.kt`、`MistAppleComponents.kt`、`MistAppleMobileModels.kt`、`MistAppleMobileComponents.kt`、`MistAppleMobileGallery.kt`、`MistAppleComponentDemo.kt` 复制至宿主 Kotlin source set，保留 package `mist.apple.design`（或统一修改包名）。推荐宿主已使用 Compose Material3 1.3+、Compose Foundation/UI/Runtime（含 runtime-saveable）；不增加第三方图标、Apple 私有资源、WebView 或另一个 Gradle app。
 
 | API | 场景与契约 |
 |---|---|
@@ -63,4 +63,62 @@ MistAppleComponentTheme {
 - `mist_apple_component_secondary_background.xml`：drawable 选择器，包含禁用、按压、焦点和默认状态。
 - `mist_apple_component_secondary_text.xml`、`mist_apple_component_input_tint.xml`、`mist_apple_component_choice_tint.xml`：color 选择器，包含禁用、焦点、选中状态。
 - 验证：用本机 Android SDK build-tools 35.0.0 的 AAPT2 与 android-35/android.jar，临时目录完整资源（20 个 XML）compile/link 均成功。仅验证资源结构与引用，不生成业务 APK，不安装、不运行真机。
-- Compose 为原生可移植源代码。本轮 Windows 环境无独立可写 Compose 宿主工程，不声称 Kotlin/Compose 编译或实际 TalkBack/字号/方向/系统返回验收。须由实际 Android 宿主编译并进行上述设备检查。
+- Compose 为原生可移植源代码。本轮已使用独立 Android library 工程进行 Kotlin/Compose 编译；未安装 APK，实际 TalkBack、字号、触屏、系统导航须在宿主设备验收。
+
+## Ant Design Mobile 功能对应（原生 Android，视觉仍为 Apple HIG）
+
+参考 [Ant Design Mobile 官方组件目录](https://ant-design-mobile.antgroup.com/zh) 与 [公开 API 索引](https://github.com/ant-design/ant-design-mobile/blob/master/src/index.ts) 中的功能分类和交互意图，不依赖其 React/CSS 实现。新增 32 个公开 Compose 控件函数，继续使用 MistAppleComponentTheme 与原有 17sp/48dp/语义色、系统浅色/深色及 native Material3/Foundation 控件。不会引入 WebView、Apple 私有资源或第三方图标框架。
+
+| 功能类别（参考组件） | Android 可复用 API |
+|---|---|
+| Avatar、Badge、Card、Tag、Grid、NoticeBar | MistAppleAvatar、MistAppleBadge、MistAppleCard、MistAppleTagRow、MistAppleGrid、MistAppleNoticeBar |
+| Selector、Segmented、CheckList、Switch、Radio、Checkbox | 沿用 MistAppleChoiceGroup、MistAppleSegmented、MistAppleFilterRow、MistAppleSwitchRow（单选/多选可复用） |
+| NavBar、TabBar、Tabs、CapsuleTabs、Steps、Swiper、PageIndicator | 原 MistAppleScaffold/Header/BottomNavigation；新增 MistAppleTabs、MistAppleSteps、MistAppleCarousel（手势翻页与可操作上一页/下一页，不自动播放） |
+| Picker / PickerView、CascadePicker / Cascader / TreeSelect | MistApplePicker、MistAppleCascadePicker；提交前只修改草稿，取消不改变确认值，禁用节点不可选择，仅完整叶节点路径提交 |
+| Calendar / DatePicker / CalendarPicker | MistAppleCalendar、MistAppleDatePicker、MistAppleDateRange；月切换、单日期/日期范围、最小最大日期、LocalDate、周起始可配置；窄屏及超大字号切换成线性列表 |
+| TextArea、Stepper、Slider、Rate、PasscodeInput / NumberKeyboard | MistAppleTextArea、MistAppleStepper、MistAppleSlider、MistAppleRating、MistApplePasscodeInput；字符限制按 Unicode code point，数值范围保护，数字输入使用系统 IME、不截获宿主凭证 |
+| List、IndexBar、SwipeAction、PullToRefresh、InfiniteScroll | 原 MistAppleListRow；新增 MistAppleIndexedList、MistAppleSwipeAction、MistAppleRefreshList；可见操作按钮替代滑动，列表懒布局，避免每次重新组合重复分页 |
+| ActionSheet、Popup、CenterPopup、Modal、Mask、Dropdown / PopoverMenu、Toast | MistAppleActionSheet、MistAppleBottomSheet、MistAppleCenteredPopup、MistAppleDropdown、MistAppleToastHost，原 MistAppleConfirmDialog；原生模态遮罩、焦点与系统 Back |
+| Empty、ErrorBlock、Result、Loading、Skeleton、ProgressBar、ProgressCircle | MistAppleResult、MistAppleLoading、MistAppleSkeleton、MistAppleCircularProgress，原 MistAppleProgress/Feedback/StatePanel；状态明确可读，不仅依靠色彩；reduceMotion 时使用静态加载提示 |
+| Image、ImageUploader、ImageViewer、FloatingBubble | MistAppleMediaItem/Grid/Viewer、MistAppleFloatingAction，宿主提供 Image/bitmap/图片加载器与系统 Photo Picker；示例只增加/移除合成占位，未接入上传、权限或实际文件 |
+| SafeArea、Divider、Space、Form、Input、SearchBar | 使用现有 Scaffold Insets、MistAppleDivider、Compose Arrangement/Spacer、MistAppleInput/Search 与宿主表单状态和校验 |
+
+这里选择原生能力的等价交互，而非逐个复制全部 Web API。例如，级联共用路径模型，不额外复制三种 CSS 级联 DOM；数字键盘使用系统 IME；滚动标签可复用 Tabs。专门的拖动浮球位置、浮层拖拽锚点、多图捏合缩放、瀑布流及水印需要真实宿主/特定布局，**未声称实现**。ImageGrid 不直接申请权限或读文件，DatePicker 支持 API 26+，若宿主低于 API 26，请启用 java.time core-library desugaring。业务网络、可分页数据、登录/验证码真实校验、上传、权限及本地化由宿主提供。
+
+### 使用新增界面
+
+MistAppleMobileGallery 已挂载于原 MistAppleComponentDemo 的“组件 / 表单 / 列表 / 反馈”四个标签。示例支持实际切换、拖动、弹层确认/取消、添加/删除占位、手动/下拉刷新、分页失败重试、通知关闭等本地合成状态。宿主需要 Compose Foundation/UI/Runtime 1.7.5+、Material3 1.3.1+ 及 Kotlin Compose compiler；标准 Material3 原生 PullToRefreshBox、HorizontalPager 和 ModalBottomSheet 取代自建滚动/弹层框架。
+
+```kotlin
+MistAppleComponentDemo(reduceMotion = reduceMotionEnabled)
+```
+
+父容器保证纵向滚动及安全区时也能单独使用：
+
+```kotlin
+MistAppleComponentTheme {
+    var quantity by remember { mutableIntStateOf(2) }
+    MistAppleStepper(
+        label = "数量",
+        value = quantity,
+        onChange = { quantity = it },
+        decrementLabel = "减一",
+        incrementLabel = "加一",
+        minimum = 1, maximum = 9,
+    )
+}
+```
+
+MistAppleMobileModels.kt 的纯模型测试可直接在 JVM 执行：将该文件与 MistAppleMobileModelsTest.kt 编译为 jar，再运行 main（测试源不进入发布包）。27 项覆盖步进整数溢出、禁用级联路径、闰年与周起点、日期越界/重新选择、非 ASCII 数字、emoji 截断。Compose 的系统字号、RTL、48dp、键盘焦点、TalkBack 和动画缩放需在实际宿主环境最终验收；不要把 JVM 模型测试当成 Android 触屏验收。
+
+### 本轮原生编译验收
+
+- 独立临时 Android library（不依赖业务项目）：Gradle 8.11.1 / AGP 8.7.3 / Kotlin + Compose compiler 2.0.21 / Foundation 1.7.5 / Material3 1.3.1 / compileSdk 35 / minSdk 26。复制生成令牌、既有原生 Compose 文件及扩展三份 Kotlin 源码，执行 compileDebugKotlin；最终离线重编 **BUILD SUCCESSFUL**。
+- Kotlin JVM 2.0.20 执行 27/27 纯模型断言通过。复测命令示例：
+
+```bash
+kotlinc MistAppleMobileModels.kt MistAppleMobileModelsTest.kt -include-runtime -d mist-mobile-models-test.jar
+java -jar mist-mobile-models-test.jar
+```
+
+- 只验证原生源码、类型、Compose compiler 与纯模型逻辑，未安装 APK、未触碰真实业务工程/数据或 MuMu 模拟器；真机手势、TalkBack、字号、RTL 和旋转仍需宿主测试。

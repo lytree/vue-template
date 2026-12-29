@@ -22,6 +22,7 @@ fun MistAppleComponentDemo(
     darkTheme: Boolean = isSystemInDarkTheme(),
     palette: MistApplePalette = if (darkTheme) MistAppleDark else MistAppleLight,
     onBack: (() -> Unit)? = null,
+    reduceMotion: Boolean = false,
 ) {
     var tab by rememberSaveable { mutableStateOf("components") }
     var segment by rememberSaveable { mutableStateOf("all") }
@@ -174,6 +175,7 @@ fun MistAppleComponentDemo(
                         }
                     }
                 }
+                MistAppleMobileGallery(tab, { report(it) }, reduceMotion = reduceMotion)
                 MistAppleFeedback(
                     label = when (tone) {
                         MistAppleFeedbackTone.Info -> "状态"

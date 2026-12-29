@@ -47,7 +47,7 @@ export default defineComponent({
           h('div',[h('small','导航'),h('strong',platform.value==='Web'?'侧栏与顶部工具条':'顶部导航＋底部标签')]),
           h('div',[h('small','通用反馈'),h('strong','120 / 200 / 260 ms')]),
           h('p','Web 使用项目 UI 组件与第三方桥接；原生 Android 遵循系统返回、TalkBack；iOS 使用 SwiftUI、Dynamic Type 与 VoiceOver。组件选择相同语义，但各平台保留真实系统交互。'),
-          h('a',{href:'#components'},'Web 组件 API'),h('a',{href:'#integrations'},'第三方组件适配'),h('a',{href:'#patterns'},'业务交互状态')
+          h('a',{href:'#components'},'Web 组件 API'),h('a',{href:'#integrations'},'第三方组件适配'),h('a',{href:'#native/mobile'},'Android / iOS 组件功能目录')
         ]),
         h(Device,{key:platform.value,platformValue:platform.value})
       ]),

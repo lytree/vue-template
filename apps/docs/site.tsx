@@ -37,14 +37,16 @@ const deps = (id: string) => {
   const path = '../../templates/' + id + '.tsx'
   return [
     path,
-    ...['consumer/stories', 'saas/metrics', 'shared']
+    ...['consumer/stories', 'saas/metrics', 'shared', 'saas/workbench', 'extra-pages']
       .filter(
         (file) =>
-          samples[path].includes("'./" + file.split('/').pop() + "'") ||
+          samples[path].includes("'./" + file.split('/').pop() + "'") || samples[path].includes("'../" + file.split('/').pop() + "'") ||
           (file === 'shared' && samples[path].includes("'../shared'")),
       )
       .map((file) => '../../templates/' + file + '.tsx'),
     '../../templates/shared.css',
+    ...(samples[path].includes('./workbench') ? ['../../templates/saas/workbench.css'] : []),
+    ...(samples[path].includes('../extra-pages') ? ['../../templates/extra-pages.css'] : []),
     '../../templates/hills.svg',
     ...(id.startsWith('android/') || id.startsWith('saas/') ? ['../../templates/platform-shells.tsx','../../templates/platform-shells.css'] : []),
   ]
@@ -120,7 +122,7 @@ const home = () => (
       {[
         ['brand', '设计基础', '色彩、排版、间距与动效', Palette],
         ['components', '组件库', 'Vue TSX 组件与交互示例', Shapes],
-        ['templates', '页面模板', '4 个 Apple HIG 平台 · 19 个可复用页面', LayoutGrid],
+        ['templates', '页面模板', '4 个 Apple HIG 平台 · ' + pages.length + ' 个可复用页面', LayoutGrid],
       ].map(([to, label, desc, Icon]) => (
         <a href={'#' + to} class="door">
           <div class={'art ' + to}>
@@ -199,6 +201,7 @@ const foundation = () => (
 const Templates = defineComponent({
   setup() {
     const mobile = ref(false)
+    const query = ref('')
     const palette = ref(localStorage.getItem('mist-palette') === 'mist' ? 'mist' : 'host')
     return () => {
       const page = selection(location.hash.split('/').slice(1).join('/'))
@@ -206,14 +209,14 @@ const Templates = defineComponent({
       const url = '?palette=' + palette.value + '#preview/' + page.id
       return (
         <section>
-          <h1>页面模板</h1>
+          <div class="template-heading"><div><h1>页面模板</h1><p>{pages.length} 个可复用界面 · 独立预览、源码与明暗主题</p></div><a class="doc-btn" href="#templates/saas/dashboard">当前工作台 <ArrowUpRight size={16}/></a></div>
           <div class="doc-layout">
-            <aside class="rail">
+            <aside class="rail"><label class="template-search">筛选模板<input type="search" aria-label="搜索界面模板" placeholder="输入名称或平台" value={query.value} onInput={e=>query.value=(e.target as HTMLInputElement).value}/></label>
               {groups.map((g) => (
                 <div>
                   <strong>{g.name}</strong>
                   {pages
-                    .filter((p) => p.group === g.name)
+                    .filter((p) => p.group === g.name && (!query.value.trim() || (p.name+' '+p.group+' '+p.id).toLowerCase().includes(query.value.trim().toLowerCase())))
                     .map((p) => (
                       <a href={'#templates/' + p.id} class={{ chosen: p.id === page.id }}>
                         {p.name}
@@ -304,9 +307,9 @@ const Components = defineComponent({
   </section>
  }
 })
-const Patterns = defineAsyncComponent(()=>import('../../templates/patterns/index'))
 const Integrations = defineAsyncComponent(()=>import('../../templates/integrations/index'))
 const NativeComponents = defineAsyncComponent(()=>import('../../templates/native-components/index'))
+const MobileFunctions = defineAsyncComponent(()=>import('../../templates/native-components/mobile-functions'))
 const guide = () => (
   <section class="guide">
     <h1>接入指南</h1>
@@ -376,12 +379,10 @@ export default defineComponent({
               foundation()
             ) : id === 'cases' ? (
               <ProjectCaseGallery />
-            ) : id === 'patterns' ? (
-              <Patterns />
-            ) : id === 'integrations' ? (
+             ) : id === 'integrations' ? (
               <Integrations />
             ) : id === 'native' ? (
-              <NativeComponents />
+              hash.value.startsWith('#native/mobile')?<MobileFunctions/>:<NativeComponents/>
             ) : id === 'guide' ? (
               guide()
             ) : (

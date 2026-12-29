@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync, copyFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync, copyFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 /** Generate native Android artifacts from the exact same Apple CSS palette used on Web.
@@ -64,7 +64,7 @@ export function writeNativeAndroid(out, apple, spec) {
   copyFileSync('templates/android-native/mist_apple_state_panel.xml', join(root,'res/layout/mist_apple_state_panel.xml'))
   copyFileSync('templates/android-native/mist_apple_state_strings.xml', join(root,'res/values/mist_apple_state_strings.xml'))
   // Reusable native component gallery and independent framework View counterparts.
-  for (const name of ['MistAppleComponents.kt','MistAppleComponentDemo.kt']) copyFileSync('templates/android-native/'+name,join(root,'compose',name))
+  for (const entry of readdirSync('templates/android-native',{withFileTypes:true})) if(entry.isFile() && /^MistApple.*\.kt$/.test(entry.name) && !entry.name.endsWith('Test.kt')) copyFileSync('templates/android-native/'+entry.name,join(root,'compose',entry.name))
   for (const [folder, names] of [
     ['layout',['mist_apple_component_demo.xml']],
     ['values',['mist_apple_component_strings.xml','mist_apple_component_styles.xml']],

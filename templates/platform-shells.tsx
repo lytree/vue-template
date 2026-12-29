@@ -1,5 +1,5 @@
 import { defineComponent, ref, type PropType } from 'vue'
-import { ArrowLeft, BookOpen, CircleUserRound, House, Settings, Sun, Moon, LayoutDashboard, List, Pencil, ChartNoAxesColumn, PanelLeftClose, PanelLeftOpen } from '@lucide/vue'
+import { ArrowLeft, BookOpen, CircleUserRound, House, Settings, Sun, Moon, LayoutDashboard, List, Pencil, ChartNoAxesColumn, PanelLeftClose, PanelLeftOpen, Bell, Download, Users, ShieldCheck, ClipboardList } from '@lucide/vue'
 import './platform-shells.css'
 type LinkBuilder = (page:string)=>string
 const demoHref: LinkBuilder = page => '#preview/'+page
@@ -8,13 +8,15 @@ const androidTabs=[{key:'home',name:'今日',icon:House},{key:'hub',name:'工具
 export const AndroidShell=defineComponent({
   props:{page:{type:String,required:true},hrefFor:{type:Function as PropType<LinkBuilder>,default:demoHref}},
   setup(props,{slots}){
-    const title=()=>({home:'今日',hub:'功能中心',detail:'任务详情',profile:'个人中心',settings:'偏好设置'} as Record<string,string>)[props.page]??'拾光'
-    const parent=()=>props.page==='detail'?'home':props.page==='settings'?'profile':''
+    const title=()=>({home:'今日',hub:'功能中心',detail:'任务详情',profile:'个人中心',settings:'偏好设置',notifications:'通知中心',offline:'离线与下载'} as Record<string,string>)[props.page]??'拾光'
+    const parent=()=>props.page==='detail'?'home':props.page==='settings'||props.page==='notifications'?'profile':props.page==='offline'?'hub':''
     return ()=> <div class="hig-android-shell">
       <header class="hig-mobile-toolbar">
         {parent()?<a class="hig-icon-action" href={props.hrefFor('android/'+parent())} aria-label="返回"><ArrowLeft size={22}/></a>:<span class="hig-mobile-brand">拾光</span>}
         <strong>{title()}</strong><div class="hig-actions">
           {props.page==='profile'&&<a class="hig-icon-action" href={props.hrefFor('android/settings')} aria-label="偏好设置"><Settings size={20}/></a>}
+          {props.page==='profile'&&<a class="hig-icon-action" href={props.hrefFor('android/notifications')} aria-label="通知中心"><Bell size={20}/></a>}
+          {props.page==='hub'&&<a class="hig-icon-action" href={props.hrefFor('android/offline')} aria-label="离线与下载"><Download size={20}/></a>}
           {props.page==='home'&&<a class="hig-icon-action" href={props.hrefFor('android/detail')} aria-label="任务详情"><BookOpen size={20}/></a>}<ThemeAction/>
         </div>
       </header>
@@ -23,7 +25,7 @@ export const AndroidShell=defineComponent({
     </div>
   }
 })
-const desktopPages=[{key:'dashboard',title:'工作台',icon:LayoutDashboard},{key:'table',title:'项目列表',icon:List},{key:'edit',title:'编辑表单',icon:Pencil},{key:'analytics',title:'分析',icon:ChartNoAxesColumn},{key:'settings',title:'系统设置',icon:Settings}]
+const desktopPages=[{key:'dashboard',title:'工作台',icon:LayoutDashboard},{key:'table',title:'项目列表',icon:List},{key:'edit',title:'编辑表单',icon:Pencil},{key:'analytics',title:'分析',icon:ChartNoAxesColumn},{key:'members',title:'成员管理',icon:Users},{key:'audit',title:'操作日志',icon:ShieldCheck},{key:'jobs',title:'任务中心',icon:ClipboardList},{key:'settings',title:'系统设置',icon:Settings}]
 export const SaasShell=defineComponent({
   props:{page:{type:String,required:true},hrefFor:{type:Function as PropType<LinkBuilder>,default:demoHref}},
   setup(props,{slots}){const collapsed=ref(false);return ()=> <div class={['hig-desktop-shell',collapsed.value&&'hig-sidebar-collapsed']}>
