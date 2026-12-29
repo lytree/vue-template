@@ -12,6 +12,11 @@ describe('OpenList Apple HIG design case (synthetic fixtures)',()=>{
       await button.trigger('click')
       expect(w.find('.ol-case-main').text().length).toBeGreaterThan(10)
       expect(button.attributes('aria-current')).toBe('page')
+      const top=w.get('.ol-case-top')
+      expect(top.findAll('button').map(b=>b.text().trim())).not.toContain('资源库')
+      expect(top.findAll('button').map(b=>b.text().trim())).not.toContain('媒体库')
+      expect(top.find('button[aria-label="媒体搜索"]').exists()).toBe(true)
+      expect(top.find('button[aria-label="管理"]').exists()).toBe(true)
     }
     w.unmount()
   })

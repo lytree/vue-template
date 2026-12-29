@@ -28,7 +28,6 @@
 .ol-case-main{min-width:0;background:var(--ol-bg);height:760px;overflow:auto;scrollbar-width:thin}
 .ol-case-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;min-height:48px;padding:6px 14px;background:var(--ol-card);border-bottom:1px solid var(--ol-edge)}
 .ol-case-top>strong{font-size:16px;letter-spacing:-.025em}
-.ol-case-nav-divider{width:1px;height:18px;background:var(--ol-edge);margin:0 4px}
 .ol-case-spacer{flex:1}
 .ol-case-avatar{background:var(--ol-tint);color:var(--mist-link);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;font-weight:600;flex:none}
 .ol-case-content{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:calc(100% - 48px)}

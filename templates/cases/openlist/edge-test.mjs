@@ -34,10 +34,23 @@ for(const width of [1440,390]){
       await nav(label)
       const visible=await js('document.querySelector(".ol-case-content").innerText.trim().length>1')
       assert(visible,label)
+      assert(await js('[...document.querySelectorAll(".ol-case-top button")].every(b=>!["资源库","媒体库"].includes(b.textContent.trim()))'), 'duplicate library switch: '+label)
       assert(await js('document.documentElement.scrollWidth<=innerWidth+1'),width+' overflow: '+label)
       count++
     }
   }
+}
+if(process.env.OPENLIST_NAV_ONLY){
+  await nav('文件列表 / 网格 / 图墙')
+  assert(await js('[...document.querySelectorAll(".ol-case-catalog nav h4")].some(h=>h.textContent.includes("资源库"))'))
+  await click('.ol-case-top button[aria-label="媒体搜索"]')
+  assert(await js('document.querySelector(".ol-case-catalog [aria-current=page]").textContent.includes("全站媒体搜索")'))
+  await click('.ol-case-top button[aria-label="管理"]')
+  assert(await js('document.querySelector(".ol-case-catalog [aria-current=page]").textContent.includes("概览")'))
+  await nav('媒体墙');await nav('文件列表 / 网格 / 图墙')
+  assert.equal(errors.length,0,errors.join(','))
+  console.log(JSON.stringify({navigationViews:count,errors:errors.length,independentEntries:true}))
+  socket.close();process.exit(0)
 }
 await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false})
 await nav('文件列表 / 网格 / 图墙')
