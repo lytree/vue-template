@@ -181,3 +181,7 @@
 .ol-governance-dialog{max-height:min(85vh,720px);overflow:auto;width:min(100%,540px)!important;color:var(--ol-text)!important;gap:12px!important}
 .ol-governance-dialog .ol-case-formfooter{flex-wrap:wrap}
 @container(max-width:650px){.ol-governance-toolbar .ol-case-search{flex-basis:100%}.ol-governance-select select,.ol-governance-check{min-height:44px}.ol-governance-dialog{max-height:85dvh}.ol-governance-table input[type=checkbox]{min-width:24px;min-height:24px}}
+
+/* Shared image/video preview viewing canvas and file navigation selection. */
+.ol-case-visual-stage{background:#000}
+.ol-case-listpanel button[aria-current=true]{background:var(--ol-tint);color:var(--mist-link);box-shadow:inset 3px 0 var(--mist-primary)}

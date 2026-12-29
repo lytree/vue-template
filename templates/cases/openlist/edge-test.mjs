@@ -17,11 +17,27 @@ const byText=async(sel,t)=>{await js(`[...document.querySelectorAll(${JSON.strin
 const nav=t=>byText('.ol-case-catalog nav button',t)
 await send('Runtime.enable');await send('Page.enable')
 await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false})
-await send('Page.navigate',{url});await send('Page.reload',{ignoreCache:true});await wait(1000)
+if(await js('location.href')===url)await send('Page.reload',{ignoreCache:true});else await send('Page.navigate',{url});await wait(1000)
 for(let i=0;i<80;i++){if(await js('!!document.querySelector(".ol-case-catalog")'))break;await wait(200)}
 assert(await js('!!document.querySelector(".ol-case-catalog")'))
 const labels=await js('[...document.querySelectorAll(".ol-case-catalog nav button")].map(x=>x.textContent.trim())')
 assert.equal(labels.length,42)
+if(process.env.OPENLIST_PALETTE_ONLY==="1"){
+  let checks=0
+  const styles='(()=>{const read=sel=>{const c=getComputedStyle(document.querySelector(sel));return [c.backgroundColor,c.color,c.borderColor,c.boxShadow]};return {stage:read(".ol-case-stage"),panel:read(".ol-case-listpanel"),current:read(".ol-case-listpanel [aria-current=true]")}})()'
+  for(const width of [1440,390])for(const dark of [false,true]){
+    await send('Emulation.setDeviceMetricsOverride',{width,height:950,deviceScaleFactor:1,mobile:false})
+    if(await js('document.documentElement.classList.contains("dark")')!==dark)await click('button[aria-label="切换案例明暗主题"]')
+    await nav('文件预览')
+    if(!await js('!!document.querySelector(".ol-case-listpanel")'))await click('button[aria-label="当前目录文件"]')
+    await byText('.ol-case-content > .ol-case-toolbar button','图片');await wait(250);const image=await js(styles)
+    await byText('.ol-case-content > .ol-case-toolbar button','视频');await wait(250);const video=await js(styles)
+    assert.deepEqual(video,image)
+    assert.equal(video.stage[0],'rgb(0, 0, 0)')
+    checks++
+  }
+  assert.deepEqual(errors,[]);console.log(JSON.stringify({checks,errors}));socket.close();process.exit(0)
+}
 let count=0
 if(process.env.OPENLIST_CAPTURE){ await nav('文件列表 / 网格 / 图墙'); const img=await send('Page.captureScreenshot',{format:'png'}); await writeFile(new URL('./qa-resources.png',import.meta.url),Buffer.from(img.data,'base64')); await nav('媒体墙'); const media=await send('Page.captureScreenshot',{format:'png'}); await writeFile(new URL('./qa-media.png',import.meta.url),Buffer.from(media.data,'base64')) }
 for(const width of [1440,390]){
