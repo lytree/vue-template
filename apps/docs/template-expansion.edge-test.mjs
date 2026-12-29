@@ -14,7 +14,7 @@ const click=async(sel)=>{await ev('document.querySelector('+JSON.stringify(sel)+
 const txt=async(sel,label)=>{await ev('[...document.querySelectorAll('+JSON.stringify(sel)+')].find(e=>e.textContent.trim()==='+JSON.stringify(label)+').click()');await wait(80)}
 const fill=async(sel,v,event='input')=>{await ev('(()=>{const e=document.querySelector('+JSON.stringify(sel)+');e.value='+JSON.stringify(v)+';e.dispatchEvent(new Event('+JSON.stringify(event)+',{bubbles:true}))})()');await wait(80)}
 await c('Runtime.enable');await c('Page.enable');await c('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false})
-await until('template directory 28','document.querySelectorAll(".rail a").length===28')
+await until('template directory 42','document.querySelectorAll(".rail a").length===42')
 const links=await ev('[...document.querySelectorAll(".rail a")].map(x=>x.getAttribute("href").replace("#templates/",""))')
 await until('patterns navigation removed','![...document.querySelectorAll("a")].some(x=>x.getAttribute("href")==="#patterns")')
 await fill('[aria-label="搜索界面模板"]','成员')
@@ -23,7 +23,7 @@ await fill('[aria-label="搜索界面模板"]','')
 let count=0
 for(const mode of ['light','dark']){await ev('localStorage.setItem("mist-demo",'+JSON.stringify(mode)+')')
  for(const width of [1440,390]){await c('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false})
-  for(const link of links){await nav(base+'?audit='+mode+width+'#preview/'+link);await until('preview '+mode+'/'+width+'/'+link,'!!document.querySelector(".mt,.ext-page,.mist-workbench")&&document.documentElement.scrollWidth<=innerWidth+2&&document.documentElement.classList.contains("dark")==='+String(mode==='dark')+'&&document.documentElement.dataset.template==='+JSON.stringify(link));count++}
+  for(const link of links){await nav(base+'?audit='+mode+width+'#preview/'+link);await until('preview '+mode+'/'+width+'/'+link,'!!document.querySelector(".mt,.ext-page,.mist-workbench,.sx-root,.cx-page")&&document.documentElement.scrollWidth<=innerWidth+2&&document.documentElement.classList.contains("dark")==='+String(mode==='dark')+'&&document.documentElement.dataset.template==='+JSON.stringify(link));count++}
  }
 }
 await c('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await c('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1})

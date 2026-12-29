@@ -37,6 +37,7 @@ import './styles/utility.scss'
 
 setThemeSync('apple')
 setPlatform('apple-saas')
+document.documentElement.dataset.appleDensity = 'compact'
 
 createApp(App)
   .use(pinia)

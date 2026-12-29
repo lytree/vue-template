@@ -10,7 +10,7 @@ export default defineComponent({
   },
   setup(props, { slots }) {
     return () => (
-      <div class={`${u.stackCol}`}>
+      <div class={`mist-admin-page ${u.stackCol}`}>
         <div class={`${u.flex} ${u.flexWrap} ${u.itemsEnd} ${u.justifyBetween} ${u.gap3}`}>
           <div>
             <h2 class={`${u.textXl} ${u.fontSemibold}`}>{props.title}</h2>

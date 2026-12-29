@@ -2,9 +2,11 @@ import { defineComponent, ref, onMounted, onUnmounted } from 'vue'
 import { Button } from '@mist/ui'
 import { VxeGrid } from 'vxe-table'
 import '../shared.css'
+import { useCompactRowHeight } from './compact-density'
 
 export default defineComponent({
   setup() {
+    const rowHeight=useCompactRowHeight()
     const rows = Array.from({ length: 26 }, (_, i) => ({
       id: 1001 + i,
       name: ['官网设计', '品牌手册', '移动组件', '春季企划'][i % 4] + ' · ' + (i + 1),
@@ -84,16 +86,16 @@ export default defineComponent({
                     loading={state.value === 'loading'}
                     data={filtered.slice((page.value - 1) * size.value, page.value * size.value)}
                     emptyText="未找到项目，请更换关键词"
-                    rowConfig={{ keyField: 'id', isHover: true }}
+                    rowConfig={{ keyField: 'id', isHover: true, height: rowHeight.value }}
                     border="full"
                     round
-                    size="medium"
+                    size="small"
                     showOverflow="tooltip"
                     columnConfig={{ resizable: true, minWidth: 80 }}
                     pagerConfig={{
                       currentPage: page.value,
                       pageSize: size.value,
-                      pageSizes: [5, 10, 20],
+                      pageSizes: [5, 10, 20, 50],
                       layouts: ['Total', 'Sizes', 'PrevPage', 'Number', 'NextPage'],
                       total: filtered.length,
                     }}

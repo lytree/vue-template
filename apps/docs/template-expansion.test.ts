@@ -7,7 +7,7 @@ import { mobileFunctions, mobileHref, nativeGuidance } from '../../templates/nat
 const modules=import.meta.glob('../../templates/*/*.tsx')
 describe('expanded template catalog',()=>{
  it('registers every template, removes product state navigation, and has only unique valid entries',()=>{
-  expect(pages).toHaveLength(28);expect(new Set(pages.map(x=>x.id)).size).toBe(pages.length)
+  expect(pages).toHaveLength(42);expect(new Set(pages.map(x=>x.id)).size).toBe(pages.length)
   expect(pages.every(x=>modules['../../templates/'+x.id+'.tsx'])).toBe(true)
   expect('patterns' in links).toBe(false)
  })

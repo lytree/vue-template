@@ -416,6 +416,28 @@
 .platform-apple-saas [data-apple-density='compact'] {
   --apple-table-row-height: 32px;
   --apple-table-cell-padding-block: 6px;
+  --apple-list-row-min: 32px;
+  --apple-content-padding: 12px;
+  --apple-card-padding: 12px;
+  --radius: .5rem;
+  --ui-control-sm: 1.75rem;
+  --ui-control: 2rem;
+  --ui-control-lg: 2.25rem;
+  --ui-layout-header-height: 40px;
+  --ui-layout-sider-width: 196px;
+  --vxe-ui-table-row-height-default: var(--apple-table-row-height);
+  --vxe-ui-table-row-height-medium: var(--apple-table-row-height);
+  --vxe-ui-table-row-height-small: var(--apple-table-row-height);
+  --vxe-ui-table-cell-padding-default: 6px;
+  --vxe-ui-table-cell-padding-medium: 6px;
+  --vxe-ui-table-cell-padding-small: 6px;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .platform-apple-saas[data-apple-density='compact'], .platform-apple-saas [data-apple-density='compact'] {
+    --apple-tap-size: 44px; --apple-list-row-min: 44px; --apple-table-row-height: 44px;
+    --ui-control-sm: 2.75rem; --ui-control: 2.75rem; --ui-control-lg: 2.75rem;
+    --ui-layout-header-height: 48px;
+  }
 }
 .apple-panel {
   background: var(--apple-card, var(--ui-card));
@@ -683,3 +705,5 @@ html:is(.platform-apple-android, .platform-apple-c, .platform-apple-web, .platfo
 @media (pointer: coarse) {
   :is(.platform-apple-android, .platform-apple-c) { --ui-control-sm: var(--apple-tap-size); }
 }
+
+.platform-apple-saas[data-apple-density=compact] .mist-admin-page{gap:8px}

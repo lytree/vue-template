@@ -52,3 +52,7 @@ setPlatform('apple-saas') // 或 apple-c / apple-web / apple-android
 文档站和案例预览顶部「配色与动效」统一控制 Apple / MIST / 自定义色。支持独立浅深强调色、HEX/系统选色器、快速预设、恢复默认、即时对比度及配色样例。自定义色在 Apple 中性表面基础上派生 hover、pressed、focus、tint 和 highlight；按钮文字及链接至少 4.5:1，焦点对表面至少 3:1，不覆盖成功/警告/错误的语义色。只保存选色偏好，不修改业务数据。原始选择与实际可访问色可能不同。
 
 `src/styles/hig-motion.scss` 的动效令牌为触控/选中反馈 120ms、内容切换 200ms、弹层 260ms，缓出曲线、小幅位移。仅内容区域动，导航、材料和工具栏保持位置。系统 prefers-reduced-motion 或根 .hig-motion-off 都立即显示；不强制播放整页闪烁、轮播或自动前进。动画不用于替代确认和业务状态反馈。
+
+### SaaS 模板默认紧凑密度
+
+实际后台和 SaaS 页面模板默认设置 `data-apple-density="compact"`：桌面 VXE 行高 32px（官方 rowConfig.height）、按钮 28–36px、工具栏 40px、内容与卡片内边距 12px、布局间隙 8px。媒体查询在窄屏或粗指针时将交互目标和表格行提高至 44px。产品案例不被强制迁移，原有颜色、组件契约与可切换密度的组件示例保持不变。

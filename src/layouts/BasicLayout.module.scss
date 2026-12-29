@@ -20,7 +20,7 @@
 
 .brand {
   display: flex;
-  height: 56px;
+  height: var(--ui-layout-header-height, 56px);
   flex-shrink: 0;
   align-items: center;
   gap: 8px;
@@ -56,7 +56,7 @@
   flex-direction: column;
   gap: 2px;
   overflow-y: auto;
-  padding: 12px 8px;
+  padding: 8px 6px;
 }
 
 .navGroup {
@@ -85,7 +85,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 36px;
+  height: var(--apple-list-row-min, 36px);
   padding: 0 12px;
   border-radius: var(--ui-radius);
   color: var(--ui-sidebar-foreground);

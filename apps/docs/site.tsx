@@ -33,26 +33,25 @@ const views = Object.fromEntries(
   ]),
 )
 const samples = import.meta.glob<string>(
-  ['../../templates/*.{tsx,css,svg}', '../../templates/{android,consumer,website,saas}/*.{tsx,css,svg}', '../../src/views/components/*.tsx'],
+  ['../../templates/*.{tsx,ts,css,svg}', '../../templates/{android,consumer,website,saas}/*.{tsx,ts,css,svg}', '../../src/views/components/*.tsx'],
   { query: '?raw', import: 'default', eager: true },
 )
 const deps = (id: string) => {
-  const path = '../../templates/' + id + '.tsx'
-  return [
-    path,
-    ...['consumer/stories', 'saas/metrics', 'shared', 'saas/workbench', 'extra-pages']
-      .filter(
-        (file) =>
-          samples[path].includes("'./" + file.split('/').pop() + "'") || samples[path].includes("'../" + file.split('/').pop() + "'") ||
-          (file === 'shared' && samples[path].includes("'../shared'")),
-      )
-      .map((file) => '../../templates/' + file + '.tsx'),
-    '../../templates/shared.css',
-    ...(samples[path].includes('./workbench') ? ['../../templates/saas/workbench.css'] : []),
-    ...(samples[path].includes('../extra-pages') ? ['../../templates/extra-pages.css'] : []),
-    '../../templates/hills.svg',
-    ...(id.startsWith('android/') || id.startsWith('saas/') ? ['../../templates/platform-shells.tsx','../../templates/platform-shells.css'] : []),
-  ]
+  const visited=new Set<string>()
+  const add=(path:string)=>{
+    if(visited.has(path)||!samples[path])return
+    visited.add(path)
+    const base=path.split('/').slice(0,-1)
+    for(const m of samples[path].matchAll(/(?:from\s*|import\s*|url\(\s*)['"]([^'"]+)['"]/g)){
+      const target=m[1]!;if(!target.startsWith('.'))continue
+      const parts=[...base];for(const part of target.split('/')){if(part==='..')parts.pop();else if(part!=='.'&&part)parts.push(part)}
+      const resolved=parts.join('/'),found=[resolved,resolved+'.tsx',resolved+'.ts',resolved+'.css',resolved+'.svg'].find(p=>samples[p])
+      if(found)add(found)
+    }
+  }
+  add('../../templates/'+id+'.tsx')
+  if(id.startsWith('android/')||id.startsWith('saas/'))add('../../templates/platform-shells.tsx')
+  return [...visited]
 }
 const files = import.meta.glob<string>('../../src/ui/components/*.tsx', {
   query: '?raw',
@@ -204,12 +203,14 @@ const foundation = () => (
 const Templates = defineComponent({
   setup() {
     const mobile = ref(false)
+    const mobilePlatform=ref(location.hash.startsWith('#templates/ios/')||localStorage.getItem('mist-template-mobile')==='ios'?'ios':'android')
     const query = ref('')
     const palette = ref(localStorage.getItem('mist-palette') === 'mist' ? 'mist' : 'host')
     return () => {
       const page = selection(location.hash.split('/').slice(1).join('/'))
       const files = deps(page.id)
-      const url = '?palette=' + palette.value + '#preview/' + page.id
+      const mobileTemplate=page.id.startsWith('android/')
+      const url = '?palette=' + palette.value + (mobileTemplate?'&mobile='+mobilePlatform.value:'') + '#preview/' + page.id
       return (
         <section>
           <div class="template-heading"><div><h1>页面模板</h1><p>{pages.length} 个可复用界面 · 独立预览、源码与明暗主题</p></div><a class="doc-btn" href="#templates/saas/dashboard">当前工作台 <ArrowUpRight size={16}/></a></div>
@@ -230,9 +231,8 @@ const Templates = defineComponent({
             </aside>
             <article class="content">
               <div class="tools">
-                <b>
-                  {page.group} · {page.name}
-                </b>
+                <b>{page.group} · {page.name}{page.id.startsWith('saas/')&&<small class="template-compact-badge">紧凑模式</small>}</b>
+                {mobileTemplate&&<select class="doc-btn" aria-label="移动端预览平台" value={mobilePlatform.value} onChange={e=>{mobilePlatform.value=(e.target as HTMLSelectElement).value;localStorage.setItem('mist-template-mobile',mobilePlatform.value)}}><option value="android">Android</option><option value="ios">iOS</option></select>}
                 <select
                   class="doc-btn"
                   aria-label="模板配色"
@@ -257,13 +257,13 @@ const Templates = defineComponent({
                   title={page.name}
                   src={url}
                   key={url}
-                  style={{ maxWidth: mobile.value || page.group === 'Android' ? '390px' : '100%' }}
+                  style={{ maxWidth: mobile.value || mobileTemplate ? '390px' : '100%' }}
                 />
               </div>
               <h2>复用这个页面</h2>
               <p>
                 按以下路径复制文件，保留相对目录。按接入指南配置 Vue TSX、Lucide 与 MIST，在 html 上设置
-                platform-{page.preset}，需要雾白紫示例时再加 theme-mist。可将页面内的示例数据换成接口返回值。
+                platform-{mobileTemplate&&mobilePlatform.value==='ios'?'apple-c':page.preset}，需要雾白紫示例时再加 theme-mist。可将页面内的示例数据换成接口返回值。
                 {page.id === 'saas/table' ? '需要额外注册表格插件。' : ''}
               </p>
               {files.map((path) => (

@@ -1,3 +1,4 @@
+import { useCompactRowHeight } from '../../../templates/saas/compact-density'
 import { computed, defineComponent, reactive, ref } from 'vue'
 import { VxeGrid, type VxeGridPropTypes } from 'vxe-table'
 import { Pencil, Plus, RefreshCw, Search, Trash2 } from '@lucide/vue'
@@ -53,6 +54,7 @@ function createRows(): Row[] {
 export default defineComponent({
   name: 'TableListPage',
   setup() {
+    const rowHeight = useCompactRowHeight()
     const rows = ref<Row[]>(createRows())
 
     const query = reactive({
@@ -222,10 +224,10 @@ export default defineComponent({
                 <VxeGrid
                   columns={columns}
                   data={paged.value}
-                  rowConfig={{ keyField: 'id', isHover: true }}
+                  rowConfig={{ keyField: 'id', isHover: true, height:rowHeight.value }}
                   border="full"
                   round
-                  size="medium"
+                  size="small"
                   showOverflow="tooltip"
                   columnConfig={{ resizable: true, minWidth: 80 }}
                   pagerConfig={{

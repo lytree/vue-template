@@ -53,7 +53,7 @@ export default defineComponent({
             <p>本周完成 8 项任务，积累了 12 条灵感。</p>
             <progress aria-label="本周完成任务" max="10" value="8" />
           </div>
-        </section>
+        <a class="mt-item" href="#preview/android/login">账号登录 / 切换账户</a></section>
       </main>
     )
   },

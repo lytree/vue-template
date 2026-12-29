@@ -1,6 +1,6 @@
-# 28 个 Apple HIG 通用模板与项目案例
+# 42 个 Apple HIG 通用模板与项目案例
 
-在仓库执行 `pnpm run docs`，打开 [模板库](http://127.0.0.1:5180/#templates)，切换宽窄预览或打开独立页面。预览地址是 `/#preview/平台目录/文件名`，不含扩展名。模板独立且可复制，Android/SaaS 通过共享 platform-shells 实现真实案例导航，交互状态仅在当次预览保留。
+在仓库执行 `pnpm run docs`，打开 [模板库](http://127.0.0.1:5180/#templates)，切换宽窄预览或打开独立页面。预览地址是 `/#preview/平台目录/文件名`，不含扩展名。模板独立且可复制，Android/iOS 移动端与 SaaS 通过共享 platform-shells 实现真实案例导航，交互状态仅在当次预览保留。
 
 ## 接入一个页面
 
@@ -61,3 +61,18 @@ createApp(Home).mount('#app')
 | SaaS | [成员管理](saas/members.tsx)、[操作日志](saas/audit.tsx)、[任务中心](saas/jobs.tsx) | 成员状态确认、审计筛选、暂停/继续/重试 |
 
 新增模板共用 `extra-pages.tsx` 与 `extra-pages.css`，真实管理端与 SaaS 当前工作台共用 `saas/workbench.tsx`，保持现有查询、表单、设置入口；示例统计、搜索和筛选不会访问业务服务。
+
+## 第二轮扩展：移动端共用与 SaaS 紧凑模式
+
+模板库共有 **42** 个页面；原 android/ 路由保留，Android/iOS 共用页面源码。页面目录或独立预览中选择平台：Android 48dp（Web 近似 48px），iOS 44pt（Web 近似 44px）；URL 支持参量 `?mobile=ios#preview/android/calendar` 和别名 `#preview/ios/calendar`。这是两端视觉与交互模板，不代表原生安装包。
+
+| 平台 | 新增页面 | 功能范围 |
+|---|---|---|
+| Android / iOS | [全局搜索](android/search.tsx)、[日历日程](android/calendar.tsx)、[账号登录](android/login.tsx) | 分类检索、月份切换、添加本地日程、验证码与登录示例 |
+| C 端 | [账户中心](consumer/account.tsx)、[购物车](consumer/cart.tsx)、[地址管理](consumer/addresses.tsx) | 资料修改、数量与结算预览、地址编辑与删除确认 |
+| 官网 | [联系支持](website/contact.tsx)、[服务状态](website/status.tsx) | 工单本地预览、确认和模拟状态刷新 |
+| SaaS | [资源管理](saas/resources.tsx)、[批量导入](saas/import.tsx)、[审批中心](saas/approvals.tsx)、[项目看板](saas/kanban.tsx)、[角色权限](saas/roles.tsx)、[详情与操作](saas/record.tsx) | 目录检索与确认、CSV 校验、审批状态、拖动和键盘可达移动、权限矩阵、详情编辑和活动记录 |
+
+SaaS 默认 compact：桌面 32px VXE 原生行高、28–36px 控件、40px 工具栏、8px 卡片间距、12px 内容边距；窄屏或触控提升到 44px。下拉、弹窗与键盘仍由既有 UI 库处理，表格直接使用官方 VxeGrid。行高由 `saas/compact-density.ts` 匹配视口 / pointer，显式配置 VXE 官方 `rowConfig.height`，避免只改 CSS 变量而实际行高未变化。实际管理后台同样读取 compact。
+
+所有新增页面使用合成数据、本地内存状态；不发送验证码、联系工单、支付、上传种子数据或修改真实业务权限。完整的可复制依赖与源文件随页面展示。
