@@ -8,9 +8,9 @@ const titleOf=(w:ReturnType<typeof mount>)=>w.get('.fb-banksummary').text()
 describe('complete Fenbi paper catalog',()=>{
  it('lists every active set, nested group and paper; preserves archive/draft separation',()=>{
   const s=createCatalogState(),rows=filterCatalog(catalogSeed,s)
-  expect(allSets(rows)).toHaveLength(10)
+  expect(allSets(rows)).toHaveLength(9)
   expect(allPapers(rows)).toHaveLength(17)
-  s.query='行测周练';expect(allPapers(filterCatalog(catalogSeed,s))).toHaveLength(6)
+  s.query='周练套卷';expect(allPapers(filterCatalog(catalogSeed,s))).toHaveLength(6)
   s.query='星期四';expect(allPapers(filterCatalog(catalogSeed,s)).map(x=>x.id)).toEqual(['w14'])
   s.query='';s.source='服务端';expect(allPapers(filterCatalog(catalogSeed,s)).every(x=>x.source==='服务端')).toBe(true)
   s.source='全部';s.status='已完成';expect(allPapers(filterCatalog(catalogSeed,s)).every(x=>x.done===x.total)).toBe(true)
@@ -20,7 +20,7 @@ describe('complete Fenbi paper catalog',()=>{
  it('Android homepage shows list by default and search opens matching nested group without losing expansion',async()=>{
   const w=mount(Fenbi)
   expect(w.findAll('.fb-bankpaper')).toHaveLength(17)
-  expect(titleOf(w)).toContain('10 个套卷 / 目录 · 17 份试卷')
+  expect(titleOf(w)).toContain('9 个套卷 / 目录 · 17 份试卷')
   expect(w.find('.fb-library').exists()).toBe(false)
   await w.get('[aria-label="全部收起"]').trigger('click')
   expect(w.findAll('.fb-bankpaper')).toHaveLength(0)

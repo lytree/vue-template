@@ -22,7 +22,7 @@ const navigate=async path=>{await send('Page.navigate',{url:new URL(path,base).h
 await send('Page.enable');await send('Runtime.enable')
 await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false})
 await navigate('#brand');await check('generic palette only','document.body.innerText.includes("设计基础")&&!document.body.innerText.includes("粉笔 App · 用色参考")&&document.body.innerText.includes("字体与尺度")');await navigate('#cases');await check('gallery loads','!!document.querySelector(".project-gallery")&&document.querySelectorAll(".pc-row").length===16')
-await check('all cases total','document.querySelector(".pc-tabbar").innerText.includes("154 个视图")')
+await check('all cases total','document.querySelector(".pc-tabbar").innerText.includes("151 个视图")')
 await click('[aria-label="下一页案例"]');await check('pagination 17–32','document.querySelector(".pc-index > div:last-child .pc-paging:last-child").innerText.includes("17–32")')
 await fill('input[aria-label="搜索全部设计案例"]','媒体 审核'); await check('combined words','document.querySelectorAll(".pc-row").length===1&&document.querySelector(".pc-row").innerText.includes("媒体审核")')
 const mediaLink=await js('document.querySelector(".pc-row-main").getAttribute("href")')

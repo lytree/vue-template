@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
-import { MixedWorkflow, EssayWorkflow, EditorWorkflow, LessonWorkflow } from './workflows'
+import { MixedWorkflow, EditorWorkflow, LessonWorkflow } from './workflows'
 import { screens } from './catalog'
 const byTitle=(title:string)=>screens.find(x=>x.title===title)!
 const btn=(w:VueWrapper,label:string)=>w.findAll('button').find(x=>x.text()===label)!
@@ -39,7 +39,7 @@ describe('Fenbi Apple HIG local case workflows',()=>{
     w.unmount()
   })
   it('moves, removes, handles original states, and freezes',async()=>{
-    const w=mount(EssayWorkflow,{props:{screen:byTitle('申论原稿管理')}})
+    const w=mount(MixedWorkflow,{props:{screen:byTitle('主观题原稿管理')}})
     await w.get('[aria-label="下移 原稿 01"]').trigger('click')
     expect(w.findAll('.fb-pagecard b').map(x=>x.text())).toEqual(['原稿 02','原稿 01'])
     await w.get('[aria-label="移除 原稿 01"]').trigger('click')
@@ -49,8 +49,8 @@ describe('Fenbi Apple HIG local case workflows',()=>{
     await btn(w,'模拟预览失败').trigger('click')
     expect(w.get('[role=alert]').text()).toContain('失败')
     await btn(w,'重试').trigger('click')
-    await btn(w,'提交并冻结').trigger('click')
-    await btn(w,'确认冻结').trigger('click')
+    await btn(w,'交卷').trigger('click')
+    await btn(w,'确认交卷').trigger('click')
     expect(w.get('[aria-label="移除 原稿 01"]').attributes('disabled')).toBeDefined()
     expect(w.get('[aria-label="查看 原稿 01"]').attributes('disabled')).toBeUndefined()
     w.unmount()
@@ -58,12 +58,15 @@ describe('Fenbi Apple HIG local case workflows',()=>{
   it('freezes strict timer using fake local clock, not server time',async()=>{
     vi.useFakeTimers()
     try{
-      const w=mount(EssayWorkflow,{props:{screen:byTitle('申论严格计时')}})
+      const w=mount(MixedWorkflow,{props:{screen:byTitle('严格计时')}})
       await btn(w,'开始 60 秒示例').trigger('click')
       vi.advanceTimersByTime(60000)
       await nextTick()
       expect(w.get('.fb-flow-timer strong').text()).toBe('00:00')
-      expect(w.get('[aria-label="申论答题草稿"]').attributes('disabled')).toBeDefined()
+      expect(w.get('.fb-option').attributes('disabled')).toBeDefined()
+      await w.get('[aria-label="答题卡"]').trigger('click')
+      await btn(w,'5').trigger('click')
+      expect(w.get('[aria-label="主观题答案"]').attributes('disabled')).toBeDefined()
       w.unmount()
     }finally{vi.useRealTimers()}
   })

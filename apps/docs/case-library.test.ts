@@ -3,7 +3,7 @@ import { parseCaseDoc } from './case-document'
 import { caseEntries, caseHref, caseComponents, searchCases } from './case-library'
 describe('product case directory',()=>{
   it('maps each real catalog entry exactly once and keeps unique links',()=>{
-    expect(caseEntries.length).toBeGreaterThanOrEqual(154)
+    expect(caseEntries.length).toBeGreaterThanOrEqual(151)
     expect(new Set(caseEntries.map(x=>x.product+':'+x.id)).size).toBe(caseEntries.length)
     expect(caseComponents.every(x=>caseEntries.some(s=>s.product===x.product&&s.id===x.view))).toBe(true)
     for(const e of caseEntries){

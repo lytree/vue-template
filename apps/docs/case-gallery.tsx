@@ -26,7 +26,7 @@ const documentRules = {
   ['业务边界','分别展示 Android 布局、学习 Web / 桌面、编辑后台、讲解工具及 Windows 管理端。合成数据，无真实答题、模型或评分。'],
   ['布局','Android 保留底部导航，横屏材料固定、题目独立滚动；Web 学习界面保持阅读宽度；后台使用紧凑表格与编辑面板。'],
   ['状态','未答、选中、正确、错误、未判定、严格计时冻结与原稿只读；解析只突出答案字母，避免深色整行刺眼。'],
-  ['组件入口','目录 catalog.ts，混合卷、申论、编辑与讲解工作流 workflows.tsx；详见下列项目文档。'],
+  ['组件入口','目录 catalog.ts，统一题型作答、编辑与讲解工作流 workflows.tsx；详见下列项目文档。'],
  ]
 } as const
 export default defineComponent({name:'ProjectCaseGallery',setup(){

@@ -21,7 +21,7 @@ const select=label=>text('.fb-platforms button',label)
 await c('Runtime.enable');await c('Page.enable')
 await c('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false})
 await c('Page.navigate',{url:base+'#case/fenbi'});await sleep(1000)
-await check('Android initial actual list','document.querySelectorAll(".fb-bankpaper").length===17&&document.querySelectorAll(".fb-papergroup").length===10')
+await check('Android initial actual list','document.querySelectorAll(".fb-bankpaper").length===17&&document.querySelectorAll(".fb-papergroup").length===9')
 for(const dark of [false,true]){
  if(await ev('document.documentElement.classList.contains("dark")')!==dark)await click('[aria-label="切换案例明暗主题"]')
  for(const width of [1440,390]){

@@ -4,10 +4,10 @@ import Fenbi from './index'
 import { platforms, screens } from './catalog'
 describe('Fenbi Apple HIG product case',()=>{
   it('maintains complete, uniquely keyed, source-mapped design catalog',()=>{
-    expect(screens).toHaveLength(112)
+    expect(screens).toHaveLength(109)
     expect(new Set(screens.map(s=>s.id)).size).toBe(screens.length)
     expect(new Set(screens.map(s=>s.platform))).toEqual(new Set(platforms))
-    expect(new Set(screens.map(s=>s.layout)).size).toBe(15)
+    expect(new Set(screens.map(s=>s.layout)).size).toBe(14)
     expect(screens.every(s=>s.source&&s.items.length&&s.title)).toBe(true)
   })
   it('renders all five platform design groups without contacting services',async()=>{
@@ -36,7 +36,7 @@ describe('Fenbi Apple HIG product case',()=>{
     await w.get('[aria-label="下一题"]').trigger('click')
     await w.get('[aria-label="下一题"]').trigger('click')
     await w.get('[aria-label="上一题"]').trigger('click')
-    expect(w.get('.fb-foot').text()).toContain('2 / 20')
+    expect(w.get('.fb-foot').text()).toContain('2 / 5')
     expect(w.get('.fb-material').element).toBe(mat)
     expect(w.findAll('.fb-question-motion')).toHaveLength(1)
     w.unmount()

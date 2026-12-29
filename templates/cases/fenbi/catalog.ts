@@ -7,8 +7,8 @@ const a='Android',w='学习 Web / 桌面',e='编辑后台',l='讲解工具',m='�
 add(a,'题库与作答',[
 '学习首页|library|MainActivity / PaperListFragment|全部套卷、下载来源、练习状态、层级展开、学习中心、收藏、设置',
 '整卷列表|library|PaperListFragment / PaperTreeAdapter|套卷目录、子套卷、试卷、大类、材料、进度',
-'试卷详情|library|PaperDetailActivity|20 道题、练习记录、开始答题、预览',
-'普通答题|exam|ExamActivity|上一题、下一题、答题卡、标注',
+'试卷详情|library|PaperDetailActivity|按题型、试卷结构、练习记录、开始答题、预览',
+'普通答题|exam|ExamActivity|客观题、主观题、上一题、下一题、答题卡、原稿',
 '材料左右分屏|exam|ExamActivity / MaterialPopupActivity|固定材料、弹出材料、收起材料、答题卡',
 '单选题|exam|ExamActivity / StructuredAnswerView|A、B、C、D',
 '多选题|exam|StructuredAnswerView|多选、确认、答题卡',
@@ -58,7 +58,7 @@ add(w,'题库、作答及报告',[
 '服务登录|dialog|ServerLogin|服务地址、账号、密码、登录',
 '试卷详情|library|LearningLibrary|套卷、试卷、开始练习、记录',
 '练习配置|dialog|ExamSetupDialog / PaceSetup|练习模式、计时、模块配速',
-'普通作答|exam|LearningExam / AnswerBlock|答题、标记、下一题、答题卡',
+'普通作答|exam|LearningExam / AnswerBlock|客观题、主观题、答题、标记、下一题、答题卡',
 '混合卷练习|essay|LearningExam / AnswerBlock / PrivatePageUploader|客观题、主观题、原稿、交卷',
 '材料左右分屏|exam|LearningExam / SplitPane|固定材料、题目、标注、收起',
 '答题卡与交卷|dialog|ExamOverlay / PaperDock|已答、未答、标记、交卷',
@@ -124,5 +124,24 @@ add(m,'Windows 服务管理',[
 '结构化日志|logs|LogsView.axaml / ServerLogParser|时间、级别、来源、消息、筛选',
 '服务设置|settings|SettingsView.axaml|监听地址、数据目录、数据库、备份',
 '关于|settings|AboutView.axaml|版本、更新、许可、项目主页'])
-export const screens=rows
+const hiddenTargets:Record<string,string>={'申论训练入口':'学习首页','申论目录':'学习首页','申论背诵':'背诵练习'}
+const renamed:Record<string,string>={'申论严格计时':'严格计时','申论材料及作答':'严格计时','申论原稿管理':'主观题原稿管理','申论原稿上传':'主观题原稿上传','申论学练工具':'材料摘录与提纲','申论材料拆解':'材料摘录与提纲','申论配置':'主观题评分规则'}
+const normalized=(s:Screen):Screen=>{
+ const title=renamed[s.title]||s.title
+ let group=s.group
+ if(group==='申论与设置')group=['主观题原稿管理','严格计时','材料摘录与提纲','阅卷与评分'].includes(title)?'题库与作答':'设置与资料'
+ if(group==='申论专项')group='题库、作答及报告'
+ const layout=s.layout==='essay'?(title.includes('评分')||title.includes('阅卷')||title.includes('原稿查看')?'review':'exam'):s.layout
+ return {...s,group,title,layout}
+}
+/** Retain the existing IDs of all remaining case views; retired standalone entries redirect to the shared library or review. */
+const visible=rows.filter(s=>!hiddenTargets[s.title]).map(normalized)
+export const screens=[a,w,e,l,m].flatMap(platform=>{const subset=visible.filter(s=>s.platform===platform);return [...new Set(subset.map(s=>s.group))].flatMap(group=>subset.filter(s=>s.group===group))})
+export function resolveScreen(id:string|null|undefined):Screen{
+ const exact=screens.find(s=>s.id===id);if(exact)return exact
+ const previous=rows.find(s=>s.id===id)
+ if(previous&&hiddenTargets[previous.title])return screens.find(s=>s.platform===previous.platform&&s.title===hiddenTargets[previous.title])||screens[0]!
+ return screens[0]!
+}
+
 export const platforms=[a,w,e,l,m] as Platform[]
