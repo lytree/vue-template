@@ -1,3 +1,18 @@
+# 2026-12-29 · 产品案例、组件映射与界面文档深化
+
+基于 1658df6，保留两个案例全部 154 个稳定界面 ID（OpenList.Net 42、Fenbi 112）。新增统一可搜索索引、产品和平台/模块筛选、分页、独立深链接、18 项业务组件/组合模式说明、逐界面文档及结构化阅读。设计基础页与设计手册去除粉笔 App 用色参考，保留通用 Apple HIG、MIST 可选主题和自定义色。
+
+| 检查项 | 结果 |
+| --- | --- |
+| 全量 Vitest | 18 文件，133/133 通过；新增案例索引、文档结构解析、业务工作流回归 |
+| 类型与文档站构建 | `pnpm run type-check`、`pnpm run build:docs` 通过，未新增依赖 |
+| 案例索引真实 Edge | 29/29：1440/390px 双主题三面板、搜索/筛选/分页、语义接口表格、单界面文档、深链接、键盘与 CDP 触屏；无运行时异常、整页横向溢出 |
+| OpenList.Net 四个深化界面 | 16/16 布局（4 × 2 尺寸 × 2 主题），5 组业务操作，Enter/Tab/Esc 恢复焦点及实际 CDP 触控；6 个治理复用组件 |
+| Fenbi 七个深化界面 | 28/28 布局（7 × 2 × 2）；跨页复习、笔记/掌握、原题重练、速度计算键盘判题、历史记录分页/按日展开/失败重试，5 组交互均通过，包含 390px CDP 触控和真实键盘输入，零异常；3 个复用业务组件 |
+| 边界 | 所有案例仅使用内存合成数据；无真实文件删除、账号、评分、模型、生产服务或原生设备访问 |
+
+可复现脚本：`apps/docs/case-gallery.edge-test.mjs`，`templates/cases/openlist/governance-edge-test.mjs`，`templates/cases/fenbi/edge-study-test.mjs`，均使用独立 Edge 调试端口及本地静态预览。具体 API、状态与真实项目源码对应见 [OpenList.Net 组件规范](templates/cases/openlist/COMPONENTS.md) 和 [Fenbi 组件规范](templates/cases/fenbi/COMPONENTS.md)。
+
 # 2026-12-29 · 第二轮全端组件、状态、配色与动画验收
 
 在上轮 2a34d5b 的全端案例基线上继续完善，所有演示仍为合成数据，不访问原 OpenList.Net、Fenbi 的正式服务、账号或文件。

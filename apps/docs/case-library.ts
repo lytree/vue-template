@@ -1,0 +1,83 @@
+import { groups as openListGroups } from '../../templates/cases/openlist/catalog'
+import { screens } from '../../templates/cases/fenbi/catalog'
+
+export type CaseProduct = 'openlist' | 'fenbi'
+export type CaseEntry = {
+  product: CaseProduct
+  id: string
+  title: string
+  platform: string
+  group: string
+  source: string
+  keywords: string[]
+}
+export const productNames: Record<CaseProduct, string> = {openlist:'OpenList.Net',fenbi:'Fenbi'}
+const openListFeatures: Record<string,string[]> = {
+ init:['初始管理员设置','配置校验','初始化成功 / 失败'],
+ login:['账号','密码','登录失败','登录成功'],
+ files:['路径复制','上一级','搜索 / 排序','列表 / 网格 / 图墙','批量选择','文件级媒体关联'],
+ preview:['图片 / 视频 / 文档预览','共享位置的图标工具','相邻文件','同级目录切换确认','完整路径复制'],
+ upload:['新建 / 上传','移动 / 复制','重命名','确认','失败校验'],
+ media:['独立媒体入口','媒体分类','快捷入口'],
+ 'media-library':['封面墙','类型 / 标签 / 年份 / 观看状态','搜索 / 排序','空与失败状态'],
+ 'media-search':['媒体名称搜索','分类筛选','结果状态'],
+ 'media-item':['媒体详情','概览 / 文件 / 元数据','收藏','稍后观看','播放列表','来源路径'],
+ 'media-play':['沉浸播放','手动上一项 / 下一项','自然结束停留','返回详情'],
+ 'media-persons':['人物列表','搜索','人物详情'], 'media-person':['人物资料','关联媒体'],
+ 'media-studios':['片商列表','搜索','片商详情'], 'media-studio':['片商资料','关联媒体'],
+ 'media-series':['系列列表','搜索','系列详情'], 'media-series-detail':['系列信息','关联媒体'],
+ 'media-watch-later':['稍后观看列表','筛选','进入详情'],
+ 'media-follow':['关注列表','筛选','进入详情'], 'media-wants':['想看列表','筛选','进入详情'],
+ 'media-history':['观看历史','筛选','详情'], 'media-playlists':['播放列表','手动选播'],
+ 'media-playlist':['列表详情','手动播放','上一项 / 下一项'],
+ 'media-taste':['偏好展示','分类','筛选'], 'media-favorites':['收藏列表','查看详情'],
+ 'media-flagged':['标记媒体','筛选','查看详情'], 'media-unseen':['未观看列表','筛选'],
+ dashboard:['概览指标','服务状态','管理入口'], users:['账号列表','权限信息','编辑凭据'],
+ storages:['挂载列表','驱动','状态','配置详情'], 'storage-edit':['驱动字段','挂载路径','字段校验','保存确认'],
+ metas:['路径元信息','密码保护','隐藏规则'], indexes:['索引范围','状态','重新索引'],
+ tasks:['任务类型','进度','状态','重试 / 取消'], 'media-libraries':['媒体库配置','扫描来源','保存'],
+ 'manage-media-items':['搜索 / 分页','批量编辑','元数据校验','来源文件','标签'],
+ 'manage-media-review':['置信度阈值','筛选','元数据校对','确认审核'],
+ 'media-cleanup':['孤立条目','重复项','回收站路径','模拟恢复与清理'],
+ 'manage-tags':['筛选标签','新增 / 合并 / 删除','批量关联确认'],
+ 'manage-stats':['媒体统计','分类与时间'], settings:['站点设置','配置字段','保存'],
+ 'backup-restore':['备份计划','备份列表','恢复确认','失败重试'], about:['应用信息','许可']
+}
+export const caseEntries: CaseEntry[] = [
+  ...openListGroups.flatMap(([group, links]) => links.map(([id,title])=>({
+    product:'openlist' as const,id,title,platform:'Web / 桌面',group,source:'templates/cases/openlist/' + (['manage-media-items','manage-media-review','media-cleanup','manage-tags'].includes(id)?'governance.tsx':['users','storages','storage-edit','metas','tasks','backup-restore','media-libraries','indexes','settings'].includes(id)?'management.tsx':'index.tsx'),keywords:[id,...(openListFeatures[id]||[])]
+  }))),
+  ...screens.map(s=>({product:'fenbi' as const,id:s.id,title:s.title,platform:s.platform,group:s.group,source:s.source,keywords:s.items}))
+]
+export function caseHref(product:CaseProduct,id?:string,palette:'host'|'mist'='host') {
+  const params = new URLSearchParams({palette})
+  if(id) params.set('view',id)
+  return '?' + params.toString() + '#case/' + product
+}
+export function searchCases(query:string,product:CaseProduct|'all'='all',scope='all') {
+  const words=query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
+  return caseEntries.filter(row=>(product==='all'||row.product===product)&&(scope==='all'||row.platform===scope||row.group===scope)
+    &&words.every(word=>[row.title,row.platform,row.group,row.source,productNames[row.product],...row.keywords].join(' ').toLocaleLowerCase().includes(word)))
+}
+export const caseComponents = [
+  {title:'路径导航与紧凑工具栏',product:'openlist' as const,view:'files',source:'index.tsx · IconButton',kind:'组合模式',summary:'完整路径复制、返回上一级、刷新、列表与网格切换。',interaction:'相同动作固定位置；选择状态与浏览状态分离；图标保留可读名称和悬停说明。',layout:'桌面紧凑、窄屏换行；批量栏独立于列表，避免最后一行被遮挡。'},
+  {title:'文件与媒体关联',product:'openlist' as const,view:'files',source:'index.tsx · assoc',kind:'组合模式',summary:'选定文件关联或解除媒体库展示。',interaction:'仅处理明确选择的媒体文件，取消关联不删除源文件；确认前不变更。',layout:'文件行状态与媒体墙展示独立；保留资源路径。'},
+  {title:'媒体详情与沉浸预览',product:'openlist' as const,view:'media-item',source:'index.tsx · item',kind:'组合模式',summary:'封面、信息、来源、手动播放及列表选择。',interaction:'自然结束停留在当前项，不自动联播；上一项、下一项由用户明确触发。',layout:'详情区与播放区分离；宽屏并列，窄屏纵向排列。'},
+  {title:'挂载、编辑与后台任务',product:'openlist' as const,view:'storages',source:'management.tsx · Management',kind:'业务组件',summary:'管理端配置字段、表格状态、后台操作与备份恢复。',interaction:'校验、明确确认、失败提示、重试和取消；仅合成操作。',layout:'macOS 风格紧凑表单；管理操作与资源浏览保持独立。'},
+  {title:'混合卷作答',product:'fenbi' as const,view:screens.find(s=>s.title.includes('混合卷'))!.id,source:'workflows.tsx · MixedWorkflow',kind:'业务组件',summary:'单选、多选、判断、填空、主观题和答题卡。',interaction:'答题确认、未答提醒、冻结后的只读状态；主观评分等待人工。',layout:'材料与题面分屏；仅题目区域切换动画，材料滚动不重置。'},
+  {title:'申论原稿与严格计时',product:'fenbi' as const,view:screens.find(s=>s.title==='申论严格计时')!.id,source:'workflows.tsx · EssayWorkflow',kind:'业务组件',summary:'原稿页管理、文本草稿、倒计时和提交冻结。',interaction:'页序调整、缺页和冲突提示、明确删除确认；计时为模拟，不声称服务器验收。',layout:'阅读、草稿和原稿控制保持可读；窄屏顺序自然堆叠。'},
+  {title:'试卷编辑与整卷预览',product:'fenbi' as const,view:screens.find(s=>s.title==='整卷单独预览')!.id,source:'workflows.tsx · EditorWorkflow',kind:'业务组件',summary:'题目导航、共享材料确认、独立整卷预览和答案显示。',interaction:'材料更新需确认、取消不写入；预览只读，与编辑状态、导出用途区分。',layout:'紧凑工具栏，宽屏编辑与预览并排，窄屏纵向展开。'},
+  {title:'透明批注与白板',product:'fenbi' as const,view:screens.find(s=>s.title==='PPT 放映浮动工具')!.id,source:'workflows.tsx · LessonWorkflow',kind:'业务组件',summary:'画笔、橡皮、翻页、撤销和重做、独立白板。',interaction:'按页保留笔迹；清除前确认；图标化工具；仅模拟，实际放映由 WPS/Office 负责。',layout:'浮动透明工具采用图标；保持内容主体、按需展开辅助面板。'},
+
+  {title:'媒体元数据治理',product:'openlist' as const,view:'manage-media-items',source:'governance.tsx · governance-components.tsx',kind:'业务组件',summary:'项目检索、元数据校正、低置信度审核、标签与清理。',interaction:'换页、筛选清空选择，标题/年份/评分校验；审核确认后才移出队列；清理和恢复仅模拟记录。',layout:'紧凑语义表格，窄屏表格内部滚动；公共字段和确认弹层共享。'},
+  {title:'错题与收藏复习',product:'fenbi' as const,view:screens.find(s=>s.title==='错题本')!.id,source:'study-workflows.tsx · CollectionWorkflow',kind:'业务组件',summary:'作用域、题型、掌握状态、跨页选择及原题重练。',interaction:'笔记保存与掌握状态独立；重练结束不覆盖历史答卷或自动掌握。解析颜色落在答案字母。',layout:'宽屏列表/详情并列；窄屏详情顺序呈现；交互目标符合平台触控尺度。'},
+  {title:'速算复盘',product:'fenbi' as const,view:screens.find(s=>s.title==='速算复盘')!.id,source:'study-workflows.tsx · CalcReplayWorkflow',kind:'业务组件',summary:'错题和超时、达标记录的分组复盘。',interaction:'保留原答案和耗时，重练为独立会话；未判定不当作错误或正确。',layout:'指标、筛选、列表与题目细节分区；窄屏自然堆叠。'},
+  {title:'学习记录与恢复',product:'fenbi' as const,view:screens.find(s=>s.title==='历史记录')!.id,source:'study-workflows.tsx · RecordsWorkflow',kind:'业务组件',summary:'日期汇总、试卷/状态检索、待评阅与恢复。',interaction:'未完成答卷恢复至当前题，不伪造交卷；待人工评阅无正确率；支持加载失败和重试。',layout:'Android 按日折叠，学习 Web 分页；状态、耗时、进度同一视线层级。'},
+
+  {title:'治理图标按钮',product:'openlist' as const,view:'manage-media-items',source:'GovernanceIconAction · icon / label / run / disabled?',kind:'可复用控件',summary:'将管理操作压缩为统一图标。',interaction:'title 与 aria-label 一致，disabled 禁止操作；键盘可聚焦。',layout:'桌面 30px 紧凑尺寸，触屏至少 44px。'},
+  {title:'治理受控文本字段',product:'openlist' as const,view:'manage-media-review',source:'GovernanceField · label / model / change(value) / placeholder?',kind:'可复用控件',summary:'字段标签与受控值统一交由业务验证。',interaction:'输入回传，不自动保存；错误留在确认弹层。',layout:'使用语义表单色，深浅主题和窄屏自适应。'},
+  {title:'治理原生下拉选择',product:'openlist' as const,view:'manage-media-items',source:'GovernanceSelect · label / model / options / change(value)',kind:'可复用控件',summary:'媒体库、匹配状态和筛选条件。',interaction:'原生选择器支持键盘和触摸；业务清理旧筛选状态。',layout:'宽屏同行，窄屏换行，44px 触控区。'},
+  {title:'治理语义表格',product:'openlist' as const,view:'manage-media-items',source:'GovernanceDataTable · headers / rows',kind:'可复用控件',summary:'表头与业务行独立传入，复用同一表格结构。',interaction:'列头 scope=col；选中、分页和异常由业务方控制。',layout:'窄屏仅表格内部横向滚动，页面不溢出。'},
+  {title:'治理标签集合',product:'openlist' as const,view:'manage-tags',source:'GovernanceChips · values',kind:'可复用控件',summary:'呈现多个关联标签与空标签状态。',interaction:'标签为空显示占位符，关联删除须另行确认。',layout:'紧凑圆角语义标记，自动换行。'},
+  {title:'治理结果状态',product:'openlist' as const,view:'manage-media-review',source:'GovernanceResult · scenario / count / query / reset / content',kind:'可复用控件',summary:'正常、加载、空列表、请求失败的统一容器。',interaction:'异常时屏蔽数据内容；允许重试或清除筛选，加载中无重复动作。',layout:'内容反馈区居中，正常状态交给业务表格。'},
+] as const

@@ -12,11 +12,11 @@ const mixed:Question[]=[
 {kind:'subjective',label:'主观题',stem:'根据材料，简述提高公共服务可及性的两条建议（限 200 字）。'}]
 const materialText='示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。'
 const ABCD=['A','B','C','D']
-const button=(label:string,fn:()=>void,primary=false,disabled=false)=><button type="button" class={['fb-btn',primary&&'fb-primary']} onClick={fn} disabled={disabled}>{label}</button>
-const ic=(Icon:any,label:string,fn:()=>void,active=false,disabled=false)=><button type="button" aria-label={label} title={label} class={['fb-icon',active&&'fb-active']} disabled={disabled} onClick={fn}><Icon size={17}/></button>
+export const button=(label:string,fn:()=>void,primary=false,disabled=false)=><button type="button" class={['fb-btn',primary&&'fb-primary']} onClick={fn} disabled={disabled}>{label}</button>
+export const ic=(Icon:any,label:string,fn:()=>void,active=false,disabled=false)=><button type="button" aria-label={label} title={label} class={['fb-icon',active&&'fb-active']} disabled={disabled} onClick={fn}><Icon size={17}/></button>
 const material=()=><section class="fb-material"><div class="fb-row"><span class="fb-label">共享材料 · 1</span><span class="fb-muted">合成示例</span></div><p>{materialText}</p><table class="fb-table"><thead><tr><th>服务分类</th><th>上期</th><th>本期</th></tr></thead><tbody>{[['社区服务',10,13],['预约服务',5,5],['流动服务',4,6],['其他服务',2,2]].map(r=><tr>{r.map(v=><td>{v}</td>)}</tr>)}</tbody></table><div class="fb-bars">{[64,83,26,39].map((v,i)=><div><span style={{height:v+'px'}}/><small>{['社区','社区本期','流动','流动本期'][i]}</small></div>)}</div></section>
-const frame=(s:Screen,children:any,actions?:any)=><><header class="fb-head"><div><div class="fb-kicker">{s.group} · 交互原型</div><h2>{s.title}</h2></div><div class="fb-actions">{actions}</div></header>{children}</>
-const empty=(label:string,action?:any)=><div class="fb-flow-empty"><FileText size={28}/><b>{label}</b><span>合成示例 · 不访问本地文件或服务</span>{action}</div>
+export const frame=(s:Screen,children:any,actions?:any)=><><header class="fb-head"><div><div class="fb-kicker">{s.group} · 交互原型</div><h2>{s.title}</h2></div><div class="fb-actions">{actions}</div></header>{children}</>
+export const empty=(label:string,action?:any)=><div class="fb-flow-empty"><FileText size={28}/><b>{label}</b><span>合成示例 · 不访问本地文件或服务</span>{action}</div>
 const modal=(name:string,close:()=>void,children:any)=><div class="fb-flow-shade" onClick={close}><section class="fb-flow-dialog" role="dialog" aria-modal="true" aria-label={name} onClick={e=>e.stopPropagation()}><div class="fb-row"><h3>{name}</h3>{ic(X,'关闭',close)}</div>{children}</section></div>
 export const MixedWorkflow=defineComponent({name:'FenbiMixedDemo',props:{screen:{type:Object as ()=>Screen,required:true}},setup(props){
 const position=ref(0),answer=ref<Record<number,string[]>>({}),draft=ref<Record<number,string>>({}),skips=ref<number[]>([]),isSubmitted=ref(false),materialShown=ref(true),dialog=ref(''),status=ref('')

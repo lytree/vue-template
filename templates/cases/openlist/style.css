@@ -156,3 +156,29 @@
 @media(prefers-reduced-motion:reduce){.ol-case *, .ol-case *::before,.ol-case *::after{animation:none!important;transition:none!important}}
 .ol-case-playnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;width:min(100%,700px);flex-wrap:nowrap}
 .ol-case-playnav>strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;min-width:0}
+
+/* Media governance shares case tokens and common Dialog behavior. */
+.ol-governance{min-width:0}
+.ol-governance-toolbar{align-items:flex-end}
+.ol-governance-select{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:11px;color:var(--ol-muted)}
+.ol-governance-select select{max-width:100%;min-height:30px;font-size:12px;padding:4px 8px;border:1px solid var(--ol-edge);background:var(--ol-card);color:var(--ol-text);border-radius:7px}
+.ol-governance-toolbar>.ol-case-field{min-width:min(170px,100%);flex:0 1 230px}
+.ol-governance-table{max-width:100%;overflow:auto}
+.ol-governance-table table{min-width:560px}
+.ol-governance-table th:first-child,.ol-governance-table td:first-child{width:auto}
+.ol-governance-table td:has(>input[type=checkbox]){width:36px}
+.ol-governance-table td small{display:block}
+.ol-governance-title{display:flex;align-items:center;gap:10px}
+.ol-governance-title>div{min-width:0}
+.ol-governance-cover{width:36px;height:50px;flex:none;background:var(--ol-tint);color:var(--ol-accent);border-radius:6px;display:grid;place-items:center}
+.ol-governance-title small,.ol-governance-path{font-size:11px;max-width:260px;overflow-wrap:anywhere;color:var(--ol-muted);white-space:normal}
+.ol-governance-actions,.ol-governance-chips,.ol-governance-confidence{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ol-governance-confidence progress{width:64px;height:7px}
+.ol-governance-pager{justify-content:flex-end}
+.ol-governance-check{display:flex;align-items:center;gap:6px}
+.ol-governance-associated{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:8px}
+.ol-governance-associated article{background:var(--ol-well);padding:12px;border-radius:8px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.ol-governance-associated .ol-governance-cover{width:100%;height:80px}
+.ol-governance-dialog{max-height:min(85vh,720px);overflow:auto;width:min(100%,540px)!important;color:var(--ol-text)!important;gap:12px!important}
+.ol-governance-dialog .ol-case-formfooter{flex-wrap:wrap}
+@container(max-width:650px){.ol-governance-toolbar .ol-case-search{flex-basis:100%}.ol-governance-select select,.ol-governance-check{min-height:44px}.ol-governance-dialog{max-height:85dvh}.ol-governance-table input[type=checkbox]{min-width:24px;min-height:24px}}

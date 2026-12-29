@@ -18,6 +18,7 @@ import '@/styles/utility.scss'
 import './site.css'
 import { PreviewControls, StudioThemeToggle } from './preview-controls'
 import { previewDark } from './preview-preferences'
+import ProjectCaseGallery from './case-gallery'
 
 const examples = import.meta.glob<{ default: Component }>('../../src/views/components/*.tsx')
 const views = Object.fromEntries(
@@ -174,30 +175,6 @@ const foundation = () => (
           <strong>{key}</strong>
           <small>
             {value}　{tokens.apple.dark[key as keyof typeof tokens.apple.dark]}
-          </small>
-        </article>
-      ))}
-    </div>
-    <h2>粉笔 App · 用色参考</h2>
-    <p>
-      以下是 <a href="https://apps.apple.com/cn/app/id584660358">App Store</a> 图标与宣传图的 JPEG
-      取样近似值，未获官方标准色确认。
-    </p>
-    <div class="swatches">
-      {[
-        ['图标蓝', '#2671FF', '#1B7CFF'],
-        ['主操作', '#0165FF', '#3084FF'],
-        ['内容背景', '#DFF1FF', '#F5FAFE'],
-        ['分类图标', '#34B87F', '#4D77E7'],
-      ].map(([name, a, b]) => (
-        <article>
-          <div>
-            <i style={{ background: a }} />
-            <i style={{ background: b }} />
-          </div>
-          <strong>{name}</strong>
-          <small>
-            {a}　{b}
           </small>
         </article>
       ))}
@@ -377,25 +354,6 @@ const Components = defineComponent({
   },
 })
 
-const projectCases = () => (
-  <section class="guide">
-    <h1>Apple HIG 项目案例</h1>
-    <p>按真实项目的入口与业务布局重新设计。案例数据均为模拟，保留各自业务边界；不连接正式服务。</p>
-    <div class="case-cards">
-      {[
-        ['openlist', 'OpenList.Net', '资源库、媒体库、文件与播放预览、系统管理'],
-        ['fenbi', 'Fenbi', 'Android 原生布局、学习 Web、题库编辑、讲解、桌面管理'],
-      ].map(([id, title, desc]) => <article class="paper case-card">
-        <LayoutGrid size={28} />
-        <h2>{title}</h2><p>{desc}</p>
-        <div class="buttons">
-          <a class="doc-btn filled" href={'?palette=host#case/'+id} target="_blank" rel="noopener">打开 Apple HIG 案例 <ArrowUpRight size={16}/></a>
-          <a class="doc-btn" href={'?palette=mist#case/'+id} target="_blank" rel="noopener">可选 MIST 配色</a>
-        </div>
-      </article>)}
-    </div>
-  </section>
-)
 const Patterns = defineAsyncComponent(()=>import('../../templates/patterns/index'))
 const Integrations = defineAsyncComponent(()=>import('../../templates/integrations/index'))
 const NativeComponents = defineAsyncComponent(()=>import('../../templates/native-components/index'))
@@ -467,7 +425,7 @@ export default defineComponent({
             ) : id === 'brand' ? (
               foundation()
             ) : id === 'cases' ? (
-              projectCases()
+              <ProjectCaseGallery />
             ) : id === 'patterns' ? (
               <Patterns />
             ) : id === 'integrations' ? (
