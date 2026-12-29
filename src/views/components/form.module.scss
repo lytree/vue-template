@@ -24,36 +24,6 @@
   gap: 8px;
 }
 
-.colorDisplay {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  color: var(--ui-muted-foreground);
-}
-
-.colorSwatch {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  border-radius: var(--ui-radius-sm);
-  border: 1px solid var(--ui-border);
-}
-
-.colorCode {
-  font-family: 'SFMono-Regular', Consolas, monospace;
-}
-
-.nativeColor {
-  width: 48px;
-  height: var(--ui-control);
-  padding: 2px;
-  cursor: pointer;
-  border-radius: var(--ui-radius);
-  border: 1px solid var(--ui-border);
-  background: var(--ui-background);
-}
-
 .nativeField {
   height: var(--ui-control);
   padding: 0 10px;

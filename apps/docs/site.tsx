@@ -1,4 +1,4 @@
-import { defineComponent, h, defineAsyncComponent, ref, onUnmounted, type Component } from 'vue'
+import { defineComponent, h, defineAsyncComponent, ref, computed, provide, onUnmounted, type Component } from 'vue'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,6 +19,8 @@ import './site.css'
 import { PreviewControls, StudioThemeToggle } from './preview-controls'
 import { previewDark } from './preview-preferences'
 import ProjectCaseGallery from './case-gallery'
+import { componentDocs, docExports, componentDocHref, type ComponentDoc } from './component-docs'
+import './component-docs.css'
 
 const examples = import.meta.glob<{ default: Component }>('../../src/views/components/*.tsx')
 const views = Object.fromEntries(
@@ -273,87 +275,35 @@ const Templates = defineComponent({
 })
 
 const Components = defineComponent({
-  setup() {
-    const entries = Object.entries(ui).filter(([name]) => /^[A-Z]/.test(name))
-    const pick = ref('Button')
-    return () => {
-      const id = location.hash.split('/')[1] || 'basic'
-      const View = views[id] || views.basic
-      const source = samples['../../src/views/components/' + id + '.tsx']
-      const item = entries.find(([key]) => key === pick.value)?.[1] as Record<string, any>
-      const file = componentSource(pick.value)
-      const parts =
-        item?.props || item?.setup ? [[pick.value, item] as const] : Object.entries(item || {})
-      return (
-        <section>
-          <h1>组件库</h1>
-          <div class="doc-layout">
-            <aside class="rail">
-              <div>
-                {Object.entries(demos).map(([key, name]) => (
-                  <a class={{ chosen: key === id }} href={'#components/' + key}>
-                    {name}
-                  </a>
-                ))}
-              </div>
-            </aside>
-            <article class="content">
-              <details class="paper">
-                <summary>组件接口索引 · {entries.length} 项</summary>
-                <select
-                  aria-label="组件接口"
-                  value={pick.value}
-                  onChange={(e) => (pick.value = (e.target as HTMLSelectElement).value)}
-                >
-                  {entries.map(([name]) => (
-                    <option>{name}</option>
-                  ))}
-                </select>
-                {parts.map(([name, part]) => (
-                  <div>
-                    <h3>{name}</h3>
-                    <p>属性　{Object.keys(part.props || {}).join(' · ') || '无显式声明'}</p>
-                    <p>
-                      事件　
-                      {(Array.isArray(part.emits) ? part.emits : Object.keys(part.emits || {})).join(
-                        ' · ',
-                      ) || '见回调属性与原生事件'}
-                    </p>
-                  </div>
-                ))}
-                {file && (
-                  <>
-                    <p>
-                      文件　{file[0].split('/').pop()}　·　文件中声明的插槽　
-                      {[...new Set(Array.from(file[1].matchAll(/slots\.(\w+)/g), (m) => m[1]))].join(
-                        ' · ',
-                      ) || '无'}
-                    </p>
-                    <details>
-                      <summary>查看组件实现</summary>
-                      <Clip code={file[1]} />
-                    </details>
-                  </>
-                )}
-                <p>
-                  插槽与组合方式见下方 TSX 示例。键盘操作时检查焦点是否可见，关闭弹层后应返回触发控件。
-                </p>
-              </details>
-              {source && (
-                <details>
-                  <summary>查看本组 TSX 源码（含模板内的布局依赖）</summary>
-                  <Clip code={source} />
-                </details>
-              )}
-              <div class="demo">{h(View)}</div>
-            </article>
-          </div>
-        </section>
-      )
-    }
-  },
+ setup(){
+  const sourceMap=Object.fromEntries(Object.keys(demos).map(id=>[id,samples['../../src/views/components/'+id+'.tsx']||'']))
+  const docs=componentDocs(sourceMap), names=Object.keys(ui)
+  const parts=location.hash.split('/'),group=parts[1]&&Object.hasOwn(demos,parts[1])?parts[1]:''
+  const doc=docs.find(d=>d.group===group&&d.slug===parts[2])
+  const query=ref('')
+  const shown=computed(()=>docs.filter(d=>!query.value.trim()||[d.title,d.description,d.group].join(' ').toLocaleLowerCase().includes(query.value.trim().toLocaleLowerCase())))
+  const onlyTitle=ref<string|null>(doc?.title||null);provide('mist-doc-demo-title',onlyTitle)
+  const View=group?views[group]:null
+  const exports=doc?docExports(doc,names):[]
+  const api=(name:string)=>{
+    const item=(ui as Record<string,any>)[name]
+    const entries=item?.props||item?.setup?[[name,item] as const]:Object.entries(item||{}).filter(([,p]:any)=>p&&(p.props||p.setup))
+    const file=componentSource(name)
+    return <section class="cd-api" key={name}><h3>{name} · 接口</h3>{entries.length?entries.map(([part,value]:any)=><div class="cd-api-part" key={part}><b>{part}</b><dl><dt>属性</dt><dd>{Object.keys(value.props||{}).join(' · ')||'无显式声明'}</dd><dt>事件</dt><dd>{(Array.isArray(value.emits)?value.emits:Object.keys(value.emits||{})).join(' · ')||'见回调属性与原生事件'}</dd></dl></div>):<p>见实际组件的调用示例与类型定义。</p>}{file&&<details><summary>查看 {file[0].split('/').pop()} 实现</summary><Clip code={file[1]}/></details>}</section>
+  }
+  const card=(d:ComponentDoc)=><a class="cd-card" href={componentDocHref(d)} key={d.group+':'+d.title}><small>{demos[d.group as keyof typeof demos]}</small><strong>{d.title}<ArrowUpRight size={16}/></strong><p>{d.description}</p></a>
+  return ()=> <section class="component-docs">
+   <h1>组件库 {doc?' / '+doc.title:''}</h1>
+   <p>每个组件或组合模式均有独立介绍、实际示例与接口说明。日期、数字、选择器、级联、树、颜色和表格统一查看 <a href="#integrations">第三方组件适配</a>。</p>
+   <div class="cd-layout">
+    <aside class="cd-rail"><label class="cd-search"><span>组件检索</span><input type="search" aria-label="搜索组件介绍" placeholder="组件名称、用途" value={query.value} onInput={e=>query.value=(e.target as HTMLInputElement).value}/></label><a class={['cd-group-link',!group&&'chosen']} href="#components">全部组件 · {docs.length}</a>{Object.entries(demos).map(([key,label])=><div key={key}><a href={'#components/'+key} class={['cd-group-link',group===key&&!doc&&'chosen']}>{label} · {docs.filter(d=>d.group===key).length}</a>{shown.value.filter(d=>d.group===key).map(d=><a class={['cd-rail-item',doc?.title===d.title&&doc.group===d.group&&'chosen']} key={d.title} href={componentDocHref(d)}>{d.title}</a>)}</div>)}{!shown.value.length&&<p class="cd-muted">没有匹配组件。</p>}</aside>
+    <article class="cd-content">
+      {doc?<><div class="cd-intro"><small>{demos[doc.group as keyof typeof demos]} · 组件介绍</small><h2>{doc.title}</h2><p>{doc.description}</p></div><section class="cd-example"><h3>实际交互示例</h3><div class="demo cd-isolated">{View&&h(View)}</div></section><section class="cd-example"><h3>接入代码</h3><p class="cd-muted">以下是该组件专属使用片段，完整状态与依赖定义见源文件。</p>{exports.length>0&&<Clip code={'import { '+exports.join(', ')+' } from "@mist/ui"'} />}<Clip code={doc.code}/></section>{exports.length?exports.map(api):<section class="cd-api"><h3>原生 / 组合接口</h3><p>直接使用示例中的原生属性和组合行为，不额外建立重复组件 API。</p></section>}<details class="cd-api"><summary>完整示例源码（状态与依赖）</summary><Clip code={sourceMap[doc.group]||''}/></details><div class="cd-actions"><a class="doc-btn" href={'#components/'+doc.group}>返回分类总览</a><a class="doc-btn" href="#components">查看全部组件</a></div></>:<><div class="cd-intro"><small>组件文档</small><h2>{group?demos[group as keyof typeof demos]:'全部组件介绍'}</h2><p>选择一个组件进入独立介绍页；点击分类可继续查看原有完整交互示例。</p></div><div class="cd-grid">{shown.value.filter(d=>!group||d.group===group).map(card)}</div>{group&&View&&<details open class="cd-category-demo"><summary>本分类所有可操作示例</summary><div class="demo">{h(View)}</div></details>}{shown.value.length===0&&<p>没有匹配的组件介绍。</p>}</>}
+    </article>
+   </div>
+  </section>
+ }
 })
-
 const Patterns = defineAsyncComponent(()=>import('../../templates/patterns/index'))
 const Integrations = defineAsyncComponent(()=>import('../../templates/integrations/index'))
 const NativeComponents = defineAsyncComponent(()=>import('../../templates/native-components/index'))

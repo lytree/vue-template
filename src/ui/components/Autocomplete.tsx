@@ -148,6 +148,7 @@ const Root = defineComponent({
       side: computed(() => props.side),
       align: computed(() => props.align),
       sideOffset: computed(() => props.sideOffset),
+      matchReferenceWidth: true,
     })
 
     const { mounted, status } = usePresence(open, popupRef)
@@ -269,7 +270,7 @@ const Root = defineComponent({
       if (open.value) resetHighlight()
     })
 
-    const inputRef = ref<HTMLElement | null>(null)
+    const inputRef = position.reference
 
     useDismiss({
       open,

@@ -87,7 +87,9 @@
 
 .popup {
   box-sizing: border-box;
-  min-width: 120px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   max-height: inherit;
   padding: var(--space-1);
   border-radius: var(--ui-radius-lg);

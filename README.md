@@ -8,6 +8,8 @@
 | --- | --- |
 | [产品设计与品牌手册](DESIGN.md) | Apple HIG 语义、布局、动效和 Android 原生交接 |
 | [组件接入](COMPONENT-GUIDE.md) | 安装、样式、表格和事件 |
+| [逐组件介绍](https://lytree.github.io/vue-template/#components) | 71 个独立介绍；实际交互、接入片段、属性和事件，支持搜索 |
+| [Fenbi 独立讲解](https://lytree.github.io/vue-template/?tool=lecture#lecture/fenbi) | 选卷自动生成、逐页人工配置、独立放映快照 |
 | [页面模板索引](templates/README.md) | 19 个通用页面、Android 原生令牌与两个完整产品案例 |
 | [三端组件实验室](templates/native-components/README.md) | Web、Android、iOS 的组件规范和交互样板 |
 | [第三方组件适配](templates/integrations/README.md) | VXE 真组件和动态色板样式适配 |
@@ -21,7 +23,7 @@
 
 - 视觉体系使用 **Apple HIG 语义令牌**（兼容原 shadcn HSL 变量）（不引入 Tailwind，样式走 SCSS Modules）
 - 组件层是**手写的 Base UI 契约转译层**（`src/ui`），无 headless 运行时依赖
-- 表格使用 **vxe-table 4**，图标使用 **Lucide**（shadcn/ui 默认图标集）
+- 表格直接使用官方 **vxe-table 4（VxeGrid）**，不提供自建表格组件，图标使用 **Lucide**（shadcn/ui 默认图标集）
 - 多端样式方案（Android / C 端 / 官网 / SaaS 全部 Apple HIG，宿主自定义配色）：见 [STYLE-SYSTEM.md](./STYLE-SYSTEM.md)、组件用法见 [COMPONENT-GUIDE.md](./COMPONENT-GUIDE.md)（在线演示 `/components/platform`，全局 Skill：`mist-apple-ui`，完整包已收录于仓库 [skills/mist-apple-ui](./skills/mist-apple-ui/SKILL.md)，需要跨项目触发时复制到所用客户端的全局 skills 目录即可）
 
 ## 技术栈
@@ -127,7 +129,8 @@ SCSS Modules 已开启 `localsConvention: 'camelCaseOnly'`，`foo-bar` 写作 `s
 ## UI 层用法示例
 
 ```tsx
-import { Button, Dialog, Select, Table, message } from '@/ui'
+import { Button, Dialog, Select, Tag, message } from '@/ui'
+import { VxeGrid } from 'vxe-table'
 import { Plus } from '@lucide/vue'
 
 // 按钮
@@ -147,13 +150,13 @@ import { Plus } from '@lucide/vue'
   </Dialog.Portal>
 </Dialog.Root>
 
-// vxe 表格：columns + slot 字段 + 具名插槽
-<Table columns={columns} data={rows} rowKey="id" pager={pager}>
+// 官方 VXE 表格：columns + slots.default + 具名插槽
+<VxeGrid columns={columns} data={rows} rowConfig={{ keyField: "id" }} pagerConfig={pager}>
   {{
     status: ({ row }) => <Tag tone="success">{(row as Row).status}</Tag>,
     actions: () => <Button variant="text">编辑</Button>,
   }}
-</Table>
+</VxeGrid>
 ```
 
 可用组件清单见 [`src/ui/index.ts`](src/ui/index.ts)。

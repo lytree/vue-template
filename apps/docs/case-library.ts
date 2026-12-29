@@ -82,4 +82,5 @@ export const caseComponents = [
   {title:'治理结果状态',product:'openlist' as const,view:'manage-media-review',source:'GovernanceResult · scenario / count / query / reset / content',kind:'可复用控件',summary:'正常、加载、空列表、请求失败的统一容器。',interaction:'异常时屏蔽数据内容；允许重试或清除筛选，加载中无重复动作。',layout:'内容反馈区居中，正常状态交给业务表格。'},
 
   {title:'完整套卷目录与试卷行',product:'fenbi' as const,view:screens.find(s=>s.platform==='Android'&&s.title==='学习首页')!.id,source:'paper-catalog.tsx · PaperCatalogWorkflow / filterCatalog / CatalogState',kind:'业务组件',summary:'全部套卷、子目录、试卷、题型大类与材料逐级显示；按来源、进度和名称筛选。',interaction:'默认完整列表，独立展开/收起，查询临时揭示匹配父级；详情返回保留目录与筛选，服务端试卷仅显式确认后模拟下载。',layout:'Android 48px 触控与底部导航；学习 Web/桌面紧凑层级列表；编辑后台区分套卷、目录、试卷和归档/本机草稿。'},
+  {title:'试卷自动生成独立讲解',product:'fenbi' as const,view:screens.find(s=>s.title==='讲解编辑')!.id,source:'lecture-model.ts · LectureStage / LecturePlayer / FenbiLectureStudio',kind:'业务组件',summary:'从试卷生成材料和题目页，保存可独立调整的讲解课件。',interaction:'不修改原题；支持逐页复制内容、增删排序、全局与本页覆盖、答案揭示和放映快照。',layout:'独立三栏配置工作台、16:9 / 4:3 画布，放映页独立于题库外壳。'},
 ] as const

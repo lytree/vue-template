@@ -78,6 +78,8 @@ describe('Autocomplete', () => {
     await flush()
     let options = document.querySelectorAll('[role="option"]')
     expect(options.length).toBe(1)
+    // DOM reference must be registered with Floating UI; otherwise the popup stays hidden at (0,0).
+    expect((document.querySelector('.ui-positioner') as HTMLElement | null)?.style.visibility).toBe('visible')
     expect(options[0]?.textContent).toContain('Vue')
 
     // 点击候选项 → 提交文本并关闭
@@ -144,6 +146,8 @@ describe('Combobox', () => {
     await flush()
     const options = document.querySelectorAll('[role="option"]')
     expect(options.length).toBe(1)
+    // DOM reference must be registered with Floating UI; otherwise the popup stays hidden at (0,0).
+    expect((document.querySelector('.ui-positioner') as HTMLElement | null)?.style.visibility).toBe('visible')
     expect(options[0]?.textContent).toContain('Solid')
 
     ;(options[0] as HTMLElement).click()

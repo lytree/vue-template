@@ -1,3 +1,2 @@
-// 保持旧入口的表格导出，轻量入口不加载 vxe-table。
+// 表格直接从 vxe-table 导入官方组件，轻量入口不加载表格引擎。
 export * from './public'
-export { Table, type TableColumn, type TablePager } from './components/Table'

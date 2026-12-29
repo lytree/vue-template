@@ -296,7 +296,9 @@ const Trigger = defineComponent({
         <Comp
           {...attrs}
           ref={(el: unknown) => {
-            const node = el as HTMLElement | null
+            // A polymorphic Trigger may expose a Vue component proxy (e.g. Button).
+            const candidate = el instanceof HTMLElement ? el : (el as { $el?: unknown } | null)?.$el
+            const node = candidate instanceof HTMLElement ? candidate : null
             ctx.triggerRef.value = node
             ctx.position.reference.value = node
           }}

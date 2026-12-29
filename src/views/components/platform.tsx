@@ -23,14 +23,13 @@ import {
   Select,
   Space,
   Switch,
-  Table,
   Tabs,
   Tag,
   message,
   notification,
   toast,
 } from '@/ui'
-import type { TableColumn } from '@/ui'
+import { VxeGrid, type VxeGridPropTypes } from 'vxe-table'
 import PageContainer from '@/components/PageContainer'
 import * as u from '@/styles/utility'
 import {
@@ -48,11 +47,11 @@ interface DemoRow {
   status: string
 }
 
-const COLUMNS: TableColumn[] = [
+const COLUMNS: VxeGridPropTypes.Columns<DemoRow> = [
   { field: 'id', title: '编号', width: 80 },
   { field: 'name', title: '试卷名称', minWidth: 200 },
   { field: 'score', title: '平均分', width: 110 },
-  { title: '状态', width: 120, slot: 'status' },
+  { title: '状态', width: 120, slots: { default: 'status' } },
 ]
 
 const ROWS: DemoRow[] = [
@@ -281,13 +280,23 @@ export default defineComponent({
                       </Space>
                     </div>
 
-                    <Table columns={COLUMNS} data={ROWS} rowKey="id" stripe size={density.value === 'compact' ? 'small' : 'medium'}>
+                    <VxeGrid
+                      columns={COLUMNS}
+                      data={ROWS}
+                      rowConfig={{ keyField: 'id', isHover: true }}
+                      border="full"
+                      round
+                      showOverflow="tooltip"
+                      columnConfig={{ resizable: true, minWidth: 80 }}
+                      stripe
+                      size={density.value === 'compact' ? 'small' : 'medium'}
+                    >
                       {{
                         status: ({ row }: { row: DemoRow }) => (
                           <Tag tone={row.status === '已发布' ? 'success' : 'warning'}>{row.status}</Tag>
                         ),
                       }}
-                    </Table>
+                    </VxeGrid>
 
                     <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '16px' }}>
                       <Pagination

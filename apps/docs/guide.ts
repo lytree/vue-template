@@ -18,6 +18,6 @@ import 'vxe-pc-ui/es/pager'
 import 'vxe-pc-ui/lib/style.css'
 import 'vxe-table/lib/style.css'
 import '@mist/ui/table.css'
-import { Table } from '@mist/ui/table'
+import { VxeGrid } from 'vxe-table'
 // 在 mount 之前调用
 app.use(VxeUITable)`

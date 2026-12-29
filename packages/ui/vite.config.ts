@@ -7,7 +7,7 @@ export default defineConfig({
   build: {
     outDir: 'packages/ui/dist',
     lib: {
-      entry: { index: 'src/ui/public.ts', table: 'src/ui/components/Table.tsx' },
+      entry: { index: 'src/ui/public.ts' },
       formats: ['es'],
       fileName: (_, name) => name + '.js',
       cssFileName: 'style',

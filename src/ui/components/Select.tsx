@@ -157,6 +157,7 @@ const Root = defineComponent({
       side: computed(() => props.side),
       align: computed(() => props.align),
       sideOffset: computed(() => props.sideOffset),
+      matchReferenceWidth: true,
     })
 
     const { mounted, status } = usePresence(open, popupRef)

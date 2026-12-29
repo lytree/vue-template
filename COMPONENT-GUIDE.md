@@ -23,7 +23,7 @@ export default () => (
 )
 ```
 
-项目内原有 `@/ui` 导入继续可用。跨项目复制下文示例时，从 `@mist/ui` 导入基础组件，单独从 `@mist/ui/table` 导入 Table 和表格类型。模板中的 Lucide 图标需安装 `@lucide/vue@1.91.0`。按钮的 icon 插槽放图标，默认插槽放动作文字。弹层与通知的主题跟随 html 上的 class。
+项目内原有 `@/ui` 导入继续可用。跨项目复制下文示例时，从 `@mist/ui` 导入基础组件，表格和表格类型直接从 `vxe-table` 导入（无自建表格封装）。模板中的 Lucide 图标需安装 `@lucide/vue@1.91.0`。按钮的 icon 插槽放图标，默认插槽放动作文字。弹层与通知的主题跟随 html 上的 class。
 
 查询列表另装 `vxe-table@4.24.16`、`vxe-pc-ui@4.21.28`。按 [表格入口](apps/docs/table.ts) 注册插件与样式，并在挂载前调用 `app.use(table)`。分页事件将 currentPage、pageSize 交给页面，由页面更新数据与总数。可运行示例见 [查询列表](templates/saas/table.tsx)。
 
@@ -46,7 +46,7 @@ export default () => (
 2. **尺寸跟随平台**。控件高度来自 `--ui-control`。默认根字号 16px 时，后台 32px，官网 40px，C 端与 Android 预览 44px。业务样式使用 `min-height: var(--ui-control)`，为大字体保留空间。
 3. **组件库复合 API 与 AntD 的差异**：
    - `Select`、`Dialog`、`Drawer` 采用命名空间复合写法（`Select.Root` / `Dialog.Root`），不是 `<Select options={...} />`。
-   - 自研 `Table` 列配置字段是 **`field` / `title` / `slot`**（见下文），不是 AntD 的 `dataIndex` / `render`。
+   - 官方 `VxeGrid` 列配置字段是 **`field` / `title` / `slots.default`**（见下文），不是 AntD 的 `dataIndex` / `render`。
 4. **宿主严格 `tsc` 类型细节**（下面示例均已遵守）：
    - `Space` 的 `size` 只接受 `'sm' | 'md' | 'lg' | number`（不能写 `'medium'` / `'large'`）。
    - `Button` 的 `onClick`、`Tag` 的 `onClose` 期望返回 `void | boolean`：弹消息请写 `onClick={() => { message.success('...') }}`（块语句包裹，别直接返回 `ToastHandle`）。
@@ -66,7 +66,7 @@ export default () => (
 | `<Switch />` | `Switch` | `checked` + `onCheckedChange` |
 | `<Segmented />` | `Segmented` | `value` + `options` + `onChange`（适合做表格密度/视图切换） |
 | `<Form>` + `<Form.Item label>` | `Form` / `FormItem`（或 `Field`） | `FormItem` 传 `label`、`required`、`name`、`error` |
-| `<Table columns dataSource rowKey>` | `Table`（自研）或 **`vxe-table`** | 自研列：`{ field, title, width }` + 同名 slot 插槽自定义渲染 |
+| `<Table columns dataSource rowKey>` | 官方 `VxeGrid`（从 `vxe-table` 导入） | `{ field, title, width, slots: { default: "status" } }` + 同名具名插槽 |
 | `<Pagination />` | `Pagination` | `current`、`pageSize`、`total`、`onChange(current, size)` |
 | `<Tabs items={...} />` | `Tabs` | `activeKey`、`onChange(key)`、`items=[{ key, label, children }]` |
 | `<Tag color="success">` / `<Badge count>` | `Tag` / `Badge` | `Tag` 用 `tone="success" | "warning" | ...`；`Badge` 支持 `count`、`isDot`、`status` |
@@ -181,16 +181,16 @@ export default defineComponent({
 
 ```tsx
 import { defineComponent, ref } from 'vue'
-import { Button, Pagination, Space, Table, Tag } from './ui' // 按文件相对 ui 目录的实际位置调整
-import type { TableColumn } from './ui'
+import { Button, Pagination, Space, Tag } from './ui' // 按文件相对 ui 目录的实际位置调整
+import { VxeGrid, type VxeGridPropTypes } from 'vxe-table'
 
 type Row = { id: number; name: string; score: number; status: string }
 
-const columns: TableColumn[] = [
+const columns: VxeGridPropTypes.Columns<Row> = [
   { field: 'id', title: 'ID', width: 80 },
   { field: 'name', title: '试卷名称', minWidth: 200 },
   { field: 'score', title: '平均分', width: 110 },
-  { title: '状态', width: 120, slot: 'status' }, // slot 字符串与下方插槽名对应
+  { title: '状态', width: 120, slots: { default: 'status' } }, // 官方列插槽与下方插槽名对应
 ]
 
 const rows: Row[] = [
@@ -228,14 +228,14 @@ export default defineComponent({
           </Space>
         </div>
 
-        <Table columns={columns} data={rows} rowKey="id">
+        <VxeGrid columns={columns} data={rows} rowConfig={{ keyField: "id" }} border="full" round>
           {{
             // 具名插槽自定义单元格：函数参数解构 { row }
             status: ({ row }: { row: Row }) => (
               <Tag tone={row.status === '已发布' ? 'success' : 'warning'}>{row.status}</Tag>
             ),
           }}
-        </Table>
+        </VxeGrid>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '16px' }}>
           <Pagination
@@ -257,7 +257,7 @@ export default defineComponent({
 })
 ```
 
-> 大数据量表格推荐 `vxe-table`（模板已全局注册并桥接 `--vxe-ui-table-*`）：`.platform-antd-saas` 已把 `--vxe-ui-table-header-background-color` 映射到 `--apple-canvas`、行 hover 映射到淡紫 `--ant-table-row-hover-bg`，无需额外改色。
+> 全部交互表格直接使用 `vxe-table`（模板已全局注册并桥接 `--vxe-ui-table-*`）：`.platform-antd-saas` 已把 `--vxe-ui-table-header-background-color` 映射到 `--apple-canvas`、行 hover 映射到淡紫 `--ant-table-row-hover-bg`，无需额外改色。
 
 ## 5. 标签页 Tabs 与反馈组件（toast / Dialog / Drawer）
 
@@ -479,7 +479,7 @@ export default function AdminPage() {
 | 把页面底色直接写成 `#fff` 或 `#F5F5F7` | `background: var(--apple-canvas)` | 忽略宿主主题切换 |
 | 官网 Hero 标题用默认正文字号加粗、字距 0 | `.apple-display`（56px 基准、600 字重、-0.022em 紧字距） | 苹果官网标志性版式 |
 | 在局部 `<div class="platform-antd-saas">` 里直接弹 `Dialog` / `Select` 下拉并疑惑样式没生效 | 改用 `setPlatform('antd-saas')` 挂到 `<html>` | Portal 弹层挂载到 `body`，脱离了局部 class 祖先链 |
-| 自研 `Table` 列配置照抄 AntD `{ dataIndex: 'name', render: ... }` | `{ field: 'name', title: '名称' }` + 具名插槽 `status: ({ row }) => ...` | 两套组件列契约不同 |
+| 将 AntD 列配置 `{ dataIndex: 'name', render: ... }` 用于 VxeGrid | `{ field: 'name', title: '名称', slots: { default: 'status' } }` + 具名插槽 | 直接采用官方 VXE 列契约 |
 | AntD 原版菜单保留左侧竖向蓝条 | 主题 token 里 `Menu.activeBarBorderWidth: 0` + 主题选中底色 | 苹果侧栏用色块选中而非亮条 |
 
 ## 三端组件及第三方适配

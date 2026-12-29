@@ -54,7 +54,7 @@ export default defineComponent({name:'ProjectCaseGallery',setup(){
     return <article key={p} class="pc-card"><div class="pc-cardhead"><span class="pc-producticon">{h(Icon,{size:25})}</span><div><h2>{title(p)}</h2><small>{rows.length} 个功能视图 · {chips.length} 个{p==='openlist'?'业务模块':'平台'}</small></div></div>
       <p>{p==='openlist'?'资源库、媒体库和系统管理，保持独立业务入口。':'从作答与解析到编辑、讲解、桌面管理。'}</p>
       <div class="pc-scopes">{chips.map(s=><button key={s} class="pc-chip" aria-pressed={product.value===p&&scope.value===s&&tab.value==='screens'} onClick={()=>{query.value='';pickProduct(p,s)}}>{s}</button>)}</div>
-      <div class="buttons"><a href={caseHref(p)} class="doc-btn filled" target="_blank" rel="noopener">打开 Apple HIG 案例 <ArrowUpRight size={16}/></a><a class="doc-btn" href={caseHref(p,undefined,'mist')} target="_blank" rel="noopener">MIST 配色</a></div>
+      <div class="buttons"><a href={caseHref(p)} class="doc-btn filled" target="_blank" rel="noopener">打开 Apple HIG 案例 <ArrowUpRight size={16}/></a><a class="doc-btn" href={caseHref(p,undefined,'mist')} target="_blank" rel="noopener">MIST 配色</a>{p==='fenbi'&&<a class="doc-btn" href="?tool=lecture#lecture/fenbi" target="_blank" rel="noopener">独立讲解生成 <ArrowUpRight size={16}/></a>}</div>
     </article>
   })}</div>
   <div class="pc-index">

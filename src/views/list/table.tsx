@@ -1,14 +1,13 @@
 import { computed, defineComponent, reactive, ref } from 'vue'
+import { VxeGrid, type VxeGridPropTypes } from 'vxe-table'
 import { Pencil, Plus, RefreshCw, Search, Trash2 } from '@lucide/vue'
 import {
   AlertDialog,
   Button,
   Input,
   Select,
-  Table,
   Tag,
   message,
-  type TableColumn,
 } from '@/ui'
 import PageContainer from '@/components/PageContainer'
 import * as u from '@/styles/utility'
@@ -83,15 +82,15 @@ export default defineComponent({
       return filtered.value.slice(start, start + pageSize.value)
     })
 
-    const columns: TableColumn[] = [
+    const columns: VxeGridPropTypes.Columns<Row> = [
       { field: 'id', title: '编号', width: 100 },
       { field: 'name', title: '姓名', minWidth: 120 },
       { field: 'email', title: '邮箱', minWidth: 200 },
       { field: 'role', title: '角色', width: 110 },
-      { title: '状态', width: 110, slot: 'status' },
-      { title: '额度', width: 130, align: 'right', slot: 'amount' },
+      { title: '状态', width: 110, slots: { default: 'status' } },
+      { title: '额度', width: 130, align: 'right', slots: { default: 'amount' } },
       { field: 'createdAt', title: '创建时间', width: 180 },
-      { title: '操作', width: 150, fixed: 'right', slot: 'actions' },
+      { title: '操作', width: 150, fixed: 'right', slots: { default: 'actions' } },
     ]
 
     function handleSearch() {
@@ -220,15 +219,21 @@ export default defineComponent({
 
               {/* 表格区 */}
               <div class={`${u.appCard} ${u.overflowHidden}`}>
-                <Table
+                <VxeGrid
                   columns={columns}
                   data={paged.value}
-                  rowKey="id"
-                  pager={{
+                  rowConfig={{ keyField: 'id', isHover: true }}
+                  border="full"
+                  round
+                  size="medium"
+                  showOverflow="tooltip"
+                  columnConfig={{ resizable: true, minWidth: 80 }}
+                  pagerConfig={{
                     currentPage: page.value,
                     pageSize: pageSize.value,
                     total: filtered.value.length,
                     pageSizes: [10, 20, 50],
+                    layouts: ['Total', 'Sizes', 'PrevPage', 'Number', 'NextPage'],
                   }}
                   onPageChange={({ currentPage, pageSize: size }) => {
                     page.value = currentPage
@@ -269,7 +274,7 @@ export default defineComponent({
                       </div>
                     ),
                   }}
-                </Table>
+                </VxeGrid>
               </div>
 
               {/* 删除确认 */}

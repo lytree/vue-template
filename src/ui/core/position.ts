@@ -13,6 +13,8 @@ export interface PositionOptions {
   collisionPadding?: Ref<number>
   /** 是否跟随参考元素滚动/缩放（默认开） */
   followReference?: Ref<boolean>
+  /** Match the anchor width while respecting the collision boundary. */
+  matchReferenceWidth?: boolean
 }
 
 export interface PositionReturn {
@@ -66,11 +68,17 @@ export function usePosition(options: PositionOptions): PositionReturn {
     shift({ padding: collisionPadding.value }),
     size({
       padding: collisionPadding.value,
-      apply({ availableWidth, availableHeight, elements }) {
+      apply({ availableWidth, availableHeight, elements, rects }) {
         Object.assign(elements.floating.style, {
           maxWidth: `${Math.max(0, availableWidth)}px`,
           maxHeight: `${Math.max(0, availableHeight)}px`,
+          ...(options.matchReferenceWidth ? {
+            width: `${Math.max(0, Math.min(rects.reference.width, availableWidth))}px`,
+          } : {}),
         })
+        if (options.matchReferenceWidth) {
+          elements.floating.style.setProperty('--ui-available-height', `${Math.max(0, availableHeight)}px`)
+        }
       },
     }),
     arrowEl.value ? arrow({ element: arrowEl.value, padding: 6 }) : undefined,

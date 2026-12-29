@@ -6,7 +6,6 @@
   "files": ["dist"],
   "exports": {
     ".": { "types": "./dist/types/public.d.ts", "import": "./dist/index.js" },
-    "./table": { "types": "./dist/types/components/Table.d.ts", "import": "./dist/table.js" },
     "./style.css": "./dist/style.css",
     "./table.css": "./dist/table.css"
   },

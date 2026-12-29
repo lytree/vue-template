@@ -160,7 +160,7 @@ const Root = defineComponent({
     const labels = ref<Record<string, string>>({ ...(props.labels ?? {}) })
 
     const popupRef = ref<HTMLElement | null>(null)
-    const triggerRef = ref<HTMLElement | null>(null)
+
     const inputElRef = ref<HTMLElement | null>(null)
 
     const position = usePosition({
@@ -168,8 +168,10 @@ const Root = defineComponent({
       side: computed(() => props.side),
       align: computed(() => props.align),
       sideOffset: computed(() => props.sideOffset),
+      matchReferenceWidth: true,
     })
 
+    const triggerRef = position.reference
     const { mounted, status } = usePresence(open, popupRef)
 
     const allOptions = computed<ComboboxItemRecord[]>(() =>
@@ -494,7 +496,7 @@ const Input = defineComponent({
             data-state={ctx.open.value ? 'open' : 'closed'}
             class={s.inputEl}
             value={ctx.inputValue.value}
-            placeholder={ctx.placeholder.value ?? ''}
+            placeholder={(rest.placeholder as string | undefined) ?? ctx.placeholder.value ?? ''}
             onInput={(event: Event) => {
               const text = (event.target as HTMLInputElement).value
               ctx.setInputValue(text, event)

@@ -13,78 +13,19 @@ import {
   Image,
   Pagination,
   Progress,
-  ScrollArea,
   Skeleton,
   SkeletonItem,
   Statistic,
-  Table,
   Tag,
   Timeline,
-  Tree,
 } from '@/ui'
-import type { TableColumn, TimelineItem, TreeNodeData } from '@/ui'
+import type { TimelineItem } from '@/ui'
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
 
 import PageContainer from '@/components/PageContainer'
 import DemoBlock from '@/components/DemoBlock'
 import * as u from '@/styles/utility'
 import s from './data.module.scss'
-
-type Row = {
-  id: number
-  name: string
-  email: string
-  score: number
-}
-
-const ROWS: Row[] = Array.from({ length: 5 }, (_, index) => ({
-  id: index + 1,
-  name: `成员 ${index + 1}`,
-  email: `user${index + 1}@example.com`,
-  score: 60 + index * 5,
-}))
-
-const TABLE_COLUMNS: TableColumn[] = [
-  { field: 'id', title: '编号', width: 90 },
-  { field: 'name', title: '姓名', width: 120 },
-  { field: 'email', title: '邮箱', minWidth: 200 },
-  { title: '评分', width: 120, slot: 'score' },
-]
-
-const V2_COLUMNS: TableColumn[] = [
-  { field: 'id', title: '编号', width: 90 },
-  { field: 'name', title: '姓名', width: 140 },
-  { field: 'email', title: '邮箱', width: 220 },
-  { field: 'score', title: '评分', width: 100 },
-]
-
-const V2_ROWS = Array.from({ length: 200 }, (_, index) => ({
-  id: index + 1,
-  name: `成员 ${index + 1}`,
-  email: `user${index + 1}@example.com`,
-  score: 60 + (index % 40),
-}))
-
-const TREE_NODES: TreeNodeData[] = [
-  {
-    key: '1',
-    title: '一级 1',
-    children: [
-      { key: '1-1', title: '二级 1-1' },
-      { key: '1-2', title: '二级 1-2' },
-    ],
-  },
-  {
-    key: '2',
-    title: '一级 2',
-    children: [{ key: '2-1', title: '二级 2-1' }],
-  },
-]
-
-const TREE_V2_NODES: TreeNodeData[] = Array.from({ length: 200 }, (_, index) => ({
-  key: String(index + 1),
-  title: `节点 ${index + 1}`,
-}))
 
 const IMG_SRC =
   'data:image/svg+xml;utf8,' +
@@ -112,7 +53,6 @@ export default defineComponent({
     const pageSize = ref(10)
     const activeNames = ref<string[]>(['1'])
     const calendarDate = ref(new Date())
-    const treeChecked = ref<string[]>(['1-1'])
 
     const infiniteItems = ref(
       Array.from({ length: 12 }, (_, i) => ({ id: i + 1, label: `条目 ${i + 1}` })),
@@ -186,34 +126,12 @@ export default defineComponent({
     return () => (
       <PageContainer
         title="数据展示"
-        subtitle="表格、树、分页、标签等数据类组件的 TSX 调用。表格的自定义列要用对象字面量写具名插槽。"
+        subtitle="基础数据展示组件；复杂表格和树选择统一在第三方组件页演示。"
       >
         {{
           default: () => (
             <div class={u.stackCol}>
-              <DemoBlock
-                title="Table"
-                desc="columns 传列配置；普通列用 field，自定义列在 columns 里写 slot，再用同名具名插槽渲染。"
-                block
-              >
-                <Table columns={TABLE_COLUMNS} data={ROWS} rowKey="id">
-                  {{
-                    score: ({ row }: { row: Row }) => (
-                      <Tag tone={row.score >= 75 ? 'success' : 'warning'}>
-                        {row.score}
-                      </Tag>
-                    ),
-                  }}
-                </Table>
-              </DemoBlock>
-
-              <DemoBlock
-                title="Table · 虚拟滚动"
-                desc="固定 height 并开启 virtualY，200 行只渲染可视区域，适合大数据量列表。"
-                block
-              >
-                <Table columns={V2_COLUMNS} data={V2_ROWS} height={260} virtualY />
-              </DemoBlock>
+              <p>复杂表格、筛选与虚拟滚动请查看第三方组件适配。</p>
 
               <DemoBlock
                 title="Pagination"
@@ -271,33 +189,6 @@ export default defineComponent({
                   <Progress type="circle" percent={72} />
                   <Progress type="dashboard" percent={48} />
                 </div>
-              </DemoBlock>
-
-              <DemoBlock
-                title="Tree"
-                desc="树形控件；nodes 用 key 作为唯一标识，defaultExpandAll 默认展开，checkable 开启父子联动勾选。"
-                block
-              >
-                <Tree
-                  nodes={TREE_NODES}
-                  defaultExpandAll
-                  checkable
-                  defaultCheckedKeys={treeChecked.value}
-                  onCheck={(keys: Array<string | number>) =>
-                    (treeChecked.value = keys.map(String))
-                  }
-                  class={s.maxWmd}
-                />
-              </DemoBlock>
-
-              <DemoBlock
-                title="Tree · 大数据量"
-                desc="Tree 没有内置虚拟滚动；节点量大时用 ScrollArea 限定高度，让容器承担滚动。"
-                block
-              >
-                <ScrollArea class={s.treeV2Box} type="hover">
-                  <Tree nodes={TREE_V2_NODES} />
-                </ScrollArea>
               </DemoBlock>
 
               <DemoBlock title="Badge" desc="徽标；count 传数字，isDot 只显示小圆点，status + text 展示状态文本。">

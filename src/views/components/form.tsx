@@ -1,4 +1,4 @@
-import { computed, defineComponent, h, ref } from 'vue'
+import { defineComponent, h, ref } from 'vue'
 import { FileText, Upload, X } from '@lucide/vue'
 import {
   Autocomplete,
@@ -7,11 +7,9 @@ import {
   Checkbox,
   CheckboxButton,
   CheckboxGroup,
-  Combobox,
   Form,
   FormItem,
   Input,
-  NumberField,
   OTPField,
   Radio,
   RadioButton,
@@ -24,13 +22,10 @@ import {
   Tag,
   Textarea,
   Transfer,
-  Tree,
   message,
   useFormValidation,
   type AutocompleteOption,
   type AutocompletePopupSlot,
-  type ComboboxOption,
-  type ComboboxPopupSlot,
 } from '@/ui'
 
 import PageContainer from '@/components/PageContainer'
@@ -44,58 +39,9 @@ interface FormModel extends Record<string, unknown> {
   agree: boolean
 }
 
-const CASCADER_OPTIONS = [
-  {
-    value: 'zhejiang',
-    label: '浙江',
-    children: [
-      { value: 'hangzhou', label: '杭州' },
-      { value: 'ningbo', label: '宁波' },
-    ],
-  },
-  {
-    value: 'jiangsu',
-    label: '江苏',
-    children: [
-      { value: 'nanjing', label: '南京' },
-      { value: 'suzhou', label: '苏州' },
-    ],
-  },
-]
-
-const CASCADER_TREE = CASCADER_OPTIONS.map((province) => ({
-  key: province.value,
-  title: province.label,
-  children: province.children.map((city) => ({ key: city.value, title: city.label })),
-}))
-
-const TREE_DATA = [
-  {
-    key: 'frontend',
-    title: '前端',
-    children: [
-      { key: 'vue', title: 'Vue' },
-      { key: 'react', title: 'React' },
-    ],
-  },
-  {
-    key: 'backend',
-    title: '后端',
-    children: [
-      { key: 'node', title: 'Node.js' },
-      { key: 'go', title: 'Go' },
-    ],
-  },
-]
-
 const TRANSFER_DATA = Array.from({ length: 8 }, (_, index) => ({
   key: index + 1,
   label: `选项 ${index + 1}`,
-}))
-
-const SELECT_V2_OPTIONS = Array.from({ length: 200 }, (_, index) => ({
-  label: `选项 ${index + 1}`,
-  value: `v${index + 1}`,
 }))
 
 const AUTOCOMPLETE_POOL: AutocompleteOption[] = [
@@ -105,15 +51,6 @@ const AUTOCOMPLETE_POOL: AutocompleteOption[] = [
   { value: 'vue-router', label: 'Vue Router' },
   { value: 'vueuse', label: 'VueUse' },
   { value: 'volar', label: 'Volar' },
-]
-
-const COMBOBOX_OPTIONS: ComboboxOption[] = [
-  { value: 'vue', label: 'Vue' },
-  { value: 'react', label: 'React' },
-  { value: 'svelte', label: 'Svelte' },
-  { value: 'solid', label: 'Solid' },
-  { value: 'qwik', label: 'Qwik' },
-  { value: 'angular', label: 'Angular', disabled: true },
 ]
 
 const MENTION_POOL = ['林晚', '周予安', '许知遥', '陈墨']
@@ -153,40 +90,24 @@ export default defineComponent({
     /* ---------------- 受控值 ---------------- */
     const text = ref('')
     const textarea = ref('')
-    const number = ref(3)
     const tags = ref<string[]>(['Vue', 'Vite'])
     const tagDraft = ref('')
     const otp = ref('')
     const mention = ref('')
     const autocomplete = ref('')
-    const combobox = ref<ComboboxOption['value'] | undefined>(undefined)
-    const select = ref('')
-    const selectMulti = ref<string[]>([])
-    const selectV2 = ref('')
-    const province = ref('')
-    const city = ref('')
-    const cascaderCities = ref<string[]>([])
-    const cascaderPath = ref<string[]>(['zhejiang', 'hangzhou'])
     const checks = ref<string[]>(['vue'])
     const radio = ref('vue')
     const toggle = ref(true)
     const slider = ref(40)
     const sliderRange = ref<number[]>([20, 70])
     const rate = ref(3)
-    const date = ref('')
-    const dateRange = ref<string[]>(['', ''])
     const time = ref('')
     const timeRange = ref<string[]>(['', ''])
     const timeSelect = ref('')
-    const color = ref('#1677ff')
     const transfer = ref<number[]>([1, 2])
-    const treeValue = ref<string[]>([])
     const segmented = ref('日')
     const checkTag = ref(false)
 
-    const cityOptions = computed(
-      () => CASCADER_OPTIONS.find((item) => item.value === province.value)?.children ?? [],
-    )
 
     const setText = (value?: unknown) => (text.value = String(value ?? ''))
 
@@ -336,36 +257,6 @@ export default defineComponent({
                 </div>
               </DemoBlock>
 
-              <DemoBlock
-                title="NumberField"
-                desc="数字输入，min / max / step / precision 控制范围与精度。"
-              >
-                <NumberField.Root
-                  value={number.value}
-                  min={0}
-                  max={10}
-                  onValueChange={(value) => (number.value = value ?? 0)}
-                >
-                  <NumberField.Decrement />
-                  <NumberField.Input />
-                  <NumberField.Increment />
-                </NumberField.Root>
-                <NumberField.Root
-                  value={number.value}
-                  step={0.5}
-                  precision={1}
-                  onValueChange={(value) => (number.value = value ?? 0)}
-                >
-                  <NumberField.Decrement />
-                  <NumberField.Input />
-                  <NumberField.Increment />
-                </NumberField.Root>
-                <NumberField.Root value={number.value} disabled>
-                  <NumberField.Decrement />
-                  <NumberField.Input />
-                  <NumberField.Increment />
-                </NumberField.Root>
-              </DemoBlock>
 
               <DemoBlock
                 title="标签输入 · Input + Tag"
@@ -414,22 +305,34 @@ export default defineComponent({
 
               <DemoBlock
                 title="Input · 提及"
-                desc="自建 UI 暂无 Mention，用带 @ 前缀和原生候选项的输入框模拟提及。"
+                desc="复用主题化 Autocomplete 候选，输入 @ 或姓名筛选，可用方向键、回车和触屏选择。"
                 block
               >
-                <Input
-                  modelValue={mention.value}
-                  onUpdate:modelValue={(value: string) => (mention.value = value)}
-                  {...{ placeholder: '输入 @ 触发提及', list: 'mention-pool' }}
-                  class={u.maxWmd}
+                <Autocomplete.Root
+                  value={mention.value}
+                  onValueChange={(value) => (mention.value = value)}
+                  items={MENTION_POOL.map(name => ({ value: `@${name}`, label: `@${name}` }))}
+                  filter={(option, input) => option.label.replace(/^@/, '').includes(input.trim().replace(/^@/, ''))}
                 >
-                  {{ prefix: () => <span class={u.textTextTertiary}>@</span> }}
-                </Input>
-                <datalist id="mention-pool">
-                  {MENTION_POOL.map((item) => (
-                    <option key={item} value={item} />
-                  ))}
-                </datalist>
+                  <Autocomplete.Input
+                    aria-label="提及成员"
+                    {...{ placeholder: '输入 @ 触发提及' }}
+                    class={u.maxWmd}
+                  />
+                  <Autocomplete.Portal>
+                    <Autocomplete.Positioner>
+                      <Autocomplete.Popup>
+                        {({ options, isEmpty }: AutocompletePopupSlot) => isEmpty
+                          ? <Autocomplete.Empty>没有匹配的成员</Autocomplete.Empty>
+                          : options.map(option => (
+                            <Autocomplete.Item key={option.value} value={option.value} label={option.label}>
+                              {option.label}
+                            </Autocomplete.Item>
+                          ))}
+                      </Autocomplete.Popup>
+                    </Autocomplete.Positioner>
+                  </Autocomplete.Portal>
+                </Autocomplete.Root>
               </DemoBlock>
 
               <DemoBlock
@@ -471,245 +374,6 @@ export default defineComponent({
                 <div class={u.textTextTertiary}>当前文本：{autocomplete.value || '（空）'}</div>
               </DemoBlock>
 
-              <DemoBlock
-                title="Combobox"
-                desc="可搜索下拉；值是选中的候选项，输入文本驱动过滤，clearable 时 Backspace 也能清空。"
-                block
-              >
-                <Combobox.Root
-                  value={combobox.value}
-                  onValueChange={(value) => (combobox.value = value)}
-                  items={COMBOBOX_OPTIONS}
-                >
-                  <Combobox.Input
-                    {...{ placeholder: '搜索并选择框架' }}
-                    clearable
-                    class={u.importantW52}
-                  />
-                  <Combobox.Portal>
-                    <Combobox.Positioner>
-                      <Combobox.Popup>
-                        {({ options, isEmpty }: ComboboxPopupSlot) =>
-                          isEmpty ? (
-                            <Combobox.Empty>没有匹配的候选</Combobox.Empty>
-                          ) : (
-                            options.map((option) => (
-                              <Combobox.Item
-                                key={String(option.value)}
-                                value={option.value}
-                                label={option.label}
-                                disabled={option.disabled}
-                              >
-                                {option.label}
-                              </Combobox.Item>
-                            ))
-                          )
-                        }
-                      </Combobox.Popup>
-                    </Combobox.Positioner>
-                  </Combobox.Portal>
-                </Combobox.Root>
-                <div class={u.textTextTertiary}>
-                  当前选中：{combobox.value === undefined ? '（未选择）' : String(combobox.value)}
-                </div>
-              </DemoBlock>
-
-              <DemoBlock
-                title="Select / Select.Item / Select.Group"
-                desc="选项通过 Select.Item 传入；分组用 Select.Group + Select.GroupLabel；多选时 value 是数组。"
-                block
-              >
-                <div class={s.selectGroupRow}>
-                  <Select.Root
-                    value={select.value || undefined}
-                    onValueChange={(value) => (select.value = value ? String(value) : '')}
-                  >
-                    <Select.Trigger placeholder="单选" class={u.importantW52} />
-                    <Select.Portal>
-                      <Select.Positioner>
-                        <Select.Popup>
-                          <Select.Item value="vue" label="Vue">
-                            Vue
-                          </Select.Item>
-                          <Select.Item value="react" label="React">
-                            React
-                          </Select.Item>
-                          <Select.Item value="svelte" label="Svelte">
-                            Svelte
-                          </Select.Item>
-                          <Select.Item value="angular" label="Angular" disabled>
-                            Angular
-                          </Select.Item>
-                        </Select.Popup>
-                      </Select.Positioner>
-                    </Select.Portal>
-                  </Select.Root>
-
-                  <Select.Root
-                    value={select.value || undefined}
-                    onValueChange={(value) => (select.value = value ? String(value) : '')}
-                  >
-                    <Select.Trigger placeholder="带分组" class={u.importantW52} />
-                    <Select.Portal>
-                      <Select.Positioner>
-                        <Select.Popup>
-                          <Select.Group>
-                            <Select.GroupLabel>前端框架</Select.GroupLabel>
-                            <Select.Item value="vue" label="Vue">
-                              Vue
-                            </Select.Item>
-                            <Select.Item value="react" label="React">
-                              React
-                            </Select.Item>
-                          </Select.Group>
-                          <Select.Group>
-                            <Select.GroupLabel>构建工具</Select.GroupLabel>
-                            <Select.Item value="vite" label="Vite">
-                              Vite
-                            </Select.Item>
-                            <Select.Item value="webpack" label="Webpack">
-                              Webpack
-                            </Select.Item>
-                          </Select.Group>
-                        </Select.Popup>
-                      </Select.Positioner>
-                    </Select.Portal>
-                  </Select.Root>
-
-                  <Select.Root
-                    multiple
-                    value={selectMulti.value}
-                    onValueChange={(value) =>
-                      (selectMulti.value = (Array.isArray(value) ? value : [value]).map(String))
-                    }
-                  >
-                    <Select.Trigger placeholder="多选" class={u.importantW64} />
-                    <Select.Portal>
-                      <Select.Positioner>
-                        <Select.Popup>
-                          {['Vue', 'React', 'Svelte', 'Solid'].map((item) => (
-                            <Select.Item key={item} value={item} label={item}>
-                              {item}
-                            </Select.Item>
-                          ))}
-                        </Select.Popup>
-                      </Select.Positioner>
-                    </Select.Portal>
-                  </Select.Root>
-                </div>
-              </DemoBlock>
-
-              <DemoBlock
-                title="Select · 海量选项"
-                desc="同一套 Select 用 200 条选项演示大列表；自建 UI 暂未内置虚拟滚动。"
-                block
-              >
-                <Select.Root
-                  value={selectV2.value || undefined}
-                  onValueChange={(value) => (selectV2.value = value ? String(value) : '')}
-                >
-                  <Select.Trigger placeholder="200 条选项" class={u.importantW72} />
-                  <Select.Portal>
-                    <Select.Positioner>
-                      <Select.Popup>
-                        {SELECT_V2_OPTIONS.map((option) => (
-                          <Select.Item key={option.value} value={option.value} label={option.label}>
-                            {option.label}
-                          </Select.Item>
-                        ))}
-                      </Select.Popup>
-                    </Select.Positioner>
-                  </Select.Portal>
-                </Select.Root>
-              </DemoBlock>
-
-              <DemoBlock
-                title="级联选择 · 联动 Select"
-                desc="自建 UI 暂无 Cascader，用「省份 → 城市」两个联动 Select 表达级联语义。"
-                block
-              >
-                <div class={s.selectGroupRow}>
-                  <Select.Root
-                    value={province.value || undefined}
-                    onValueChange={(value) => {
-                      province.value = value ? String(value) : ''
-                      city.value = ''
-                    }}
-                  >
-                    <Select.Trigger placeholder="请选择省份" class={u.importantW52} />
-                    <Select.Portal>
-                      <Select.Positioner>
-                        <Select.Popup>
-                          {CASCADER_OPTIONS.map((option) => (
-                            <Select.Item key={option.value} value={option.value} label={option.label}>
-                              {option.label}
-                            </Select.Item>
-                          ))}
-                        </Select.Popup>
-                      </Select.Positioner>
-                    </Select.Portal>
-                  </Select.Root>
-
-                  <Select.Root
-                    value={city.value || undefined}
-                    disabled={!province.value}
-                    onValueChange={(value) => (city.value = value ? String(value) : '')}
-                  >
-                    <Select.Trigger placeholder="请选择城市" class={u.importantW52} />
-                    <Select.Portal>
-                      <Select.Positioner>
-                        <Select.Popup>
-                          {cityOptions.value.map((option) => (
-                            <Select.Item key={option.value} value={option.value} label={option.label}>
-                              {option.label}
-                            </Select.Item>
-                          ))}
-                        </Select.Popup>
-                      </Select.Positioner>
-                    </Select.Portal>
-                  </Select.Root>
-
-                  <Select.Root
-                    multiple
-                    value={cascaderCities.value}
-                    onValueChange={(value) =>
-                      (cascaderCities.value = (Array.isArray(value) ? value : [value]).map(String))
-                    }
-                  >
-                    <Select.Trigger placeholder="多选城市" class={u.importantW64} />
-                    <Select.Portal>
-                      <Select.Positioner>
-                        <Select.Popup>
-                          {CASCADER_OPTIONS.flatMap((option) =>
-                            option.children.map((child) => (
-                              <Select.Item
-                                key={child.value}
-                                value={child.value}
-                                label={`${option.label} / ${child.label}`}
-                              >
-                                {`${option.label} / ${child.label}`}
-                              </Select.Item>
-                            )),
-                          )}
-                        </Select.Popup>
-                      </Select.Positioner>
-                    </Select.Portal>
-                  </Select.Root>
-                </div>
-              </DemoBlock>
-
-              <DemoBlock
-                title="级联面板 · 内嵌 Tree"
-                desc="不带弹出层的级联结果，用内嵌 Tree 展示同一份省市数据。"
-                block
-              >
-                <Tree
-                  nodes={CASCADER_TREE}
-                  selectedKeys={cascaderPath.value}
-                  onSelect={(keys) => (cascaderPath.value = keys.map(String))}
-                  class={u.maxWmd}
-                />
-              </DemoBlock>
 
               <DemoBlock
                 title="Checkbox / CheckboxButton / CheckboxGroup"
@@ -817,68 +481,6 @@ export default defineComponent({
                 <Rate value={rate.value} disabled />
               </DemoBlock>
 
-              <DemoBlock
-                title="取色器 · 原生 input"
-                desc="自建 UI 暂无 ColorPicker，用原生 input[type=color] 加色值展示。"
-              >
-                <input
-                  type="color"
-                  class={s.nativeColor}
-                  value={color.value}
-                  onInput={(event: Event) => (color.value = (event.target as HTMLInputElement).value)}
-                />
-                <div class={s.colorDisplay}>
-                  当前：
-                  <span class={s.colorSwatch} style={{ background: color.value }} />
-                  <code class={s.colorCode}>{color.value}</code>
-                </div>
-              </DemoBlock>
-
-              <DemoBlock
-                title="日期选择 · 原生 input"
-                desc="自建 UI 暂无 DatePicker，用原生 date / month 输入，值直接是格式化字符串。"
-                block
-              >
-                <div class={s.dateRow}>
-                  <input
-                    type="date"
-                    class={s.nativeField}
-                    value={date.value}
-                    onInput={(event: Event) => (date.value = (event.target as HTMLInputElement).value)}
-                  />
-                  <div class={s.nativeRange}>
-                    <input
-                      type="date"
-                      class={s.nativeField}
-                      value={dateRange.value[0]}
-                      onInput={(event: Event) =>
-                        (dateRange.value = [
-                          (event.target as HTMLInputElement).value,
-                          dateRange.value[1] ?? '',
-                        ])
-                      }
-                    />
-                    <span class={s.rangeSeparator}>至</span>
-                    <input
-                      type="date"
-                      class={s.nativeField}
-                      value={dateRange.value[1]}
-                      onInput={(event: Event) =>
-                        (dateRange.value = [
-                          dateRange.value[0] ?? '',
-                          (event.target as HTMLInputElement).value,
-                        ])
-                      }
-                    />
-                  </div>
-                  <input
-                    type="month"
-                    class={s.nativeField}
-                    value={date.value}
-                    onInput={(event: Event) => (date.value = (event.target as HTMLInputElement).value)}
-                  />
-                </div>
-              </DemoBlock>
 
               <DemoBlock title="时间选择 · 原生 input" desc="自建 UI 暂无 TimePicker，用原生 time 输入。">
                 <div class={s.dateRow}>
@@ -954,19 +556,6 @@ export default defineComponent({
                 />
               </DemoBlock>
 
-              <DemoBlock
-                title="Tree · 树形选择"
-                desc="树形选择用内嵌 Tree 表达；nodes 传树结构，selectedKeys 保存选中路径。"
-                block
-              >
-                <Tree
-                  nodes={TREE_DATA}
-                  selectedKeys={treeValue.value}
-                  defaultExpandAll
-                  onSelect={(keys) => (treeValue.value = keys.map(String))}
-                  class={u.maxWmd}
-                />
-              </DemoBlock>
 
               <DemoBlock
                 title="文件选择 · 原生 input"

@@ -1,4 +1,4 @@
-import { defineComponent } from 'vue'
+import { defineComponent, inject, type Ref } from 'vue'
 import * as u from '@/styles/utility'
 import s from './DemoBlock.module.scss'
 
@@ -17,8 +17,9 @@ export default defineComponent({
     block: { type: Boolean, default: false },
   },
   setup(props, { slots }) {
-    return () => (
-      <section class={`${u.appCard} ${u.overflowHidden}`}>
+    const onlyTitle = inject<Ref<string|null>|null>('mist-doc-demo-title', null)
+    return () => onlyTitle?.value && onlyTitle.value !== props.title ? null : (
+      <section data-demo-title={props.title} class={`${u.appCard} ${u.overflowHidden}`}>
         <header class={s.headerBorder}>
           <h3 class={`${u.textBase} ${u.fontSemibold}`}>{props.title}</h3>
           {props.desc ? (

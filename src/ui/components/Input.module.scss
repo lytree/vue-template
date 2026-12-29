@@ -34,7 +34,7 @@
 
   &:focus-within:not(.disabled) {
     border-color: var(--ui-destructive);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-destructive) 12%, transparent);
+    box-shadow: 0 0 0 1px var(--ui-destructive);
   }
 }
 
@@ -43,7 +43,7 @@
 
   &:focus-within:not(.disabled) {
     border-color: var(--ui-warning);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-warning) 14%, transparent);
+    box-shadow: 0 0 0 1px var(--ui-warning);
   }
 }
 
@@ -72,6 +72,12 @@
   color: inherit;
   font: inherit;
   line-height: 1.5;
+
+  // The rounded wrapper owns the focus ring. Override host focus-visible
+  // rules on the nested native input so they cannot draw a second rectangle.
+  &:focus-visible {
+    outline: none;
+  }
 
   &::placeholder {
     color: var(--ui-muted-foreground-70);
@@ -131,6 +137,13 @@
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .root:focus-within:not(.disabled) {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 /* ---------------- 尺寸 ---------------- */

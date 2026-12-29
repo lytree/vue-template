@@ -1,6 +1,6 @@
 import { defineComponent, ref, onMounted, onUnmounted } from 'vue'
 import { Button } from '@mist/ui'
-import { Table } from '@mist/ui/table'
+import { VxeGrid } from 'vxe-table'
 import '../shared.css'
 
 export default defineComponent({
@@ -74,7 +74,7 @@ export default defineComponent({
             ) : (
               <div class="mt-scroll">
                 <div style="min-width:580px">
-                  <Table
+                  <VxeGrid
                     columns={[
                       { field: 'id', title: '编号', width: 100 },
                       { field: 'name', title: '项目名称' },
@@ -84,10 +84,17 @@ export default defineComponent({
                     loading={state.value === 'loading'}
                     data={filtered.slice((page.value - 1) * size.value, page.value * size.value)}
                     emptyText="未找到项目，请更换关键词"
-                    pager={{
+                    rowConfig={{ keyField: 'id', isHover: true }}
+                    border="full"
+                    round
+                    size="medium"
+                    showOverflow="tooltip"
+                    columnConfig={{ resizable: true, minWidth: 80 }}
+                    pagerConfig={{
                       currentPage: page.value,
                       pageSize: size.value,
                       pageSizes: [5, 10, 20],
+                      layouts: ['Total', 'Sizes', 'PrevPage', 'Number', 'NextPage'],
                       total: filtered.length,
                     }}
                     onPageChange={({ currentPage, pageSize }) => {
