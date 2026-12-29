@@ -41,4 +41,21 @@ describe('Fenbi Apple HIG product case',()=>{
     expect(w.findAll('.fb-question-motion')).toHaveLength(1)
     w.unmount()
   })
+  it('uses circle-only states and accessible option semantics in both learning design cases',async()=>{
+    const w=mount(Fenbi)
+    for(const p of ['Android','学习 Web / 桌面']){
+      await w.findAll('.fb-platforms button').find(x=>x.text()===p)!.trigger('click')
+      await w.findAll('.fb-index .fb-navitem').find(x=>x.text()==='材料左右分屏')!.trigger('click')
+      const option=w.findAll('.fb-option')[3]!
+      await option.trigger('click')
+      expect(option.get('.fb-abc').classes()).toContain('fb-picked')
+      expect(option.attributes('aria-pressed')).toBe('true')
+      await w.findAll('.fb-index .fb-navitem').find(x=>x.text()===(p==='Android'?'解析首页':'全卷解析'))!.trigger('click')
+      expect(w.find('.fb-option.fb-selected').exists()).toBe(false)
+      expect(w.find('.fb-abc.fb-correct').exists()).toBe(true)
+      expect(w.find('.fb-abc.fb-wrong').exists()).toBe(true)
+      expect(w.find('.fb-abc.fb-correct').element.parentElement?.getAttribute('aria-label')).toContain('正确答案')
+    }
+    w.unmount()
+  })
 })
