@@ -80,4 +80,6 @@ export const caseComponents = [
   {title:'治理语义表格',product:'openlist' as const,view:'manage-media-items',source:'GovernanceDataTable · headers / rows',kind:'可复用控件',summary:'表头与业务行独立传入，复用同一表格结构。',interaction:'列头 scope=col；选中、分页和异常由业务方控制。',layout:'窄屏仅表格内部横向滚动，页面不溢出。'},
   {title:'治理标签集合',product:'openlist' as const,view:'manage-tags',source:'GovernanceChips · values',kind:'可复用控件',summary:'呈现多个关联标签与空标签状态。',interaction:'标签为空显示占位符，关联删除须另行确认。',layout:'紧凑圆角语义标记，自动换行。'},
   {title:'治理结果状态',product:'openlist' as const,view:'manage-media-review',source:'GovernanceResult · scenario / count / query / reset / content',kind:'可复用控件',summary:'正常、加载、空列表、请求失败的统一容器。',interaction:'异常时屏蔽数据内容；允许重试或清除筛选，加载中无重复动作。',layout:'内容反馈区居中，正常状态交给业务表格。'},
+
+  {title:'完整套卷目录与试卷行',product:'fenbi' as const,view:screens.find(s=>s.platform==='Android'&&s.title==='学习首页')!.id,source:'paper-catalog.tsx · PaperCatalogWorkflow / filterCatalog / CatalogState',kind:'业务组件',summary:'全部套卷、子目录、试卷、题型大类与材料逐级显示；按来源、进度和名称筛选。',interaction:'默认完整列表，独立展开/收起，查询临时揭示匹配父级；详情返回保留目录与筛选，服务端试卷仅显式确认后模拟下载。',layout:'Android 48px 触控与底部导航；学习 Web/桌面紧凑层级列表；编辑后台区分套卷、目录、试卷和归档/本机草稿。'},
 ] as const

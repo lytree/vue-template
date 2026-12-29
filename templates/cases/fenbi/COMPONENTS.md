@@ -28,3 +28,13 @@
 新增 study-workflows.test.ts 6 项覆盖：分页跨页选择与结束确认；收藏/掌握状态、单题笔记、空筛选；原题速算重练、原始历史只读、未知时长状态；记录分页、筛选、继续位置和待评；Android 日卡展开；深链接及无效回退。结合前三轮工作流，Fenbi 局部 Vitest 14/14 通过。
 
 真实 Edge 验收使用 1440px、390px CSS 视口及浅深主题，7 × 2 × 2 = 28 个布局通过；复习选择、笔记、掌握确认、仅字母着色、速算 Enter 键确认与原答保留、记录分页/待评/加载失败恢复均通过。390px Android 触控独立深链接实测：目标尺寸至少 48px，浏览器 elementFromPoint 命中题目按钮，CDP touchStart/touchEnd 后显示原题解析。可用 edge-study-test.mjs 复现，FENBI_APP、FENBI_CDP 分别指定静态预览地址和专用 Edge CDP 端口。最终组合脚本已完整通过：28 个布局、5 组交互、真实键盘与仿真触控、0 运行时异常。该验收不等同真实 Android APK。
+
+## 4. 完整题库目录与套卷列表
+
+用户要求学习端首页直接展示所有套卷，不以功能卡片、最近练习代替题库。新增 `paper-catalog.tsx` 的 `PaperCatalogWorkflow`，覆盖 Android 学习首页、整卷列表、试卷详情，学习 Web/桌面学习首页、试卷详情，编辑后台套卷工作台。
+
+- **结构**：默认展开全部 10 个合成套卷/目录，包含 17 份试卷（归档和本机草稿单独列出）。保持父子关系、试卷题数/建议时长、练习进度、来源标签；展开试卷查看题型大类和材料分组。目录与试卷动作分离。
+- **交互**：名称搜索同时匹配套卷与试卷并临时展开祖先，不修改原折叠状态；清除搜索恢复。来源、练习状态筛选和展开状态在进入详情再返回时保留；Android 服务端试卷下载需确认，取消不修改状态。编辑后台显示直属卷/题数、含子级卷/题数、归档、本机草稿、导入和新增合成套卷动作。
+- **组件 API**：`PaperCatalogWorkflow({ screen, state, paper, pick, navigate })`；外部用 `createCatalogState()` 建立独立平台会话，`filterCatalog(sets, state)` 计算可见树，`summarize(sets)` 汇总题数和已练题数，`allSets/allPapers` 获取完整节点。目录内局部元数据变更保留至会话结束。
+- **源码映射**：Android `PaperListFragment / PaperTreeAdapter / PaperDetailActivity`，Web/桌面 `LearningApp / LearningLibrary / paperCatalogTree`，编辑后台 `EditorV2Header / paperCatalogTree`。案例使用合成数据，不导入实际试卷、评分或真实下载。
+- **布局与可访问性**：单列树形列表为默认布局，宽屏紧凑、窄屏以图标压缩次操作，保留名称、题数和进度；Android 48px 点击目标。复用 Dialog 键盘焦点循环和取消。

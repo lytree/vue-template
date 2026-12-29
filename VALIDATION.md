@@ -1,3 +1,12 @@
+# 2026-12-29 · Fenbi 完整套卷列表调整
+
+依据 Android `PaperListFragment / PaperTreeAdapter`、Web `LearningLibrary / paperCatalogTree` 及编辑后台入口，学习首页不再使用功能卡片代替题库。Android 和学习 Web/桌面、编辑后台共享完整的层级列表组件，默认 10 个合成套卷/目录、17 份试卷、647 题；单独查看归档和本机草稿（仅后台）。保持原 112 个 Fenbi 视图 ID，不读取正式数据。
+
+- Vitest：19 文件，137/137 通过；新增 4 项完整目录/父子结构/筛选/返回状态/模拟下载回归。
+- 真实 Edge：29/29 通过，含三端 × 1440/390px × 浅深主题 12 个布局、折叠和搜索恢复、试卷详情、下载确认/Escape、编辑后台归档和草稿、新建合成套卷及真实 CDP 触控；无运行时异常、页面横向溢出。
+- `pnpm run build:docs`、`pnpm run type-check` 通过。
+- 复用组件和界面映射见 [Fenbi 组件规范](templates/cases/fenbi/COMPONENTS.md) 第 4 节。检查脚本 `templates/cases/fenbi/edge-bank-test.mjs`。
+
 # 2026-12-29 · 产品案例、组件映射与界面文档深化
 
 基于 1658df6，保留两个案例全部 154 个稳定界面 ID（OpenList.Net 42、Fenbi 112）。新增统一可搜索索引、产品和平台/模块筛选、分页、独立深链接、18 项业务组件/组合模式说明、逐界面文档及结构化阅读。设计基础页与设计手册去除粉笔 App 用色参考，保留通用 Apple HIG、MIST 可选主题和自定义色。

@@ -5,8 +5,8 @@ const rows:Screen[]=[]
 const add=(platform:Platform,group:string,defs:string[])=>defs.forEach((line,i)=>{const [title,layout,source,items,note]=line.split('|');rows.push({id:platform.replace(/[^A-Za-z]/g,'')+'-'+rows.length+'-'+i,platform,group,title,layout:layout as Layout,source,items:items.split('、'),note})})
 const a='Android',w='学习 Web / 桌面',e='编辑后台',l='讲解工具',m='管理端'
 add(a,'题库与作答',[
-'学习首页|library|MainActivity / PaperListFragment|套卷、学习中心、收藏、设置',
-'整卷列表|library|PaperListFragment|资料分析、判断推理、数量关系、言语理解',
+'学习首页|library|MainActivity / PaperListFragment|全部套卷、下载来源、练习状态、层级展开、学习中心、收藏、设置',
+'整卷列表|library|PaperListFragment / PaperTreeAdapter|套卷目录、子套卷、试卷、大类、材料、进度',
 '试卷详情|library|PaperDetailActivity|20 道题、练习记录、开始答题、预览',
 '普通答题|exam|ExamActivity|上一题、下一题、答题卡、标注',
 '材料左右分屏|exam|ExamActivity / MaterialPopupActivity|固定材料、弹出材料、收起材料、答题卡',
@@ -54,7 +54,7 @@ add(a,'申论与设置',[
 '私有记录迁移|dialog|PrivateMixedTransferActivity|导出、校验、导入、冲突处理',
 '讲解回放|lesson|LessonPlayerActivity|题目讲解、画笔、翻页'])
 add(w,'题库、作答及报告',[
-'学习首页|library|LearningApp / LearningLibrary|题库、背诵、专项训练、学习中心',
+'学习首页|library|LearningApp / LearningLibrary / paperCatalogTree|全部套卷、试卷列表、搜索、练习状态、续答、学习中心',
 '服务登录|dialog|ServerLogin|服务地址、账号、密码、登录',
 '试卷详情|library|LearningLibrary|套卷、试卷、开始练习、记录',
 '练习配置|dialog|ExamSetupDialog / PaceSetup|练习模式、计时、模块配速',
@@ -87,7 +87,7 @@ add(w,'申论专项',[
 '申论背诵|drill|EssayRecitationPreview / EssayRecitationQueue|金句摘录、掌握、再学、分页|能力门控：默认隐藏',
 '桌面迁移与恢复|dialog|PrivateRecordTransferPanel / LearningTransfer|导出、校验、导入、冲突处理'])
 add(e,'题库编辑',[
-'套卷工作台|list|LibraryPane / LibraryTransfer|套卷、导入试卷、管理套卷、新建',
+'套卷工作台|list|EditorV2Header / paperCatalogTree|全部套卷、套卷目录、直属卷数、归档、本机草稿、导入试卷、新建',
 '试卷编辑工作台|editor|FocusedQuestionEditor / QuestionList / QuestionCard|题干、选项、答案、解析、共享材料',
 '共享材料编辑|editor|MaterialList / QTextField|格式、表格、公式、图片、预览、更新',
 '整卷单独预览|preview|PaperPreviewPage / PreviewPane|整卷、材料、题目、答案显示、打印',
