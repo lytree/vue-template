@@ -12,7 +12,7 @@ socket.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const fn=pending.get(m.
 const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,m=>m.error?reject(m.error):resolve(m.result));socket.send(JSON.stringify({id,method,params}))})
 const wait=ms=>new Promise(r=>setTimeout(r,ms))
 const js=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value}
-const click=async s=>{await js(`document.querySelector(${JSON.stringify(s)}).click()`);await wait(30)}
+const click=async s=>{for(let i=0;i<30;i++){if(await js(`!!document.querySelector(${JSON.stringify(s)})`))break;await wait(50)};assert(await js(`!!document.querySelector(${JSON.stringify(s)})`),`missing target: ${s}; page ${await js(`document.querySelector(".ol-case-catalog [aria-current=page]")?.textContent`)}; content ${await js(`document.querySelector(".ol-case-content")?.innerText.slice(0,240)`)}`);await js(`document.querySelector(${JSON.stringify(s)}).click()`);await wait(50)}
 const byText=async(sel,t)=>{await js(`[...document.querySelectorAll(${JSON.stringify(sel)})].find(x=>x.textContent.trim()===${JSON.stringify(t)}).click()`);await wait(35)}
 const nav=t=>byText('.ol-case-catalog nav button',t)
 await send('Runtime.enable');await send('Page.enable')
@@ -21,7 +21,7 @@ if(await js('location.href')===url)await send('Page.reload',{ignoreCache:true});
 for(let i=0;i<80;i++){if(await js('!!document.querySelector(".ol-case-catalog")'))break;await wait(200)}
 assert(await js('!!document.querySelector(".ol-case-catalog")'))
 const labels=await js('[...document.querySelectorAll(".ol-case-catalog nav button")].map(x=>x.textContent.trim())')
-assert.equal(labels.length,42)
+assert.equal(labels.length,47)
 if(process.env.OPENLIST_PALETTE_ONLY==="1"){
   let checks=0
   const styles='(()=>{const read=sel=>{const c=getComputedStyle(document.querySelector(sel));return [c.backgroundColor,c.color,c.borderColor,c.boxShadow]};return {stage:read(".ol-case-stage"),panel:read(".ol-case-listpanel"),current:read(".ol-case-listpanel [aria-current=true]")}})()'
@@ -72,15 +72,18 @@ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceSc
 await nav('文件列表 / 网格 / 图墙')
 await click('input[aria-label="选择 山间晨雾.jpg"]')
 await click('button[aria-label="设置到媒体库"]')
-assert(await js('document.querySelector("[role=dialog]").innerText.includes("不复制或移动源文件")'))
-await click('[role=dialog] .ol-case-primary')
+assert(await js('document.querySelector(".ol-linkage").innerText.includes("不复制或移动源文件")'))
+await byText('.ol-linkage button','生成处理预览')
+await byText('.ol-linkage button','确认并加入任务')
 await nav('媒体墙')
 assert(await js('document.querySelector(".ol-case-content").innerText.includes("山间晨雾")'))
 await nav('文件列表 / 网格 / 图墙')
 await click('input[aria-label="选择 山间晨雾.jpg"]')
 await click('button[aria-label="设置到媒体库"]')
-assert(await js('document.querySelector("[role=dialog]").innerText.includes("取消媒体关联")'))
-await click('[role=dialog] .ol-case-primary')
+assert(await js('document.querySelector("select[aria-label=处理动作]").value==="解除展示关联"'))
+await byText('.ol-linkage button','生成处理预览')
+await byText('.ol-linkage button','确认并加入任务')
+await byText('.ol-linkage button','返回资源库')
 assert(await js('!![...document.querySelectorAll("tr")].find(x=>x.innerText.includes("山间晨雾.jpg"))'))
 await nav('媒体墙')
 assert.equal(await js('document.querySelector(".ol-case-content").innerText.includes("山间晨雾")'),false)

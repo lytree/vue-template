@@ -35,7 +35,12 @@ const openListFeatures: Record<string,string[]> = {
  dashboard:['概览指标','服务状态','管理入口'], users:['账号列表','权限信息','编辑凭据'],
  storages:['挂载列表','驱动','状态','配置详情'], 'storage-edit':['驱动字段','挂载路径','字段校验','保存确认'],
  metas:['路径元信息','密码保护','隐藏规则'], indexes:['索引范围','状态','重新索引'],
- tasks:['任务类型','进度','状态','重试 / 取消'], 'media-libraries':['媒体库配置','扫描来源','保存'],
+ tasks:['任务类型','进度','状态','重试 / 取消'], 'media-libraries':['媒体库配置','多存储根','默认分级','处理策略','保存'],
+ 'media-import':['入库预览','文件级关联','解除关联','目标媒体库','跳过'],
+ 'media-grading':['内容分级','文件覆盖','审核状态','可见性'],
+ 'media-policy':['自动补全','本地优先','自定义','处理阶段'],
+ 'media-rules':['目录规则','最近祖先','继承','冲突'],
+ 'media-relink':['来源修复','缺失','挂载离线','保持媒体ID'],
  'manage-media-items':['搜索 / 分页','批量编辑','元数据校验','来源文件','标签'],
  'manage-media-review':['置信度阈值','筛选','元数据校对','确认审核'],
  'media-cleanup':['孤立条目','重复项','回收站路径','模拟恢复与清理'],
@@ -45,7 +50,7 @@ const openListFeatures: Record<string,string[]> = {
 }
 export const caseEntries: CaseEntry[] = [
   ...openListGroups.flatMap(([group, links]) => links.map(([id,title])=>({
-    product:'openlist' as const,id,title,platform:'Web / 桌面',group,source:'templates/cases/openlist/' + (['manage-media-items','manage-media-review','media-cleanup','manage-tags'].includes(id)?'governance.tsx':['users','storages','storage-edit','metas','tasks','backup-restore','media-libraries','indexes','settings'].includes(id)?'management.tsx':'index.tsx'),keywords:[id,...(openListFeatures[id]||[])]
+    product:'openlist' as const,id,title,platform:'Web / 桌面',group,source:'templates/cases/openlist/' + (['media-libraries','media-import','media-grading','media-policy','media-rules','media-relink'].includes(id)?'linkage.tsx':['manage-media-items','manage-media-review','media-cleanup','manage-tags'].includes(id)?'governance.tsx':['users','storages','storage-edit','metas','tasks','backup-restore','media-libraries','indexes','settings'].includes(id)?'management.tsx':'index.tsx'),keywords:[id,...(openListFeatures[id]||[])]
   }))),
   ...screens.map(s=>({product:'fenbi' as const,id:s.id,title:s.title,platform:s.platform,group:s.group,source:s.source,keywords:s.items}))
 ]
@@ -69,6 +74,7 @@ export const caseComponents = [
   {title:'试卷编辑与整卷预览',product:'fenbi' as const,view:screens.find(s=>s.title==='整卷单独预览')!.id,source:'workflows.tsx · EditorWorkflow',kind:'业务组件',summary:'题目导航、共享材料确认、独立整卷预览和答案显示。',interaction:'材料更新需确认、取消不写入；预览只读，与编辑状态、导出用途区分。',layout:'紧凑工具栏，宽屏编辑与预览并排，窄屏纵向展开。'},
   {title:'透明批注与白板',product:'fenbi' as const,view:screens.find(s=>s.title==='PPT 放映浮动工具')!.id,source:'workflows.tsx · LessonWorkflow',kind:'业务组件',summary:'画笔、橡皮、翻页、撤销和重做、独立白板。',interaction:'按页保留笔迹；清除前确认；图标化工具；仅模拟，实际放映由 WPS/Office 负责。',layout:'浮动透明工具采用图标；保持内容主体、按需展开辅助面板。'},
 
+  {title:'资源与媒体后台联动',product:'openlist' as const,view:'media-import',source:'linkage.tsx · LinkSelection / OpenListMediaLinkageCase',kind:'业务组件',summary:'独立前台与统一后台：文件级入库、分级、处理策略、目录规则、多根与来源重联。',interaction:'先预览后确认；离线与冲突保留原引用，解除关联不移除源文件。',layout:'紧凑列表和右侧详情；窄屏单列，语义色和无障碍名称。'},
   {title:'媒体元数据治理',product:'openlist' as const,view:'manage-media-items',source:'governance.tsx · governance-components.tsx',kind:'业务组件',summary:'项目检索、元数据校正、低置信度审核、标签与清理。',interaction:'换页、筛选清空选择，标题/年份/评分校验；审核确认后才移出队列；清理和恢复仅模拟记录。',layout:'紧凑语义表格，窄屏表格内部滚动；公共字段和确认弹层共享。'},
   {title:'错题与收藏复习',product:'fenbi' as const,view:screens.find(s=>s.title==='错题本')!.id,source:'study-workflows.tsx · CollectionWorkflow',kind:'业务组件',summary:'作用域、题型、掌握状态、跨页选择及原题重练。',interaction:'笔记保存与掌握状态独立；重练结束不覆盖历史答卷或自动掌握。解析颜色落在答案字母。',layout:'宽屏列表/详情并列；窄屏详情顺序呈现；交互目标符合平台触控尺度。'},
   {title:'速算复盘',product:'fenbi' as const,view:screens.find(s=>s.title==='速算复盘')!.id,source:'study-workflows.tsx · CalcReplayWorkflow',kind:'业务组件',summary:'错题和超时、达标记录的分组复盘。',interaction:'保留原答案和耗时，重练为独立会话；未判定不当作错误或正确。',layout:'指标、筛选、列表与题目细节分区；窄屏自然堆叠。'},
