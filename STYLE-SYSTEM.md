@@ -16,6 +16,7 @@
 ## 令牌与可访问性
 
 - 权威 Apple 色板：`src/styles/apple-hig.scss`。生成 HSL 兼容角色、`--ui-*` 语义、`--apple-*` 造型和 `--mist-*` 历史模板别名；不要在业务组件重复写色值。默认浅：画布 #F2F2F7、卡片 #FFFFFF、文字 #1C1C1E、主按钮 #0062CE/白字。深：画布 #1C1C1E、卡片 #2C2C2E、文字 #F2F2F7、按钮 #8FC4FF/深字。
+- 与 Fenbi `V1.X` 同步的最新界面细节见 [templates/cases/fenbi](templates/cases/fenbi/README.md)：套卷目录五段弧形进度与圆形展开图标、多选方形徽标与判断勾叉及专用结果色、Android 底栏顺序（学习中心/练习/专项训练/设置）和编辑后台统一任务中心目录。
 - 可读语义文本在 canvas/card/well/tint 上达 4.5:1，非文字符号、焦点和描边至少 3:1；状态保留文字和明确形状，不只依赖颜色。
 - 统一字号用 rem，Android 用 sp；不嵌入 SF 字体或使用受限的 SF Symbols，Web 走系统字体栈＋Lucide，Android 走系统字体＋项目自己的图标。小字号保持正常或中等字重。
 - 4/8/12/16/20/24/32/48 尺度、连续圆角、克制阴影；玻璃只服务导航和工具层，内容用不透明表面；reduce transparency、reduce motion、高对比度以及 keyboard focus 优先。
