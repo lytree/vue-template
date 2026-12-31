@@ -1,4 +1,4 @@
-import { defineComponent, ref, computed, onUnmounted, watch, TransitionGroup, type PropType } from 'vue'
+import { defineComponent, ref, computed, onUnmounted, watch, TransitionGroup, h, type PropType } from 'vue'
 import { ChevronLeft, ChevronRight, List, X, Pencil, Eraser, Undo2, Redo2, Plus, Trash2, Upload, FileText, Clock, ArrowUp, ArrowDown, Image, RefreshCw, PanelLeft, Download, AlertCircle, MoreHorizontal, Search, PenLine } from '@lucide/vue'
 import type { Screen } from './catalog'
 
@@ -59,6 +59,112 @@ const modal=(name:string,close:()=>void,children:any)=><div class="fb-flow-shade
 type Page={id:number;title:string;lines:string[]}
 export type PaperQuestionMode='客观题'|'主观题'|'混合题型'
 const examplePages=():Page[]=>[{id:1,title:'原稿 01',lines:['一、问题概括','社区服务覆盖仍需完善。','流动服务资源需要优化配置。']},{id:2,title:'原稿 02',lines:['二、对策建议','建立需求评估和资源调配机制。','完善服务信息发布与反馈。']}]
+type SheetEntry={index:number;label:string;answered:boolean;pending:boolean;marked:boolean}
+const formatSheetNumbers=(positions:number[],max=30)=>{const shown=positions.slice(0,max).map(n=>n+1).join(',');return positions.length>max?`${shown} …（共 ${positions.length} 题）`:shown}
+
+/** 与产品对齐的答题卡弹层：Android 圆形浅灰/浅蓝格+通栏交卷，Web 状态胶囊+当前外描边+图例与双按钮底栏。 */
+export const AnswerSheetSurface=defineComponent({name:'FenbiAnswerSheetSurface',props:{
+ android:{type:Boolean,default:false},entries:{type:Array as PropType<SheetEntry[]>,required:true},position:{type:Number,required:true},
+ statusFilter:{type:String,required:true},moduleFilter:{type:String,required:true},contained:{type:Boolean,default:false},
+ onStatus:{type:Function as PropType<(v:string)=>void>,required:true},onModule:{type:Function as PropType<(v:string)=>void>,required:true},
+ onPick:{type:Function as PropType<(i:number)=>void>,required:true},onNextBlank:{type:Function as PropType<()=>void>,required:true},
+ onClose:{type:Function as PropType<()=>void>,required:true},onSubmit:{type:Function as PropType<()=>void>,required:true}
+},setup(props){
+ const total=computed(()=>props.entries.length)
+ const answeredCount=computed(()=>props.entries.filter(x=>x.answered).length)
+ const markedCount=computed(()=>props.entries.filter(x=>x.marked).length)
+ const pendingCount=computed(()=>props.entries.filter(x=>x.pending).length)
+ const labels=computed(()=>[...new Set(props.entries.map(x=>x.label))])
+ const visible=computed(()=>props.entries.filter(x=>(props.statusFilter==='all'||props.statusFilter==='answered'&&x.answered||props.statusFilter==='unanswered'&&!x.answered||props.statusFilter==='marked'&&x.marked||props.statusFilter==='pending'&&x.pending)&&(props.moduleFilter==='全部题型'||x.label===props.moduleFilter)))
+ const groups=computed(()=>{const out:{label:string;items:SheetEntry[]}[]=[];for(const item of visible.value){let g=out[out.length-1];if(!g||g.label!==item.label){g={label:item.label,items:[]};out.push(g)}g.items.push(item)}return out})
+ const cell=(x:SheetEntry)=>{
+  const stateLabel=x.pending?'待评分':x.answered?'已作答':'未作答',num=x.index+1
+  return <button type="button" class={['fb-sheet-cell',x.answered?'is-answered':'is-blank',x.index===props.position&&'is-current',x.marked&&'is-marked',x.pending&&'is-pending']} aria-current={x.index===props.position?'step':undefined} aria-label={`第 ${num} 题，${stateLabel}${x.marked?'，已标记':''}${x.index===props.position?'，当前题':''}`} onClick={()=>props.onPick(x.index)}><span>{num}</span>{x.marked?<small class="fb-cell-badge">标</small>:x.pending?<small class="fb-cell-badge">待</small>:null}</button>
+ }
+ return()=>{
+  const blank=total.value-answeredCount.value,full=answeredCount.value
+  const stats=props.android?`已答 ${full} / ${total.value}    ·    未答 ${blank}    ·    标记 ${markedCount.value} 项`:`已答 ${answeredCount.value} · 未答 ${blank} · 标记 ${markedCount.value}`
+  const quick=[['all','全部',total.value],['answered','已答',answeredCount.value],['unanswered','未答',blank],['marked','标记',markedCount.value],['pending','待评',pendingCount.value]] as const
+  const legend=[['is-current','当前题'],['is-answered','已作答'],['is-blank','未作答'],['is-marked',props.android?'标记':'标记（角标“标”）'],['is-pending',props.android?'待评 / 部分作答':'待评分（角标“待”）']] as const
+  const submitBtn=h('button',{type:'button',class:'fb-sheet-submit',onClick:props.onSubmit},'交卷')
+  const inlineSubmit=h('button',{type:'button',class:'fb-btn fb-primary fb-sheet-submit-inline',onClick:props.onSubmit},`交卷（${blank} 题未答）`)
+  return <div class={['fb-sheet-backdrop',props.android&&'is-android',props.contained&&'is-contained']} onClick={props.onClose}>
+   <section class="fb-answer-sheet fb-flow-dialog" role="dialog" aria-modal="true" aria-label="答题卡" onClick={e=>e.stopPropagation()}>
+    <header class="fb-sheet-head"><h3>答题卡</h3>{ic(X,'关闭答题卡',props.onClose)}</header>
+    <p class="fb-sheet-stats">{stats}</p>
+    {!props.android&&<div class="fb-sheet-body">
+     <div class="fb-sheet-quick" role="group" aria-label="按作答状态筛选答题卡">{quick.map(([v,l,n])=><button type="button" class={props.statusFilter===v&&'is-on'} aria-pressed={props.statusFilter===v} aria-label={`${l} ${n} 题`} data-count={n} onClick={()=>props.onStatus(v)}><span>{l}</span><b>{n}</b></button>)}</div>
+     <label class="fb-sheet-filter"><span>按题型 / 模块定位</span><select aria-label="答题卡题型筛选" value={props.moduleFilter} onChange={(e:any)=>props.onModule(e.target.value)}>{['全部题型',...labels.value].map(x=><option key={x} value={x}>{x}</option>)}</select></label>
+    </div>}
+    <div class="fb-sheet-grid-wrap">
+     {!visible.value.length&&<div class="fb-sheet-empty" role="status"><span>当前筛选下没有题目。</span>{button('清除筛选',()=>{props.onStatus('all');props.onModule('全部题型')})}</div>}
+     {groups.value.map(g=><section class="fb-sheet-chapter" key={g.label}><h4 class="fb-sheet-group"><span>{g.label}</span><small>{g.items.length} 题</small></h4><div class="fb-numbergrid">{g.items.map(cell)}</div></section>)}
+    </div>
+    <div class="fb-sheet-legend" aria-label="答题卡图例">{legend.map(([cls,label])=><span key={cls}><i class={cls}/>{label}</span>)}</div>
+    {props.android?<footer class="fb-sheet-footer is-android">{submitBtn}</footer>:<footer class="fb-sheet-footer">{blank>0?button('下一未答',props.onNextBlank):button('继续作答',props.onClose)}{inlineSubmit}</footer>}
+   </section>
+  </div>
+ }
+ }
+})
+
+/** 交卷确认样式：Web 仅有未答题时确认「仍然交卷」，Android 始终给出完整题号与计时摘要。 */
+export const SubmitConfirmDialog=defineComponent({name:'FenbiSubmitConfirmDialog',props:{
+ android:{type:Boolean,default:false},contained:{type:Boolean,default:false},paperTitle:{type:String,required:true},total:{type:Number,required:true},
+ unanswered:{type:Array as PropType<number[]>,default:()=>[]},partial:{type:Array as PropType<number[]>,default:()=>[]},
+ marked:{type:Array as PropType<number[]>,default:()=>[]},subjective:{type:Array as PropType<number[]>,default:()=>[]},
+ timeText:{type:String,default:'剩余时间：不限时'},onCancel:{type:Function as PropType<()=>void>,required:true},onConfirm:{type:Function as PropType<()=>void>,required:true}
+},setup(props){
+ return()=>{
+  const answered=props.total-props.unanswered.length,fully=answered-props.partial.length,un=props.unanswered.length
+  const title=props.android?'确认交卷':`还有 ${un} 题未作答`
+  const summary=[`试卷：${props.paperTitle}`,`已作答 ${answered} / ${props.total}；完全作答 ${fully}；部分作答 ${props.partial.length}；未作答 ${un}`,...(un?[`未作答题号：${formatSheetNumbers(props.unanswered)}`]:[]),...(props.partial.length?[`部分作答题号：${formatSheetNumbers(props.partial)}`]:[]),`已标记复查 ${props.marked.length} 题：${props.marked.length?formatSheetNumbers(props.marked):'无'}`,...(props.subjective.length?[`已作答主观题 ${props.subjective.length} 题：${formatSheetNumbers(props.subjective)}；交卷后进入待人工确认`]:[]),props.timeText,'交卷后不能再修改本次作答。'].join('\n')
+  const okLabel=props.android?(un>0?'仍然交卷':'交卷'):'仍然交卷'
+  const ok=h('button',{type:'button',class:'fb-btn fb-primary','data-submit-confirm':'true',onClick:props.onConfirm},okLabel)
+  return <div class={['fb-submit-backdrop',props.contained&&'is-contained']} onClick={props.onCancel}>
+   <section class="fb-submit-dialog fb-flow-dialog" role="dialog" aria-modal="true" aria-label={title} onClick={e=>e.stopPropagation()}>
+    <div class="fb-row"><h3>{title}</h3>{ic(X,'关闭确认框',props.onCancel)}</div>
+    {props.android?<div class="fb-submit-summary">{summary}</div>:<><p class="fb-submit-webmsg">未答题目会按未作答记录。交卷后不能再修改答案；主观题将进入待人工评分。</p><p class="fb-muted">当前已完成 {answered}/{props.total} 题，未答 {un} 题。</p></>}
+    <div class="fb-submit-actions">{button(props.android?'继续答题':'取消',props.onCancel)}{ok}</div>
+   </section>
+  </div>
+ }
+ }
+})
+
+/** 侧边栏独立「答题卡 / 答题卡与交卷」设计视图：内嵌舞台完整展示弹层与交卷视觉。 */
+export const AnswerSheetWorkflow=defineComponent({name:'FenbiAnswerSheetWorkflow',props:{screen:{type:Object as PropType<Screen>,required:true}},setup(props){
+ const android=computed(()=>props.screen.platform==='Android')
+ const items=mixed
+ const position=ref(2),answers=ref<Record<number,string>>({0:'B',1:'AC',4:'社区服务需要进一步下沉资源。'}),marked=ref<number[]>([2]),pending=ref<Record<number,boolean>>({4:true})
+ const sheetOpen=ref(true),submitOpen=ref(false),submitted=ref(false),notice=ref(''),statusFilter=ref('all'),moduleFilter=ref('全部题型')
+ const isAnswered=(i:number)=>!!answers.value[i]?.trim()
+ const answeredCount=computed(()=>items.filter((_,i)=>isAnswered(i)).length)
+ const blankNumbers=computed(()=>items.map((_,i)=>i).filter(i=>!isAnswered(i)))
+ const entries=computed(()=>items.map((q,i)=>({index:i,label:q.label,answered:isAnswered(i),pending:!!pending.value[i],marked:marked.value.includes(i)})))
+ const requestSubmit=()=>{sheetOpen.value=false;if(!android.value&&blankNumbers.value.length===0){submitNow();return}submitOpen.value=true}
+ const submitNow=()=>{submitOpen.value=false;sheetOpen.value=false;submitted.value=true;notice.value=''}
+ const resetDemo=()=>{position.value=2;answers.value={0:'B',1:'AC',4:'社区服务需要进一步下沉资源。'};marked.value=[2];pending.value={4:true};sheetOpen.value=true;submitOpen.value=false;submitted.value=false;notice.value='';statusFilter.value='all';moduleFilter.value='全部题型'}
+ const nextBlank=()=>{const blanks=blankNumbers.value;if(!blanks.length){sheetOpen.value=false;return}const next=blanks.find(i=>i>position.value)??blanks[0]!;position.value=next;sheetOpen.value=false;notice.value=`已跳转至第 ${next+1} 题`}
+ const toggleMarkCurrent=()=>{const i=position.value;marked.value=marked.value.includes(i)?marked.value.filter(n=>n!==i):[...marked.value,i]}
+ return()=>{
+  const cur=items[position.value]!
+  const openSheetPill=h('button',{type:'button',class:'fb-ans-pill',onClick:()=>{submitted.value=false;sheetOpen.value=true}},['答题卡 ',h('b',`${position.value+1}/${items.length}`)])
+  return frame(props.screen,<>
+   <div class="fb-ans-caption"><span>{android.value?'Android 底部弹层 · 圆形题号与通栏交卷':'学习 Web 底部弹层 · 状态筛选与当前外描边'}</span><div class="fb-actions">{button('重置演示',resetDemo)}{!sheetOpen.value&&!submitted.value&&button('打开答题卡',()=>sheetOpen.value=true,true)}</div></div>
+   <div class="fb-ans-stage">
+    <div class="fb-ans-topbar"><div><strong>{props.screen.title==='答题卡'?'资料分析专项': '资料分析 · 综合练习'}</strong><small>{items.length} 题 · 当前 {position.value+1}/{items.length} · 已答 {answeredCount.value}</small></div><div class="fb-actions">{openSheetPill}{!submitted.value&&button('交卷',requestSubmit,true)}</div></div>
+    <div class="fb-ans-context"><div class="fb-question"><div class="fb-row"><b>{position.value+1}. <span class="fb-label">{cur.label}</span></b>{button(marked.value.includes(position.value)?'已标记':'标记',toggleMarkCurrent)}</div><h3>{cur.stem}</h3>{cur.options?<div class="fb-options">{cur.options.map((v,j)=><div class="fb-option"><span class={['fb-abc',cur.kind==='multi'&&'fb-multi',cur.kind==='judge'&&'fb-tf']}>{cur.kind==='judge'?(j===0?'✓':'✗'):ABCD[j]}</span><span>{v}</span></div>)}</div>:<div class="fb-subsection"><span class="fb-muted">{answers.value[position.value]||'尚未填写文字答案'}</span></div>}</div></div>
+    {notice.value&&<p role="status" class="fb-notice fb-ans-notice">{notice.value}</p>}
+    {submitted.value&&<div class="fb-ans-submitted" role="status"><b>已交卷</b><p>答卷已冻结；客观题按答案判定，主观题进入待人工评分。</p>{button('重新演示',resetDemo,true)}</div>}
+    {sheetOpen.value&&!submitted.value&&<AnswerSheetSurface android={android.value} contained entries={entries.value} position={position.value} statusFilter={statusFilter.value} moduleFilter={moduleFilter.value} onStatus={v=>statusFilter.value=v} onModule={v=>moduleFilter.value=v} onPick={i=>{position.value=i;sheetOpen.value=false;notice.value=`已跳转至第 ${i+1} 题`}} onNextBlank={nextBlank} onClose={()=>sheetOpen.value=false} onSubmit={requestSubmit}/>}
+    {submitOpen.value&&<SubmitConfirmDialog android={android.value} contained paperTitle="资料分析 · 综合练习" total={items.length} unanswered={blankNumbers.value} marked={marked.value} subjective={items.map((q,i)=>q.kind==='subjective'&&isAnswered(i)?i:-1).filter(i=>i>=0)} timeText={android.value?'剩余时间：不限时':'已用时：00:53'} onCancel={()=>submitOpen.value=false} onConfirm={submitNow}/>}
+   </div>
+  </>)
+ }
+ }
+})
+
 export const MixedWorkflow=defineComponent({name:'FenbiUnifiedPaperDemo',props:{screen:{type:Object as ()=>Screen,required:true},paperType:{type:String as ()=>PaperQuestionMode,default:'混合题型'},paperTitle:{type:String,default:''}},setup(props){
 const strict=props.screen.title.includes('严格计时')
 const grading=props.screen.title.includes('评分')||props.screen.title.includes('阅卷')
@@ -73,7 +179,7 @@ const position=ref(first),answer=ref<Record<number,string[]>>(reviewed?Object.fr
 const questionDirection=ref<'none'|'next'|'previous'>('none')
 const originalIndex=questions.findIndex(q=>q.kind==='subjective'),pages=ref<Page[]>(originals||grading||reviewed&&originalIndex>=0?examplePages():[]),nextId=ref(3),selectedPage=ref(1),pageState=ref<'normal'|'loading'|'error'>('normal')
 const active=ref<'答题'|'原稿'|'材料摘录'|'提纲'>(originals?'原稿':study?'材料摘录':'答题')
-const notes=ref<Record<string,string>>({}),scoreInput=ref(''),confirmed=ref(false),note=ref(''),filter=ref('全部题型')
+const notes=ref<Record<string,string>>({}),scoreInput=ref(''),confirmed=ref(false),note=ref(''),filter=ref('全部题型'),sheetStatus=ref('all')
 const timeEnabled=ref(strict),remaining=ref(60),running=ref(false)
 let handle:ReturnType<typeof setInterval>|undefined,loadHandle:ReturnType<typeof setTimeout>|undefined
 const stop=()=>{if(handle!==undefined)clearInterval(handle);handle=undefined;running.value=false}
@@ -85,8 +191,12 @@ const answered=(x:Question,i:number)=>x.options?(answer.value[i]?.length||0)>0:!
 const count=computed(()=>questions.filter(answered).length)
 const objectiveTotal=questions.filter(q=>q.kind!=='subjective').length
 const move=(i:number)=>{position.value=Math.max(0,Math.min(questions.length-1,i))}
+const isAndroidCase=computed(()=>props.screen.platform==='Android')
+const nextBlankInSheet=()=>{const blanks=questions.map((q,i)=>!answered(q,i)?i:-1).filter(i=>i>=0);if(!blanks.length){dialog.value='';return}const next=blanks.find(i=>i>position.value)??blanks[0]!;move(next);dialog.value=''}
+const requestSubmit=()=>{if(isSubmitted.value)return;const blank=questions.length-count.value;if(!isAndroidCase.value&&blank===0){freeze();return}dialog.value='交卷确认'}
+const submitFromSheet=()=>{dialog.value='';requestSubmit()}
 const toggle=(idx:number,key:string)=>{if(isSubmitted.value)return;const old=answer.value[idx]||[];answer.value={...answer.value,[idx]:questions[idx]?.kind==='multi'?(old.includes(key)?old.filter(x=>x!==key):[...old,key]):[key]}}
-const reset=()=>{stop();position.value=0;questionDirection.value='none';answer.value={};draft.value={};skips.value=[];pages.value=[];notes.value={};active.value='答题';isSubmitted.value=false;status.value='';scoreInput.value='';confirmed.value=false;remaining.value=60;filter.value='全部题型'}
+const reset=()=>{stop();position.value=0;questionDirection.value='none';answer.value={};draft.value={};skips.value=[];pages.value=[];notes.value={};active.value='答题';isSubmitted.value=false;status.value='';scoreInput.value='';confirmed.value=false;remaining.value=60;filter.value='全部题型';sheetStatus.value='all'}
 const score=computed(()=>questions.reduce((total,x,i)=>{if(x.kind==='subjective')return total;const values=x.options?answer.value[i]||[]:[draft.value[i]?.trim()||''];return total+(values.slice().sort().join(',')===x.correct?.slice().sort().join(',')?1:0)},0))
 const selected=computed(()=>pages.value.find(p=>p.id===selectedPage.value))
 const addPage=()=>{if(isSubmitted.value)return;pageState.value='loading';loadHandle=setTimeout(()=>{loadHandle=undefined;if(isSubmitted.value)return;pages.value=[...pages.value,{id:nextId.value++,title:'新增示例原稿',lines:['合成示例页面','无真实文件读取。']}];pageState.value='normal';status.value='示例页已添加'},350)}
@@ -95,7 +205,7 @@ const pageList=()=> <div class="fb-subsection"><div class="fb-row"><h3>原稿 <s
 const evidence=()=> <div class="fb-card"><div class="fb-row"><h3>本题人工评分与证据</h3><span class="fb-label">{confirmed.value?'已人工确认':'待人工确认'}</span></div><p class="fb-muted">示例评分规则（20 分）：问题概括 8 分；措施建议 8 分；表达 4 分。</p><div class="fb-subsection"><b>证据 · 材料段落</b><p>社区服务增量及流动服务数量变化。</p></div><div class="fb-subsection"><label>人工分数（0–20）<input aria-label="人工评分" class="fb-input" type="number" min="0" max="20" step=".5" disabled={confirmed.value} value={scoreInput.value} onInput={(e:any)=>scoreInput.value=e.target.value}/></label><label>人工审核意见<textarea aria-label="人工审核意见" disabled={confirmed.value} value={note.value} onInput={(e:any)=>note.value=e.target.value}/></label></div>{button(confirmed.value?'已确认':'确认示例评分',()=>{confirmed.value=true;status.value='人工确认 '+scoreInput.value+' / 20'},true,confirmed.value||!scoreInput.value||Number(scoreInput.value)<0||Number(scoreInput.value)>20)}</div>
 const subjective=(i:number)=><><div class="fb-segments" role="group" aria-label="主观题答题工具">{(['答题','原稿','材料摘录','提纲'] as const).map(x=>button(x,()=>active.value=x,active.value===x))}</div>{active.value==='答题'?<><textarea class="fb-essaytext" aria-label="主观题答案" disabled={isSubmitted.value} maxlength={200} value={draft.value[i]||''} onInput={(e:any)=>draft.value={...draft.value,[i]:e.target.value}} placeholder="输入示例作答内容"/><div class="fb-row fb-muted"><span>{(draft.value[i]||'').length} / 200 字</span><span>{isSubmitted.value?'已冻结 · 只读':'本地草稿'}</span></div>{pages.value.length>0&&<span class="fb-label">原稿 {pages.value.length} 页</span>}</>:active.value==='原稿'?pageList():<><h3>{active.value}</h3><textarea aria-label={active.value} value={notes.value[active.value]||''} disabled={isSubmitted.value} onInput={(e:any)=>notes.value={...notes.value,[active.value]:e.target.value}} placeholder="记录人工摘录或提纲"/>{button('保存示例',()=>status.value='已保存本地示例',true,isSubmitted.value)}</>}{grading&&isSubmitted.value&&evidence()}</>
 const question=(x:Question,i:number)=><section class="fb-question" key={i}><div class="fb-row"><span><b>{i+1}.</b> <span class="fb-label">{x.label}</span></span>{button(skips.value.includes(i)?'已标记':'标记',()=>skips.value=skips.value.includes(i)?skips.value.filter(n=>n!==i):[...skips.value,i],false,isSubmitted.value)}</div><h3>{x.stem}</h3>{x.options?<div class="fb-options">{x.options.map((v,j)=>{const key=ABCD[j]||'';const picked=answer.value[i]?.includes(key),correct=x.correct?.includes(key);const badgeLabel=x.kind==='judge'?(key==='A'?'正确':'错误'):key;return <button type="button" aria-pressed={!!picked} aria-label={isSubmitted.value?badgeLabel+' '+v+(correct?'，正确答案':picked?'，你的答案，错误':''):undefined} class={['fb-option',!isSubmitted.value&&picked&&'fb-selected']} onClick={()=>toggle(i,key)} disabled={isSubmitted.value}><span class={['fb-abc',x.kind==='multi'&&'fb-multi',x.kind==='judge'&&'fb-tf',!isSubmitted.value&&picked&&'fb-picked',isSubmitted.value&&correct&&'fb-correct',isSubmitted.value&&picked&&!correct&&'fb-wrong']}>{x.kind==='judge'?(key==='A'?'✓':'✗'):key}</span><span>{v}</span></button>})}</div>:x.kind==='fill'?<input class="fb-input" aria-label="填空答案" disabled={isSubmitted.value} value={draft.value[i]||''} onInput={(e:any)=>draft.value={...draft.value,[i]:e.target.value}} placeholder="输入数字"/>:subjective(i)}{isSubmitted.value&&<><div class="fb-answer-summary">{x.kind==='subjective'?<span>主观题 · {confirmed.value?'人工确认 '+scoreInput.value+'/20':'待人工评分'}</span>:<><span>正确答案 <b class="fb-good">{x.correct?.join('、')}</b></span><span>你的答案 <b>{x.options?answer.value[i]?.join('、')||'未答':draft.value[i]||'未答'}</b></span></>}</div>{x.kind!=='subjective'&&<div class="fb-subsection"><b>解析</b><p class="fb-muted">根据共享材料核对信息并计算，示例题答案如上。</p></div>}</>}</section>
-return()=>frame(props.screen,<>{props.paperTitle&&<p class="fb-unified-context"><b>{props.paperTitle}</b> · {props.paperType} · 合成题型示例</p>}{status.value&&<div role="status" class="fb-notice">{status.value}</div>}{timeEnabled.value&&<div class="fb-row fb-flow-timer"><span class="fb-label"><Clock size={14}/> {isSubmitted.value?'冻结':running.value?'运行中':'未开始'}</span><strong aria-live="polite">{Math.floor(remaining.value/60).toString().padStart(2,'0')}:{(remaining.value%60).toString().padStart(2,'0')}</strong>{button(running.value?'计时中':'开始 60 秒示例',startTimer,true,running.value||isSubmitted.value)}</div>}{isSubmitted.value&&<div class="fb-stats">{objectiveTotal>0&&<div class="fb-tile"><small>客观题得分</small><strong>{score.value}/{objectiveTotal}</strong></div>}<div class="fb-tile"><small>已答</small><strong>{count.value}/{questions.length}</strong></div>{originalIndex>=0&&<div class="fb-tile"><small>主观题</small><strong>{confirmed.value?scoreInput.value+'/20':'待批改'}</strong></div>}</div>}<div class={['fb-split',!materialShown.value&&'fb-single']}>{materialShown.value&&material()}<div class="fb-questionpane"><div key={position.value} class="fb-question-motion" data-motion-direction={questionDirection.value}>{question(questions[position.value]!,position.value)}</div></div></div><footer class="fb-foot"><span>{position.value+1} / {questions.length}</span>{ic(ChevronLeft,'上一题',()=>move(position.value-1),false,position.value===0)}{ic(ChevronRight,'下一题',()=>move(position.value+1),false,position.value===questions.length-1)}</footer>{dialog.value==='答题卡'&&modal('答题卡',()=>dialog.value='',<><p class="fb-muted">已答 {count.value} · 未答 {questions.length-count.value} · 标记 {skips.value.length}</p><label class="fb-unified-filter">按题型定位<select aria-label="答题卡题型筛选" value={filter.value} onChange={(e:any)=>filter.value=e.target.value}>{['全部题型',...new Set(questions.map(q=>q.label))].map(x=><option>{x}</option>)}</select></label><div class="fb-numbergrid">{questions.map((x,i)=>(filter.value==='全部题型'||x.label===filter.value)?button(String(i+1),()=>{move(i);dialog.value=''},i===position.value||answered(x,i)):null)}</div></>)}{dialog.value==='交卷确认'&&modal('交卷确认',()=>dialog.value='',<><p>已完成 {count.value}/{questions.length} 题，未答 {questions.length-count.value} 题。</p><p class="fb-muted">确认后统一冻结答卷；客观题按答案判定，主观题等待人工评分，原稿转只读。</p><div class="fb-actions">{button('继续答题',()=>dialog.value='')}{button('确认交卷',()=>freeze(),true)}</div></>)}{dialog.value==='移除原稿'&&modal('移除原稿',()=>dialog.value='',<><p>仅删除本次合成演示页，不影响任何实际文件。</p><div class="fb-actions">{button('取消',()=>dialog.value='')}{button('确认移除',()=>{if(!isSubmitted.value)pages.value=pages.value.filter(p=>p.id!==selectedPage.value);dialog.value=''},true)}</div></>)}{dialog.value==='原稿预览'&&modal('原稿预览',()=>dialog.value='',<div class="fb-paper"><h3>{selected.value?.title||'页面不存在'}</h3>{selected.value?.lines.map(x=><p>{x}</p>)}<span class="fb-label">{isSubmitted.value?'只读冻结':'页内容预览'}</span></div>)}{dialog.value==='加载状态'&&modal('加载状态',()=>dialog.value='',<><p>模拟异常状态，不调用网络。</p><div class="fb-actions">{button('模拟预览失败',()=>{pageState.value='error';dialog.value=''})}{button('清空示例原稿',()=>{pages.value=[];dialog.value=''})}</div></>)}</>,<>{ic(PanelLeft,materialShown.value?'收起材料':'展开材料',()=>materialShown.value=!materialShown.value)}{ic(List,'答题卡',()=>dialog.value='答题卡')}{!isSubmitted.value&&!timeEnabled.value&&ic(Clock,'开启计时',()=>timeEnabled.value=true)}{isSubmitted.value?(grading?<span class="fb-tag">人工审核 · AI 未调用</span>:button('重新练习',reset)):button('交卷',()=>dialog.value='交卷确认',true)}</>)
+return()=>frame(props.screen,<>{props.paperTitle&&<p class="fb-unified-context"><b>{props.paperTitle}</b> · {props.paperType} · 合成题型示例</p>}{status.value&&<div role="status" class="fb-notice">{status.value}</div>}{timeEnabled.value&&<div class="fb-row fb-flow-timer"><span class="fb-label"><Clock size={14}/> {isSubmitted.value?'冻结':running.value?'运行中':'未开始'}</span><strong aria-live="polite">{Math.floor(remaining.value/60).toString().padStart(2,'0')}:{(remaining.value%60).toString().padStart(2,'0')}</strong>{button(running.value?'计时中':'开始 60 秒示例',startTimer,true,running.value||isSubmitted.value)}</div>}{isSubmitted.value&&<div class="fb-stats">{objectiveTotal>0&&<div class="fb-tile"><small>客观题得分</small><strong>{score.value}/{objectiveTotal}</strong></div>}<div class="fb-tile"><small>已答</small><strong>{count.value}/{questions.length}</strong></div>{originalIndex>=0&&<div class="fb-tile"><small>主观题</small><strong>{confirmed.value?scoreInput.value+'/20':'待批改'}</strong></div>}</div>}<div class={['fb-split',!materialShown.value&&'fb-single']}>{materialShown.value&&material()}<div class="fb-questionpane"><div key={position.value} class="fb-question-motion" data-motion-direction={questionDirection.value}>{question(questions[position.value]!,position.value)}</div></div></div><footer class="fb-foot"><span>{position.value+1} / {questions.length}</span>{ic(ChevronLeft,'上一题',()=>move(position.value-1),false,position.value===0)}{position.value===questions.length-1&&!isSubmitted.value?button('交卷',requestSubmit,true):ic(ChevronRight,'下一题',()=>move(position.value+1),false,position.value===questions.length-1)}</footer>{dialog.value==='答题卡'&&<AnswerSheetSurface android={isAndroidCase.value} entries={questions.map((q,i)=>({index:i,label:q.label,answered:answered(q,i),pending:q.kind==='subjective'&&confirmed.value,marked:skips.value.includes(i)}))} position={position.value} statusFilter={sheetStatus.value} moduleFilter={filter.value} onStatus={v=>sheetStatus.value=v} onModule={v=>filter.value=v} onPick={i=>{move(i);dialog.value=''}} onNextBlank={nextBlankInSheet} onClose={()=>dialog.value=''} onSubmit={submitFromSheet}/>}{dialog.value==='交卷确认'&&<SubmitConfirmDialog android={isAndroidCase.value} paperTitle={props.paperTitle||'资料分析 · 综合练习'} total={questions.length} unanswered={questions.map((_,i)=>i).filter(i=>!answered(questions[i]!,i))} marked={[...skips.value]} subjective={questions.map((q,i)=>q.kind==='subjective'&&answered(q,i)?i:-1).filter(i=>i>=0)} timeText={timeEnabled.value?`剩余时间：${String(Math.floor(remaining.value/60)).padStart(2,'0')}:${String(remaining.value%60).padStart(2,'0')}`:'剩余时间：不限时'} onCancel={()=>dialog.value=''} onConfirm={()=>freeze()}/>}{dialog.value==='移除原稿'&&modal('移除原稿',()=>dialog.value='',<><p>仅删除本次合成演示页，不影响任何实际文件。</p><div class="fb-actions">{button('取消',()=>dialog.value='')}{button('确认移除',()=>{if(!isSubmitted.value)pages.value=pages.value.filter(p=>p.id!==selectedPage.value);dialog.value=''},true)}</div></>)}{dialog.value==='原稿预览'&&modal('原稿预览',()=>dialog.value='',<div class="fb-paper"><h3>{selected.value?.title||'页面不存在'}</h3>{selected.value?.lines.map(x=><p>{x}</p>)}<span class="fb-label">{isSubmitted.value?'只读冻结':'页内容预览'}</span></div>)}{dialog.value==='加载状态'&&modal('加载状态',()=>dialog.value='',<><p>模拟异常状态，不调用网络。</p><div class="fb-actions">{button('模拟预览失败',()=>{pageState.value='error';dialog.value=''})}{button('清空示例原稿',()=>{pages.value=[];dialog.value=''})}</div></>)}</>,<>{ic(PanelLeft,materialShown.value?'收起材料':'展开材料',()=>materialShown.value=!materialShown.value)}{ic(List,'答题卡',()=>dialog.value='答题卡')}{!isSubmitted.value&&!timeEnabled.value&&ic(Clock,'开启计时',()=>timeEnabled.value=true)}{isSubmitted.value?(grading?<span class="fb-tag">人工审核 · AI 未调用</span>:button('重新练习',reset)):button('交卷',requestSubmit,true)}</>)
 }})
 
 
