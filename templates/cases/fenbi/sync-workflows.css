@@ -1,0 +1,24 @@
+/* Shared compact content surfaces for the post-v1.12.4 Fenbi design sync. */
+.fb-sync-panel{min-width:0;padding:16px;border:1px solid var(--fb-line);border-radius:12px;background:var(--fb-card);margin-block:10px}
+.fb-sync-panel h3,.fb-sync-catalog-head h3{margin:0 0 5px}.fb-sync-panel p{margin:6px 0 12px}
+.fb-sync-catalog{display:flex;gap:12px;align-items:flex-start}.fb-sync-catalog>section{flex:1;min-width:0}.fb-task-inspector{width:min(310px,35%);flex:none}
+.fb-sync-catalog-head,.fb-sync-toolrow,.fb-sync-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fb-sync-toolrow{margin-block:10px}.fb-sync-toolrow .fb-search{flex:1;min-width:130px}.fb-sync-toolrow select,.fb-sync-panel select{color:inherit;background:var(--fb-well,var(--fb-card));border:1px solid var(--fb-line);border-radius:7px;padding:6px;max-width:100%}
+.fb-sync-table{width:100%;border:1px solid var(--fb-line);border-radius:9px;overflow:hidden;margin-block:10px}
+.fb-sync-table-head,.fb-sync-table-row{display:grid;grid-template-columns:minmax(160px,2.2fr) minmax(100px,1fr) minmax(80px,.8fr) minmax(85px,.8fr) auto;align-items:center;gap:10px;padding:8px 10px}
+.fb-sync-table-head{background:var(--fb-well,var(--fb-tint));font-weight:600}.fb-sync-table-row{border-top:1px solid var(--fb-line)}
+.fb-sync-table-row>span{min-width:0;overflow-wrap:anywhere}.fb-sync-table-row small{display:block;color:var(--fb-secondary);font-size:12px;margin-top:4px}.fb-sync-footer{font-size:12px;color:var(--fb-secondary);padding-block:8px}.fb-sync-warning{border:1px solid var(--fb-line);background:var(--fb-tint);padding:10px;border-radius:8px}
+.fb-sync-export,.fb-sync-config{max-height:90vh;overflow:auto;overscroll-behavior:contain}.fb-sync-export .fb-segments,.fb-sync-panel .fb-segments{flex-wrap:wrap}
+.fb-sync-preview{overflow:auto;max-height:48vh;border-radius:10px;background:var(--fb-well,var(--fb-tint));padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.fb-sync-a4{box-sizing:border-box;color:#202126;background:#fff;border:1px solid #d5d7dc;width:calc(450px * var(--fb-print-zoom,1));min-height:calc(460px * var(--fb-print-zoom,1));padding:24px;font-size:calc(12px * var(--fb-print-zoom,1));margin-inline:auto;flex:none;box-shadow:0 2px 8px #0002}
+.fb-sync-a4 header{display:flex;flex-direction:column;border-bottom:1px solid #dedee3;padding-bottom:12px}.fb-sync-a4 section{margin-block:16px;text-align:left}.fb-sync-a4 footer{text-align:center;color:#74757a;margin-top:28px}
+.fb-sync-testcontrols{margin-block:12px;flex-wrap:wrap}.fb-sync-login{max-width:440px;margin-inline:auto}.fb-sync-login form,.fb-sync-config label{display:grid;gap:8px}.fb-sync-login label{display:grid;gap:5px}.fb-sync-config label{margin-block:12px}.fb-sync-config .fb-input{width:100%;box-sizing:border-box}
+.fb-sync-panel .fb-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fb-case .fb-study-calcrows{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+@media(max-width:1050px){.fb-sync-catalog{flex-direction:column}.fb-sync-catalog>section,.fb-task-inspector{width:100%}}
+@media(max-width:620px){.fb-sync-panel{padding:10px}.fb-sync-table-head{display:none}.fb-sync-table-row{grid-template-columns:1fr 1fr;gap:6px}.fb-sync-table-row>span:first-child{grid-column:1/-1}.fb-sync-table-row>span:last-child{justify-self:end}.fb-sync-a4{width:calc(280px * var(--fb-print-zoom,1));padding:14px;min-height:calc(380px * var(--fb-print-zoom,1))}.fb-sync-panel .fb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-sync-panel .fb-actions{flex-wrap:wrap}.fb-sync-preview{max-height:40vh}}
+
+
+.fb-sync-export,.fb-sync-config{--fb-primary:var(--mist-primary,var(--ui-primary,#007aff));--fb-on-primary:var(--mist-on-primary,#fff);--fb-text:var(--mist-text,#202024);--fb-secondary:var(--mist-muted,#72727b);--fb-bg:var(--mist-canvas,#f4f4f7);--fb-card:var(--mist-card,#fff);--fb-well:var(--mist-well,#efeff4);--fb-line:var(--mist-border,var(--mist-outline,#d5d5da));--fb-tint:var(--mist-tint,#e7f0ff);color:var(--fb-text)}
+
+.fb-sync-config .fb-sync-check{display:flex;align-items:center;gap:7px}.fb-sync-config .fb-sync-check input{width:auto}

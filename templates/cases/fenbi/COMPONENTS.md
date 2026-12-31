@@ -73,3 +73,18 @@ WPS/PowerPoint 原生独立放映批注工具仍作为不同的设计参考，�
 ### 双端选择题样式（作答 / 解析）
 
 共享 `fb-options`、`fb-option`、`fb-abc`：空心未选、实心强调色已选、实心绿色正确、实心红色错误；解析中的原答与正确答案可访问语义明确。选项行、正文在任何状态均不着色，不添加逐项底板或阴影。浅色和深色分别使用可读语义色。单选、多选、判断、分屏与错题重练一致；填空、主观题、题干、材料和原有控件不变。
+
+## 2026-12-31 后续同步业务组件
+
+| 组件 | 入口 | 主要属性与事件 | 边界 |
+|---|---|---|---|
+| TaskCenterCase | -100-23 | screen、navigate；搜索、来源和状态筛选，详情侧栏、入口、取消确认；所有状态仅本会话 | 同一目录表头和工作台，AI 建议非人工成绩 |
+| ExportPreviewCase | -89-12、Android-19-19 | screen、paperTitle、paperId；模式、页码、缩放、就绪/失败/重试、取消会话所有权 | A4 页面合成；没有实际 PDF；关闭与切换不能接受旧任务 |
+| ReportCase / gradedResults | Android-17-17、Web-56-10、-96-19 | screen、navigate；明细/仅汇总；统计只使用已评分已作答，缺失条件显示 — | 不推断未答与待评交集 |
+| RemoteAdminCase | -107-0 | screen；本地/远程状态，刷新与连接失败示例 | 远程不允许进程控制，不访问主机 |
+| GeometryCase | Web-66-20、Web-67-21 | screen；绑定状态、三视图、线框、复位 | 缺少冻结来源或指纹/题号不符时只显示当前合成可信题图 |
+| LoginCase | Web-47-1 | screen；模拟服务地址、账号与离线状态 | 不读取真实登录信息，不发送请求 |
+| PaperConfigCase | -82-5 | screen；卷型、材料布局、时长、总分、高级 JSON | 共享 Dialog 键盘焦点，非法 JSON 提示；不变更真实卷 |
+| PaperCatalogWorkflow | 原目录与试卷详情 | 新增 essayAccess 设计状态；仅可用且已发布样本显示严格计时，未知和关闭状态隐藏 | 不独立新增申论模块；Web 最近作答及 Android 已练分别解读 |
+
+详细源码及验收范围见 [SOURCE-SYNC.md](./SOURCE-SYNC.md)。

@@ -89,4 +89,11 @@ export const caseComponents = [
 
   {title:'完整套卷目录与试卷行',product:'fenbi' as const,view:screens.find(s=>s.platform==='Android'&&s.title==='学习首页')!.id,source:'paper-catalog.tsx · PaperCatalogWorkflow / filterCatalog / CatalogState',kind:'业务组件',summary:'全部套卷、子目录、试卷、题型大类与材料逐级显示；按来源、进度和名称筛选。',interaction:'默认完整列表，独立展开/收起，查询临时揭示匹配父级；详情返回保留目录与筛选，服务端试卷仅显式确认后模拟下载。',layout:'Android 48px 触控与底部导航；学习 Web/桌面紧凑层级列表；编辑后台区分套卷、目录、试卷和归档/本机草稿。'},
   {title:'试卷自动生成独立讲解',product:'fenbi' as const,view:screens.find(s=>s.title==='讲解编辑')!.id,source:'lecture-model.ts · LectureStage / LecturePlayer / FenbiLectureStudio',kind:'业务组件',summary:'从试卷生成材料和题目页，保存可独立调整的讲解课件。',interaction:'不修改原题；支持逐页复制内容、增删排序、全局与本页覆盖、答案揭示和放映快照。',layout:'独立三栏配置工作台、16:9 / 4:3 画布，放映页独立于题库外壳。'},
+  {title:'任务中心目录与详情',product:'fenbi' as const,view:'-100-23',source:'sync-workflows.tsx · TaskCenterCase',kind:'业务组件',summary:'统一紧凑表头、任务来源、状态和详情。',interaction:'本机会话不重放，服务端作业模拟持续，取消未开始任务须确认。',layout:'目录主体和详情侧栏；窄屏纵向。'},
+  {title:'A4 打印与异步导出',product:'fenbi' as const,view:'-89-12',source:'sync-workflows.tsx · ExportPreviewCase',kind:'业务组件',summary:'答案模式、逐页预览、缩放、失败重试。',interaction:'关闭与会话变化取消旧结果，只预览合成页。',layout:'共享 Dialog，原生打印页独立。'},
+  {title:'答卷统计与正确率',product:'fenbi' as const,view:'-96-19',source:'sync-workflows.tsx · ReportCase / gradedResults',kind:'共享状态模式',summary:'明细和汇总的有效分母。',interaction:'未答与待评不计错题、部分得分不算全错。',layout:'统计条和按题型明细。'},
+  {title:'远程与本地服务概览',product:'fenbi' as const,view:'-107-0',source:'sync-workflows.tsx · RemoteAdminCase',kind:'业务组件',summary:'本地进程、远程可达性区分。',interaction:'远程模式不控制进程，连接状态只为合成示例。',layout:'状态、连接操作和服务卡片分区。'},
+  {title:'历史几何冻结复核',product:'fenbi' as const,view:'Web-67-21',source:'sync-workflows.tsx · GeometryCase',kind:'共享状态模式',summary:'源版本、题号、指纹约束及回退图。',interaction:'不明来源隐藏旧模型工具，复位不改变题目。',layout:'三视图和线框独立。'},
+  {title:'卷配置抽屉与会话登录',product:'fenbi' as const,view:'-82-5',source:'sync-workflows.tsx · PaperConfigCase / LoginCase',kind:'业务组件',summary:'卷属性、来源及常用配置；独立账号会话模板。',interaction:'合法 JSON、错误提示、共享 Dialog 焦点；不访问实际账号。',layout:'紧凑字段、选项和反馈区分。'},
+
 ] as const
