@@ -58,4 +58,38 @@ describe('Fenbi Apple HIG product case',()=>{
     }
     w.unmount()
   })
+
+  it('syncs Android bottom navigation order, active state, multi-select square badges and judge glyphs',async()=>{
+    const w=mount(Fenbi)
+    const labels=()=>w.findAll('.fb-bottom button').map(b=>b.text())
+    expect(labels()).toEqual(['学习中心','练习','专项训练','设置'])
+    expect(w.get('.fb-bottom button.fb-bottom-active').text()).toBe('练习')
+    await w.findAll('.fb-bottom button').find(b=>b.text()==='专项训练')!.trigger('click')
+    expect(w.get('.fb-bottom button.fb-bottom-active').text()).toBe('专项训练')
+    expect(w.find('.fb-index .fb-navitem.fb-active').text()).toBe('训练列表')
+
+    await w.findAll('.fb-index .fb-navitem').find(x=>x.text()==='多选题')!.trigger('click')
+    expect(w.get('.fb-abc.fb-multi').text()).toBe('A')
+    expect(w.get('.fb-abc').classes()).not.toContain('fb-tf')
+    await w.findAll('.fb-index .fb-navitem').find(x=>x.text()==='判断题')!.trigger('click')
+    expect(w.get('.fb-abc.fb-tf').text()).toBe('✓')
+    w.unmount()
+  })
+
+  it('renders TaskCenter unified catalog with shortcuts, right inspector and workbench panels',async()=>{
+    const w=mount(Fenbi)
+    await w.findAll('.fb-platforms button').find(x=>x.text()==='编辑后台')!.trigger('click')
+    await w.findAll('.fb-index .fb-navitem').find(x=>x.text()==='任务中心与版本')!.trigger('click')
+    const shortcuts=w.findAll('.fb-task-shortcut')
+    expect(shortcuts.map(x=>x.text()).join(' ')).toMatch(/导入试卷.*批改工作台.*作答记录/)
+    expect(w.get('.fb-task-inspector').text()).toContain('任务详情')
+    await w.get('[aria-label="关闭任务详情"]').trigger('click')
+    expect(w.find('.fb-task-inspector').exists()).toBe(false)
+    await shortcuts[0]!.trigger('click')
+    expect(w.get('.fb-task-subhead').text()).toContain('文件导入与校对')
+    expect(w.get('.fb-task-workpanel').text()).toContain('拖入题包')
+    await w.findAll('button').find(b=>b.text().trim()==='返回任务中心')!.trigger('click')
+    expect(w.get('.fb-task-workbench').text()).toContain('本机会话作业不自动重放')
+    w.unmount()
+  })
 })

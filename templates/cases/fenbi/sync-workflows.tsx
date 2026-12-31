@@ -1,5 +1,5 @@
 import { computed, defineComponent, ref, onBeforeUnmount, nextTick, watch, type PropType } from 'vue'
-import { Upload, Pencil, List, RefreshCw, Search, X, ChevronLeft, ChevronRight, Monitor, Link, AlertCircle } from '@lucide/vue'
+import { Upload, Pencil, FileText, List, RefreshCw, Search, X, ChevronLeft, ChevronRight, Monitor, Link, AlertCircle } from '@lucide/vue'
 import { Dialog } from '../../../src/ui/components/Dialog'
 import { button, frame, ic, empty } from './workflows'
 import type { Screen } from './catalog'
@@ -14,18 +14,45 @@ const shortcuts=[
  {name:'作答记录',title:'历史答卷',scope:'答卷 / 题目',Icon:List},
 ]
 const demoJobs=[
- {id:'local-1',name:'试卷导入校对',type:'导入',source:'本机会话',scope:'试卷 1 份',state:'成功',detail:'本地合成文件解析完毕'},
- {id:'server-1',name:'AI 批改 · 示例任务',type:'批改',source:'服务端',scope:'2 / 4 题',state:'执行中',detail:'合成持久任务，人工确认前不修改成绩'},
- {id:'server-2',name:'AI 批改 · 待核对',type:'批改',source:'服务端',scope:'1 / 3 题',state:'失败 / 待核对',detail:'合成任务异常，不代表真实模型调用'},
- {id:'local-2',name:'完整性检查',type:'检查',source:'本机会话',scope:'20 题',state:'待处理',detail:'仅本次演示会话'},
+ {id:'local-1',name:'试卷导入校对',type:'导入',source:'本机会话',scope:'试卷 1 份',state:'成功',progress:100,detail:'本地合成文件解析完毕'},
+ {id:'server-1',name:'AI 批改 · 示例任务',type:'批改',source:'服务端',scope:'2 / 4 题',state:'执行中',progress:50,detail:'合成持久任务，人工确认前不修改成绩'},
+ {id:'server-2',name:'AI 批改 · 待核对',type:'批改',source:'服务端',scope:'1 / 3 题',state:'失败 / 待核对',progress:33,detail:'合成任务异常，不代表真实模型调用'},
+ {id:'local-2',name:'完整性检查',type:'检查',source:'本机会话',scope:'20 题',state:'待处理',progress:0,detail:'仅本次演示会话'},
 ]
-export const TaskCenterCase=defineComponent({name:'FenbiTaskCenterCase',props:{...props,navigate:{type:Function as PropType<(s:string)=>void>,required:true}},setup(p){
- const jobs=ref(demoJobs.map(x=>({...x}))),source=ref('全部来源'),query=ref(''),filter=ref('全部作业'),focused=ref(''),shortcut=ref<number|null>(null),failure=ref(false),confirmation=ref(false),notice=ref('')
- const scoped=computed(()=>jobs.value.filter(j=>source.value==='全部来源'||j.source===source.value))
- const visible=computed(()=>scoped.value.filter(j=>(filter.value==='全部作业'||j.state===filter.value)&&[j.name,j.detail,j.scope,j.source,j.type].join(' ').includes(query.value.trim())))
- const selected=computed(()=>jobs.value.find(j=>j.id===focused.value))
- return()=><>{shortcut.value!==null?<section class="fb-sync-panel"><div class="fb-row"><button class="fb-btn" onClick={()=>shortcut.value=null}><ChevronLeft size={16}/> 返回任务中心</button><span class="fb-tag">{shortcuts[shortcut.value]!.scope}</span></div><h3>{shortcuts[shortcut.value]!.title}</h3><p class="fb-muted">任务与编辑草稿分开；切换后可返回当前任务。合成操作，未提交实际数据。</p>{button('查看独立案例',()=>p.navigate(shortcut.value===1?'评分管理':shortcut.value===2?'答题记录与统计':'导入试卷'),true)}</section>:<div class="fb-sync-catalog"><section class="fb-sync-panel"><header class="fb-sync-catalog-head"><div><h3>任务中心</h3><p class="fb-muted">服务端作业可持续执行，本机会话作业不自动重放。</p></div><div class="fb-actions">{shortcuts.map((s,i)=><button class={['fb-btn',i===0&&'fb-primary']} key={s.name} onClick={()=>shortcut.value=i}><s.Icon size={15}/>{s.name}</button>)}</div></header><div class="fb-sync-toolrow"><label class="fb-search"><Search size={15}/><input aria-label="搜索任务名称 / 范围 / 结果" placeholder="搜索任务名称 / 范围 / 结果" value={query.value} onInput={e=>query.value=(e.target as HTMLInputElement).value}/></label><label><span class="fb-muted">任务来源</span> <select aria-label="任务来源" value={source.value} onChange={e=>source.value=(e.target as HTMLSelectElement).value}>{['全部来源','服务端','本机会话'].map(x=><option>{x}</option>)}</select></label>{ic(RefreshCw,'刷新任务',()=>{failure.value=false;notice.value='已刷新合成任务'})}{ic(AlertCircle,'模拟任务读取失败',()=>failure.value=true)}</div><div class="fb-segments" role="group" aria-label="任务状态">{stateLabels.map(x=><button class={['fb-btn',filter.value===x&&'fb-primary']} aria-pressed={filter.value===x} onClick={()=>filter.value=x}>{x} {x==='全部作业'?scoped.value.length:scoped.value.filter(j=>j.state===x).length}</button>)}</div>{failure.value&&<p role="alert" class="fb-sync-warning">服务端任务暂未读取。{button('重试读取',()=>failure.value=false)}</p>}<div class="fb-sync-table" role="table" aria-label="任务目录"><div class="fb-sync-table-head" role="row"><span role="columnheader">任务</span><span role="columnheader">类型</span><span role="columnheader">内容 / 范围</span><span role="columnheader">状态</span><span role="columnheader">操作</span></div>{visible.value.map(j=><div class="fb-sync-table-row" role="row" key={j.id}><span role="cell"><b>{j.name}</b><small>{j.detail}</small></span><span role="cell">{j.source} · {j.type}</span><span role="cell">{j.scope}</span><span role="cell"><span class="fb-tag">{j.state}</span></span><span role="cell">{button('详情',()=>focused.value=j.id)}</span></div>)}</div>{!visible.value.length&&empty('暂无匹配任务。可以从上方导入试卷、进入批改工作台或检查和发布。')}<footer class="fb-sync-footer"><span>本机会话作业不自动重放；服务端作业可持续执行。</span><b>显示 {visible.value.length} / 共 {scoped.value.length} 项</b></footer></section>{selected.value&&<aside class="fb-sync-panel fb-task-inspector" aria-label="任务详情"><div class="fb-row"><b>任务详情</b>{ic(X,'关闭任务详情',()=>focused.value='')}</div><span class="fb-tag">{selected.value.source==='服务端'?'服务端持久任务':'本机会话'}</span><h3>{selected.value.name}</h3><p>{selected.value.state} · {selected.value.scope}</p><p class="fb-muted">{selected.value.detail}</p>{selected.value.source==='服务端'&&<><p>AI 建议不等于人工最终成绩。</p>{selected.value.state==='执行中'?button('取消未开始题目',()=>confirmation.value=true):selected.value.state==='失败 / 待核对'?button('重试未成功',()=>{selected.value!.state='待处理';notice.value='仅模拟重试待处理状态'}):null}</>}</aside>}</div>}{notice.value&&<p role="status" class="fb-notice">{notice.value}</p>}<Dialog.Root open={confirmation.value} onOpenChange={v=>confirmation.value=v}><Dialog.Backdrop/><Dialog.Popup size="sm"><Dialog.Title>取消尚未开始的题目？</Dialog.Title><Dialog.Description>已生成的结果不会撤销；本案例仅修改状态示例。</Dialog.Description><div class="fb-actions">{button('返回',()=>confirmation.value=false)}{button('确认取消',()=>{if(selected.value)selected.value.state='已取消';confirmation.value=false},true)}</div></Dialog.Popup></Dialog.Root></>
-}})
+const taskTag=(label:string)=><span class={['fb-label','fb-task-tag',(label==='成功'||label==='已确认')&&'is-success',['待处理','失败 / 待核对','待批改','复核中'].includes(label)&&'is-warning']}>{label}</span>
+export const TaskCenterCase=defineComponent({
+ name:'FenbiTaskCenterCase',props:{...props,navigate:{type:Function as PropType<(s:string)=>void>,required:true}},
+ setup(p){
+  const jobs=ref(demoJobs.map(x=>({...x}))),source=ref('全部来源'),query=ref(''),filter=ref('全部作业'),focused=ref('server-1'),shortcut=ref<number|null>(null),failure=ref(false),confirmation=ref(false),notice=ref('')
+  const scoped=computed(()=>jobs.value.filter(j=>source.value==='全部来源'||j.source===source.value))
+  const visible=computed(()=>scoped.value.filter(j=>(filter.value==='全部作业'||j.state===filter.value)&&[j.name,j.detail,j.scope,j.source,j.type].join(' ').includes(query.value.trim())))
+  const selected=computed(()=>jobs.value.find(j=>j.id===focused.value))
+  const target=(kind:number)=>kind===1?'评分管理':kind===2?'答题记录与统计':'导入试卷'
+  const openPanel=(kind:number)=>{shortcut.value=kind;notice.value=''}
+  const workpanel=(kind:number)=><section class="fb-sync-panel">
+   <div class="fb-task-subhead"><button class="fb-btn" onClick={()=>shortcut.value=null}><ChevronLeft size={16}/> 返回任务中心</button><strong>{shortcuts[kind]!.title}</strong>{button('打开完整工作台',()=>p.navigate(target(kind)),true)}</div>
+   <div class="fb-task-workpanel">
+    {kind===0&&<><div class="fb-task-drop"><Upload size={26}/><strong>拖入题包或点击选择文件</strong><span>支持 ZIP / JSON / Markdown · 合成校对示意，不读取本地文件</span></div>{['2026 国考行测真题包.zip · 120 题','资料分析月考补充卷.json · 40 题'].map(name=><div class="fb-listrow" key={name}><FileText size={18}/><span class="fb-listlabel"><b>{name}</b><small>合成文件结构校验，可进入导入预览校对</small></span></div>)}</>}
+    {kind===1&&[['主观题 · 综合概括','待批改','12 分'],['主观题原稿 · 第 3 题','复核中','15 分'],['案例分析 · 第 2 题','已确认','10 分']].map(([title,tag,score])=><div class="fb-listrow" key={title}><Pencil size={18}/><span class="fb-listlabel"><b>{title}</b><small>满分 {score} · 显示评分细则与合成原稿证据</small></span>{taskTag(tag!)}</div>)}
+    {kind===2&&[['2026 国考行测真题','86 分','正确率 82%'],['言语理解专项 · 第 11 套','78 分','正确率 76%'],['资料分析每日一练','92 分','正确率 90%']].map(([title,score,rate])=><div class="fb-listrow" key={title}><List size={18}/><span class="fb-listlabel"><b>{title}</b><small>仅统计有效作答及已评分记录；合成数据</small></span><strong>{score} · {rate}</strong></div>)}
+   </div><p class="fb-muted">任务与编辑草稿分开；切换后可返回当前任务。合成操作，未提交实际数据。</p>
+  </section>
+  return()=><>{shortcut.value!==null?workpanel(shortcut.value):<section class="fb-task-workbench">
+   <header class="fb-sync-catalog-head fb-task-catalog-header"><div><h3>任务中心</h3><p class="fb-muted">服务端作业可持续执行，本机会话作业不自动重放。</p></div></header>
+   <div class="fb-task-shortcuts" aria-label="任务快捷入口">{shortcuts.map((s,i)=><button type="button" class={['fb-task-shortcut',i===0&&'is-primary']} aria-label={s.name} key={s.name} onClick={()=>openPanel(i)}><span class="fb-task-shortcut-icon"><s.Icon size={18}/></span><span><strong>{s.name}</strong><small>{s.title}</small></span><ChevronRight size={16} class="fb-task-shortcut-arrow"/></button>)}</div>
+   <div class="fb-task-filterbar"><div class="fb-task-statuses" role="group" aria-label="任务状态">{stateLabels.map(x=><button type="button" class={['fb-task-chip',filter.value===x&&'is-active']} aria-pressed={filter.value===x} onClick={()=>filter.value=x}>{x} <small>{x==='全部作业'?scoped.value.length:scoped.value.filter(j=>j.state===x).length}</small></button>)}</div>
+    <div class="fb-task-filtertools"><label class="fb-search"><Search size={15}/><input aria-label="搜索任务名称 / 范围 / 结果" placeholder="搜索任务名称 / 范围 / 结果" value={query.value} onInput={e=>query.value=(e.target as HTMLInputElement).value}/></label><select aria-label="任务来源" value={source.value} onChange={e=>source.value=(e.target as HTMLSelectElement).value}>{['全部来源','服务端','本机会话'].map(x=><option>{x}</option>)}</select>{ic(RefreshCw,'刷新任务',()=>{failure.value=false;notice.value='已刷新合成任务'})}{ic(AlertCircle,'模拟任务读取失败',()=>failure.value=true)}</div></div>
+   {failure.value&&<p role="alert" class="fb-sync-warning">服务端任务暂未读取。{button('重试读取',()=>failure.value=false)}</p>}
+   <div class="fb-sync-catalog fb-task-merged-body"><section class="fb-sync-panel"><div class="fb-sync-table" role="table" aria-label="任务目录">
+    <div class="fb-sync-table-head" role="row"><span role="columnheader">任务</span><span role="columnheader">类型</span><span role="columnheader">内容 / 范围</span><span role="columnheader">状态</span><span role="columnheader">操作</span></div>
+    {visible.value.map(j=><div class={['fb-sync-table-row',focused.value===j.id&&'fb-sync-selected']} role="row" key={j.id}><span role="cell"><b>{j.name}</b><small>{j.detail}</small></span><span role="cell">{j.source} · {j.type}</span><span role="cell">{j.scope}</span><span role="cell">{taskTag(j.state)} <small>{j.progress}%</small></span><span role="cell">{button('详情',()=>focused.value=j.id)}</span></div>)}
+   </div>{!visible.value.length&&empty('暂无匹配任务。可以从上方导入试卷、进入批改工作台或检查和发布。')}</section>
+   {selected.value&&<aside class="fb-sync-panel fb-task-inspector" aria-label="任务详情"><div class="fb-task-inspector-head"><b>任务详情</b>{ic(X,'关闭任务详情',()=>focused.value='')}</div><span class="fb-tag">{selected.value.source==='服务端'?'服务端持久任务':'本机会话'}</span><h3>{selected.value.name}</h3><p>{selected.value.state} · {selected.value.scope}</p><progress value={selected.value.progress} max={100} aria-label="任务执行进度"/><p class="fb-task-inspector-note">当前进度 {selected.value.progress}%</p><p class="fb-muted">{selected.value.detail}</p><div class="fb-actions">{button('继续处理',()=>openPanel(selected.value!.type==='批改'?1:selected.value!.type==='导入'?0:2),true)}</div>{selected.value.source==='服务端'&&<><p>AI 建议不等于人工最终成绩。</p>{selected.value.state==='执行中'?button('取消未开始题目',()=>confirmation.value=true):selected.value.state==='失败 / 待核对'?button('重试未成功',()=>{selected.value!.state='待处理';notice.value='仅模拟重试待处理状态'}):null}</>}</aside>}
+   </div><footer class="fb-task-footer"><span>本机会话作业不自动重放；服务端作业可持续执行。</span><b>显示 {visible.value.length} / 共 {scoped.value.length} 项</b></footer>
+  </section>}{notice.value&&<p role="status" class="fb-notice">{notice.value}</p>}<Dialog.Root open={confirmation.value} onOpenChange={v=>confirmation.value=v}><Dialog.Backdrop/><Dialog.Popup size="sm"><Dialog.Title>取消尚未开始的题目？</Dialog.Title><Dialog.Description>已生成的结果不会撤销；本案例仅修改状态示例。</Dialog.Description><div class="fb-actions">{button('返回',()=>confirmation.value=false)}{button('确认取消',()=>{if(selected.value)selected.value.state='已取消';confirmation.value=false},true)}</div></Dialog.Popup></Dialog.Root></>
+ }
+})
+
 
 const printModes=['学生版','练习解析版','教师版']
 const modes=printModes

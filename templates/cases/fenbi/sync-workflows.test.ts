@@ -31,7 +31,7 @@ describe('post v1.12.4 design synchronization',()=>{
   expect(w.get('[aria-label="任务详情"]').text()).toContain('AI 建议不等于人工最终成绩')
   await w.get('[aria-label="关闭任务详情"]').trigger('click')
   expect(w.find('[aria-label="任务详情"]').exists()).toBe(false)
-  await button(w,'作答记录').trigger('click')
+  await w.get('[aria-label="作答记录"]').trigger('click')
   expect(w.text()).toContain('历史答卷')
   await button(w,'返回任务中心').trigger('click')
   expect(w.findAll('.fb-sync-table-row')).toHaveLength(1)

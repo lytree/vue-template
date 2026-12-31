@@ -33,7 +33,7 @@
 
 用户要求学习端首页直接展示所有套卷，不以功能卡片、最近练习代替题库。新增 `paper-catalog.tsx` 的 `PaperCatalogWorkflow`，覆盖 Android 学习首页、整卷列表、试卷详情，学习 Web/桌面学习首页、试卷详情，编辑后台套卷工作台。
 
-- **结构**：默认展开全部 10 个合成套卷/目录，包含 17 份试卷（归档和本机草稿单独列出）。保持父子关系、试卷题数/建议时长、练习进度、来源标签；展开试卷查看题型大类和材料分组。目录与试卷动作分离。
+- **结构**：默认展开全部 10 个合成套卷/目录，包含 17 份试卷（归档和本机草稿单独列出）。连续平铺行使用统一卡片表面；目录行左侧为实心主蓝 22px 圆形展开图标，子目录与试卷为中性灰 22px 圆形图标（外层 44px / Android 48px 热区）；标题下由 `CatalogArcProgress` 渲染 5 段弧线与真实 `已练 done/total` 数字（`data-answered` / `data-total`），右侧保留来源/动作按钮，不再渲染横向进度条。展开试卷查看题型大类和材料分组。
 - **交互**：名称搜索同时匹配套卷与试卷并临时展开祖先，不修改原折叠状态；清除搜索恢复。来源、练习状态筛选和展开状态在进入详情再返回时保留；Android 服务端试卷下载需确认，取消不修改状态。编辑后台显示直属卷/题数、含子级卷/题数、归档、本机草稿、导入和新增合成套卷动作。
 - **组件 API**：`PaperCatalogWorkflow({ screen, state, paper, pick, navigate })`；外部用 `createCatalogState()` 建立独立平台会话，`filterCatalog(sets, state)` 计算可见树，`summarize(sets)` 汇总题数和已练题数，`allSets/allPapers` 获取完整节点。目录内局部元数据变更保留至会话结束。
 - **源码映射**：Android `PaperListFragment / PaperTreeAdapter / PaperDetailActivity`，Web/桌面 `LearningApp / LearningLibrary / paperCatalogTree`，编辑后台 `EditorV2Header / paperCatalogTree`。案例使用合成数据，不导入实际试卷、评分或真实下载。
@@ -72,7 +72,7 @@ WPS/PowerPoint 原生独立放映批注工具仍作为不同的设计参考，�
 
 ### 双端选择题样式（作答 / 解析）
 
-共享 `fb-options`、`fb-option`、`fb-abc`：空心未选、实心强调色已选、实心绿色正确、实心红色错误；解析中的原答与正确答案可访问语义明确。选项行、正文在任何状态均不着色，不添加逐项底板或阴影。浅色和深色分别使用可读语义色。单选、多选、判断、分屏与错题重练一致；填空、主观题、题干、材料和原有控件不变。
+共享 `fb-options`、`fb-option`、`fb-abc`：空心未选、实心强调色已选、实心绿色正确、实心红色错误；解析中的原答与正确答案可访问语义明确。选项行、正文在任何状态均不着色，不添加逐项底板或阴影。单选徽标为正圆；多选加 `fb-multi` 为圆角方形（5px / Android 6px）；判断题加 `fb-tf` 显示 `✓` / `✗`（2 个选项）。徽标描边取 `--fb-badge-stroke`（浅 `#76767F` / 深 `#8D8D96`），结果实心色固定为 `#087B69` / `#C13E4E` 及深色 `#286E61` / `#A03E49`，不受全局 MIST 强调色切换影响。
 
 ## 2026-12-31 后续同步业务组件
 
@@ -86,5 +86,7 @@ WPS/PowerPoint 原生独立放映批注工具仍作为不同的设计参考，�
 | LoginCase | Web-47-1 | screen；模拟服务地址、账号与离线状态 | 不读取真实登录信息，不发送请求 |
 | PaperConfigCase | -82-5 | screen；卷型、材料布局、时长、总分、高级 JSON | 共享 Dialog 键盘焦点，非法 JSON 提示；不变更真实卷 |
 | PaperCatalogWorkflow | 原目录与试卷详情 | 新增 essayAccess 设计状态；仅可用且已发布样本显示严格计时，未知和关闭状态隐藏 | 不独立新增申论模块；Web 最近作答及 Android 已练分别解读 |
+| AnswerSheetWorkflow | Android-11-11、Web-53-7 | 当前题与已答、未答、标记、待评分，题型筛选及平台交卷确认 | 合成答卷，仅当前会话，无实际交卷 |
+| CatalogArcProgress | 原目录与详情 | done、total、label、showCount；真实比例五弧，Web 无记录仅提示 | 不估计未知进度，保留 Android 已练与 Web 最近作答语义 |
 
 详细源码及验收范围见 [SOURCE-SYNC.md](./SOURCE-SYNC.md)。

@@ -22,3 +22,5 @@
 .fb-sync-export,.fb-sync-config{--fb-primary:var(--mist-primary,var(--ui-primary,#007aff));--fb-on-primary:var(--mist-on-primary,#fff);--fb-text:var(--mist-text,#202024);--fb-secondary:var(--mist-muted,#72727b);--fb-bg:var(--mist-canvas,#f4f4f7);--fb-card:var(--mist-card,#fff);--fb-well:var(--mist-well,#efeff4);--fb-line:var(--mist-border,var(--mist-outline,#d5d5da));--fb-tint:var(--mist-tint,#e7f0ff);color:var(--fb-text)}
 
 .fb-sync-config .fb-sync-check{display:flex;align-items:center;gap:7px}.fb-sync-config .fb-sync-check input{width:auto}
+
+.fb-task-catalog-header{padding:12px 14px}.fb-task-merged-body{padding:8px 14px}.fb-task-merged-body>section{padding:0;border:0;margin:0}.fb-task-merged-body .fb-sync-table{margin:0}.fb-sync-selected{background:var(--fb-tint)}.fb-task-inspector progress{width:100%}.fb-task-inspector .fb-actions{margin-block:8px}

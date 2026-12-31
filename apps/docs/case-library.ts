@@ -96,4 +96,7 @@ export const caseComponents = [
   {title:'历史几何冻结复核',product:'fenbi' as const,view:'Web-67-21',source:'sync-workflows.tsx · GeometryCase',kind:'共享状态模式',summary:'源版本、题号、指纹约束及回退图。',interaction:'不明来源隐藏旧模型工具，复位不改变题目。',layout:'三视图和线框独立。'},
   {title:'卷配置抽屉与会话登录',product:'fenbi' as const,view:'-82-5',source:'sync-workflows.tsx · PaperConfigCase / LoginCase',kind:'业务组件',summary:'卷属性、来源及常用配置；独立账号会话模板。',interaction:'合法 JSON、错误提示、共享 Dialog 焦点；不访问实际账号。',layout:'紧凑字段、选项和反馈区分。'},
 
+  {title:'平台答题卡与交卷确认',product:'fenbi' as const,view:'Android-11-11',source:'workflows.tsx · AnswerSheetWorkflow / MixedWorkflow',kind:'业务组件',summary:'圆形答题卡、状态筛选、当前题描边和平台差异化交卷。',interaction:'Android 交卷总确认；学习 Web 有未答才确认，答完直接交卷，原答和待评分分开。',layout:'Android 底部弹层，Web 答题卡内嵌面板和状态胶囊。'},
+  {title:'五弧进度与层级目录',product:'fenbi' as const,view:'Web-46-0',source:'paper-catalog.tsx · CatalogArcProgress / PaperCatalogWorkflow',kind:'业务组件',summary:'按实际比例绘制五段圆弧；保留目录/试卷层级和已练、最近作答的区别。',interaction:'展开、筛选、详情和严格计时能力门控独立；无记录不推断已练数。',layout:'扁平连续目录行，圆形展开按钮与标题下五弧。'},
+
 ] as const
