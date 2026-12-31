@@ -100,8 +100,8 @@ export const caseComponents = [
   {title:'平台答题卡与交卷确认',product:'fenbi' as const,view:'Android-11-11',source:'workflows.tsx · AnswerSheetWorkflow / MixedWorkflow',kind:'业务组件',summary:'圆形答题卡、状态筛选、当前题描边和平台差异化交卷。',interaction:'Android 交卷总确认；学习 Web 有未答才确认，答完直接交卷，原答和待评分分开。',layout:'Android 底部弹层，Web 答题卡内嵌面板和状态胶囊。'},
   {title:'五弧进度与层级目录',product:'fenbi' as const,view:'Web-46-0',source:'paper-catalog.tsx · CatalogArcProgress / PaperCatalogWorkflow',kind:'业务组件',summary:'按实际比例绘制五段圆弧；保留目录/试卷层级和已练、最近作答的区别。',interaction:'展开、筛选、详情和严格计时能力门控独立；无记录不推断已练数。',layout:'扁平连续目录行，圆形展开按钮与标题下五弧。'},
 
-  {title:'整套试卷 · Android / iOS 响应式设计',product:'fenbi' as const,view:'Android-2-2',whole:true as const,source:'whole-paper-workflow.tsx · WholePaperWorkflow',kind:'业务模板',summary:'完整12题合成卷、长材料、多题型、共享答题卡、交卷及整卷复核。',interaction:'详情内进入，题号跳转、冻结原答、笔记收藏；iOS为响应式概念。',layout:'平板材料分屏，手机自动内联；保留原底部导航。'},
-  {title:'整套试卷 · 学习 Web / 桌面',product:'fenbi' as const,view:'Web-48-2',whole:true as const,source:'whole-paper-workflow.tsx · WholePaperWorkflow / whole-paper-model.ts',kind:'业务模板',summary:'连续卷面统一单多选、判断、填空和主观题。',interaction:'单题/整套、材料分栏、未答交卷、客观已评正确率和整卷错题筛选。',layout:'宽屏两栏独立滚动，窄屏共享材料内联，字母徽标独立结果色。'},
+  {title:'整套试卷 · Android / iOS 响应式设计',product:'fenbi' as const,view:'Android-2-2',whole:true as const,source:'full-exam-workflow.tsx · FullExamWorkflow',kind:'业务模板',summary:'130道原创合成题独立卷面，保留12题混合样卷入口。',interaction:'计时暂停、折叠答题卡、题号跳转、标记、笔记收藏；iOS为响应式概念。',layout:'固定顶栏、连续章节和题卡、左下答题卡，适配窄屏。'},
+  {title:'整套试卷 · 学习 Web / 桌面',product:'fenbi' as const,view:'Web-48-2',whole:true as const,source:'full-exam-workflow.tsx · FullExamWorkflow',kind:'业务模板',summary:'130题独立作答页面，参考实际网页版整卷布局。',interaction:'暂停计时、设置、模拟下载、交卷、答题卡定位、冻结答案；设置进入旧12题设计。',layout:'宽屏单列滚动，固定顶栏与左下折叠题卡，徽标独立结果色。'},
   {title:'整套试卷 · 编辑预览与 A4 四页',product:'fenbi' as const,view:'-80-3',source:'whole-paper-content.tsx · WholeA4Page / ExportPreviewCase',kind:'业务模板',summary:'同一合成12题、三模块、四页A4学生/教师/练习解析样张。',interaction:'独立只读预览、题号跳页、答案显示、已发布导出和草稿分离。',layout:'紧凑编辑预览、单栏或分屏；A4 210:297 等比例。'},
 
 ] as const

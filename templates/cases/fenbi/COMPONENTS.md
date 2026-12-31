@@ -101,3 +101,6 @@ WPS/PowerPoint 原生独立放映批注工具仍作为不同的设计参考，�
 | AnswerSheetSurface / SubmitConfirmDialog | 原接口新增 readOnly | 整卷和逐题共用，阅读/解析/编辑下不出现交卷 | 原生/ Web 交卷区别保留 |
 
 见 [WHOLE-PAPER-DESIGN.md](./WHOLE-PAPER-DESIGN.md) 完整逐页结构与实际源码映射。
+
+### 独立整卷作答
+默认整套试卷入口是 `FullExamWorkflow`：固定顶部控制、五个章节、130道合成题、逐题中性卡片、左下折叠答题卡，复用 `AnswerSheetSurface` 和 `SubmitConfirmDialog`。纯本地计时/冻结/笔记/收藏。旧12题混合样卷通过设置或 `whole=sample` 保留。

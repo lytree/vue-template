@@ -5,6 +5,7 @@ import './case.css'
 import { TaskCenterCase, ExportPreviewCase, ReportCase, RemoteAdminCase, GeometryCase, LoginCase, PaperConfigCase } from './sync-workflows'
 import { lectureHref } from './lecture-model'
 import { WholePaperWorkflow } from './whole-paper-workflow'
+import { FullExamWorkflow } from './full-exam-workflow'
 import { MixedWorkflow, EditorWorkflow, LessonWorkflow, AnswerSheetWorkflow } from './workflows'
 import { CollectionWorkflow, CalcReplayWorkflow, RecordsWorkflow } from './study-workflows'
 import { PaperCatalogWorkflow, createCatalogState, type Paper } from './paper-catalog'
@@ -14,9 +15,9 @@ const questions=['2023 年二季度末，跨省联网定点零售药店环比增
 export default defineComponent({name:'FenbiAppleCase',setup(){
 const requestedView=typeof window==='undefined'?null:new URLSearchParams(window.location.search).get('view')
 const initialScreen=resolveScreen(requestedView)
-const initialWhole=initialScreen.title==='试卷详情'&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('whole')==='1'
+const initialWhole=initialScreen.title==='试卷详情'&&typeof window!=='undefined'&&['1','sample'].includes(new URLSearchParams(window.location.search).get('whole')||'')
 const platform=ref<Platform>(initialScreen.platform),selected=ref(initialScreen.id),query=ref(''),phone=ref(false),q=ref(0),answers=ref<Record<number,string>>({}),material=ref(true),chosen=ref(''),dialog=ref(''),notice=ref(''),ink=ref('画笔'),whiteboard=ref(false),draft=ref(''),marked=ref(false),seconds=ref(53),filtered=ref('全部'),sort=ref(false),bottomTab=ref('学习首页')
-const wholeOpen=ref(initialWhole),wholeViewed=ref(initialWhole)
+const wholeOpen=ref(initialWhole),wholeViewed=ref(initialWhole),fullMode=ref(typeof window==="undefined"||new URLSearchParams(window.location.search).get("whole")!=="sample")
 const catalogStates=ref(Object.fromEntries(platforms.map(p=>[p,createCatalogState()])) as Record<Platform,ReturnType<typeof createCatalogState>>),selectedPaper=ref<Paper|null>(null)
 const list=computed(()=>screens.filter(x=>x.platform===platform.value&&[x.title,x.group,x.source].join(' ').toLowerCase().includes(query.value.toLowerCase())))
 const screen=computed(()=>screens.find(x=>x.id===selected.value) || screens[0]!)
@@ -24,8 +25,8 @@ const groups=computed(()=>[...new Set(list.value.map(x=>x.group))])
 const bottomTabFor=(title:string)=>['设置','外观设置','练习设置','服务与同步','数据与备份','任务与关于'].includes(title)?'设置':['训练列表','背诵工作集','词库','速算训练','词语辨析'].includes(title)?'训练列表':['学习中心','错题本','收藏与笔记','历史记录','题目搜索','速算复盘'].includes(title)?'学习中心':['学习首页','整卷列表','试卷详情'].includes(title)?'学习首页':bottomTab.value
 watch(platform,()=>{wholeOpen.value=false;wholeViewed.value=false;selectedPaper.value=null;query.value=''; bottomTab.value='学习首页';selected.value=screens.find(x=>x.platform===platform.value)!.id;phone.value=false})
 watch(selected,()=>{wholeOpen.value=false;wholeViewed.value=false;q.value=0;answers.value={};material.value=true;ink.value='画笔';whiteboard.value=false;draft.value='';notice.value='';dialog.value='';chosen.value='';filtered.value='全部';marked.value=false;bottomTab.value=bottomTabFor(screen.value.title)})
-const openWhole=()=>{wholeOpen.value=true;wholeViewed.value=true}
-const detailWithWhole=(s:Screen)=><div><div style={{display:wholeOpen.value?'none':undefined}}><PaperCatalogWorkflow key={s.id} screen={s} state={catalogStates.value[platform.value]} paper={selectedPaper.value} pick={p=>selectedPaper.value=p} navigate={go} onOpenWhole={openWhole}/></div>{wholeViewed.value&&<div style={{display:wholeOpen.value?undefined:'none'}}><WholePaperWorkflow key={s.id+':'+(selectedPaper.value?.id||'demo')} screen={s} paperTitle={selectedPaper.value?.title} onBack={()=>wholeOpen.value=false}/></div>}</div>
+const openWhole=()=>{wholeOpen.value=true;wholeViewed.value=true;fullMode.value=true}
+const detailWithWhole=(s:Screen)=><div><div style={{display:wholeOpen.value?'none':undefined}}><PaperCatalogWorkflow key={s.id} screen={s} state={catalogStates.value[platform.value]} paper={selectedPaper.value} pick={p=>selectedPaper.value=p} navigate={go} onOpenWhole={openWhole}/></div>{wholeViewed.value&&<div style={{display:wholeOpen.value&&!fullMode.value?undefined:'none'}}><WholePaperWorkflow key={s.id+':'+(selectedPaper.value?.id||'demo')} screen={s} paperTitle={selectedPaper.value?.title} onBack={()=>wholeOpen.value=false}/></div>}{wholeViewed.value&&<FullExamWorkflow key={s.id+":"+ (selectedPaper.value?.id||"demo")} active={wholeOpen.value&&fullMode.value} android={s.platform==="Android"} onBack={()=>wholeOpen.value=false} onSample={()=>fullMode.value=false}/>}</div>
 const go=(title:string)=>{const x=screens.find(i=>i.platform===platform.value&&i.title.includes(title));if(x) selected.value=x.id;else dialog.value=title}
 const isPicked=(idx:number,letter:string)=> (answers.value[idx]||'').includes(letter)
 const selectAnswer=(idx:number,letter:string)=>{const old=answers.value[idx]||''; answers.value={...answers.value,[idx]: screen.value.title.includes('多选')?(old.includes(letter)?old.replace(letter,''):old+letter):letter};notice.value='答案已选'}
