@@ -98,3 +98,9 @@ Edge 在 1440px 和 390px 两种尺寸、浅深两主题的 第一轮 444/444 �
 [整套试卷设计与逐页说明](./WHOLE-PAPER-DESIGN.md)：试卷详情的“整套试卷”入口可进行 12 题原创混合合成卷的连续阅读、作答、答题卡与冻结复核；原编辑整卷预览和 A4 导出共用同一四页样张。组件映射可直接打开 Android/iOS 响应式设计、学习 Web、编辑预览。保留原 109 视图 ID，iOS 仅设计概念，数据均合成。
 
 默认完整独立作答页面（130题合成示例）：`?view=Web-48-2&whole=1#case/fenbi` 或 `?view=Android-2-2&whole=1#case/fenbi`。12题样卷使用 whole=sample。
+
+### 独立整卷作答（更新）
+
+- **Android 专有130题整卷**（手机/竖屏平板/横屏平板均独立适配，实际入口参数 `?view=Android-2-2&whole=1#case/fenbi`）。Android 专有工具栏、进度、底部折叠答题卡；考试期间隐藏原学习导航。
+- Web 完整整卷参数 `?view=Web-48-2&whole=1#case/fenbi`；原12题混合样卷使用 `whole=sample`，原A4打印/编辑预览保留。两端均复用同一原创130题模型。
+- [手机/平板布局、功能及验收说明](./WHOLE-PAPER-DESIGN.md#8-android-独立整卷考试--手机--平板)，全部为设计案例，不修改真实 Fenbi 数据或客户端。
