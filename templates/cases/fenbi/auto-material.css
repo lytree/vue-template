@@ -1,0 +1,22 @@
+/* Material sections adapt to the actual question area, never to the window width alone. */
+.fb-material-host{container:fenbi-material-host / inline-size;min-width:0}
+.fb-auto-material-run{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;align-items:start}
+.fb-auto-material-panel{display:flex;flex-direction:column;min-width:0;min-height:0;border:1px solid var(--fb-line);background:var(--fb-card);border-radius:12px;align-self:start}
+.fb-auto-material-caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:9px 12px;border-bottom:1px solid var(--fb-line);color:var(--fb-secondary);font-size:12px}
+.fb-auto-material-body{min-width:0;min-height:0;padding:10px;overflow-wrap:anywhere}
+.fb-auto-material-body .fb-material{max-height:none;overflow:visible;border:0;padding:0}
+.fb-auto-material-body .fb-whole-material{border:0;background:transparent;padding:4px}
+.fb-auto-material-questions{display:grid;gap:12px;min-width:0;align-content:start}
+.fb-auto-material-questions>*{min-width:0}
+.fb-auto-material-questions .fb-question{min-width:0;border:1px solid var(--fb-line);border-radius:10px;padding:14px;background:var(--fb-card);overflow-wrap:anywhere}
+.fb-auto-material-questions .fb-question .fb-options{min-width:0}
+.fb-auto-material-questions .fb-question .fb-option>span:last-child{min-width:0;overflow-wrap:anywhere}
+.fb-mixed-material-host{max-height:min(690px,68dvh);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:8px;--fb-material-max-height:min(570px,55dvh)}
+.fb-whole-scroll.fb-material-host{--fb-material-max-height:min(570px,55dvh)}
+.fb-full-exam-chapter.fb-material-host{--fb-material-max-height:min(620px,65dvh)}
+@container fenbi-material-host (min-width:760px){
+ .fb-material-host[data-material-split="auto"] .fb-auto-material-run.is-shared{grid-template-columns:minmax(270px,0.85fr) minmax(0,1.15fr);gap:16px}
+ .fb-material-host[data-material-split="auto"] .fb-auto-material-run.is-shared>.fb-auto-material-panel{position:sticky;top:12px;max-height:var(--fb-material-max-height,min(620px,65dvh));overflow:hidden}
+ .fb-material-host[data-material-split="auto"] .fb-auto-material-run.is-shared>.fb-auto-material-panel>.fb-auto-material-caption{flex:none}
+ .fb-material-host[data-material-split="auto"] .fb-auto-material-run.is-shared>.fb-auto-material-panel>.fb-auto-material-body{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;flex:1}
+}
