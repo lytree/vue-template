@@ -12,6 +12,18 @@ describe('product case directory',()=>{
       expect(url.hash).toBe('#case/'+e.product)
     }
   })
+  it('opens whole-paper detail subviews only for the two Fenbi learning platforms without adding source IDs',()=>{
+    const whole=caseComponents.filter(c=>'whole' in c&&c.whole)
+    expect(whole.map(c=>c.view)).toEqual(['Android-2-2','Web-48-2'])
+    for(const component of whole){
+      const url=new URL(caseHref(component.product,component.view,'host',true),'https://example.test/')
+      expect(url.searchParams.get('whole')).toBe('1')
+      expect(url.searchParams.get('view')).toBe(component.view)
+      expect(url.hash).toBe('#case/fenbi')
+    }
+    expect(new URL(caseHref('openlist','files','host',true),'https://example.test/').searchParams.has('whole')).toBe(false)
+  })
+
   it('combines Chinese terms, identifiers, platform and category filters',()=>{
     expect(searchCases('媒体 审核','openlist').map(x=>x.id)).toContain('manage-media-review')
     expect(searchCases('QuestionReviewActivity','fenbi','Android').length).toBeGreaterThan(0)

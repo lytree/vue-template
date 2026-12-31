@@ -20,7 +20,7 @@ await c('Runtime.enable');await c('Page.enable')
 let checks=0
 const cases=[
  ['-100-23','.fb-sync-table',async()=>{await select('[aria-label="任务来源"]','服务端');assert.equal(await ev('document.querySelectorAll(".fb-sync-table-row").length'),2);await button('详情');assert(await ev('!!document.querySelector(".fb-task-inspector progress")'));await click('[aria-label="导入试卷"]');assert(await ev('document.querySelector(".fb-task-workpanel").innerText.includes("拖入题包")'));await button('返回任务中心');assert.equal(await ev('document.querySelectorAll(".fb-sync-table-row").length'),2)}],
- ['-89-12','.fb-sync-export',async()=>{await button('打开导出');await button('逐页预览');assert(await until('document.querySelectorAll(".fb-sync-a4").length===3'));await button('模拟会话切换');assert(await ev('document.querySelectorAll(".fb-sync-a4").length===0'))}],
+ ['-89-12','.fb-sync-export',async()=>{await button('打开导出');await button('逐页预览');assert(await until('document.querySelectorAll(".fb-sync-a4").length===4'));await button('模拟会话切换');assert(await ev('document.querySelectorAll(".fb-sync-a4").length===0'))}],
  ['Android-19-19','.fb-sync-a4',async()=>{await click('[aria-label="下一页"]');assert(await ev('!!document.querySelector("[aria-label=\'第 2 页\']")'))}],
  ['-82-5','.fb-sync-config',async()=>{await button('打开卷配置');assert(await until('!!document.querySelector("[aria-label=\'高级 JSON\']")'));await ev('(()=>{const e=document.querySelector("[aria-label=\'高级 JSON\']");e.value="{";e.dispatchEvent(new Event("input",{bubbles:true}))})()');assert(await until('document.body.innerText.includes("配置须为有效 JSON 对象")'))}],
  ['Web-67-21','.fb-geometry',async()=>{await select('[aria-label="历史模型来源状态"]','缺少来源版本');assert(await ev('document.body.innerText.includes("历史来源不可验证")'))}],

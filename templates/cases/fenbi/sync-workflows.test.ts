@@ -62,6 +62,8 @@ describe('post v1.12.4 design synchronization',()=>{
   await w.get('[aria-label="下一页"]').trigger('click')
   expect(w.get('.fb-sync-a4').attributes('aria-label')).toBe('第 2 页')
   await w.get('[aria-label="下一页"]').trigger('click')
+  expect(w.get('.fb-sync-a4').attributes('aria-label')).toBe('第 3 页')
+  await w.get('[aria-label="下一页"]').trigger('click')
   expect(w.get('[aria-label="下一页"]').attributes()).toHaveProperty('disabled')
   w.unmount()
  })

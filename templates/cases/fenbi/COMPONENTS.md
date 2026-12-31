@@ -90,3 +90,14 @@ WPS/PowerPoint 原生独立放映批注工具仍作为不同的设计参考，�
 | CatalogArcProgress | 原目录与详情 | done、total、label、showCount；真实比例五弧，Web 无记录仅提示 | 不估计未知进度，保留 Android 已练与 Web 最近作答语义 |
 
 详细源码及验收范围见 [SOURCE-SYNC.md](./SOURCE-SYNC.md)。
+
+## 完整整套试卷业务模板
+
+| 组件 | 属性/API | 交互 | 边界 |
+|---|---|---|---|
+| WholePaperWorkflow | screen/editor/paperTitle/onBack | 3模块12题、连续/单题及材料排版、进度、只读或作答、冻结答卷、错题/笔记 | 原详情子视图，保留返回详情同次会话 |
+| WholeMaterialBlock / WholeStem | material/compact/question | 长材料、图表、公式、共享材料 | 同一模型，无网络素材 |
+| WholeA4Page | page/mode/paperTitle | 四页、答案模式、主观书写区域 | 同一合成卷，非实际PDF |
+| AnswerSheetSurface / SubmitConfirmDialog | 原接口新增 readOnly | 整卷和逐题共用，阅读/解析/编辑下不出现交卷 | 原生/ Web 交卷区别保留 |
+
+见 [WHOLE-PAPER-DESIGN.md](./WHOLE-PAPER-DESIGN.md) 完整逐页结构与实际源码映射。
