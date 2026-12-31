@@ -160,3 +160,21 @@
 合并验收：生产 docs 构建与 TypeScript、色彩对比通过；9个 Fenbi 和案例索引测试文件 48/48；真实 Edge 13 入口 × 2主题 × 2尺寸 = 52 项、另 2 项 Esc 焦点归还共54/54，旧选项徽标16/16，未发生页面横向溢出或未处理 JS 异常。
 
 全量 Vitest 初次并行执行时仅 109 视图循环达到默认5秒超时；原断言和超时保持不变，降低并行测试工作线程至2后，28文件191/191全部通过。
+
+
+## 学科专练 · 本地设计原型
+
+| ID | 端 | 学科 | 组件 |
+|---|---|---|---|
+| subject-android-0 | android | 申论 | SubjectStudio |
+| subject-android-1 | android | 语文 | SubjectStudio |
+| subject-android-2 | android | 数学 | SubjectStudio |
+| subject-android-3 | android | 英语 | SubjectStudio |
+| subject-web-0 | web | 申论 | SubjectStudio |
+| subject-web-1 | web | 语文 | SubjectStudio |
+| subject-web-2 | web | 数学 | SubjectStudio |
+| subject-web-3 | web | 英语 | SubjectStudio |
+| subject-editor-0 | editor | 申论 | SubjectStudio |
+| subject-editor-1 | editor | 语文 | SubjectStudio |
+| subject-editor-2 | editor | 数学 | SubjectStudio |
+| subject-editor-3 | editor | 英语 | SubjectStudio |

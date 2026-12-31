@@ -10,8 +10,8 @@ const nav=(w:VueWrapper,title:string)=>w.findAll('.fb-index .fb-navitem').find(b
 const platform=(w:VueWrapper,title:string)=>w.findAll('.fb-platforms button').find(b=>b.text()===title)!.trigger('click')
 describe('Fenbi unified question-type experience',()=>{
  it('retire standalone discipline routes but preserve their old links',()=>{
-   expect(screens).toHaveLength(109)
-   expect(screens.every(s=>!s.title.includes('申论')&&!s.group.includes('申论'))).toBe(true)
+   expect(screens).toHaveLength(121)
+   expect(screens.filter(s=>s.source!=="SubjectStudio").every(s=>!s.title.includes('申论')&&!s.group.includes('申论'))).toBe(true)
    expect(resolveScreen('Android-33-0').title).toBe('学习首页')
    expect(resolveScreen('Web-69-0').title).toBe('学习首页')
    expect(resolveScreen('Web-75-6').title).toBe('背诵练习')

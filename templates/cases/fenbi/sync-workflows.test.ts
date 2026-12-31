@@ -8,9 +8,9 @@ const screen=(id:string)=>screens.find(s=>s.id===id)!
 const button=(w:any,text:string)=>w.findAll('button').find((x:any)=>x.text()===text)!
 describe('post v1.12.4 design synchronization',()=>{
  it('keeps all source evidence IDs mapped to the stable catalog without duplicates',()=>{
-  const ids=sourceSync.split('\n').map(line=>line.match(/^\| ((?:Android|Web)?-\d+-\d+) \|/)?.[1]).filter(Boolean)
-  expect(ids).toHaveLength(109)
-  expect(new Set(ids).size).toBe(109)
+  const ids=sourceSync.split('\n').map(line=>line.match(/^\| ((?:Android|Web)?-\d+-\d+|subject-(?:android|web|editor)-[0-3]) \|/)?.[1]).filter(Boolean)
+  expect(ids).toHaveLength(121)
+  expect(new Set(ids).size).toBe(121)
   expect([...ids].sort()).toEqual(screens.map(s=>s.id).sort())
  })
  it('counts only graded answered records; partials do not become wrong and ambiguous summaries are unknown',()=>{

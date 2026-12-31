@@ -1,3 +1,4 @@
+import { subjects } from './subject-data'
 export type Platform = 'Android' | '学习 Web / 桌面' | '编辑后台' | '讲解工具' | '管理端'
 export type Layout = 'library'|'exam'|'review'|'report'|'list'|'settings'|'essay'|'geometry'|'editor'|'preview'|'lesson'|'admin'|'logs'|'dialog'|'drill'
 export interface Screen { id:string; platform:Platform; group:string; title:string; layout:Layout; source:string; items:string[]; note?:string }
@@ -135,6 +136,7 @@ const normalized=(s:Screen):Screen=>{
  return {...s,group,title,layout}
 }
 /** Retain the existing IDs of all remaining case views; retired standalone entries redirect to the shared library or review. */
+for(const [platform,prefix] of [[a,'android'],[w,'web'],[e,'editor']] as const) subjects.forEach(({name,tasks},i)=>rows.push({platform,id:'subject-'+prefix+'-'+i,group:'学科专练',title:name+' · '+(platform===e?'编辑预览':'专属作答'),layout:platform===e?'editor':'exam',source:'SubjectStudio',items:tasks}))
 const visible=rows.filter(s=>!hiddenTargets[s.title]).map(normalized)
 export const screens=[a,w,e,l,m].flatMap(platform=>{const subset=visible.filter(s=>s.platform===platform);return [...new Set(subset.map(s=>s.group))].flatMap(group=>subset.filter(s=>s.group===group))})
 export function resolveScreen(id:string|null|undefined):Screen{

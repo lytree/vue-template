@@ -104,3 +104,7 @@ WPS/PowerPoint 原生独立放映批注工具仍作为不同的设计参考，�
 
 ### 独立整卷作答
 默认整套试卷入口是 `FullExamWorkflow`：固定顶部控制、五个章节、130道合成题、逐题中性卡片、左下折叠答题卡，复用 `AnswerSheetSurface` 和 `SubmitConfirmDialog`。纯本地计时/冻结/笔记/收藏。旧12题混合样卷通过设置或 `whole=sample` 保留。
+
+### SubjectStudio
+
+按 Screen.id 切换学科，复用 frame、button、ic。仅 .ss 内应用学科样式。详见 [学科专练](./SUBJECT-STUDIO.md)。

@@ -1,0 +1,29 @@
+.ss{container-type:inline-size;display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+.ss-grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.ss article,.ss details{border:1px solid var(--fb-line);border-radius:16px;background:var(--fb-card);padding:14px;min-width:0}
+.ss article{line-height:1.85;white-space:pre-wrap}
+.ss details{margin-block:8px;padding:8px 12px}
+.ss summary{cursor:pointer;line-height:2}
+.ss-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ss label{font-size:13px;max-width:100%;display:inline-grid;gap:4px}
+.ss label:has(textarea){display:grid;margin-block:8px}
+.ss textarea,.ss select{min-width:0;max-width:100%;background:var(--fb-well);color:var(--fb-text);padding:8px;border-radius:10px;border:1px solid var(--fb-line);font:inherit;font-size:16px;line-height:1.6}
+.ss textarea{resize:vertical;width:100%}
+.ss-grid span label{display:inline-flex;align-items:center;color:var(--fb-primary)}
+.ss button,.ss select,.ss summary{min-height:44px;min-width:44px}
+.ss :focus-visible{outline:2px solid var(--fb-primary);outline-offset:2px}
+.ss mark{background:#ffe191;color:#362817}
+.ss-paper{margin:8px auto;max-width:160px;padding:38px 0;text-align:center;background:#fff;color:#203659;overflow:hidden;font-family:serif}
+.ss-edit{gap:6px}
+@media(pointer:fine){.ss-edit :is(button,select,summary){min-height:32px;min-width:32px}}
+@container(min-width:550px){.ss-grid:not(.ss-solo){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.ss-grid>article{max-height:68dvh;overflow:auto}}
+@container(max-width:549px){.ss-grid:not(.ss-solo)>article:first-child{max-height:max(135px,32dvh);overflow:auto}.ss article{padding:10px}}
+.ss-focus{position:fixed;inset:0;z-index:1000;background:var(--fb-bg);padding:clamp(10px,3vw,32px);overflow:auto;align-content:start}
+.ss-focus textarea{height:52dvh}
+.ss-focus details textarea{height:auto}
+.ss-edit details[open]{max-height:42dvh;overflow:auto}
+.ss-edit details[open]>label{display:inline-grid;vertical-align:top;width:min(100%,310px);margin:4px}
+.ss-edit details textarea{font-size:14px}
+.ss select{width:100%}
+.ss-row label{min-width:0}
+.ss-grid>article:focus-visible{outline-offset:-3px}

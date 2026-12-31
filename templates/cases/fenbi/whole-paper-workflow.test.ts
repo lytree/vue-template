@@ -29,7 +29,7 @@ describe('complete 12-question whole-paper prototype',()=>{
   expect(w.get('.fb-bankdetail').isVisible()).toBe(true)
   await btn(w,'整套试卷').trigger('click')
   expect(question(w,1).get('.fb-abc.fb-picked').text()).toBe('C')
-  expect(screens).toHaveLength(109)
+  expect(screens).toHaveLength(121)
   w.unmount()
  })
  it('provides shared materials, single/multi, judgment, fill and subjective answer inputs, jumps via the real answer sheet and freezes after Android confirmation',async()=>{

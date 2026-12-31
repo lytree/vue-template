@@ -4,7 +4,7 @@ import Fenbi from './index'
 import { platforms, screens } from './catalog'
 describe('Fenbi Apple HIG product case',()=>{
   it('maintains complete, uniquely keyed, source-mapped design catalog',()=>{
-    expect(screens).toHaveLength(109)
+    expect(screens).toHaveLength(121)
     expect(new Set(screens.map(s=>s.id)).size).toBe(screens.length)
     expect(new Set(screens.map(s=>s.platform))).toEqual(new Set(platforms))
     expect(new Set(screens.map(s=>s.layout)).size).toBe(14)
