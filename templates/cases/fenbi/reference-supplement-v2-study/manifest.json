@@ -1,0 +1,2306 @@
+{
+  "baseline": "64451825bd17d78d9b97fd61fa367cc1eb753131",
+  "source": "565e20600525102819246ccd20f060517560355a",
+  "tree": "90fe966af42ed36d7b8e80433c757fabd2d65510",
+  "port": 49381,
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+  },
+  "captures": [
+    {
+      "id": "Web-50-4",
+      "theme": "light",
+      "kind": "reference",
+      "file": "Web-50-4-light-reference.png",
+      "sha256": "139b42b5eca0e99c7999604f61af5117107c4362b5fd6d75db1b40945543772b",
+      "width": 1179,
+      "height": 676,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 676,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "eacd6a59258f7569a2d11bdc588a5331efea4a8fa090038b3edb463fb59f029a",
+      "state": {
+        "route": "/?view=Web-50-4#case/fenbi",
+        "title": "普通作答",
+        "source": "LearningExam / AnswerBlock",
+        "theme": "theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 675.28125
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "资料分析 · 客观卷示例 · 客观题 · 合成题型示例共享材料 · 1合成示例示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。服务分类上期本期社区服务1013预约服务55流动服务46其他服务22社区社区本期流动流动本期1. 单选题标记根据材料，二季度末社区服务网点较上期增加多少？A2 万家B3 万家C4 万家D5 万家1 / 4",
+        "text": "题库、作答及报告 · 交互原型\n普通作答\n交卷\n\n资料分析 · 客观卷示例 · 客观题 · 合成题型示例\n\n共享材料 · 1\n合成示例\n\n示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。\n\n服务分类\t上期\t本期\n社区服务\t10\t13\n预约服务\t5\t5\n流动服务\t4\t6\n其他服务\t2\t2\n社区\n社区本期\n流动\n流动本期\n1. 单选题\n标记\n根据材料，二季度末社区服务网点较上期增加多少？\nA\n2 万家\nB\n3 万家\nC\n4 万家\nD\n5 万家\n1 / 4",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "收起材料",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "答题卡",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "开启计时",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "交卷",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "标记",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "A2 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "B3 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "C4 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "D5 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "上一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "下一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-51-5",
+      "theme": "light",
+      "kind": "reference",
+      "file": "Web-51-5-light-reference.png",
+      "sha256": "64aabcaaa42d582d5c331d66710758ade8a00bd06826cd56c8df8635def1736b",
+      "width": 1179,
+      "height": 681,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 681,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "bac90dff9e5687e2a87106708bde7a91fd83708b49a14488897369d2824735d5",
+      "state": {
+        "route": "/?view=Web-51-5#case/fenbi",
+        "title": "混合卷练习",
+        "source": "LearningExam / AnswerBlock / PrivatePageUploader",
+        "theme": "theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 680.46875
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "资料分析 · 混合卷示例 · 混合题型 · 合成题型示例共享材料 · 1合成示例示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。服务分类上期本期社区服务1013预约服务55流动服务46其他服务22社区社区本期流动流动本期5. 主观题标记根据材料，简述提高公共服务可及性的两条建议（限 200 字）。答题原稿材料摘录提纲0 / 200 字 · 含标点本地草稿5 / 5交卷",
+        "text": "题库、作答及报告 · 交互原型\n混合卷练习\n交卷\n\n资料分析 · 混合卷示例 · 混合题型 · 合成题型示例\n\n共享材料 · 1\n合成示例\n\n示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。\n\n服务分类\t上期\t本期\n社区服务\t10\t13\n预约服务\t5\t5\n流动服务\t4\t6\n其他服务\t2\t2\n社区\n社区本期\n流动\n流动本期\n5. 主观题\n标记\n根据材料，简述提高公共服务可及性的两条建议（限 200 字）。\n答题\n原稿\n材料摘录\n提纲\n0 / 200 字 · 含标点\n本地草稿\n5 / 5\n交卷",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "收起材料",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "答题卡",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "开启计时",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "交卷",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "标记",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "答题",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "原稿",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "材料摘录",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "提纲",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "TEXTAREA",
+            "aria": "主观题答案",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "上一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "交卷",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-54-8",
+      "theme": "light",
+      "kind": "default",
+      "file": "Web-54-8-light-default.png",
+      "sha256": "1bf398a82d7d8274990bdeb95b3ec9618c29bcf30736c985ff5e7fab06dcbe7b",
+      "width": 1179,
+      "height": 1018,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 1018,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "5724262da8b05381389fdf9b7d50a9aa849e9a81691caf45435b0c9265e6e8ca",
+      "state": {
+        "route": "/?view=Web-54-8#case/fenbi",
+        "title": "全卷解析",
+        "source": "LearningReport / ReviewPane",
+        "theme": "theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 1016.640625
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例客观题完全答对1/4已答4/5主观题待批改逐题复盘第 1 题，共 5 题已冻结 · 只读全部错题 / 漏选收藏待评 / 待核已对错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。展开答题卡共享材料 · 1合成示例示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。服务分类上期本期社区服务1013预约服务55流动服务46其他服务22社区社区本期流动流动本期1. 单选题错误标记根据材料，二季度末社区服务网点较上期增加多少？A2 万家B3 万家C4 万家D5 万家正确答案 B你的答案 A解析根据共享材料核对信息并计算，示例题答案如上。1 / 5",
+        "text": "题库、作答及报告 · 交互原型\n全卷解析\n只读复盘\n\n资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例\n\n客观题完全答对\n1/4\n已答\n4/5\n主观题\n待批改\n逐题复盘\n第 1 题，共 5 题\n已冻结 · 只读\n全部\n错题 / 漏选\n收藏\n待评 / 待核\n已对\n\n错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。\n\n展开答题卡\n共享材料 · 1\n合成示例\n\n示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。\n\n服务分类\t上期\t本期\n社区服务\t10\t13\n预约服务\t5\t5\n流动服务\t4\t6\n其他服务\t2\t2\n社区\n社区本期\n流动\n流动本期\n1. 单选题错误\n标记\n根据材料，二季度末社区服务网点较上期增加多少？\nA\n2 万家\nB\n3 万家\nC\n4 万家\nD\n5 万家\n正确答案\nB\n你的答案\nA\n解析\n\n根据共享材料核对信息并计算，示例题答案如上。\n\n1 / 5",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "收起材料",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "全部",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "错题 / 漏选",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待评 / 待核",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已对",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "展开答题卡",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "标记",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "A 2 万家，你的答案，错误",
+            "text": "A2 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "B 3 万家，正确答案",
+            "text": "B3 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "C 4 万家",
+            "text": "C4 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "D 5 万家",
+            "text": "D5 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "上一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "下一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-54-8",
+      "theme": "light",
+      "kind": "reference-grid",
+      "file": "Web-54-8-light-reference-grid.png",
+      "sha256": "91b848763ea47e8d1fbbe69397988cba919df8cf1c2bcecdcb6c3b5da52c2c70",
+      "width": 1179,
+      "height": 1073,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 1073,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "8700d8dd1a29220aafb4e39e18ffbf6c6681aaa1483cc04cd93afef1a78464d1",
+      "state": {
+        "route": "/?view=Web-54-8#case/fenbi",
+        "title": "全卷解析",
+        "source": "LearningReport / ReviewPane",
+        "theme": "theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 1071.828125
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例客观题完全答对1/4已答4/5主观题待批改逐题复盘第 1 题，共 5 题已冻结 · 只读全部错题 / 漏选收藏待评 / 待核已对错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。收起答题卡12345共享材料 · 1合成示例示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。服务分类上期本期社区服务1013预约服务55流动服务46其他服务22社区社区本期流动流动本期1. 单选题错误标记根据材料，二季度末社区服务网点较上期增加多少？A2 万家B3 万家C4 万家D5 万家正确答案 B你的答案 A解析根据共享材料核对信息并计算，示例题答案如上。1 / 5",
+        "text": "题库、作答及报告 · 交互原型\n全卷解析\n只读复盘\n\n资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例\n\n客观题完全答对\n1/4\n已答\n4/5\n主观题\n待批改\n逐题复盘\n第 1 题，共 5 题\n已冻结 · 只读\n全部\n错题 / 漏选\n收藏\n待评 / 待核\n已对\n\n错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。\n\n收起答题卡\n1\n2\n3\n4\n5\n共享材料 · 1\n合成示例\n\n示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。\n\n服务分类\t上期\t本期\n社区服务\t10\t13\n预约服务\t5\t5\n流动服务\t4\t6\n其他服务\t2\t2\n社区\n社区本期\n流动\n流动本期\n1. 单选题错误\n标记\n根据材料，二季度末社区服务网点较上期增加多少？\nA\n2 万家\nB\n3 万家\nC\n4 万家\nD\n5 万家\n正确答案\nB\n你的答案\nA\n解析\n\n根据共享材料核对信息并计算，示例题答案如上。\n\n1 / 5",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "收起材料",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "全部",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "错题 / 漏选",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待评 / 待核",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已对",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收起答题卡",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 1 题 · 错误",
+            "text": "1",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 2 题 · 漏选",
+            "text": "2",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 3 题 · 正确",
+            "text": "3",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 4 题 · 未作答",
+            "text": "4",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 5 题 · 待人工评分",
+            "text": "5",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "标记",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "A 2 万家，你的答案，错误",
+            "text": "A2 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "B 3 万家，正确答案",
+            "text": "B3 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "C 4 万家",
+            "text": "C4 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "D 5 万家",
+            "text": "D5 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "上一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "下一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-55-9",
+      "theme": "light",
+      "kind": "default",
+      "file": "Web-55-9-light-default.png",
+      "sha256": "54a6d552750fac8e556f099ad05560a76c6ccaa90ef4ab2926d8180c7348bfe5",
+      "width": 1179,
+      "height": 1018,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 1018,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "93a3e6bb86bfb15405434cf9c2d7179b9c6c71d935939b3aa01d312bf7dd7e06",
+      "state": {
+        "route": "/?view=Web-55-9#case/fenbi",
+        "title": "错题解析",
+        "source": "LearningStudy / ReviewPane",
+        "theme": "theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 1016.640625
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例客观题完全答对1/4已答4/5主观题待批改逐题复盘筛选结果 1 / 3 · 全卷第 1 题已冻结 · 只读全部错题 / 漏选收藏待评 / 待核已对错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。展开答题卡共享材料 · 1合成示例示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。服务分类上期本期社区服务1013预约服务55流动服务46其他服务22社区社区本期流动流动本期1. 单选题错误标记根据材料，二季度末社区服务网点较上期增加多少？A2 万家B3 万家C4 万家D5 万家正确答案 B你的答案 A解析根据共享材料核对信息并计算，示例题答案如上。1 / 3",
+        "text": "题库、作答及报告 · 交互原型\n错题解析\n只读复盘\n\n资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例\n\n客观题完全答对\n1/4\n已答\n4/5\n主观题\n待批改\n逐题复盘\n筛选结果 1 / 3 · 全卷第 1 题\n已冻结 · 只读\n全部\n错题 / 漏选\n收藏\n待评 / 待核\n已对\n\n错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。\n\n展开答题卡\n共享材料 · 1\n合成示例\n\n示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。\n\n服务分类\t上期\t本期\n社区服务\t10\t13\n预约服务\t5\t5\n流动服务\t4\t6\n其他服务\t2\t2\n社区\n社区本期\n流动\n流动本期\n1. 单选题错误\n标记\n根据材料，二季度末社区服务网点较上期增加多少？\nA\n2 万家\nB\n3 万家\nC\n4 万家\nD\n5 万家\n正确答案\nB\n你的答案\nA\n解析\n\n根据共享材料核对信息并计算，示例题答案如上。\n\n1 / 3",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "收起材料",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "全部",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "错题 / 漏选",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待评 / 待核",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已对",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "展开答题卡",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "标记",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "A 2 万家，你的答案，错误",
+            "text": "A2 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "B 3 万家，正确答案",
+            "text": "B3 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "C 4 万家",
+            "text": "C4 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "D 5 万家",
+            "text": "D5 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "上一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "下一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-55-9",
+      "theme": "light",
+      "kind": "reference-grid",
+      "file": "Web-55-9-light-reference-grid.png",
+      "sha256": "8cbfc95077f6b7d112cefa5e33eb5a4dda942b826cc812757aeb0e0d544ef08c",
+      "width": 1179,
+      "height": 1073,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 1073,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "a8852a8797c822837912a50fce7dfa046e29bad2a3eaf42913f7a7b524649d07",
+      "state": {
+        "route": "/?view=Web-55-9#case/fenbi",
+        "title": "错题解析",
+        "source": "LearningStudy / ReviewPane",
+        "theme": "theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 1071.828125
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例客观题完全答对1/4已答4/5主观题待批改逐题复盘筛选结果 1 / 3 · 全卷第 1 题已冻结 · 只读全部错题 / 漏选收藏待评 / 待核已对错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。收起答题卡124共享材料 · 1合成示例示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。服务分类上期本期社区服务1013预约服务55流动服务46其他服务22社区社区本期流动流动本期1. 单选题错误标记根据材料，二季度末社区服务网点较上期增加多少？A2 万家B3 万家C4 万家D5 万家正确答案 B你的答案 A解析根据共享材料核对信息并计算，示例题答案如上。1 / 3",
+        "text": "题库、作答及报告 · 交互原型\n错题解析\n只读复盘\n\n资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例\n\n客观题完全答对\n1/4\n已答\n4/5\n主观题\n待批改\n逐题复盘\n筛选结果 1 / 3 · 全卷第 1 题\n已冻结 · 只读\n全部\n错题 / 漏选\n收藏\n待评 / 待核\n已对\n\n错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。\n\n收起答题卡\n1\n2\n4\n共享材料 · 1\n合成示例\n\n示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。\n\n服务分类\t上期\t本期\n社区服务\t10\t13\n预约服务\t5\t5\n流动服务\t4\t6\n其他服务\t2\t2\n社区\n社区本期\n流动\n流动本期\n1. 单选题错误\n标记\n根据材料，二季度末社区服务网点较上期增加多少？\nA\n2 万家\nB\n3 万家\nC\n4 万家\nD\n5 万家\n正确答案\nB\n你的答案\nA\n解析\n\n根据共享材料核对信息并计算，示例题答案如上。\n\n1 / 3",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "收起材料",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "全部",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "错题 / 漏选",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待评 / 待核",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已对",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收起答题卡",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 1 题 · 错误",
+            "text": "1",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 2 题 · 漏选",
+            "text": "2",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 4 题 · 未作答",
+            "text": "4",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "标记",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "A 2 万家，你的答案，错误",
+            "text": "A2 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "B 3 万家，正确答案",
+            "text": "B3 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "C 4 万家",
+            "text": "C4 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "D 5 万家",
+            "text": "D5 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "上一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "下一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-50-4",
+      "theme": "dark",
+      "kind": "reference",
+      "file": "Web-50-4-dark-reference.png",
+      "sha256": "becba300ec6ccc605012feb63d0b446c48d455983b430af4be47ddbcf6163198",
+      "width": 1179,
+      "height": 676,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 676,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "eacd6a59258f7569a2d11bdc588a5331efea4a8fa090038b3edb463fb59f029a",
+      "state": {
+        "route": "/?view=Web-50-4#case/fenbi",
+        "title": "普通作答",
+        "source": "LearningExam / AnswerBlock",
+        "theme": "dark theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 675.28125
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "资料分析 · 客观卷示例 · 客观题 · 合成题型示例共享材料 · 1合成示例示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。服务分类上期本期社区服务1013预约服务55流动服务46其他服务22社区社区本期流动流动本期1. 单选题标记根据材料，二季度末社区服务网点较上期增加多少？A2 万家B3 万家C4 万家D5 万家1 / 4",
+        "text": "题库、作答及报告 · 交互原型\n普通作答\n交卷\n\n资料分析 · 客观卷示例 · 客观题 · 合成题型示例\n\n共享材料 · 1\n合成示例\n\n示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。\n\n服务分类\t上期\t本期\n社区服务\t10\t13\n预约服务\t5\t5\n流动服务\t4\t6\n其他服务\t2\t2\n社区\n社区本期\n流动\n流动本期\n1. 单选题\n标记\n根据材料，二季度末社区服务网点较上期增加多少？\nA\n2 万家\nB\n3 万家\nC\n4 万家\nD\n5 万家\n1 / 4",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "收起材料",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "答题卡",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "开启计时",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "交卷",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "标记",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "A2 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "B3 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "C4 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "D5 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "上一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "下一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-51-5",
+      "theme": "dark",
+      "kind": "reference",
+      "file": "Web-51-5-dark-reference.png",
+      "sha256": "a7bdd57be8ff379c215d55e1623fb73cc33f7220b0be8a830c6a695cd7b0b1cd",
+      "width": 1179,
+      "height": 681,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 681,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "bac90dff9e5687e2a87106708bde7a91fd83708b49a14488897369d2824735d5",
+      "state": {
+        "route": "/?view=Web-51-5#case/fenbi",
+        "title": "混合卷练习",
+        "source": "LearningExam / AnswerBlock / PrivatePageUploader",
+        "theme": "dark theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 680.46875
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "资料分析 · 混合卷示例 · 混合题型 · 合成题型示例共享材料 · 1合成示例示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。服务分类上期本期社区服务1013预约服务55流动服务46其他服务22社区社区本期流动流动本期5. 主观题标记根据材料，简述提高公共服务可及性的两条建议（限 200 字）。答题原稿材料摘录提纲0 / 200 字 · 含标点本地草稿5 / 5交卷",
+        "text": "题库、作答及报告 · 交互原型\n混合卷练习\n交卷\n\n资料分析 · 混合卷示例 · 混合题型 · 合成题型示例\n\n共享材料 · 1\n合成示例\n\n示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。\n\n服务分类\t上期\t本期\n社区服务\t10\t13\n预约服务\t5\t5\n流动服务\t4\t6\n其他服务\t2\t2\n社区\n社区本期\n流动\n流动本期\n5. 主观题\n标记\n根据材料，简述提高公共服务可及性的两条建议（限 200 字）。\n答题\n原稿\n材料摘录\n提纲\n0 / 200 字 · 含标点\n本地草稿\n5 / 5\n交卷",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "收起材料",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "答题卡",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "开启计时",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "交卷",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "标记",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "答题",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "原稿",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "材料摘录",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "提纲",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "TEXTAREA",
+            "aria": "主观题答案",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "上一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "交卷",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-54-8",
+      "theme": "dark",
+      "kind": "default",
+      "file": "Web-54-8-dark-default.png",
+      "sha256": "4256abc2c9e69d784f36a1a3904b9e1a5d105e120f4b53515ef39164c3c2a16c",
+      "width": 1179,
+      "height": 1018,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 1018,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "5724262da8b05381389fdf9b7d50a9aa849e9a81691caf45435b0c9265e6e8ca",
+      "state": {
+        "route": "/?view=Web-54-8#case/fenbi",
+        "title": "全卷解析",
+        "source": "LearningReport / ReviewPane",
+        "theme": "dark theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 1016.640625
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例客观题完全答对1/4已答4/5主观题待批改逐题复盘第 1 题，共 5 题已冻结 · 只读全部错题 / 漏选收藏待评 / 待核已对错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。展开答题卡共享材料 · 1合成示例示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。服务分类上期本期社区服务1013预约服务55流动服务46其他服务22社区社区本期流动流动本期1. 单选题错误标记根据材料，二季度末社区服务网点较上期增加多少？A2 万家B3 万家C4 万家D5 万家正确答案 B你的答案 A解析根据共享材料核对信息并计算，示例题答案如上。1 / 5",
+        "text": "题库、作答及报告 · 交互原型\n全卷解析\n只读复盘\n\n资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例\n\n客观题完全答对\n1/4\n已答\n4/5\n主观题\n待批改\n逐题复盘\n第 1 题，共 5 题\n已冻结 · 只读\n全部\n错题 / 漏选\n收藏\n待评 / 待核\n已对\n\n错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。\n\n展开答题卡\n共享材料 · 1\n合成示例\n\n示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。\n\n服务分类\t上期\t本期\n社区服务\t10\t13\n预约服务\t5\t5\n流动服务\t4\t6\n其他服务\t2\t2\n社区\n社区本期\n流动\n流动本期\n1. 单选题错误\n标记\n根据材料，二季度末社区服务网点较上期增加多少？\nA\n2 万家\nB\n3 万家\nC\n4 万家\nD\n5 万家\n正确答案\nB\n你的答案\nA\n解析\n\n根据共享材料核对信息并计算，示例题答案如上。\n\n1 / 5",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "收起材料",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "全部",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "错题 / 漏选",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待评 / 待核",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已对",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "展开答题卡",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "标记",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "A 2 万家，你的答案，错误",
+            "text": "A2 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "B 3 万家，正确答案",
+            "text": "B3 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "C 4 万家",
+            "text": "C4 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "D 5 万家",
+            "text": "D5 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "上一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "下一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-54-8",
+      "theme": "dark",
+      "kind": "reference-grid",
+      "file": "Web-54-8-dark-reference-grid.png",
+      "sha256": "1bb27c25b235c1dded7d613cb1146ecd0967e0532a9b6d65f0ba2a4d78640dda",
+      "width": 1179,
+      "height": 1073,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 1073,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "8700d8dd1a29220aafb4e39e18ffbf6c6681aaa1483cc04cd93afef1a78464d1",
+      "state": {
+        "route": "/?view=Web-54-8#case/fenbi",
+        "title": "全卷解析",
+        "source": "LearningReport / ReviewPane",
+        "theme": "dark theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 1071.828125
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例客观题完全答对1/4已答4/5主观题待批改逐题复盘第 1 题，共 5 题已冻结 · 只读全部错题 / 漏选收藏待评 / 待核已对错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。收起答题卡12345共享材料 · 1合成示例示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。服务分类上期本期社区服务1013预约服务55流动服务46其他服务22社区社区本期流动流动本期1. 单选题错误标记根据材料，二季度末社区服务网点较上期增加多少？A2 万家B3 万家C4 万家D5 万家正确答案 B你的答案 A解析根据共享材料核对信息并计算，示例题答案如上。1 / 5",
+        "text": "题库、作答及报告 · 交互原型\n全卷解析\n只读复盘\n\n资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例\n\n客观题完全答对\n1/4\n已答\n4/5\n主观题\n待批改\n逐题复盘\n第 1 题，共 5 题\n已冻结 · 只读\n全部\n错题 / 漏选\n收藏\n待评 / 待核\n已对\n\n错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。\n\n收起答题卡\n1\n2\n3\n4\n5\n共享材料 · 1\n合成示例\n\n示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。\n\n服务分类\t上期\t本期\n社区服务\t10\t13\n预约服务\t5\t5\n流动服务\t4\t6\n其他服务\t2\t2\n社区\n社区本期\n流动\n流动本期\n1. 单选题错误\n标记\n根据材料，二季度末社区服务网点较上期增加多少？\nA\n2 万家\nB\n3 万家\nC\n4 万家\nD\n5 万家\n正确答案\nB\n你的答案\nA\n解析\n\n根据共享材料核对信息并计算，示例题答案如上。\n\n1 / 5",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "收起材料",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "全部",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "错题 / 漏选",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待评 / 待核",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已对",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收起答题卡",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 1 题 · 错误",
+            "text": "1",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 2 题 · 漏选",
+            "text": "2",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 3 题 · 正确",
+            "text": "3",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 4 题 · 未作答",
+            "text": "4",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 5 题 · 待人工评分",
+            "text": "5",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "标记",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "A 2 万家，你的答案，错误",
+            "text": "A2 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "B 3 万家，正确答案",
+            "text": "B3 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "C 4 万家",
+            "text": "C4 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "D 5 万家",
+            "text": "D5 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "上一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "下一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-55-9",
+      "theme": "dark",
+      "kind": "default",
+      "file": "Web-55-9-dark-default.png",
+      "sha256": "3679565a300b66dedc530c8fa80b447a5c4c060cafa446add1615538edf1ac3f",
+      "width": 1179,
+      "height": 1018,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 1018,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "93a3e6bb86bfb15405434cf9c2d7179b9c6c71d935939b3aa01d312bf7dd7e06",
+      "state": {
+        "route": "/?view=Web-55-9#case/fenbi",
+        "title": "错题解析",
+        "source": "LearningStudy / ReviewPane",
+        "theme": "dark theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 1016.640625
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例客观题完全答对1/4已答4/5主观题待批改逐题复盘筛选结果 1 / 3 · 全卷第 1 题已冻结 · 只读全部错题 / 漏选收藏待评 / 待核已对错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。展开答题卡共享材料 · 1合成示例示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。服务分类上期本期社区服务1013预约服务55流动服务46其他服务22社区社区本期流动流动本期1. 单选题错误标记根据材料，二季度末社区服务网点较上期增加多少？A2 万家B3 万家C4 万家D5 万家正确答案 B你的答案 A解析根据共享材料核对信息并计算，示例题答案如上。1 / 3",
+        "text": "题库、作答及报告 · 交互原型\n错题解析\n只读复盘\n\n资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例\n\n客观题完全答对\n1/4\n已答\n4/5\n主观题\n待批改\n逐题复盘\n筛选结果 1 / 3 · 全卷第 1 题\n已冻结 · 只读\n全部\n错题 / 漏选\n收藏\n待评 / 待核\n已对\n\n错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。\n\n展开答题卡\n共享材料 · 1\n合成示例\n\n示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。\n\n服务分类\t上期\t本期\n社区服务\t10\t13\n预约服务\t5\t5\n流动服务\t4\t6\n其他服务\t2\t2\n社区\n社区本期\n流动\n流动本期\n1. 单选题错误\n标记\n根据材料，二季度末社区服务网点较上期增加多少？\nA\n2 万家\nB\n3 万家\nC\n4 万家\nD\n5 万家\n正确答案\nB\n你的答案\nA\n解析\n\n根据共享材料核对信息并计算，示例题答案如上。\n\n1 / 3",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "收起材料",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "全部",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "错题 / 漏选",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待评 / 待核",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已对",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "展开答题卡",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "标记",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "A 2 万家，你的答案，错误",
+            "text": "A2 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "B 3 万家，正确答案",
+            "text": "B3 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "C 4 万家",
+            "text": "C4 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "D 5 万家",
+            "text": "D5 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "上一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "下一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-55-9",
+      "theme": "dark",
+      "kind": "reference-grid",
+      "file": "Web-55-9-dark-reference-grid.png",
+      "sha256": "d46ce67395ccf63ed2a780f8c0e8375bf989896a0a7374020e605ca0eb3e5287",
+      "width": 1179,
+      "height": 1073,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 1073,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "a8852a8797c822837912a50fce7dfa046e29bad2a3eaf42913f7a7b524649d07",
+      "state": {
+        "route": "/?view=Web-55-9#case/fenbi",
+        "title": "错题解析",
+        "source": "LearningStudy / ReviewPane",
+        "theme": "dark theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 1071.828125
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例客观题完全答对1/4已答4/5主观题待批改逐题复盘筛选结果 1 / 3 · 全卷第 1 题已冻结 · 只读全部错题 / 漏选收藏待评 / 待核已对错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。收起答题卡124共享材料 · 1合成示例示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。服务分类上期本期社区服务1013预约服务55流动服务46其他服务22社区社区本期流动流动本期1. 单选题错误标记根据材料，二季度末社区服务网点较上期增加多少？A2 万家B3 万家C4 万家D5 万家正确答案 B你的答案 A解析根据共享材料核对信息并计算，示例题答案如上。1 / 3",
+        "text": "题库、作答及报告 · 交互原型\n错题解析\n只读复盘\n\n资料分析 · 冻结合成答卷 · 混合题型 · 合成题型示例\n\n客观题完全答对\n1/4\n已答\n4/5\n主观题\n待批改\n逐题复盘\n筛选结果 1 / 3 · 全卷第 1 题\n已冻结 · 只读\n全部\n错题 / 漏选\n收藏\n待评 / 待核\n已对\n\n错题筛选包含已判错误、漏选及未作答；主观题待人工评分不计错。\n\n收起答题卡\n1\n2\n4\n共享材料 · 1\n合成示例\n\n示例城市持续推进公共服务设施完善。二季度末，社区服务点从 10 万家增加到 13 万家，流动服务点从 4 万家增加到 6 万家；预约服务与其他服务数量保持不变。\n\n服务分类\t上期\t本期\n社区服务\t10\t13\n预约服务\t5\t5\n流动服务\t4\t6\n其他服务\t2\t2\n社区\n社区本期\n流动\n流动本期\n1. 单选题错误\n标记\n根据材料，二季度末社区服务网点较上期增加多少？\nA\n2 万家\nB\n3 万家\nC\n4 万家\nD\n5 万家\n正确答案\nB\n你的答案\nA\n解析\n\n根据共享材料核对信息并计算，示例题答案如上。\n\n1 / 3",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "收起材料",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "全部",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "错题 / 漏选",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待评 / 待核",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已对",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收起答题卡",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 1 题 · 错误",
+            "text": "1",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 2 题 · 漏选",
+            "text": "2",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "第 4 题 · 未作答",
+            "text": "4",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "标记",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "A 2 万家，你的答案，错误",
+            "text": "A2 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "B 3 万家，正确答案",
+            "text": "B3 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "C 4 万家",
+            "text": "C4 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "D 5 万家",
+            "text": "D5 万家",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "上一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "下一题",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    }
+  ],
+  "checks": [
+    "route Web-50-4 light",
+    "theme light",
+    "ordinary objective 1/4",
+    "route Web-51-5 light",
+    "theme light",
+    "mixed focused subjective 5/5",
+    "mixed reaches fill",
+    "mixed draft unchanged",
+    "route Web-54-8 light",
+    "theme light",
+    "read-only filter all",
+    "route Web-55-9 light",
+    "theme light",
+    "read-only filter wrong",
+    "wrong filter next partial",
+    "wrong filter skips correct, ends at blank",
+    "pending not wrong; original read-only",
+    "favorite frozen fixture",
+    "original wrong remains",
+    "route Web-50-4 dark",
+    "theme dark",
+    "ordinary objective 1/4",
+    "route Web-51-5 dark",
+    "theme dark",
+    "mixed focused subjective 5/5",
+    "mixed reaches fill",
+    "mixed draft unchanged",
+    "route Web-54-8 dark",
+    "theme dark",
+    "read-only filter all",
+    "route Web-55-9 dark",
+    "theme dark",
+    "read-only filter wrong",
+    "wrong filter next partial",
+    "wrong filter skips correct, ends at blank",
+    "pending not wrong; original read-only",
+    "favorite frozen fixture",
+    "original wrong remains"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "strictAccepted": false
+}
