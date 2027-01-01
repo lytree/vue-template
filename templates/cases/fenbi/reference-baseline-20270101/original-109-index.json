@@ -1,0 +1,656 @@
+[
+  {
+    "id": "Android-0-0",
+    "platform": "Android",
+    "view": "题库与作答 → 学习首页",
+    "referenceSize": "dark 1179x2189;light 1179x2189"
+  },
+  {
+    "id": "Android-1-1",
+    "platform": "Android",
+    "view": "题库与作答 → 整卷列表",
+    "referenceSize": "dark 1179x2189;light 1179x2189"
+  },
+  {
+    "id": "Android-2-2",
+    "platform": "Android",
+    "view": "题库与作答 → 试卷详情",
+    "referenceSize": "dark 1179x709;light 1179x709"
+  },
+  {
+    "id": "Android-3-3",
+    "platform": "Android",
+    "view": "题库与作答 → 普通答题",
+    "referenceSize": "dark 1179x721;light 1179x721"
+  },
+  {
+    "id": "Android-4-4",
+    "platform": "Android",
+    "view": "题库与作答 → 材料左右分屏",
+    "referenceSize": "dark 1179x721;light 1179x721"
+  },
+  {
+    "id": "Android-5-5",
+    "platform": "Android",
+    "view": "题库与作答 → 单选题",
+    "referenceSize": "dark 1179x721;light 1179x721"
+  },
+  {
+    "id": "Android-6-6",
+    "platform": "Android",
+    "view": "题库与作答 → 多选题",
+    "referenceSize": "dark 1179x721;light 1179x721"
+  },
+  {
+    "id": "Android-7-7",
+    "platform": "Android",
+    "view": "题库与作答 → 判断题",
+    "referenceSize": "dark 1179x721;light 1179x721"
+  },
+  {
+    "id": "Android-8-8",
+    "platform": "Android",
+    "view": "题库与作答 → 填空题",
+    "referenceSize": "dark 1179x721;light 1179x721"
+  },
+  {
+    "id": "Android-9-9",
+    "platform": "Android",
+    "view": "题库与作答 → 主观题录入",
+    "referenceSize": "dark 1179x721;light 1179x721"
+  },
+  {
+    "id": "Android-10-10",
+    "platform": "Android",
+    "view": "题库与作答 → 混合卷练习",
+    "referenceSize": "dark 1179x721;light 1179x721"
+  },
+  {
+    "id": "Android-11-11",
+    "platform": "Android",
+    "view": "题库与作答 → 答题卡",
+    "referenceSize": "dark 1179x695;light 1179x695"
+  },
+  {
+    "id": "Android-12-12",
+    "platform": "Android",
+    "view": "题库与作答 → 交卷确认",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Android-13-13",
+    "platform": "Android",
+    "view": "题库与作答 → 标注",
+    "referenceSize": "dark 1179x673;light 1179x673"
+  },
+  {
+    "id": "Android-14-14",
+    "platform": "Android",
+    "view": "题库与作答 → 解析首页",
+    "referenceSize": "dark 1179x929;light 1179x929"
+  },
+  {
+    "id": "Android-15-15",
+    "platform": "Android",
+    "view": "题库与作答 → 解析左右分屏",
+    "referenceSize": "dark 1179x929;light 1179x929"
+  },
+  {
+    "id": "Android-16-16",
+    "platform": "Android",
+    "view": "题库与作答 → 错题解析",
+    "referenceSize": "dark 1179x929;light 1179x929"
+  },
+  {
+    "id": "Android-17-17",
+    "platform": "Android",
+    "view": "题库与作答 → 成绩报告",
+    "referenceSize": "dark 1179x784;light 1179x784"
+  },
+  {
+    "id": "Android-18-18",
+    "platform": "Android",
+    "view": "题库与作答 → 原稿查看",
+    "referenceSize": "dark 1179x956;light 1179x956"
+  },
+  {
+    "id": "Android-19-19",
+    "platform": "Android",
+    "view": "题库与作答 → 试卷打印预览",
+    "referenceSize": "dark 1179x859;light 1179x859"
+  },
+  {
+    "id": "Android-34-1",
+    "platform": "Android",
+    "view": "题库与作答 → 严格计时",
+    "referenceSize": "dark 1179x799;light 1179x799"
+  },
+  {
+    "id": "Android-35-2",
+    "platform": "Android",
+    "view": "题库与作答 → 主观题原稿管理",
+    "referenceSize": "dark 1179x786;light 1179x786"
+  },
+  {
+    "id": "Android-36-3",
+    "platform": "Android",
+    "view": "题库与作答 → 材料摘录与提纲",
+    "referenceSize": "dark 1179x721;light 1179x721"
+  },
+  {
+    "id": "Android-37-4",
+    "platform": "Android",
+    "view": "题库与作答 → 阅卷与评分",
+    "referenceSize": "dark 1179x1046;light 1179x1046"
+  },
+  {
+    "id": "Android-20-0",
+    "platform": "Android",
+    "view": "学习中心 → 学习中心",
+    "referenceSize": "dark 1179x697;light 1179x697"
+  },
+  {
+    "id": "Android-21-1",
+    "platform": "Android",
+    "view": "学习中心 → 错题本",
+    "referenceSize": "dark 1179x1000;light 1179x1000"
+  },
+  {
+    "id": "Android-22-2",
+    "platform": "Android",
+    "view": "学习中心 → 收藏与笔记",
+    "referenceSize": "dark 1179x1000;light 1179x1000"
+  },
+  {
+    "id": "Android-23-3",
+    "platform": "Android",
+    "view": "学习中心 → 历史记录",
+    "referenceSize": "dark 1179x959;light 1179x959"
+  },
+  {
+    "id": "Android-24-4",
+    "platform": "Android",
+    "view": "学习中心 → 题目搜索",
+    "referenceSize": "dark 1179x673;light 1179x673"
+  },
+  {
+    "id": "Android-25-5",
+    "platform": "Android",
+    "view": "学习中心 → 速算训练",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Android-26-6",
+    "platform": "Android",
+    "view": "学习中心 → 速算复盘",
+    "referenceSize": "dark 1179x785;light 1179x785"
+  },
+  {
+    "id": "Android-27-7",
+    "platform": "Android",
+    "view": "学习中心 → 词语辨析",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Android-28-8",
+    "platform": "Android",
+    "view": "学习中心 → 背诵工作集",
+    "referenceSize": "dark 1179x697;light 1179x697"
+  },
+  {
+    "id": "Android-29-9",
+    "platform": "Android",
+    "view": "学习中心 → 训练列表",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Android-30-10",
+    "platform": "Android",
+    "view": "学习中心 → 词库",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Android-31-11",
+    "platform": "Android",
+    "view": "学习中心 → 思维导图",
+    "referenceSize": "dark 1179x648;light 1179x648"
+  },
+  {
+    "id": "Android-32-12",
+    "platform": "Android",
+    "view": "学习中心 → 学习导出",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Android-38-5",
+    "platform": "Android",
+    "view": "设置与资料 → 设置",
+    "referenceSize": "dark 1179x666;light 1179x666"
+  },
+  {
+    "id": "Android-39-6",
+    "platform": "Android",
+    "view": "设置与资料 → 外观设置",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Android-40-7",
+    "platform": "Android",
+    "view": "设置与资料 → 练习设置",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Android-41-8",
+    "platform": "Android",
+    "view": "设置与资料 → 服务与同步",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Android-42-9",
+    "platform": "Android",
+    "view": "设置与资料 → 数据与备份",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Android-43-10",
+    "platform": "Android",
+    "view": "设置与资料 → 任务与关于",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Android-44-11",
+    "platform": "Android",
+    "view": "设置与资料 → 私有记录迁移",
+    "referenceSize": "dark 1179x695;light 1179x695"
+  },
+  {
+    "id": "Android-45-12",
+    "platform": "Android",
+    "view": "设置与资料 → 讲解回放",
+    "referenceSize": "dark 1179x673;light 1179x673"
+  },
+  {
+    "id": "Web-46-0",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 学习首页",
+    "referenceSize": "dark 1179x1897;light 1179x1897"
+  },
+  {
+    "id": "Web-47-1",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 服务登录",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-48-2",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 试卷详情",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-49-3",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 练习配置",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-50-4",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 普通作答",
+    "referenceSize": "dark 1179x630;light 1179x630"
+  },
+  {
+    "id": "Web-51-5",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 混合卷练习",
+    "referenceSize": "dark 1179x630;light 1179x630"
+  },
+  {
+    "id": "Web-52-6",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 材料左右分屏",
+    "referenceSize": "dark 1179x630;light 1179x630"
+  },
+  {
+    "id": "Web-53-7",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 答题卡与交卷",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-54-8",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 全卷解析",
+    "referenceSize": "dark 1179x796;light 1179x796"
+  },
+  {
+    "id": "Web-55-9",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 错题解析",
+    "referenceSize": "dark 1179x796;light 1179x796"
+  },
+  {
+    "id": "Web-56-10",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 成绩报告",
+    "referenceSize": "dark 1179x699;light 1179x699"
+  },
+  {
+    "id": "Web-57-11",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 学习记录",
+    "referenceSize": "dark 1179x734;light 1179x734"
+  },
+  {
+    "id": "Web-58-12",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 错题与收藏",
+    "referenceSize": "dark 1179x853;light 1179x853"
+  },
+  {
+    "id": "Web-59-13",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 速算",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-60-14",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 速算回放",
+    "referenceSize": "dark 1179x652;light 1179x652"
+  },
+  {
+    "id": "Web-61-15",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 词语辨析",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-62-16",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 背诵工作集",
+    "referenceSize": "dark 1179x624;light 1179x624"
+  },
+  {
+    "id": "Web-63-17",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 背诵练习",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-64-18",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 学习导出",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-65-19",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 图推图片工具",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-66-20",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 立体图形",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-67-21",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 复杂静态模型",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-68-22",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 设置及同步",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-70-1",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 严格计时",
+    "referenceSize": "dark 1179x698;light 1179x698"
+  },
+  {
+    "id": "Web-71-2",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 主观题原稿上传",
+    "referenceSize": "dark 1179x667;light 1179x667"
+  },
+  {
+    "id": "Web-72-3",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 材料摘录与提纲",
+    "referenceSize": "dark 1179x630;light 1179x630"
+  },
+  {
+    "id": "Web-73-4",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 人工评分及建议",
+    "referenceSize": "dark 1179x955;light 1179x955"
+  },
+  {
+    "id": "Web-74-5",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 评分任务",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "Web-76-7",
+    "platform": "学习 Web / 桌面",
+    "view": "题库、作答及报告 → 桌面迁移与恢复",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-77-0",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 套卷工作台",
+    "referenceSize": "dark 1179x1897;light 1179x1897"
+  },
+  {
+    "id": "-78-1",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 试卷编辑工作台",
+    "referenceSize": "dark 1179x812;light 1179x812"
+  },
+  {
+    "id": "-79-2",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 共享材料编辑",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-80-3",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 整卷单独预览",
+    "referenceSize": "dark 1179x832;light 1179x832"
+  },
+  {
+    "id": "-81-4",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 导入试卷",
+    "referenceSize": "dark 1179x687;light 1179x687"
+  },
+  {
+    "id": "-82-5",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 试卷设置",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-83-6",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 试卷统计",
+    "referenceSize": "dark 1179x666;light 1179x666"
+  },
+  {
+    "id": "-84-7",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 完整性检查",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-85-8",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 查重",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-86-9",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 材料分组",
+    "referenceSize": "dark 1179x687;light 1179x687"
+  },
+  {
+    "id": "-87-10",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 资源文件",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-88-11",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 题目搜索",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-89-12",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 试卷导出",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-90-13",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 背诵工作集管理",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-91-14",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 词条编辑",
+    "referenceSize": "dark 1179x687;light 1179x687"
+  },
+  {
+    "id": "-92-15",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 导图编辑",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-93-16",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 立体模型编辑",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-94-17",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 向量图与模型请求",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-95-18",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 主观题评分规则",
+    "referenceSize": "dark 1179x933;light 1179x933"
+  },
+  {
+    "id": "-96-19",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 答题记录与统计",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-97-20",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 学习客户端管理",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-98-21",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 评分管理",
+    "referenceSize": "dark 1179x955;light 1179x955"
+  },
+  {
+    "id": "-99-22",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 私有答卷交换",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-100-23",
+    "platform": "编辑后台",
+    "view": "题库编辑 → 任务中心与版本",
+    "referenceSize": "dark 1179x620;light 1179x620"
+  },
+  {
+    "id": "-101-0",
+    "platform": "讲解工具",
+    "view": "讲题及标注 → 讲解编辑",
+    "referenceSize": "dark 1194x620;light 1194x620"
+  },
+  {
+    "id": "-102-1",
+    "platform": "讲解工具",
+    "view": "讲题及标注 → 独立整卷讲解",
+    "referenceSize": "dark 1194x620;light 1194x620"
+  },
+  {
+    "id": "-103-2",
+    "platform": "讲解工具",
+    "view": "讲题及标注 → 试卷下拉白板",
+    "referenceSize": "dark 1194x620;light 1194x620"
+  },
+  {
+    "id": "-104-3",
+    "platform": "讲解工具",
+    "view": "讲题及标注 → PPT 放映浮动工具",
+    "referenceSize": "dark 1194x620;light 1194x620"
+  },
+  {
+    "id": "-105-4",
+    "platform": "讲解工具",
+    "view": "讲题及标注 → PPT 工具颜色面板",
+    "referenceSize": "dark 1194x620;light 1194x620"
+  },
+  {
+    "id": "-106-5",
+    "platform": "讲解工具",
+    "view": "讲题及标注 → PPT 托盘菜单",
+    "referenceSize": "dark 1194x620;light 1194x620"
+  },
+  {
+    "id": "-107-0",
+    "platform": "管理端",
+    "view": "Windows 服务管理 → 服务概览",
+    "referenceSize": "dark 1194x620;light 1194x620"
+  },
+  {
+    "id": "-108-1",
+    "platform": "管理端",
+    "view": "Windows 服务管理 → 数据导入",
+    "referenceSize": "dark 1194x687;light 1194x687"
+  },
+  {
+    "id": "-109-2",
+    "platform": "管理端",
+    "view": "Windows 服务管理 → 结构化日志",
+    "referenceSize": "dark 1194x620;light 1194x620"
+  },
+  {
+    "id": "-110-3",
+    "platform": "管理端",
+    "view": "Windows 服务管理 → 服务设置",
+    "referenceSize": "dark 1194x620;light 1194x620"
+  },
+  {
+    "id": "-111-4",
+    "platform": "管理端",
+    "view": "Windows 服务管理 → 关于",
+    "referenceSize": "dark 1194x620;light 1194x620"
+  }
+]
