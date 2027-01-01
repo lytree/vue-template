@@ -11,13 +11,13 @@ describe('Fenbi Android settings source-specific designs',()=>{
  it('gallery routes settings home and both subpages and preserves changes on return',async()=>{
   const w=mount(Fenbi)
   await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='设置')!.trigger('click')
-  expect(w.get('[data-android-settings=home]').exists()).toBe(true)
+  expect(w.find('[data-android-settings=home]').exists()).toBe(true)
   await w.findAll('.fb-as-row').find(b=>b.text().startsWith('外观与阅读'))!.trigger('click')
-  expect(w.get('[data-android-settings=appearance]').exists()).toBe(true)
+  expect(w.find('[data-android-settings=appearance]').exists()).toBe(true)
   await w.find('.fb-as-row').trigger('click');await click(w,'小');await click(w,'返回设置')
   expect(w.get('[data-android-settings=home]').text()).toContain('字号 小')
   await w.findAll('.fb-as-row').find(b=>b.text().startsWith('复习偏好'))!.trigger('click')
-  expect(w.get('[data-android-settings=review]').exists()).toBe(true);w.unmount()
+  expect(w.find('[data-android-settings=review]').exists()).toBe(true);w.unmount()
  })
  it('home groups actual summaries, routes to appearance and review separately',async()=>{
   const demo=reactive(createAndroidSettingsDemo());demo.font='大';demo.multi=false;demo.practice=true

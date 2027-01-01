@@ -7,7 +7,7 @@ import {validateLocalMesh,type LocalMesh} from './visual-review-pure/visual-loca
 import {meshWireframe} from './visual-review-pure/visual-mesh-review'
 import {operations,validateVectorScene,vectorFrame,vectorMatchesQuestion,type VectorElement,type VectorScene,type Operation} from './visual-review-pure/visual-vector'
 import './editor-visual-designs.css'
-const props={screen:{type:Object as PropType<Screen>,required:true}}
+const props={screen:{type:Object as PropType<Screen>,required:true}} as const
 const names:Record<ConvexSolidKind,string>={tetrahedron:'四面体','triangular-prism':'三棱柱','square-pyramid':'四棱锥',octahedron:'八面体'}
 const range=(label:string,value:number,min:number,max:number,fn:(n:number)=>void)=><label class="fb-ev-field">{label}<input aria-label={label} type="range" min={min} max={max} value={value} onInput={e=>fn(Number((e.target as HTMLInputElement).value))}/></label>
 const orthDemo={target:[[0,0,0],[1,0,0],[0,1,0]],pieces:[{id:'A',cells:[[0,0,0],[1,0,0]],quarterTurns:0,offset:[0,0,0]},{id:'B',cells:[[0,0,0]],quarterTurns:0,offset:[0,1,0]}]}

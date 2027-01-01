@@ -25,6 +25,6 @@ describe('Fenbi Android study center and export',()=>{
   await w.get('[aria-label="合成导出服务能力"]').setValue('limited');expect(btn(w,'A4 对折默写纸（不可用）').attributes('disabled')).toBeDefined();w.unmount()
  })
  it('gallery routes two dedicated Android views',async()=>{
-  const w=mount(Fenbi);await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='学习中心')!.trigger('click');expect(w.get('[data-candidate=android-study-center]').exists()).toBe(true);await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='学习导出')!.trigger('click');expect(w.get('[data-candidate=android-study-export]').exists()).toBe(true);w.unmount()
+  const w=mount(Fenbi);await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='学习中心')!.trigger('click');expect(w.find('[data-candidate=android-study-center]').exists()).toBe(true);await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='学习导出')!.trigger('click');expect(w.find('[data-candidate=android-study-export]').exists()).toBe(true);w.unmount()
  })
 })

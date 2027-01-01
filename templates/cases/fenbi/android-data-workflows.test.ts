@@ -17,6 +17,6 @@ describe('Android settings data/about and private transfer dedicated designs',()
  })
  it('about shows source-matched static page, no fictional independent task queue; actual gallery routes all three',async()=>{
   const about=mount(AndroidAboutWorkflow,{props:{screen:screen('Android-43-10'),navigate:()=>{}}});expect(about.text()).toContain('版本号');expect(about.text()).toContain('并非独立任务中心');about.unmount()
-  const w=mount(Fenbi);for(const [title,mode] of [['数据与备份','android-data-backup'],['任务与关于','android-about'],['私有记录迁移','android-private-transfer']]){await w.findAll('.fb-index .fb-navitem').find(b=>b.text()===title)!.trigger('click');expect(w.get('[data-candidate="'+mode+'"]').exists()).toBe(true)}w.unmount()
+  const w=mount(Fenbi);for(const [title,mode] of [['数据与备份','android-data-backup'],['任务与关于','android-about'],['私有记录迁移','android-private-transfer']]){await w.findAll('.fb-index .fb-navitem').find(b=>b.text()===title)!.trigger('click');expect(w.find('[data-candidate="'+mode+'"]').exists()).toBe(true)}w.unmount()
  })
 })

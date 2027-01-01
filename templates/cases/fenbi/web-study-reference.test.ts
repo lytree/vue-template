@@ -21,7 +21,7 @@ describe('Web stable study reference views',()=>{
   expect(mixed.get('[aria-label="主观题答案"]').attributes('disabled')).toBeUndefined()
   await mixed.get('[aria-label="主观题答案"]').setValue('合成草稿')
   await mixed.get('[aria-label="上一题"]').trigger('click')
-  expect(mixed.get('[aria-label="填空答案"]').exists()).toBe(true)
+  expect(mixed.find('[aria-label="填空答案"]').exists()).toBe(true)
   await mixed.get('[aria-label="下一题"]').trigger('click')
   expect((mixed.get('[aria-label="主观题答案"]').element as HTMLTextAreaElement).value).toBe('合成草稿')
   mixed.unmount()

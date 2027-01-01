@@ -4,7 +4,7 @@ import type {Screen} from './catalog'
 import './web-transfer-designs.css'
 type Gate='closed'|'sample'|'changed'
 type Result='none'|'ready'|'already'|'conflict'|'expired'|'unsupported'
-const props={screen:{type:Object as PropType<Screen>,required:true}}
+const props={screen:{type:Object as PropType<Screen>,required:true}} as const
 const gateSelect=(v:Gate,fn:(next:Gate)=>void)=><label class="fb-transfer-field">合成能力状态<select aria-label="合成迁移能力" value={v} onChange={e=>fn((e.target as HTMLSelectElement).value as Gate)}><option value="closed">正式能力未开放</option><option value="sample">合成条件已符合</option><option value="changed">模拟账号或中心变化</option></select></label>
 const resultNames:Record<Result,string>={none:'未预检',ready:'合成预检通过',already:'合成相同记录或页面已存在',conflict:'合成冲突 / 校验失败',expired:'合成预检已过期',unsupported:'目标尚不支持扩展学习包'}
 const choice=(label:string,id:Result,fn:(r:Result)=>void)=>button(label,()=>fn(id))

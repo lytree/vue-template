@@ -1,5 +1,5 @@
 import {computed,defineComponent,ref,type PropType} from 'vue'
-import {BookOpen,ChevronRight,Clock,RefreshCw} from '@lucide/vue'
+import {ChevronRight,RefreshCw} from '@lucide/vue'
 import type {Screen} from './catalog'
 import {button,empty,frame,ic} from './workflows'
 import './drill-workflows.css'
@@ -22,7 +22,6 @@ type Mode='self-assessment'|'choice'|'mixed'
 type Task={kind:'self';word:Word}|{kind:'choice';choice:Choice}
 type Item={kind:'self';word:Word;value:'known'|'unsure'}|{kind:'choice';choice:Choice;selected:string|null}
 type History={id:number;group:Group;mode:Mode;items:Item[]}
-const modes:Record<Mode,string>={'self-assessment':'揭示自评',choice:'选词练习',mixed:'混合练习'}
 const completed=(items:Item[])=>items.filter(row=>row.kind==='self'||row.selected!==null).length
 const objective=(items:Item[])=>items.filter((row):row is Extract<Item,{kind:'choice'}>=>row.kind==='choice'&&row.selected!==null)
 const stats=(items:Item[])=>({count:completed(items),known:items.filter(x=>x.kind==='self'&&x.value==='known').length,unsure:items.filter(x=>x.kind==='self'&&x.value==='unsure').length,answered:objective(items).length,correct:objective(items).filter(x=>x.selected===x.choice.correct).length})

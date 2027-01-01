@@ -10,7 +10,7 @@ describe('Fenbi editor recite and mind-map workflows',()=>{
  it('workspace catalogue archive, editing preview and save, unsaved switch guard',async()=>{
   const w=mount(EditorWorkspaceWorkflow,{props:{screen:screen('-90-13')}});await w.findAll('.fb-er-row')[0]!.find('button').trigger('click')
   await w.findAll('.fb-er-row').find(b=>b.text().startsWith('增长率'))!.trigger('click');await w.get('[aria-label="条目正文"]').setValue('新合成正文');expect(w.get('.fb-er-preview').text()).toContain('新合成正文')
-  await click(w,'返回工作集');expect(w.get('[role=dialog]').text()).toContain('尚有未保存');await click(w,'继续编辑');await click(w,'保存合成草稿');await click(w,'返回工作集');expect(w.get('[data-editor-recite=catalog]').exists()).toBe(true)
+  await click(w,'返回工作集');expect(w.get('[role=dialog]').text()).toContain('尚有未保存');await click(w,'继续编辑');await click(w,'保存合成草稿');await click(w,'返回工作集');expect(w.find('[data-editor-recite=catalog]').exists()).toBe(true)
   await click(w,'归档列表');expect(w.text()).toContain('旧目录');await click(w,'取消归档');expect(w.text()).not.toContain('旧目录');w.unmount()
  })
  it('words duplicate name blocked, contrast confirmation and preview invalidated by edits',async()=>{
@@ -21,6 +21,6 @@ describe('Fenbi editor recite and mind-map workflows',()=>{
  })
  it('outline single writer, tree edit reflected in preview, save and reset preserve snapshot and real gallery entries distinct',async()=>{
   const w=mount(EditorMindMapWorkflow,{props:{screen:screen('-92-15')}});await w.get('[aria-label="节点文字"]').setValue('合成更正');expect(w.get('.fb-er-graph').text()).toContain('合成更正');await click(w,'子节点');expect(w.get('.fb-er-graph').text()).toContain('合成新节点');await click(w,'反缩进');await click(w,'保存全部');await w.get('[aria-label="节点文字"]').setValue('另一未保存值');await click(w,'重置全部');await click(w,'确认重置');expect(w.get('.fb-er-graph').text()).not.toContain('另一未保存值');expect(w.get('.fb-er-graph').text()).toContain('合成新节点');w.unmount()
-  const page=mount(Fenbi);await page.findAll('.fb-platforms button').find(b=>b.text()==='编辑后台')!.trigger('click');for(const [title,mode] of [['背诵工作集管理','editor-workspaces'],['词条编辑','editor-words'],['导图编辑','editor-mindmap']]){await page.findAll('.fb-index .fb-navitem').find(b=>b.text()===title)!.trigger('click');expect(page.get('[data-candidate="'+mode+'"]').exists()).toBe(true)}page.unmount()
+  const page=mount(Fenbi);await page.findAll('.fb-platforms button').find(b=>b.text()==='编辑后台')!.trigger('click');for(const [title,mode] of [['背诵工作集管理','editor-workspaces'],['词条编辑','editor-words'],['导图编辑','editor-mindmap']]){await page.findAll('.fb-index .fb-navitem').find(b=>b.text()===title)!.trigger('click');expect(page.find('[data-candidate="'+mode+'"]').exists()).toBe(true)}page.unmount()
  })
 })

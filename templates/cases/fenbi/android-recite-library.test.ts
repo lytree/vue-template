@@ -24,7 +24,7 @@ describe('Android native recite and word library source-specific views',()=>{
   await pick(w,'词库来源','本机词库');expect(w.text()).toContain('共 1 条');w.unmount()
  })
  it('stable catalogue IDs produce distinct dedicated gallery states',async()=>{
-  const w=mount(Fenbi);await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='背诵工作集')!.trigger('click');expect(w.get('[data-android-recite=workspace]').exists()).toBe(true)
-  await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='词库')!.trigger('click');expect(w.get('[data-android-recite=words]').exists()).toBe(true);expect(w.find('[data-android-recite=workspace]').exists()).toBe(false);w.unmount()
+  const w=mount(Fenbi);await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='背诵工作集')!.trigger('click');expect(w.find('[data-android-recite=workspace]').exists()).toBe(true)
+  await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='词库')!.trigger('click');expect(w.find('[data-android-recite=words]').exists()).toBe(true);expect(w.find('[data-android-recite=workspace]').exists()).toBe(false);w.unmount()
  })
 })

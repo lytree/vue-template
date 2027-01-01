@@ -18,14 +18,14 @@ describe('Fenbi Android question search and training directory',()=>{
  })
  it('training handles account/permission/cache states, never leaks previous workspace and independent contrast switch',async()=>{
   const nav:string[]=[];const w=mount(AndroidTrainingDirectory,{props:{screen:screen('Android-29-9'),navigate:t=>nav.push(t)}})
-  await w.findAll('.fb-asd-nav').find(b=>b.text().startsWith('资料分析速记'))!.trigger('click');expect(w.get('[data-workspace-preview]').exists()).toBe(true)
+  await w.findAll('.fb-asd-nav').find(b=>b.text().startsWith('资料分析速记'))!.trigger('click');expect(w.find('[data-workspace-preview]').exists()).toBe(true)
   await w.get('[aria-label="合成服务状态"]').setValue('denied');expect(w.text()).toContain('无访问权限');expect(w.find('[data-workspace-preview]').exists()).toBe(false);expect(w.text()).not.toContain('资料分析速记')
   await w.get('[aria-label="合成服务状态"]').setValue('cache');expect(w.text()).toContain('正在使用本机目录');expect(w.text()).toContain('资料分析速记')
   await w.get('[aria-label="辨析能力可用"]').setValue(false);expect(w.text()).not.toContain('实词对比辨析')
   await w.findAll('.fb-asd-nav').find(b=>b.text().startsWith('速算训练'))!.trigger('click');expect(nav).toEqual(['速算训练']);w.unmount()
  })
  it('the actual gallery stable source IDs route to two different dedicated states',async()=>{
-  const w=mount(Fenbi);await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='题目搜索')!.trigger('click');expect(w.get('[data-android-study=search]').exists()).toBe(true)
-  await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='训练列表')!.trigger('click');expect(w.get('[data-android-study=training]').exists()).toBe(true);expect(w.find('[data-android-study=search]').exists()).toBe(false);w.unmount()
+  const w=mount(Fenbi);await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='题目搜索')!.trigger('click');expect(w.find('[data-android-study=search]').exists()).toBe(true)
+  await w.findAll('.fb-index .fb-navitem').find(b=>b.text()==='训练列表')!.trigger('click');expect(w.find('[data-android-study=training]').exists()).toBe(true);expect(w.find('[data-android-study=search]').exists()).toBe(false);w.unmount()
  })
 })

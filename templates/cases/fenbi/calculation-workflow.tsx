@@ -10,7 +10,7 @@ const groups=[
  ['除法',[['three-by-one-div','三位数除一位数'],['three-by-two-div','三位数除两位数'],['five-by-three-div','五位数除三位数'],['three-by-four-div','三位数除四位数']]],
  ['自定义',[['custom-standard','自定义'],['custom-power','自定义幂运算']]],
 ] as const
-const allKinds:Array<readonly [string,string]>=groups.flatMap(g=>Array.from(g[1]) as Array<readonly [string,string]>)
+const allKinds:Array<readonly [string,string]>=groups.flatMap(g=>Array.from<readonly [string,string]>(g[1]))
 const op=['+','-','×','÷'] as const
 type Op=typeof op[number]
 type Config={first:number;second:number;secondMode:'digits'|'fixed'|'range';fixed:number;min:number;max:number;operators:Op[];base:number;powerMode:'digits'|'range';baseMin:number;baseMax:number;powers:('square'|'cube')[]}

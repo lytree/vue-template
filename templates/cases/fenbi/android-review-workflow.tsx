@@ -1,5 +1,5 @@
 import { computed, defineComponent, nextTick, ref, type PropType } from 'vue'
-import { ChevronLeft, ChevronRight, List, PanelLeft, Star, Pencil, Maximize2 } from '@lucide/vue'
+import { ChevronLeft, ChevronRight, List, Star, Pencil, Maximize2 } from '@lucide/vue'
 import { button, frame, ic } from './workflows'
 import { materialText, materialRows, questionFixtures } from './question-fixtures'
 import type { Screen } from './catalog'

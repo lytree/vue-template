@@ -10,7 +10,7 @@ import type { LocalMesh, MeshPoint, MeshTriangle } from './visual-review-pure/vi
 import './visual-review-workflows.css'
 const choices=['冻结来源有效','缺少来源版本','指纹不匹配','题号不一致','能力关闭'] as const
 type Gate=typeof choices[number]
-const props={screen:{type:Object as PropType<Screen>,required:true}}
+const props={screen:{type:Object as PropType<Screen>,required:true}} as const
 const gateField=(state:Gate,change:(v:Gate)=>void)=><label class="fb-vr-field">合成历史来源状态<select aria-label="历史模型来源状态" value={state} onChange={e=>change((e.target as HTMLSelectElement).value as Gate)}>{choices.map(x=><option>{x}</option>)}</select></label>
 const failure=()=> <p role="status" class="fb-notice">没有与历史题面匹配的冻结来源。保留普通解析，不用当前题图替代历史原图。</p>
 const slider=(label:string,value:number,min:number,max:number,fn:(n:number)=>void,step=1)=><label class="fb-vr-field">{label} {value}<input aria-label={label} type="range" min={min} max={max} step={step} value={value} onInput={e=>fn(Number((e.target as HTMLInputElement).value))}/></label>

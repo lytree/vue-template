@@ -27,7 +27,7 @@ describe('Fenbi Windows management source-mapped flows',()=>{
  })
  it('actual management gallery routes all three dedicated states',async()=>{
   const w=mount(Fenbi);await w.findAll('.fb-platforms button').find(b=>b.text()==='管理端')!.trigger('click')
-  for(const [title,mode] of [['数据导入','import'],['服务设置','settings'],['关于','about']]){await w.findAll('.fb-index .fb-navitem').find(b=>b.text()===title)!.trigger('click');expect(w.get('[data-native-admin="'+mode+'"]').exists()).toBe(true)}
+  for(const [title,mode] of [['数据导入','import'],['服务设置','settings'],['关于','about']]){await w.findAll('.fb-index .fb-navitem').find(b=>b.text()===title)!.trigger('click');expect(w.find('[data-native-admin="'+mode+'"]').exists()).toBe(true)}
   w.unmount()
  })
 })
