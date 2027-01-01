@@ -1,0 +1,9 @@
+.fb-recite-directory .fb-section-label h3,.fb-recite-focus h3{margin:0}
+.fb-recite-space .fb-feature{width:100%;border:0;background:transparent;padding:0;text-align:left;display:flex;align-items:center;gap:12px}
+.fb-recite-space .fb-feature .fb-listlabel{flex:1;min-width:0}
+.fb-recite-space .fb-progress,.fb-recite-focus .fb-progress{margin:12px 0}
+.fb-recite-flash{width:100%;min-height:180px;display:block;text-align:left;color:inherit;cursor:pointer}
+.fb-recite-flash h2{margin-top:0}
+.fb-recite-answer{padding:14px 0;border-top:1px solid var(--fb-line);font-weight:600}
+.fb-recite-focus .fb-actions,.fb-recite-space .fb-actions{flex-wrap:wrap}
+.fb-recite-entries .fb-search{margin:12px 0}
