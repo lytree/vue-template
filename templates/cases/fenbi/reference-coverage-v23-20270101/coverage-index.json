@@ -1,0 +1,2836 @@
+{
+  "scope": "Original 109 stable IDs; proposed coverage, not acceptance",
+  "sourceHead": "85cd8d1d1cafe1a0eab884ab5e8c07b45acc8810",
+  "sourceTree": "97ef591f14ec3b93d6b8fd7415f8d66df69249ed",
+  "originalCsvSha256": "BC379CCD23F8E7698FABD0BF64EDF5318898BDAEBA8B41C34D66B4A751FA864F",
+  "strictProductAccepted": 0,
+  "counts": {
+    "historical-proposed-alternate": 3,
+    "historical-reference-pair": 48,
+    "historical-supplement-reference": 6,
+    "shared-native-state-awaiting-capture": 2,
+    "source-only-awaiting-capture": 50
+  },
+  "finalTargetedPassed": 66.0,
+  "finalTargetedFromV8ThroughV23": 54,
+  "knownInitialFailed": [
+    {
+      "failed": 1,
+      "batch": "V20",
+      "passed": 3,
+      "retestPassed": 4
+    },
+    {
+      "failed": 1,
+      "batch": "V23",
+      "passed": 2,
+      "retestPassed": 3
+    }
+  ],
+  "batches": [
+    {
+      "batch": "V4",
+      "commit": "a1c5503ee81eb47d0083ad1348d5f0004117018a",
+      "record": "reference-supplement-v4-drills/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "Web-59-13",
+        "Web-61-15"
+      ]
+    },
+    {
+      "batch": "V5",
+      "commit": "ba35418c2a07e3232807fb216b503f9249e03911",
+      "record": "reference-supplement-v5-setup-export/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "Web-49-3",
+        "Web-64-18"
+      ]
+    },
+    {
+      "batch": "V6",
+      "commit": "6dff5d7dbbd276caf8218c61e09b9c94e1cb3a7a",
+      "record": "reference-supplement-v6-editor/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "-81-4",
+        "-83-6",
+        "-85-8"
+      ]
+    },
+    {
+      "batch": "V7",
+      "commit": "d142191b0ffc288954e41f7ef0bc180179ffccb3",
+      "record": "reference-supplement-v7-editor-library/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "-86-9",
+        "-87-10",
+        "-88-11"
+      ]
+    },
+    {
+      "batch": "V8",
+      "commit": "c5fb8908f2486b275c5da7ab9a0465d9f4a5419a",
+      "record": "reference-supplement-v8-android-settings/README.md",
+      "finalTargetedPassed": 4,
+      "ids": [
+        "Android-38-5",
+        "Android-39-6",
+        "Android-40-7"
+      ]
+    },
+    {
+      "batch": "V9",
+      "commit": "78e18310e556e0fb8e8cc8a9082dd1b355fd6882",
+      "record": "reference-supplement-v9-android-study/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "Android-24-4",
+        "Android-29-9"
+      ]
+    },
+    {
+      "batch": "V10",
+      "commit": "327bb47b4e1cfdf8df4a9d050f9d5be26fc1602c",
+      "record": "reference-supplement-v10-android-recite/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "Android-28-8",
+        "Android-30-10"
+      ]
+    },
+    {
+      "batch": "V11",
+      "commit": "24ddb9cb6b037b0c7c66af4845424d062cd7f16f",
+      "record": "reference-supplement-v11-android-drills/README.md",
+      "finalTargetedPassed": 6,
+      "ids": [
+        "Android-25-5",
+        "Android-27-7"
+      ]
+    },
+    {
+      "batch": "V12",
+      "commit": "74403381bef7d02855ceccd70789eb79d98fee6a",
+      "record": "reference-supplement-v12-android-review/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "Android-14-14",
+        "Android-15-15",
+        "Android-16-16"
+      ]
+    },
+    {
+      "batch": "V13",
+      "commit": "06455a4ab0cad52439feeb691c60bdc665a21c4f",
+      "record": "reference-supplement-v13-admin-native/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "-108-1",
+        "-110-3",
+        "-111-4"
+      ]
+    },
+    {
+      "batch": "V14",
+      "commit": "ae1a45e655fc270c5e57e5d8289567e98a382a2f",
+      "record": "reference-supplement-v14-android-study-center/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "Android-20-0",
+        "Android-32-12"
+      ]
+    },
+    {
+      "batch": "V15",
+      "commit": "d64d62ea823c949bbaa51c3e09d00df19c5924bf",
+      "record": "reference-supplement-v15-editor-recite/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "-90-13",
+        "-91-14",
+        "-92-15"
+      ]
+    },
+    {
+      "batch": "V16",
+      "commit": "aae72ee4ee740c9e32bc634bd94c6239923a8ff1",
+      "record": "reference-supplement-v16-android-data/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "Android-42-9",
+        "Android-43-10",
+        "Android-44-11"
+      ]
+    },
+    {
+      "batch": "V17",
+      "commit": "b7e83ae1c694b01c3114f7e10ceadc9f8bae45e9",
+      "record": "reference-supplement-v17-android-ink-lesson/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "Android-13-13",
+        "Android-45-12"
+      ]
+    },
+    {
+      "batch": "V18",
+      "commit": "a72c01a0b35cd0375f476acee9d74d75a6f801f9",
+      "record": "reference-supplement-v18-native-ppt/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "-104-3",
+        "-106-5"
+      ]
+    },
+    {
+      "batch": "V19",
+      "commit": "7306aa1dbee17ec149e1bf16ad661bb7a2f73a9d",
+      "record": "reference-supplement-v19-web-visual/README.md",
+      "finalTargetedPassed": 4,
+      "ids": [
+        "Web-65-19",
+        "Web-66-20",
+        "Web-67-21"
+      ]
+    },
+    {
+      "batch": "V20",
+      "commit": "cc830438d0a158e8d757cb5c9cbba6d647b50473",
+      "record": "reference-supplement-v20-android-exam/README.md",
+      "finalTargetedPassed": 4,
+      "ids": [
+        "Android-3-3",
+        "Android-4-4",
+        "Android-5-5",
+        "Android-10-10"
+      ]
+    },
+    {
+      "batch": "V21",
+      "commit": "79fa46d339d2dd64fc806fadbff58d38f7ce3a71",
+      "record": "reference-supplement-v21-mindmap-grading/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "Android-31-11",
+        "Web-74-5"
+      ]
+    },
+    {
+      "batch": "V22",
+      "commit": "b6fc58bd07c71351e698bf721698647724d53ba8",
+      "record": "reference-supplement-v22-web-transfer/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "Web-76-7",
+        "-99-22"
+      ]
+    },
+    {
+      "batch": "V23",
+      "commit": "85cd8d1d1cafe1a0eab884ab5e8c07b45acc8810",
+      "record": "reference-supplement-v23-editor-visual/README.md",
+      "finalTargetedPassed": 3,
+      "ids": [
+        "-93-16",
+        "-94-17"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "Android-0-0",
+      "platform": "Android",
+      "title": "学习首页",
+      "source": "MainActivity / PaperListFragment",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "shared-native-state-awaiting-capture",
+      "evidence": {
+        "sharedGroup": "android-paper-root",
+        "sourceProductCommit": "ebe8c6d006474332456d3d7e0705b2012e69aa6e",
+        "record": "reference-coverage-v23-20270101/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-1-1",
+      "platform": "Android",
+      "title": "整卷列表",
+      "source": "PaperListFragment / PaperTreeAdapter",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "shared-native-state-awaiting-capture",
+      "evidence": {
+        "sharedGroup": "android-paper-root",
+        "sourceProductCommit": "ebe8c6d006474332456d3d7e0705b2012e69aa6e",
+        "record": "reference-coverage-v23-20270101/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-2-2",
+      "platform": "Android",
+      "title": "试卷详情",
+      "source": "PaperDetailActivity",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-2-2.png",
+            "sha256": "011191be416150392560985f0f157dcbb4b24ceb7adb0d1df12983e9b610a94b",
+            "width": 1179,
+            "height": 729,
+            "actualRoute": "/?view=Android-2-2#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-2-2.png",
+            "sha256": "700c750e9bfd51f9114b99f6964d96c6da1f96e5d3c444216546d0fc70fbb369",
+            "width": 1179,
+            "height": 729,
+            "actualRoute": "/?view=Android-2-2#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-3-3",
+      "platform": "Android",
+      "title": "普通答题",
+      "source": "ExamActivity",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V20",
+        "designSource": "cc830438d0a158e8d757cb5c9cbba6d647b50473",
+        "record": "reference-supplement-v20-android-exam/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-4-4",
+      "platform": "Android",
+      "title": "材料左右分屏",
+      "source": "ExamActivity / MaterialPopupActivity",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V20",
+        "designSource": "cc830438d0a158e8d757cb5c9cbba6d647b50473",
+        "record": "reference-supplement-v20-android-exam/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-5-5",
+      "platform": "Android",
+      "title": "单选题",
+      "source": "ExamActivity / StructuredAnswerView",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V20",
+        "designSource": "cc830438d0a158e8d757cb5c9cbba6d647b50473",
+        "record": "reference-supplement-v20-android-exam/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-6-6",
+      "platform": "Android",
+      "title": "多选题",
+      "source": "StructuredAnswerView",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-6-6.png",
+            "sha256": "0c72ad6c1345b92dd84d48329a823733f6574a805d9774be04f5d9bf4ad4c35b",
+            "width": 1179,
+            "height": 708,
+            "actualRoute": "/?view=Android-6-6#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-6-6.png",
+            "sha256": "73b414be2ab9053e42c3dc9ed9462bf7a3602ff6617d738bf255884efecb5f15",
+            "width": 1179,
+            "height": 708,
+            "actualRoute": "/?view=Android-6-6#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-7-7",
+      "platform": "Android",
+      "title": "判断题",
+      "source": "StructuredAnswerView",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-7-7.png",
+            "sha256": "594667bbc4da55004a560849418b77c05333bb8aa60a2211fe9f0d0971f489fc",
+            "width": 1179,
+            "height": 708,
+            "actualRoute": "/?view=Android-7-7#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-7-7.png",
+            "sha256": "8e6083278a4dab0aa10ffb6f01c1195a0df543c0e2a472efbb459c9b169f66c2",
+            "width": 1179,
+            "height": 708,
+            "actualRoute": "/?view=Android-7-7#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-8-8",
+      "platform": "Android",
+      "title": "填空题",
+      "source": "StructuredAnswerView",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-8-8.png",
+            "sha256": "da37649f9423d3652452a84795f918faa318a2540298ceeff9fe830f383a510b",
+            "width": 1179,
+            "height": 708,
+            "actualRoute": "/?view=Android-8-8#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-8-8.png",
+            "sha256": "79353d2cfea91ba8d24203003f5dc2535aae5dff8119f4866f582f55dceadace",
+            "width": 1179,
+            "height": 708,
+            "actualRoute": "/?view=Android-8-8#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-9-9",
+      "platform": "Android",
+      "title": "主观题录入",
+      "source": "AnswerEntryActivity / WritingActivity",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-9-9.png",
+            "sha256": "3c7526e083f9f2f99d18778ef39271b29f82522df5afc34659e1a9e232f7b431",
+            "width": 1179,
+            "height": 708,
+            "actualRoute": "/?view=Android-9-9#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-9-9.png",
+            "sha256": "18a3a9233386c6a743e1013d1c8c4625e24c27d993c61ad010000bed14c359d0",
+            "width": 1179,
+            "height": 708,
+            "actualRoute": "/?view=Android-9-9#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-10-10",
+      "platform": "Android",
+      "title": "混合卷练习",
+      "source": "PrivatePaperPracticeActivity",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V20",
+        "designSource": "cc830438d0a158e8d757cb5c9cbba6d647b50473",
+        "record": "reference-supplement-v20-android-exam/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-11-11",
+      "platform": "Android",
+      "title": "答题卡",
+      "source": "AnswerCardActivity",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-11-11.png",
+            "sha256": "41709c87f63186e1065d1f7e37295cb568b22269f9840c796d86a67767d9c565",
+            "width": 1179,
+            "height": 874,
+            "actualRoute": "/?view=Android-11-11#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-11-11.png",
+            "sha256": "e793f61c4025ce65070439d8b2d3c2e1808a70325ab920ded559db43799b4fa6",
+            "width": 1179,
+            "height": 874,
+            "actualRoute": "/?view=Android-11-11#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-12-12",
+      "platform": "Android",
+      "title": "交卷确认",
+      "source": "ExamActivity",
+      "originalPairStatus": "proposed-alternate-pair",
+      "currentCoverage": "historical-proposed-alternate",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "submit-viewport-light/light-Android-12-12.png",
+            "sha256": "6f8b9e96e261b9fe0ca7854a323777674ec514c51e4a78a7ebc9846e4bc5f018",
+            "width": 1440,
+            "height": 900,
+            "actualRoute": "/?view=Android-11-11#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "submit-viewport-dark/dark-Android-12-12.png",
+            "sha256": "a6cf8f5d13594faca6bf1200413107aa437ff07072d3b298dd499d2f5efe4783",
+            "width": 1440,
+            "height": 900,
+            "actualRoute": "/?view=Android-11-11#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-13-13",
+      "platform": "Android",
+      "title": "标注",
+      "source": "ExamActivity / LessonInkPadView",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V17",
+        "designSource": "b7e83ae1c694b01c3114f7e10ceadc9f8bae45e9",
+        "record": "reference-supplement-v17-android-ink-lesson/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-14-14",
+      "platform": "Android",
+      "title": "解析首页",
+      "source": "QuestionReviewActivity",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V12",
+        "designSource": "74403381bef7d02855ceccd70789eb79d98fee6a",
+        "record": "reference-supplement-v12-android-review/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-15-15",
+      "platform": "Android",
+      "title": "解析左右分屏",
+      "source": "QuestionReviewActivity",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V12",
+        "designSource": "74403381bef7d02855ceccd70789eb79d98fee6a",
+        "record": "reference-supplement-v12-android-review/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-16-16",
+      "platform": "Android",
+      "title": "错题解析",
+      "source": "QuestionReviewActivity",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V12",
+        "designSource": "74403381bef7d02855ceccd70789eb79d98fee6a",
+        "record": "reference-supplement-v12-android-review/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-17-17",
+      "platform": "Android",
+      "title": "成绩报告",
+      "source": "ReportActivity",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-17-17.png",
+            "sha256": "880a216dd026a3638fd1f13ec96e575ae14981c77398ec5d86a46208188927cd",
+            "width": 1179,
+            "height": 931,
+            "actualRoute": "/?view=Android-17-17#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-17-17.png",
+            "sha256": "c0c2b685e29a90936cf0e8712472bb4329b4a6e24989d0f20f826973074eb8bc",
+            "width": 1179,
+            "height": 931,
+            "actualRoute": "/?view=Android-17-17#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-18-18",
+      "platform": "Android",
+      "title": "原稿查看",
+      "source": "OriginalImageReview",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-18-18.png",
+            "sha256": "0287c8ff22aa6554f1ef09100aeb374c3648a6c125947ca985bec6cc003f7abf",
+            "width": 1179,
+            "height": 943,
+            "actualRoute": "/?view=Android-18-18#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-18-18.png",
+            "sha256": "690e6e6e3b6cb5c424a25a4b8e75e83d59772340b3eaa7eb8e3a8675ef8437da",
+            "width": 1179,
+            "height": 943,
+            "actualRoute": "/?view=Android-18-18#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-19-19",
+      "platform": "Android",
+      "title": "试卷打印预览",
+      "source": "PaperPrintPreview",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-19-19.png",
+            "sha256": "c29d942f2de03ae94492930b2bd027443dce2a077f1731d0556dc0a29b5e74e5",
+            "width": 1179,
+            "height": 1057,
+            "actualRoute": "/?view=Android-19-19#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-19-19.png",
+            "sha256": "bf92761a3636dd57e49ad893a2cd9ab2dd60673d6f5bf00a4d3db71604c808b5",
+            "width": 1179,
+            "height": 1057,
+            "actualRoute": "/?view=Android-19-19#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-34-1",
+      "platform": "Android",
+      "title": "严格计时",
+      "source": "EssayLearningActivity",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "stability-retry/candidates/light/Android-34-1.png",
+            "sha256": "8ab499e8c5aad3c87fa0a2e8a8c48afb38e5ef8c85a03896c3b7221481c812fe",
+            "width": 1179,
+            "height": 787,
+            "actualRoute": "/?view=Android-34-1#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-34-1.png",
+            "sha256": "e92a3d18ea3762f670f376d59a38fe79bbf6a34d0b881074cb7a522b9e2a1aac",
+            "width": 1179,
+            "height": 787,
+            "actualRoute": "/?view=Android-34-1#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-35-2",
+      "platform": "Android",
+      "title": "主观题原稿管理",
+      "source": "EssayPrivatePagesActivity",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-35-2.png",
+            "sha256": "b4a8e9e3401f9f72eb36b1cc6dddc9bf703be2d5a4e9a48236d68a1b77c89bbd",
+            "width": 1179,
+            "height": 773,
+            "actualRoute": "/?view=Android-35-2#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "stability-retry/candidates/dark/Android-35-2.png",
+            "sha256": "ce88c9d8ae31019e730408cd0f15e9c4fb560c5d1a0ed07ee37429c59e1917a0",
+            "width": 1179,
+            "height": 773,
+            "actualRoute": "/?view=Android-35-2#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-36-3",
+      "platform": "Android",
+      "title": "材料摘录与提纲",
+      "source": "EssayStudyToolsActivity",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-36-3.png",
+            "sha256": "666d84757ba00a69ac7974a9daa6f1a4a61256014a95a597fbde540aac90ebd4",
+            "width": 1179,
+            "height": 709,
+            "actualRoute": "/?view=Android-36-3#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-36-3.png",
+            "sha256": "b5840bb33c77e592c471adb055b02bd7f62e61b2b09b10387c9310b4fa58cbc2",
+            "width": 1179,
+            "height": 709,
+            "actualRoute": "/?view=Android-36-3#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-37-4",
+      "platform": "Android",
+      "title": "阅卷与评分",
+      "source": "GradingActivity",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-37-4.png",
+            "sha256": "9868336edc2f20241dc0d4b082be3b83f6efbbea0b18c3c91b1e47b0e3f8a28f",
+            "width": 1179,
+            "height": 1033,
+            "actualRoute": "/?view=Android-37-4#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-37-4.png",
+            "sha256": "5dc8600d72ac508c6ddb368c5bcb2499daa01c56cc72eadada04cb31439af9c1",
+            "width": 1179,
+            "height": 1033,
+            "actualRoute": "/?view=Android-37-4#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-20-0",
+      "platform": "Android",
+      "title": "学习中心",
+      "source": "StudyFragment",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V14",
+        "designSource": "ae1a45e655fc270c5e57e5d8289567e98a382a2f",
+        "record": "reference-supplement-v14-android-study-center/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-21-1",
+      "platform": "Android",
+      "title": "错题本",
+      "source": "CollectionFragment / StudyFragment",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-21-1.png",
+            "sha256": "95033813b2090c1d04f9f18819b2cd62f778dce1e877fa4c01b9bc6db22a546a",
+            "width": 1179,
+            "height": 987,
+            "actualRoute": "/?view=Android-21-1#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-21-1.png",
+            "sha256": "0757eafa972492d97963b08b1d79aa84b9e3a452cf8f7f94f6931f6b9a5d744d",
+            "width": 1179,
+            "height": 987,
+            "actualRoute": "/?view=Android-21-1#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-22-2",
+      "platform": "Android",
+      "title": "收藏与笔记",
+      "source": "CollectionFragment",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-22-2.png",
+            "sha256": "084e5d7209df57e80bdd7c05f76179739039d1a264e15f1cb40f7d6488bf3116",
+            "width": 1179,
+            "height": 987,
+            "actualRoute": "/?view=Android-22-2#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-22-2.png",
+            "sha256": "40a0758980081d9bd0019fc4c2c5566aa4d2f8485bfafe769ef54593ece4947b",
+            "width": 1179,
+            "height": 987,
+            "actualRoute": "/?view=Android-22-2#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-23-3",
+      "platform": "Android",
+      "title": "历史记录",
+      "source": "StudyHistoryFragment",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-23-3.png",
+            "sha256": "5468223afb0ce0c102c191a9123d68039be6c3bbae2d8af80505a743d83873f3",
+            "width": 1179,
+            "height": 946,
+            "actualRoute": "/?view=Android-23-3#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-23-3.png",
+            "sha256": "11b8572ea4a3874bf9d2bf1122bf94bceea019fe13a9364907598771f8dd9884",
+            "width": 1179,
+            "height": 946,
+            "actualRoute": "/?view=Android-23-3#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-24-4",
+      "platform": "Android",
+      "title": "题目搜索",
+      "source": "QuestionSearchActivity",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V9",
+        "designSource": "78e18310e556e0fb8e8cc8a9082dd1b355fd6882",
+        "record": "reference-supplement-v9-android-study/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-25-5",
+      "platform": "Android",
+      "title": "速算训练",
+      "source": "CalculationFragment / PenBoardView",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V11",
+        "designSource": "24ddb9cb6b037b0c7c66af4845424d062cd7f16f",
+        "record": "reference-supplement-v11-android-drills/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-26-6",
+      "platform": "Android",
+      "title": "速算复盘",
+      "source": "CalculationFragment / StudyHistoryFragment",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-26-6.png",
+            "sha256": "ebe8fd533c449077930e1232fd0aa3339803ade332e561c4cc755495371e2703",
+            "width": 1179,
+            "height": 621,
+            "actualRoute": "/?view=Android-26-6#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Android-26-6.png",
+            "sha256": "5d8126a4a21a5666942d52400ccdd872667c0a2581e2a0ac2d63a25ddd2a1961",
+            "width": 1179,
+            "height": 621,
+            "actualRoute": "/?view=Android-26-6#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-27-7",
+      "platform": "Android",
+      "title": "词语辨析",
+      "source": "ContrastHubView / ContrastPracticeView",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V11",
+        "designSource": "24ddb9cb6b037b0c7c66af4845424d062cd7f16f",
+        "record": "reference-supplement-v11-android-drills/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-28-8",
+      "platform": "Android",
+      "title": "背诵工作集",
+      "source": "ReciteHubFragment / WorkspaceStudyView",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V10",
+        "designSource": "327bb47b4e1cfdf8df4a9d050f9d5be26fc1602c",
+        "record": "reference-supplement-v10-android-recite/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-29-9",
+      "platform": "Android",
+      "title": "训练列表",
+      "source": "TrainingListFragment",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V9",
+        "designSource": "78e18310e556e0fb8e8cc8a9082dd1b355fd6882",
+        "record": "reference-supplement-v9-android-study/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-30-10",
+      "platform": "Android",
+      "title": "词库",
+      "source": "WordListFragment / WordImportActivity",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V10",
+        "designSource": "327bb47b4e1cfdf8df4a9d050f9d5be26fc1602c",
+        "record": "reference-supplement-v10-android-recite/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-31-11",
+      "platform": "Android",
+      "title": "思维导图",
+      "source": "MindMapGraphView",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V21",
+        "designSource": "79fa46d339d2dd64fc806fadbff58d38f7ce3a71",
+        "record": "reference-supplement-v21-mindmap-grading/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-32-12",
+      "platform": "Android",
+      "title": "学习导出",
+      "source": "StudyExportView",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V14",
+        "designSource": "ae1a45e655fc270c5e57e5d8289567e98a382a2f",
+        "record": "reference-supplement-v14-android-study-center/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-38-5",
+      "platform": "Android",
+      "title": "设置",
+      "source": "SettingsFragment",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V8",
+        "designSource": "c5fb8908f2486b275c5da7ab9a0465d9f4a5419a",
+        "record": "reference-supplement-v8-android-settings/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-39-6",
+      "platform": "Android",
+      "title": "外观设置",
+      "source": "SettingsAppearanceFragment",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V8",
+        "designSource": "c5fb8908f2486b275c5da7ab9a0465d9f4a5419a",
+        "record": "reference-supplement-v8-android-settings/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-40-7",
+      "platform": "Android",
+      "title": "练习设置",
+      "source": "SettingsPracticeFragment / ReviewSettingsFragment",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V8",
+        "designSource": "c5fb8908f2486b275c5da7ab9a0465d9f4a5419a",
+        "record": "reference-supplement-v8-android-settings/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-41-8",
+      "platform": "Android",
+      "title": "服务与同步",
+      "source": "SettingsServerFragment / SettingsSyncFragment",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Android-41-8.png",
+            "sha256": "92b17645f675f391a64230d7e4fb9ac63af896978e4931f2b04e839e7ebb938c",
+            "width": 1179,
+            "height": 1029,
+            "actualRoute": "/?view=Android-41-8#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "stability-retry/candidates/dark/Android-41-8.png",
+            "sha256": "16f12ea49296c3b6b1be3f8cb3b0c7f5ef342f9c0682c8786ea56c9a419f62e8",
+            "width": 1179,
+            "height": 1029,
+            "actualRoute": "/?view=Android-41-8#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-42-9",
+      "platform": "Android",
+      "title": "数据与备份",
+      "source": "SettingsDataFragment / LocalBackupFragment",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V16",
+        "designSource": "aae72ee4ee740c9e32bc634bd94c6239923a8ff1",
+        "record": "reference-supplement-v16-android-data/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-43-10",
+      "platform": "Android",
+      "title": "任务与关于",
+      "source": "SettingsTaskFragment / SettingsAboutFragment",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V16",
+        "designSource": "aae72ee4ee740c9e32bc634bd94c6239923a8ff1",
+        "record": "reference-supplement-v16-android-data/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-44-11",
+      "platform": "Android",
+      "title": "私有记录迁移",
+      "source": "PrivateMixedTransferActivity",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V16",
+        "designSource": "aae72ee4ee740c9e32bc634bd94c6239923a8ff1",
+        "record": "reference-supplement-v16-android-data/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Android-45-12",
+      "platform": "Android",
+      "title": "讲解回放",
+      "source": "LessonPlayerActivity",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V17",
+        "designSource": "b7e83ae1c694b01c3114f7e10ceadc9f8bae45e9",
+        "record": "reference-supplement-v17-android-ink-lesson/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-46-0",
+      "platform": "学习 Web / 桌面",
+      "title": "学习首页",
+      "source": "LearningApp / LearningLibrary / paperCatalogTree",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-46-0.png",
+            "sha256": "b927a598e0dac570006567bbdf055e98b7561c099224f5903353c2216c306c2f",
+            "width": 1179,
+            "height": 1912,
+            "actualRoute": "/?view=Web-46-0#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-46-0.png",
+            "sha256": "86a42d9f8676e73ea146276146ed4e0eb99419a23d2fafec7b1a98b7a6bdc43c",
+            "width": 1179,
+            "height": 1912,
+            "actualRoute": "/?view=Web-46-0#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-47-1",
+      "platform": "学习 Web / 桌面",
+      "title": "服务登录",
+      "source": "ServerLogin",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-47-1.png",
+            "sha256": "062051da1baf6a842811906f5537f373b8b1fbb4f90e98bb2a091b224c34e887",
+            "width": 1179,
+            "height": 621,
+            "actualRoute": "/?view=Web-47-1#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-47-1.png",
+            "sha256": "0e1cf11d40d93a1df24d88139a02090a528c57c7886dec0bb64b9e2a79b17ee2",
+            "width": 1179,
+            "height": 621,
+            "actualRoute": "/?view=Web-47-1#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-48-2",
+      "platform": "学习 Web / 桌面",
+      "title": "试卷详情",
+      "source": "LearningLibrary",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-48-2.png",
+            "sha256": "6d412f1affd678f66277535d4942a586e564974f358ad966abd11a83ccc53e3f",
+            "width": 1179,
+            "height": 644,
+            "actualRoute": "/?view=Web-48-2#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-48-2.png",
+            "sha256": "b3c59b224c14465d35bd68b9bb992eefc8c388d66bd99340fd766dffcba152a2",
+            "width": 1179,
+            "height": 644,
+            "actualRoute": "/?view=Web-48-2#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-49-3",
+      "platform": "学习 Web / 桌面",
+      "title": "练习配置",
+      "source": "ExamSetupDialog / PaceSetup",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V5",
+        "designSource": "ba35418c2a07e3232807fb216b503f9249e03911",
+        "record": "reference-supplement-v5-setup-export/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-50-4",
+      "platform": "学习 Web / 桌面",
+      "title": "普通作答",
+      "source": "LearningExam / AnswerBlock",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "historical-supplement-reference",
+      "evidence": {
+        "batch": "V2",
+        "designSource": "565e20600525102819246ccd20f060517560355a",
+        "manifest": "reference-supplement-v2-study/manifest.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "Web-50-4-light-reference.png",
+            "sha256": "139b42b5eca0e99c7999604f61af5117107c4362b5fd6d75db1b40945543772b",
+            "width": 1179,
+            "height": 676
+          },
+          {
+            "theme": "dark",
+            "file": "Web-50-4-dark-reference.png",
+            "sha256": "becba300ec6ccc605012feb63d0b446c48d455983b430af4be47ddbcf6163198",
+            "width": 1179,
+            "height": 676
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-51-5",
+      "platform": "学习 Web / 桌面",
+      "title": "混合卷练习",
+      "source": "LearningExam / AnswerBlock / PrivatePageUploader",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "historical-supplement-reference",
+      "evidence": {
+        "batch": "V2",
+        "designSource": "565e20600525102819246ccd20f060517560355a",
+        "manifest": "reference-supplement-v2-study/manifest.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "Web-51-5-light-reference.png",
+            "sha256": "64aabcaaa42d582d5c331d66710758ade8a00bd06826cd56c8df8635def1736b",
+            "width": 1179,
+            "height": 681
+          },
+          {
+            "theme": "dark",
+            "file": "Web-51-5-dark-reference.png",
+            "sha256": "a7bdd57be8ff379c215d55e1623fb73cc33f7220b0be8a830c6a695cd7b0b1cd",
+            "width": 1179,
+            "height": 681
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-52-6",
+      "platform": "学习 Web / 桌面",
+      "title": "材料左右分屏",
+      "source": "LearningExam / SplitPane",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-52-6.png",
+            "sha256": "589ca692ce11fff1cfcd330a950ca4313181c8300ffdfc4ca30c2c91e80d3c68",
+            "width": 1179,
+            "height": 809,
+            "actualRoute": "/?view=Web-52-6#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-52-6.png",
+            "sha256": "17990a3d343d3a18901cad4878543c62d5f5f0876137b6ca02c921a0c5cb57ea",
+            "width": 1179,
+            "height": 809,
+            "actualRoute": "/?view=Web-52-6#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-53-7",
+      "platform": "学习 Web / 桌面",
+      "title": "答题卡与交卷",
+      "source": "ExamOverlay / PaperDock",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-53-7.png",
+            "sha256": "606e5c40259cfa8b35e09160cbb6c674464630ffe1753a0e90e96872f0a9d8ea",
+            "width": 1179,
+            "height": 797,
+            "actualRoute": "/?view=Web-53-7#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "stability-retry/candidates/dark/Web-53-7.png",
+            "sha256": "a0e53f149d4adbe2e64b3224ac82bf4ceddd1d2f8cd6e0b818fe84dfdbda602e",
+            "width": 1179,
+            "height": 797,
+            "actualRoute": "/?view=Web-53-7#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-54-8",
+      "platform": "学习 Web / 桌面",
+      "title": "全卷解析",
+      "source": "LearningReport / ReviewPane",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "historical-supplement-reference",
+      "evidence": {
+        "batch": "V2",
+        "designSource": "565e20600525102819246ccd20f060517560355a",
+        "manifest": "reference-supplement-v2-study/manifest.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "Web-54-8-light-reference-grid.png",
+            "sha256": "91b848763ea47e8d1fbbe69397988cba919df8cf1c2bcecdcb6c3b5da52c2c70",
+            "width": 1179,
+            "height": 1073
+          },
+          {
+            "theme": "dark",
+            "file": "Web-54-8-dark-reference-grid.png",
+            "sha256": "1bb27c25b235c1dded7d613cb1146ecd0967e0532a9b6d65f0ba2a4d78640dda",
+            "width": 1179,
+            "height": 1073
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-55-9",
+      "platform": "学习 Web / 桌面",
+      "title": "错题解析",
+      "source": "LearningStudy / ReviewPane",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "historical-supplement-reference",
+      "evidence": {
+        "batch": "V2",
+        "designSource": "565e20600525102819246ccd20f060517560355a",
+        "manifest": "reference-supplement-v2-study/manifest.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "Web-55-9-light-reference-grid.png",
+            "sha256": "8cbfc95077f6b7d112cefa5e33eb5a4dda942b826cc812757aeb0e0d544ef08c",
+            "width": 1179,
+            "height": 1073
+          },
+          {
+            "theme": "dark",
+            "file": "Web-55-9-dark-reference-grid.png",
+            "sha256": "d46ce67395ccf63ed2a780f8c0e8375bf989896a0a7374020e605ca0eb3e5287",
+            "width": 1179,
+            "height": 1073
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-56-10",
+      "platform": "学习 Web / 桌面",
+      "title": "成绩报告",
+      "source": "LearningReport / PaceReportPanel",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-56-10.png",
+            "sha256": "30c2f653f46e61d7f9fbd0a061b977bf8b87a7b8f52a059b4d5052b4ab6a086b",
+            "width": 1179,
+            "height": 844,
+            "actualRoute": "/?view=Web-56-10#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-56-10.png",
+            "sha256": "529782740d94b8a656319b89d64fb480ba068a2802803df198ae97604152607d",
+            "width": 1179,
+            "height": 844,
+            "actualRoute": "/?view=Web-56-10#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-57-11",
+      "platform": "学习 Web / 桌面",
+      "title": "学习记录",
+      "source": "LearningRecordsPanel",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-57-11.png",
+            "sha256": "b42273b43fa619ac926a4f4ed0f9770149c2b76c67e079a14d973d0c6bbbd271",
+            "width": 1179,
+            "height": 735,
+            "actualRoute": "/?view=Web-57-11#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-57-11.png",
+            "sha256": "cbfb53a5255133ba01a8cf465d4b07614256f93edfa078c3565d3b56de41b423",
+            "width": 1179,
+            "height": 735,
+            "actualRoute": "/?view=Web-57-11#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-58-12",
+      "platform": "学习 Web / 桌面",
+      "title": "错题与收藏",
+      "source": "LearningStudy",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-58-12.png",
+            "sha256": "d2df814d0054fa4d0fa18c28c8e1fe017af8ee9a4a2f6b8e50f482958c53198a",
+            "width": 1179,
+            "height": 854,
+            "actualRoute": "/?view=Web-58-12#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-58-12.png",
+            "sha256": "78fbdaf3da01802d0dcc30b6a73750f49731a67a2aabb36b02a75605dca38e0c",
+            "width": 1179,
+            "height": 854,
+            "actualRoute": "/?view=Web-58-12#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-59-13",
+      "platform": "学习 Web / 桌面",
+      "title": "速算",
+      "source": "LearningCalc / CalcCustomDialog",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V4",
+        "designSource": "a1c5503ee81eb47d0083ad1348d5f0004117018a",
+        "record": "reference-supplement-v4-drills/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-60-14",
+      "platform": "学习 Web / 桌面",
+      "title": "速算回放",
+      "source": "CalcReplayReview",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-60-14.png",
+            "sha256": "549cc52f9e1cf28903f87a5ec93e6b751294d50760f7786ade272e9dc861c0cb",
+            "width": 1179,
+            "height": 621,
+            "actualRoute": "/?view=Web-60-14#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-60-14.png",
+            "sha256": "5bb84d0292fd59ac194dbac8b3ae08bba07985ff168ff4a4470ca3cf5f84b087",
+            "width": 1179,
+            "height": 621,
+            "actualRoute": "/?view=Web-60-14#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-61-15",
+      "platform": "学习 Web / 桌面",
+      "title": "词语辨析",
+      "source": "ContrastStudy",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V4",
+        "designSource": "a1c5503ee81eb47d0083ad1348d5f0004117018a",
+        "record": "reference-supplement-v4-drills/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-62-16",
+      "platform": "学习 Web / 桌面",
+      "title": "背诵工作集",
+      "source": "LearningRecite",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "historical-supplement-reference",
+      "evidence": {
+        "batch": "V3",
+        "designSource": "e89fec77c3eb339f826ed133a8903d54a83bf72c",
+        "manifest": "reference-supplement-v3-recite/manifest.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "Web-62-16-light-reference-directory.png",
+            "sha256": "61f0daa2642dbe8bafdcd9265a5d21d81e432b0f87eca48a180c1b893e40a534",
+            "width": 1179,
+            "height": 621
+          },
+          {
+            "theme": "dark",
+            "file": "Web-62-16-dark-reference-directory.png",
+            "sha256": "1018551c600bcd85ac97dd289dd165fb6f578fa27ef5c4652fb25e85d4f7b94b",
+            "width": 1179,
+            "height": 621
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-63-17",
+      "platform": "学习 Web / 桌面",
+      "title": "背诵练习",
+      "source": "LearningRecite / ReciteDrill",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "historical-supplement-reference",
+      "evidence": {
+        "batch": "V3",
+        "designSource": "e89fec77c3eb339f826ed133a8903d54a83bf72c",
+        "manifest": "reference-supplement-v3-recite/manifest.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "Web-63-17-light-reference-hidden.png",
+            "sha256": "1c7f5b5b2820030dc68bef49d25f688539d1345cb85dd4571bf7aa60523cd71e",
+            "width": 1179,
+            "height": 621
+          },
+          {
+            "theme": "dark",
+            "file": "Web-63-17-dark-reference-hidden.png",
+            "sha256": "2fc43f62500faadaf680e1c16f5c5b60ef1e72f32ea628d9d34d84b8fd708b53",
+            "width": 1179,
+            "height": 621
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-64-18",
+      "platform": "学习 Web / 桌面",
+      "title": "学习导出",
+      "source": "StudyExportPanel / FoldStudySelection",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V5",
+        "designSource": "ba35418c2a07e3232807fb216b503f9249e03911",
+        "record": "reference-supplement-v5-setup-export/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-65-19",
+      "platform": "学习 Web / 桌面",
+      "title": "图推图片工具",
+      "source": "VisualImageReview",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V19",
+        "designSource": "7306aa1dbee17ec149e1bf16ad661bb7a2f73a9d",
+        "record": "reference-supplement-v19-web-visual/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-66-20",
+      "platform": "学习 Web / 桌面",
+      "title": "立体图形",
+      "source": "VisualCubeReview",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V19",
+        "designSource": "7306aa1dbee17ec149e1bf16ad661bb7a2f73a9d",
+        "record": "reference-supplement-v19-web-visual/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-67-21",
+      "platform": "学习 Web / 桌面",
+      "title": "复杂静态模型",
+      "source": "VisualMeshReview",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V19",
+        "designSource": "7306aa1dbee17ec149e1bf16ad661bb7a2f73a9d",
+        "record": "reference-supplement-v19-web-visual/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-68-22",
+      "platform": "学习 Web / 桌面",
+      "title": "设置及同步",
+      "source": "OfflineSyncBadge / ControlledStudyRecovery",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-68-22.png",
+            "sha256": "0fc862701686dda026ac5774b7d4bb5d05e52346d4aa9801d34b1152a76579c3",
+            "width": 1179,
+            "height": 973,
+            "actualRoute": "/?view=Web-68-22#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-68-22.png",
+            "sha256": "40e564cded8d1fa44e166849593703be39cae5f73d8e73d9324a7fc36df51cc3",
+            "width": 1179,
+            "height": 973,
+            "actualRoute": "/?view=Web-68-22#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-70-1",
+      "platform": "学习 Web / 桌面",
+      "title": "严格计时",
+      "source": "EssayAttemptPreview / EssayStudyPreview",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-70-1.png",
+            "sha256": "54dea36f8809996d9f4f4acfae172d4eba79282958e2d6370897e160ef1b4b3d",
+            "width": 1179,
+            "height": 699,
+            "actualRoute": "/?view=Web-70-1#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-70-1.png",
+            "sha256": "2270a385203a807c641c60c5e4cf38207d2a3806ed8403515b08329c1f54cc07",
+            "width": 1179,
+            "height": 699,
+            "actualRoute": "/?view=Web-70-1#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-71-2",
+      "platform": "学习 Web / 桌面",
+      "title": "主观题原稿上传",
+      "source": "PrivatePageUploader / PrivateAnswerPagesPanel",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-71-2.png",
+            "sha256": "d6404f7704830086c02f6f88ce0f5269437ceedbac897e77853b1586b8453b20",
+            "width": 1179,
+            "height": 674,
+            "actualRoute": "/?view=Web-71-2#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-71-2.png",
+            "sha256": "bb46c11b148511547bc6483e1d0e10160500376c6ccfced0df4b7d6a1e9f4704",
+            "width": 1179,
+            "height": 674,
+            "actualRoute": "/?view=Web-71-2#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-72-3",
+      "platform": "学习 Web / 桌面",
+      "title": "材料摘录与提纲",
+      "source": "EssayStudyPreview",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-72-3.png",
+            "sha256": "75e0f5ed2c497a8b64eb9d2993be8deaa3052d7309fda7f806c015cdc25601e3",
+            "width": 1179,
+            "height": 637,
+            "actualRoute": "/?view=Web-72-3#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-72-3.png",
+            "sha256": "258d58d9f112cff67f127d3329aa8c7f1921ebde59950985ee037113c8c14910",
+            "width": 1179,
+            "height": 637,
+            "actualRoute": "/?view=Web-72-3#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-73-4",
+      "platform": "学习 Web / 桌面",
+      "title": "人工评分及建议",
+      "source": "LearningGrading / GradingEvidence",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/Web-73-4.png",
+            "sha256": "6df67f28bbb4f817c5734d6892038f80de031068e717305c33814a1c64e9bdf8",
+            "width": 1179,
+            "height": 956,
+            "actualRoute": "/?view=Web-73-4#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/Web-73-4.png",
+            "sha256": "388a9d5a08f8c1333c93f735b6ad98734afe8d606b140d229e63865fa0f9f71d",
+            "width": 1179,
+            "height": 956,
+            "actualRoute": "/?view=Web-73-4#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-74-5",
+      "platform": "学习 Web / 桌面",
+      "title": "评分任务",
+      "source": "LearningGradingBatch / GradingJobList",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V21",
+        "designSource": "79fa46d339d2dd64fc806fadbff58d38f7ce3a71",
+        "record": "reference-supplement-v21-mindmap-grading/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "Web-76-7",
+      "platform": "学习 Web / 桌面",
+      "title": "桌面迁移与恢复",
+      "source": "PrivateRecordTransferPanel / LearningTransfer",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V22",
+        "designSource": "b6fc58bd07c71351e698bf721698647724d53ba8",
+        "record": "reference-supplement-v22-web-transfer/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-77-0",
+      "platform": "编辑后台",
+      "title": "套卷工作台",
+      "source": "EditorV2Header / paperCatalogTree",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "stability-retry/candidates/light/-77-0.png",
+            "sha256": "ec64707dee4f5c40a762268ced9b25228391493c8bb26aeff8c7fe770d7fe8de",
+            "width": 1179,
+            "height": 1912,
+            "actualRoute": "/?view=-77-0#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "stability-retry/candidates/dark/-77-0.png",
+            "sha256": "0bc3f3976010f8a7aa8e36543e15173eba4c5ce0fda2c68e99bf828e847826d5",
+            "width": 1179,
+            "height": 1912,
+            "actualRoute": "/?view=-77-0#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-78-1",
+      "platform": "编辑后台",
+      "title": "试卷编辑工作台",
+      "source": "FocusedQuestionEditor / QuestionList / QuestionCard",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-78-1.png",
+            "sha256": "b2f6eb5be99b88a4c4d44181b835be0f6608d119c898922049b378cb62b3a466",
+            "width": 1179,
+            "height": 813,
+            "actualRoute": "/?view=-78-1#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-78-1.png",
+            "sha256": "cae308ba9870d56a1ee386da6fc311e8143666202e784d3361c15fec0ef36ef9",
+            "width": 1179,
+            "height": 813,
+            "actualRoute": "/?view=-78-1#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-79-2",
+      "platform": "编辑后台",
+      "title": "共享材料编辑",
+      "source": "MaterialList / QTextField",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-79-2.png",
+            "sha256": "a82173e1bb06742a1b6dc08fdf45628e6f101e8862eaf36dabf0beece8998d1c",
+            "width": 1179,
+            "height": 621,
+            "actualRoute": "/?view=-79-2#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-79-2.png",
+            "sha256": "f1b87221c16f0e7ed61771cdf3d4a3c016389db4c97b56b22324a5388fa51d18",
+            "width": 1179,
+            "height": 621,
+            "actualRoute": "/?view=-79-2#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-80-3",
+      "platform": "编辑后台",
+      "title": "整卷单独预览",
+      "source": "PaperPreviewPage / PreviewPane",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-80-3.png",
+            "sha256": "c4a5d5e483a5265f6d015ad8acf8f3164017ce60671bba6e6090052b65126462",
+            "width": 1179,
+            "height": 1006,
+            "actualRoute": "/?view=-80-3#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-80-3.png",
+            "sha256": "d6eaa886776f3b364b6360feef188735e8ca3c1f0a43f7551c800b21aee7beb8",
+            "width": 1179,
+            "height": 1006,
+            "actualRoute": "/?view=-80-3#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-81-4",
+      "platform": "编辑后台",
+      "title": "导入试卷",
+      "source": "ImportPane / ImportReview",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V6",
+        "designSource": "6dff5d7dbbd276caf8218c61e09b9c94e1cb3a7a",
+        "record": "reference-supplement-v6-editor/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-82-5",
+      "platform": "编辑后台",
+      "title": "试卷设置",
+      "source": "PaperConfig / SpecEditor",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-82-5.png",
+            "sha256": "bb995eee76ed1757a96003dfa6791ee2fb76c54e370a67d55b152768f67c3e5f",
+            "width": 1179,
+            "height": 621,
+            "actualRoute": "/?view=-82-5#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-82-5.png",
+            "sha256": "8e14ca408bf3e4199b93070e27ed3deefd330e79d3e09f83225bc62b6b23f39d",
+            "width": 1179,
+            "height": 621,
+            "actualRoute": "/?view=-82-5#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-83-6",
+      "platform": "编辑后台",
+      "title": "试卷统计",
+      "source": "PaperStatsPane / EditorStats",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V6",
+        "designSource": "6dff5d7dbbd276caf8218c61e09b9c94e1cb3a7a",
+        "record": "reference-supplement-v6-editor/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-84-7",
+      "platform": "编辑后台",
+      "title": "完整性检查",
+      "source": "CompletenessPane / IssuePane",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-84-7.png",
+            "sha256": "b98a96d95e2606e3584210a3c1737998cf0135a71f63f6fe35fb814501c8f18d",
+            "width": 1179,
+            "height": 939,
+            "actualRoute": "/?view=-84-7#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-84-7.png",
+            "sha256": "c49a2e059071dccd95dcd4052d1e54130066ffa25eea8aa322bf1120581cd881",
+            "width": 1179,
+            "height": 939,
+            "actualRoute": "/?view=-84-7#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-85-8",
+      "platform": "编辑后台",
+      "title": "查重",
+      "source": "DedupePane",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V6",
+        "designSource": "6dff5d7dbbd276caf8218c61e09b9c94e1cb3a7a",
+        "record": "reference-supplement-v6-editor/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-86-9",
+      "platform": "编辑后台",
+      "title": "材料分组",
+      "source": "GroupBoard / MaterialList",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V7",
+        "designSource": "d142191b0ffc288954e41f7ef0bc180179ffccb3",
+        "record": "reference-supplement-v7-editor-library/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-87-10",
+      "platform": "编辑后台",
+      "title": "资源文件",
+      "source": "ResourcePane",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V7",
+        "designSource": "d142191b0ffc288954e41f7ef0bc180179ffccb3",
+        "record": "reference-supplement-v7-editor-library/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-88-11",
+      "platform": "编辑后台",
+      "title": "题目搜索",
+      "source": "SearchResults",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V7",
+        "designSource": "d142191b0ffc288954e41f7ef0bc180179ffccb3",
+        "record": "reference-supplement-v7-editor-library/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-89-12",
+      "platform": "编辑后台",
+      "title": "试卷导出",
+      "source": "PaperExportDialog",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-89-12.png",
+            "sha256": "01f6ef36be1cd556b96c2d37abbcef61c1107abab713dc56dd973d29192aca22",
+            "width": 1179,
+            "height": 621,
+            "actualRoute": "/?view=-89-12#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-89-12.png",
+            "sha256": "5551d24f8ba6cb2c836b6025a7bc82d2a69bd248186afce9ab8ea4506c8d286d",
+            "width": 1179,
+            "height": 621,
+            "actualRoute": "/?view=-89-12#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-90-13",
+      "platform": "编辑后台",
+      "title": "背诵工作集管理",
+      "source": "WorkspacePage / WorkspaceEntryList",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V15",
+        "designSource": "d64d62ea823c949bbaa51c3e09d00df19c5924bf",
+        "record": "reference-supplement-v15-editor-recite/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-91-14",
+      "platform": "编辑后台",
+      "title": "词条编辑",
+      "source": "WordsPane / ContrastGroupEditor",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V15",
+        "designSource": "d64d62ea823c949bbaa51c3e09d00df19c5924bf",
+        "record": "reference-supplement-v15-editor-recite/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-92-15",
+      "platform": "编辑后台",
+      "title": "导图编辑",
+      "source": "MindMapPane / MindMapGraph",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V15",
+        "designSource": "d64d62ea823c949bbaa51c3e09d00df19c5924bf",
+        "record": "reference-supplement-v15-editor-recite/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-93-16",
+      "platform": "编辑后台",
+      "title": "立体模型编辑",
+      "source": "VisualGeometryLab / VisualSolidsPanel / VisualSceneStorage",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V23",
+        "designSource": "85cd8d1d1cafe1a0eab884ab5e8c07b45acc8810",
+        "record": "reference-supplement-v23-editor-visual/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-94-17",
+      "platform": "编辑后台",
+      "title": "向量图与模型请求",
+      "source": "VisualVectorPreview / VisualModelRequest",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V23",
+        "designSource": "85cd8d1d1cafe1a0eab884ab5e8c07b45acc8810",
+        "record": "reference-supplement-v23-editor-visual/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-95-18",
+      "platform": "编辑后台",
+      "title": "主观题评分规则",
+      "source": "EssayConfigurationPane / EssayDraftPagesPanel",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-95-18.png",
+            "sha256": "6a53165a00b6a2dca3fc3567b82fc9576a0e38aff00fd0f9cd5ba2eb2db70f19",
+            "width": 1179,
+            "height": 912,
+            "actualRoute": "/?view=-95-18#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-95-18.png",
+            "sha256": "2f0b8b84bf3912c87fee25a88014e35fb1529d8533160e7c36d7d3fb4f7e6d79",
+            "width": 1179,
+            "height": 912,
+            "actualRoute": "/?view=-95-18#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-96-19",
+      "platform": "编辑后台",
+      "title": "答题记录与统计",
+      "source": "RecordsPane / LocalStats",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-96-19.png",
+            "sha256": "3fd7106158ffcdb97d2561d515521e36d5e4e17c5265f68e6ad4a99f81518760",
+            "width": 1179,
+            "height": 844,
+            "actualRoute": "/?view=-96-19#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-96-19.png",
+            "sha256": "cf855d5fa4dca5cdbb288b16ad7acbb1810efc95de6d6888c9339b374fbc013b",
+            "width": 1179,
+            "height": 844,
+            "actualRoute": "/?view=-96-19#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-97-20",
+      "platform": "编辑后台",
+      "title": "学习客户端管理",
+      "source": "LearningClientManager",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-97-20.png",
+            "sha256": "7b5a4ba8ea414cce01eb65bd0184b3f1f75e8c3c61351497aba46c39656a9355",
+            "width": 1179,
+            "height": 667,
+            "actualRoute": "/?view=-97-20#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-97-20.png",
+            "sha256": "abfeffb7c8e651c46eda325ae2f42e491a65376687baffd157df997a044b7b97",
+            "width": 1179,
+            "height": 667,
+            "actualRoute": "/?view=-97-20#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-98-21",
+      "platform": "编辑后台",
+      "title": "评分管理",
+      "source": "GradingPane / GradingJobsPanel / GradingEvidence",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-98-21.png",
+            "sha256": "5026c5ecff9dfe30f799b9276b59e32d90f5535dd29a7873593ca5b751a27671",
+            "width": 1179,
+            "height": 956,
+            "actualRoute": "/?view=-98-21#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-98-21.png",
+            "sha256": "5dde47bab840c2551b12326f74edb4f11f965e8335b12423bd710d9b979b8a88",
+            "width": 1179,
+            "height": 956,
+            "actualRoute": "/?view=-98-21#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-99-22",
+      "platform": "编辑后台",
+      "title": "私有答卷交换",
+      "source": "PrivateAnswerPackagePanel / PrivateAnswerTransferPanel",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V22",
+        "designSource": "b6fc58bd07c71351e698bf721698647724d53ba8",
+        "record": "reference-supplement-v22-web-transfer/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-100-23",
+      "platform": "编辑后台",
+      "title": "任务中心与版本",
+      "source": "TaskCenter / VersionPane",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-100-23.png",
+            "sha256": "bf79eca0eecd2df6c69357199cabf8f51a2295512af70598407c1250b8534ac7",
+            "width": 1179,
+            "height": 730,
+            "actualRoute": "/?view=-100-23#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-100-23.png",
+            "sha256": "68dd4925dc63955a3ee508c49009be05d1f61bfd0f440db853d5220456790453",
+            "width": 1179,
+            "height": 730,
+            "actualRoute": "/?view=-100-23#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-101-0",
+      "platform": "讲解工具",
+      "title": "讲解编辑",
+      "source": "LessonEditor / DesktopLectureButton",
+      "originalPairStatus": "proposed-alternate-pair",
+      "currentCoverage": "historical-proposed-alternate",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "related-stability/light--101-0.png",
+            "sha256": "c154fc6dcd445406b6ade683b36965dabc39fcbf00c44446321afd629a55a4bf",
+            "width": 1440,
+            "height": 900,
+            "actualRoute": "/?tool=lecture#lecture/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "related-stability/dark--101-0.png",
+            "sha256": "1584498dc02a936c272211161ee34f4238057d0e5fe997418a2f009001fe448a",
+            "width": 1440,
+            "height": 900,
+            "actualRoute": "/?tool=lecture#lecture/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-102-1",
+      "platform": "讲解工具",
+      "title": "独立整卷讲解",
+      "source": "LessonPlayer / SlideFrame",
+      "originalPairStatus": "proposed-alternate-pair",
+      "currentCoverage": "historical-proposed-alternate",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "related-stability/light--102-1.png",
+            "sha256": "3791f1bb8ba99d784e7efb9457bf52eadd0c5bef68d28513d12411ce5125ae3f",
+            "width": 1440,
+            "height": 900,
+            "actualRoute": "/?tool=lecture&paper=lecture-demo#lecture/play"
+          },
+          {
+            "theme": "dark",
+            "file": "related-stability/dark--102-1.png",
+            "sha256": "4995a4e761cafc3a62972af7b94e779ae0f02106906ea399e891dd0335c07d31",
+            "width": 1440,
+            "height": 900,
+            "actualRoute": "/?tool=lecture&paper=lecture-demo#lecture/play"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-103-2",
+      "platform": "讲解工具",
+      "title": "试卷下拉白板",
+      "source": "LessonPlayer / LessonInkPadView",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-103-2.png",
+            "sha256": "93a4699cc1c3bd78bc173e3af45e8ba1197c8bf18435c3b1e81c2cc62205c166",
+            "width": 1194,
+            "height": 621,
+            "actualRoute": "/?view=-103-2#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-103-2.png",
+            "sha256": "e3caec38da30a7f107fe4c71a148134154e832d36ab81911f30a8f1227a8df6c",
+            "width": 1194,
+            "height": 621,
+            "actualRoute": "/?view=-103-2#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-104-3",
+      "platform": "讲解工具",
+      "title": "PPT 放映浮动工具",
+      "source": "NativeStrip / OfficeController",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V18",
+        "designSource": "a72c01a0b35cd0375f476acee9d74d75a6f801f9",
+        "record": "reference-supplement-v18-native-ppt/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-105-4",
+      "platform": "讲解工具",
+      "title": "PPT 工具颜色面板",
+      "source": "NativePenPanel / NativeCanvas",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-105-4.png",
+            "sha256": "381fa6788c2a2f018e2bad95bae6b01230b746bfbf4d904266e3b30ad18a2612",
+            "width": 1194,
+            "height": 621,
+            "actualRoute": "/?view=-105-4#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-105-4.png",
+            "sha256": "fb090cf8575f025285e0a6a16e943b78b6754e51ede9b06772bf2bf6c09b46ce",
+            "width": 1194,
+            "height": 621,
+            "actualRoute": "/?view=-105-4#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-106-5",
+      "platform": "讲解工具",
+      "title": "PPT 托盘菜单",
+      "source": "NativeTray / NativeToolMenu",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V18",
+        "designSource": "a72c01a0b35cd0375f476acee9d74d75a6f801f9",
+        "record": "reference-supplement-v18-native-ppt/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-107-0",
+      "platform": "管理端",
+      "title": "服务概览",
+      "source": "DashboardView.axaml / MainWindow.axaml",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-107-0.png",
+            "sha256": "030879c53d6ddc3a9f15dab04ede4d59901114a71c893992da0352c336377944",
+            "width": 1194,
+            "height": 662,
+            "actualRoute": "/?view=-107-0#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-107-0.png",
+            "sha256": "36ae02e418b8f4b34ddfc483d4e094412eaf6200d692493d48134a5866e8e922",
+            "width": 1194,
+            "height": 662,
+            "actualRoute": "/?view=-107-0#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-108-1",
+      "platform": "管理端",
+      "title": "数据导入",
+      "source": "ImportView.axaml",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V13",
+        "designSource": "06455a4ab0cad52439feeb691c60bdc665a21c4f",
+        "record": "reference-supplement-v13-admin-native/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-109-2",
+      "platform": "管理端",
+      "title": "结构化日志",
+      "source": "LogsView.axaml / ServerLogParser",
+      "originalPairStatus": "reference-pair-ready",
+      "currentCoverage": "historical-reference-pair",
+      "evidence": {
+        "batch": "V1",
+        "designSource": "1f679ee7cb341f01c2d5de4627ea0929aa590443",
+        "manifest": "reference-baseline-20270101/baseline-index.json",
+        "images": [
+          {
+            "theme": "light",
+            "file": "raw/candidates/light/-109-2.png",
+            "sha256": "a9765a48299b8db52a3699b5d267527ad799bdd45903f72163056340536028f4",
+            "width": 1194,
+            "height": 621,
+            "actualRoute": "/?view=-109-2#case/fenbi"
+          },
+          {
+            "theme": "dark",
+            "file": "raw/candidates/dark/-109-2.png",
+            "sha256": "70668e64e52ac701c205a18238917dbbf8b2b24b8c120a5cbe5613f34023a0bd",
+            "width": 1194,
+            "height": 621,
+            "actualRoute": "/?view=-109-2#case/fenbi"
+          }
+        ]
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-110-3",
+      "platform": "管理端",
+      "title": "服务设置",
+      "source": "SettingsView.axaml",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V13",
+        "designSource": "06455a4ab0cad52439feeb691c60bdc665a21c4f",
+        "record": "reference-supplement-v13-admin-native/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    },
+    {
+      "id": "-111-4",
+      "platform": "管理端",
+      "title": "关于",
+      "source": "AboutView.axaml",
+      "originalPairStatus": "diagnostic-only",
+      "currentCoverage": "source-only-awaiting-capture",
+      "evidence": {
+        "batch": "V13",
+        "designSource": "06455a4ab0cad52439feeb691c60bdc665a21c4f",
+        "record": "reference-supplement-v13-admin-native/README.md",
+        "images": []
+      },
+      "strictProductAccepted": false
+    }
+  ]
+}
