@@ -7,7 +7,7 @@ import './drill-workflows.css'
 type Word={id:string;word:string;meaning:string;comparison:string;collocation:string;example:string}
 type Choice={id:string;stem:string;options:string[];correct:string;explanation:string}
 type Group={id:string;path:string;version:number;words:Word[];choices:Choice[]}
-const catalog:Group[]=[
+export const demoContrastCatalog:Group[]=[
  {id:'precision',path:'实词辨析 / 表达准确性',version:1,words:[
   {id:'exact',word:'精确',meaning:'细致而准确，误差小。',comparison:'侧重数量或测量的精细程度。',collocation:'精确计算、精确测量',example:'实验要求精确测量每个数值。'},
   {id:'accurate',word:'准确',meaning:'符合实际，没有差错。',comparison:'侧重事实或判断与实际一致。',collocation:'准确判断、准确信息',example:'请准确记录调查结果。'},
@@ -17,6 +17,7 @@ const catalog:Group[]=[
   {id:'structure',word:'体系',meaning:'相互关联的事物组成的完整结构或整体。',comparison:'强调组织成有层次的结构。',collocation:'知识体系、制度体系',example:'建立完整的知识体系。'},
  ],choices:[]}
 ]
+const catalog=demoContrastCatalog
 type Mode='self-assessment'|'choice'|'mixed'
 type Task={kind:'self';word:Word}|{kind:'choice';choice:Choice}
 type Item={kind:'self';word:Word;value:'known'|'unsure'}|{kind:'choice';choice:Choice;selected:string|null}
