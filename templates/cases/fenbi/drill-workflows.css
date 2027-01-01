@@ -1,0 +1,12 @@
+.fb-drill-setup{display:grid;gap:12px}.fb-drill-setup .fb-card{display:grid;gap:10px}
+.fb-drill-setup .fb-row{flex-wrap:wrap}.fb-calc-kind-group h4{margin:4px 0 8px}
+.fb-calc-kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.fb-calc-kinds button{min-height:36px;white-space:normal;text-align:center}
+.fb-calc-practice{display:grid;gap:14px}.fb-calc-prompt{position:relative;min-height:180px;display:grid;align-content:center;justify-items:center;gap:8px;border:1px solid var(--fb-line);border-radius:12px;color:var(--fb-text);background:var(--fb-card)}
+.fb-calc-prompt h2{font-size:clamp(24px,4vw,42px);font-variant-numeric:tabular-nums}.fb-calc-prompt p{min-height:32px;font-size:24px;color:var(--fb-primary)}
+.fb-calc-ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;color:var(--fb-primary);cursor:crosshair}
+.fb-calc-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:440px;width:100%;margin:auto}.fb-calc-keypad button{min-height:44px}
+.fb-drill-field{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:8px 0}.fb-drill-field input{background:var(--fb-well);border:1px solid var(--fb-line);padding:7px 10px;border-radius:8px;max-width:130px;min-width:0}
+.fb-drill-dialog{display:grid;gap:10px;max-height:85dvh;overflow:auto}.fb-drill-results{display:grid;gap:4px}.fb-drill-results>.fb-listrow{flex-wrap:wrap}.fb-drill-results .fb-danger,.fb-contrast-record .fb-danger{color:var(--fb-danger)}
+.fb-contrast-directory,.fb-contrast-question,.fb-contrast-record{display:grid;gap:12px}.fb-contrast-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}.fb-contrast-cards .fb-card{display:grid;gap:10px}
+.fb-contrast-cards .fb-row{align-items:flex-start}.fb-contrast-definition{display:grid;gap:6px;overflow-wrap:anywhere}.fb-contrast-definition b{color:var(--fb-secondary);font-weight:600}.fb-contrast-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.fb-contrast-options button{min-height:44px}
+.fb-contrast-record{margin:8px 0}.fb-contrast-record .fb-row{flex-wrap:wrap}.fb-contrast-question{margin:8px 0}
