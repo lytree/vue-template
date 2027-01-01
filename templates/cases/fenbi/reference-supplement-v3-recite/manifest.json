@@ -1,0 +1,1464 @@
+{
+  "baseline": "02df4d563ece89e83e96fb0fc264211a9cfb6323",
+  "source": "e89fec77c3eb339f826ed133a8903d54a83bf72c",
+  "tree": "2cab9cc97968cbcc9b8a8206b228ae1ad448a782",
+  "port": 49868,
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+  },
+  "captures": [
+    {
+      "id": "Web-62-16",
+      "theme": "light",
+      "kind": "reference-directory",
+      "file": "Web-62-16-light-reference-directory.png",
+      "sha256": "61f0daa2642dbe8bafdcd9265a5d21d81e432b0f87eca48a180c1b893e40a534",
+      "width": 1179,
+      "height": 621,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 621,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "945c29d8cf4afbc27003bf4a73ffd7187e3ab812bb0872b9bffd6edb7255e23b",
+      "state": {
+        "route": "/?view=Web-62-16#case/fenbi",
+        "title": "背诵工作集",
+        "source": "LearningRecite",
+        "theme": "theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 620
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "我的工作集归档列表知识卡片资料分析 · 速记工作集已掌握 1 / 3掌握1/3收藏 1复习 2归档文字条目言语理解 · 易混词语工作集已掌握 0 / 2掌握0/2收藏 0复习 0归档",
+        "text": "题库、作答及报告 · 交互原型\n背诵工作集\n合成学习 · 本次会话\n我的工作集\n归档列表\n知识卡片\n资料分析 · 速记工作集\n已掌握 1 / 3\n掌握\n1/3\n收藏 1\n复习 2\n归档\n文字条目\n言语理解 · 易混词语工作集\n已掌握 0 / 2\n掌握\n0/2\n收藏 0\n复习 0\n归档",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "刷新合成目录",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "归档列表",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "知识卡片资料分析 · 速记工作集已掌握 1 / 3",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏 1",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "复习 2",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "归档",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "文字条目言语理解 · 易混词语工作集已掌握 0 / 2",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏 0",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "复习 0",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "归档",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-62-16",
+      "theme": "light",
+      "kind": "entries",
+      "file": "Web-62-16-light-entries.png",
+      "sha256": "291e8f720d6d2425dea9da85737dc4fb66484378b84998549b2b0b6fedd43fb0",
+      "width": 1179,
+      "height": 621,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 621,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "4a07da370b800de5962de4c239a113294369ad2559faf54b0af1546fff6c1358",
+      "state": {
+        "route": "/?view=Web-62-16#case/fenbi",
+        "title": "背诵工作集",
+        "source": "LearningRecite",
+        "theme": "theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 620
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "返回总目录资料分析 · 速记工作集2 条全部收藏待复习已掌握本轮冻结当前筛选条目开始背诵增长率基础公式待学习收藏待复习已掌握比重基础公式待学习收藏待复习已掌握",
+        "text": "题库、作答及报告 · 交互原型\n背诵工作集\n合成学习 · 本次会话\n返回总目录\n资料分析 · 速记工作集\n2 条\n全部\n收藏\n待复习\n已掌握\n本轮冻结当前筛选条目\n开始背诵\n增长率\n基础公式\n待学习\n收藏\n待复习\n已掌握\n比重\n基础公式\n待学习\n收藏\n待复习\n已掌握",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "返回总目录",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "INPUT",
+            "aria": "搜索当前工作集",
+            "text": "",
+            "value": "",
+            "checked": false,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "全部",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待复习",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已掌握",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "开始背诵",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "增长率基础公式待学习",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待复习",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已掌握",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "比重基础公式待学习",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待复习",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已掌握",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-62-16",
+      "theme": "light",
+      "kind": "session-summary",
+      "file": "Web-62-16-light-session-summary.png",
+      "sha256": "936f1376413aa872fe01fa6bc97d1c9193ff512c7f8c1f7ffd5392a42c1a547d",
+      "width": 1179,
+      "height": 621,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 621,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "ada7c3348cce81e1ac207593cea4010dc5c3e90566b2fcad6d31c280b7a006fd",
+      "state": {
+        "route": "/?view=Web-62-16#case/fenbi",
+        "title": "背诵工作集",
+        "source": "LearningRecite",
+        "theme": "theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 620
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "本轮小结共2 条背会了1还不熟1未评价0只练还不熟再背一遍返回列表",
+        "text": "题库、作答及报告 · 交互原型\n背诵工作集\n合成学习 · 本次会话\n本轮小结\n共\n2 条\n背会了\n1\n还不熟\n1\n未评价\n0\n只练还不熟\n再背一遍\n返回列表",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "只练还不熟",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "再背一遍",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "返回列表",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-63-17",
+      "theme": "light",
+      "kind": "reference-hidden",
+      "file": "Web-63-17-light-reference-hidden.png",
+      "sha256": "1c7f5b5b2820030dc68bef49d25f688539d1345cb85dd4571bf7aa60523cd71e",
+      "width": 1179,
+      "height": 621,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 621,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "36dd80029ec29a65c371b27154bed0ca5e3908fc33dee6c2869b7919457ebeb9",
+      "state": {
+        "route": "/?view=Web-63-17#case/fenbi",
+        "title": "背诵练习",
+        "source": "LearningRecite / ReciteDrill",
+        "theme": "theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 620
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "第 1 / 3 条资料分析 · 速记工作集基础公式退出聚焦本轮进度1/3增长率现期量与基期量已知，增长率怎样计算？答案已隐藏 · 轻点卡片揭示上一条显示答案常显答案收藏下一条自我评估 · 不计考试成绩还不熟背会了",
+        "text": "题库、作答及报告 · 交互原型\n背诵练习\n合成学习 · 本次会话\n第 1 / 3 条\n资料分析 · 速记工作集\n基础公式\n退出聚焦\n本轮进度\n1/3\n增长率\n\n现期量与基期量已知，增长率怎样计算？\n\n答案已隐藏 · 轻点卡片揭示\n\n上一条\n显示答案\n常显答案\n收藏\n下一条\n自我评估 · 不计考试成绩\n还不熟\n背会了",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "退出聚焦",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "背诵卡片",
+            "text": "增长率现期量与基期量已知，增长率怎样计算？答案已隐藏 · 轻点卡片揭示",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "上一条",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "显示答案",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "常显答案",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "下一条",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "还不熟",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "背会了",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-63-17",
+      "theme": "light",
+      "kind": "revealed",
+      "file": "Web-63-17-light-revealed.png",
+      "sha256": "75687d66a1158e7ca5415379a71a74f408b83594f73baa78d42efa87d3a1bb3d",
+      "width": 1179,
+      "height": 621,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 621,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "e740d65d26b8c1f3c9546fbcd33d1e5e72a75531c656f9fd12413a41585d82d5",
+      "state": {
+        "route": "/?view=Web-63-17#case/fenbi",
+        "title": "背诵练习",
+        "source": "LearningRecite / ReciteDrill",
+        "theme": "theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 620
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "第 1 / 3 条资料分析 · 速记工作集基础公式退出聚焦本轮进度1/3增长率现期量与基期量已知，增长率怎样计算？（现期量 − 基期量）÷ 基期量 × 100%。上一条隐藏答案常显答案收藏下一条自我评估 · 不计考试成绩还不熟背会了",
+        "text": "题库、作答及报告 · 交互原型\n背诵练习\n合成学习 · 本次会话\n第 1 / 3 条\n资料分析 · 速记工作集\n基础公式\n退出聚焦\n本轮进度\n1/3\n增长率\n\n现期量与基期量已知，增长率怎样计算？\n\n（现期量 − 基期量）÷ 基期量 × 100%。\n\n上一条\n隐藏答案\n常显答案\n收藏\n下一条\n自我评估 · 不计考试成绩\n还不熟\n背会了",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "退出聚焦",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "背诵卡片",
+            "text": "增长率现期量与基期量已知，增长率怎样计算？（现期量 − 基期量）÷ 基期量 × 100%。",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "上一条",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "隐藏答案",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "常显答案",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "下一条",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "还不熟",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "背会了",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-62-16",
+      "theme": "dark",
+      "kind": "reference-directory",
+      "file": "Web-62-16-dark-reference-directory.png",
+      "sha256": "1018551c600bcd85ac97dd289dd165fb6f578fa27ef5c4652fb25e85d4f7b94b",
+      "width": 1179,
+      "height": 621,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 621,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "945c29d8cf4afbc27003bf4a73ffd7187e3ab812bb0872b9bffd6edb7255e23b",
+      "state": {
+        "route": "/?view=Web-62-16#case/fenbi",
+        "title": "背诵工作集",
+        "source": "LearningRecite",
+        "theme": "dark theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 620
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "我的工作集归档列表知识卡片资料分析 · 速记工作集已掌握 1 / 3掌握1/3收藏 1复习 2归档文字条目言语理解 · 易混词语工作集已掌握 0 / 2掌握0/2收藏 0复习 0归档",
+        "text": "题库、作答及报告 · 交互原型\n背诵工作集\n合成学习 · 本次会话\n我的工作集\n归档列表\n知识卡片\n资料分析 · 速记工作集\n已掌握 1 / 3\n掌握\n1/3\n收藏 1\n复习 2\n归档\n文字条目\n言语理解 · 易混词语工作集\n已掌握 0 / 2\n掌握\n0/2\n收藏 0\n复习 0\n归档",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": "刷新合成目录",
+            "text": "",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "归档列表",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "知识卡片资料分析 · 速记工作集已掌握 1 / 3",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏 1",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "复习 2",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "归档",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "文字条目言语理解 · 易混词语工作集已掌握 0 / 2",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏 0",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "复习 0",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "归档",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-62-16",
+      "theme": "dark",
+      "kind": "entries",
+      "file": "Web-62-16-dark-entries.png",
+      "sha256": "1c60c45e00aa76188a6f06a475984b6c58ae6c11a5961d8c8ef04b44eeae59af",
+      "width": 1179,
+      "height": 621,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 621,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "4a07da370b800de5962de4c239a113294369ad2559faf54b0af1546fff6c1358",
+      "state": {
+        "route": "/?view=Web-62-16#case/fenbi",
+        "title": "背诵工作集",
+        "source": "LearningRecite",
+        "theme": "dark theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 620
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "返回总目录资料分析 · 速记工作集2 条全部收藏待复习已掌握本轮冻结当前筛选条目开始背诵增长率基础公式待学习收藏待复习已掌握比重基础公式待学习收藏待复习已掌握",
+        "text": "题库、作答及报告 · 交互原型\n背诵工作集\n合成学习 · 本次会话\n返回总目录\n资料分析 · 速记工作集\n2 条\n全部\n收藏\n待复习\n已掌握\n本轮冻结当前筛选条目\n开始背诵\n增长率\n基础公式\n待学习\n收藏\n待复习\n已掌握\n比重\n基础公式\n待学习\n收藏\n待复习\n已掌握",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "返回总目录",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "INPUT",
+            "aria": "搜索当前工作集",
+            "text": "",
+            "value": "",
+            "checked": false,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "全部",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待复习",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已掌握",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "开始背诵",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "增长率基础公式待学习",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待复习",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已掌握",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "比重基础公式待学习",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "待复习",
+            "value": "",
+            "checked": null,
+            "pressed": "true",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "已掌握",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-62-16",
+      "theme": "dark",
+      "kind": "session-summary",
+      "file": "Web-62-16-dark-session-summary.png",
+      "sha256": "1e1f2113fb349d51f4bca6b31c02c8715e38e2b856bb91abcbbb917f14dff3d8",
+      "width": 1179,
+      "height": 621,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 621,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "ada7c3348cce81e1ac207593cea4010dc5c3e90566b2fcad6d31c280b7a006fd",
+      "state": {
+        "route": "/?view=Web-62-16#case/fenbi",
+        "title": "背诵工作集",
+        "source": "LearningRecite",
+        "theme": "dark theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 620
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "本轮小结共2 条背会了1还不熟1未评价0只练还不熟再背一遍返回列表",
+        "text": "题库、作答及报告 · 交互原型\n背诵工作集\n合成学习 · 本次会话\n本轮小结\n共\n2 条\n背会了\n1\n还不熟\n1\n未评价\n0\n只练还不熟\n再背一遍\n返回列表",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "只练还不熟",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "再背一遍",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "返回列表",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-63-17",
+      "theme": "dark",
+      "kind": "reference-hidden",
+      "file": "Web-63-17-dark-reference-hidden.png",
+      "sha256": "2fc43f62500faadaf680e1c16f5c5b60ef1e72f32ea628d9d34d84b8fd708b53",
+      "width": 1179,
+      "height": 621,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 621,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "36dd80029ec29a65c371b27154bed0ca5e3908fc33dee6c2869b7919457ebeb9",
+      "state": {
+        "route": "/?view=Web-63-17#case/fenbi",
+        "title": "背诵练习",
+        "source": "LearningRecite / ReciteDrill",
+        "theme": "dark theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 620
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "第 1 / 3 条资料分析 · 速记工作集基础公式退出聚焦本轮进度1/3增长率现期量与基期量已知，增长率怎样计算？答案已隐藏 · 轻点卡片揭示上一条显示答案常显答案收藏下一条自我评估 · 不计考试成绩还不熟背会了",
+        "text": "题库、作答及报告 · 交互原型\n背诵练习\n合成学习 · 本次会话\n第 1 / 3 条\n资料分析 · 速记工作集\n基础公式\n退出聚焦\n本轮进度\n1/3\n增长率\n\n现期量与基期量已知，增长率怎样计算？\n\n答案已隐藏 · 轻点卡片揭示\n\n上一条\n显示答案\n常显答案\n收藏\n下一条\n自我评估 · 不计考试成绩\n还不熟\n背会了",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "退出聚焦",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "背诵卡片",
+            "text": "增长率现期量与基期量已知，增长率怎样计算？答案已隐藏 · 轻点卡片揭示",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "上一条",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "显示答案",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "常显答案",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "下一条",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "还不熟",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "背会了",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    },
+    {
+      "id": "Web-63-17",
+      "theme": "dark",
+      "kind": "revealed",
+      "file": "Web-63-17-dark-revealed.png",
+      "sha256": "6d5555f22958b40d79516db879d928a8be608cfb0facdd525eed0a36b160741b",
+      "width": 1179,
+      "height": 621,
+      "clip": {
+        "x": 246,
+        "y": 221,
+        "width": 1179,
+        "height": 621,
+        "scale": 1
+      },
+      "stable": true,
+      "fixtureHash": "e740d65d26b8c1f3c9546fbcd33d1e5e72a75531c656f9fd12413a41585d82d5",
+      "state": {
+        "route": "/?view=Web-63-17#case/fenbi",
+        "title": "背诵练习",
+        "source": "LearningRecite / ReciteDrill",
+        "theme": "dark theme-apple platform-apple-saas",
+        "device": "fb-device",
+        "rect": {
+          "x": 246,
+          "y": 221.421875,
+          "width": 1179,
+          "height": 620
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "font": {
+          "family": "\"Noto Sans SC\"",
+          "size": "16px",
+          "status": "loaded",
+          "faces": [
+            {
+              "family": "vxeiconfont",
+              "status": "unloaded"
+            },
+            {
+              "family": "vxetableiconfont",
+              "status": "unloaded"
+            }
+          ]
+        },
+        "body": "第 1 / 3 条资料分析 · 速记工作集基础公式退出聚焦本轮进度1/3增长率现期量与基期量已知，增长率怎样计算？（现期量 − 基期量）÷ 基期量 × 100%。上一条隐藏答案常显答案收藏下一条自我评估 · 不计考试成绩还不熟背会了",
+        "text": "题库、作答及报告 · 交互原型\n背诵练习\n合成学习 · 本次会话\n第 1 / 3 条\n资料分析 · 速记工作集\n基础公式\n退出聚焦\n本轮进度\n1/3\n增长率\n\n现期量与基期量已知，增长率怎样计算？\n\n（现期量 − 基期量）÷ 基期量 × 100%。\n\n上一条\n隐藏答案\n常显答案\n收藏\n下一条\n自我评估 · 不计考试成绩\n还不熟\n背会了",
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "退出聚焦",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": "背诵卡片",
+            "text": "增长率现期量与基期量已知，增长率怎样计算？（现期量 − 基期量）÷ 基期量 × 100%。",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "上一条",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "隐藏答案",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "常显答案",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "收藏",
+            "value": "",
+            "checked": null,
+            "pressed": "false",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "下一条",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "还不熟",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "aria": null,
+            "text": "背会了",
+            "value": "",
+            "checked": null,
+            "pressed": null,
+            "disabled": false
+          }
+        ],
+        "animations": []
+      },
+      "strictAccepted": false
+    }
+  ],
+  "checks": [
+    "route Web-62-16 light",
+    "theme light",
+    "actual workspace directory light",
+    "local archive hides workspace",
+    "archive directory contains one",
+    "restore archive locally",
+    "review subset 2",
+    "search no fake entries",
+    "filtered session frozen 2",
+    "mark first does not skip second",
+    "real summary",
+    "retry only hard original stable ID",
+    "directory retains assessed state",
+    "route Web-63-17 light",
+    "theme light",
+    "direct drill hidden answer",
+    "explicit reveal",
+    "favorite separate from marks",
+    "next hides again",
+    "always reveal explicit",
+    "always stays across next",
+    "return self-test",
+    "summary leaves skipped unrated",
+    "repeat original scope, favorite retained",
+    "route Web-62-16 dark",
+    "theme dark",
+    "actual workspace directory dark",
+    "local archive hides workspace",
+    "archive directory contains one",
+    "restore archive locally",
+    "review subset 2",
+    "search no fake entries",
+    "filtered session frozen 2",
+    "mark first does not skip second",
+    "real summary",
+    "retry only hard original stable ID",
+    "directory retains assessed state",
+    "route Web-63-17 dark",
+    "theme dark",
+    "direct drill hidden answer",
+    "explicit reveal",
+    "favorite separate from marks",
+    "next hides again",
+    "always reveal explicit",
+    "always stays across next",
+    "return self-test",
+    "summary leaves skipped unrated",
+    "repeat original scope, favorite retained"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "strictAccepted": false
+}
