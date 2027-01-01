@@ -164,7 +164,7 @@ import { Plus } from '@lucide/vue'
 
 ## 产品案例与界面文档
 
-`#cases` 入口包含 OpenList.Net 42 个视图、Fenbi 109 个视图，共 151 个合成设计样例。支持功能关键词、平台/模块和源码检索，分页及每个视图的独立说明；组件映射提供实际组件名称、交互规则、布局与入口。
+`#cases` 入口包含 OpenList.Net 42 个视图、Fenbi 121 个视图，共 163 个合成设计样例。支持功能关键词、平台/模块和源码检索，分页及每个视图的独立说明；组件映射提供实际组件名称、交互规则、布局与入口。
 
 - [OpenList.Net 案例](https://lytree.github.io/vue-template/#case/openlist)：资源库与媒体库独立、媒体治理、审核、清理、标签；[组件与界面规范](templates/cases/openlist/COMPONENTS.md)。
 - [Fenbi 案例](https://lytree.github.io/vue-template/#case/fenbi)：Android、学习 Web/桌面、编辑、讲解与管理，含客观与主观题统一作答、错题收藏复习、速算复盘及学习记录；[组件与界面规范](templates/cases/fenbi/COMPONENTS.md)。

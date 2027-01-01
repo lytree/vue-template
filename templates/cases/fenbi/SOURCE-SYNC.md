@@ -1,4 +1,21 @@
-# Fenbi V1.X 后续界面设计同步（2026-12-31）
+# Fenbi V1.X 界面同步
+
+## 当前案例 · v1.13.0 与后续修订
+
+源目录为 `G:\Code\Android\fenbi`，基线为 `d3e6fe8`，本轮对照 `01c972e` 和 `85a1458`。目录保留 109 个原入口及 12 个学科专练入口。所有演示使用内存数据，刷新会重置。原项目无改动。
+
+| 入口 | 源项目组件 | 案例行为 |
+|---|---|---|
+| [Android 服务与同步](https://lytree.github.io/vue-template/?view=Android-41-8#case/fenbi) | SettingsServerFragment、SettingsSyncFragment | 服务器、示例登录、学习端改名、全量同步、增量作答、备份版本、仅 Wi-Fi 预取、缓存清理。校验通过后先备份再替换本机记录。 |
+| [Web 设置及同步](https://lytree.github.io/vue-template/?view=Web-68-22#case/fenbi) | OfflineSyncBadge、ControlledStudyRecovery、LearningRecordsPanel | 模拟补传和冲突。受控恢复需同意、检查待发、生成并校验保护文件、预览五类流和二次确认。恢复备份仅补入缺失记录，保留删除标记。 |
+| [学习客户端管理](https://lytree.github.io/vue-template/?view=-97-20#case/fenbi) | LearningClientManager | 选择原备份时排除源端。确认分配后在同一页面切换到目标端，再打开同步页的备份版本，查看定向副本。 |
+| [学科专练](https://lytree.github.io/vue-template/?view=subject-editor-0#case/fenbi) | SpecEditor、QuestionCardBinder、AnswerBlock、LearningExam、GridPaperTextarea、ExamCalculator | 申论、语文、数学、英语共享计数与任务规则。题级显式设置优先，长文示例可配置格纸、软硬上限和评分维度。 |
+| [试卷设置](https://lytree.github.io/vue-template/?view=-82-5#case/fenbi) | PaperConfig | 计数单位、标点口径与工具选项。卷配置抽屉使用独立合成配置，实时试答在学科编辑预览内调整。 |
+| [完整性检查](https://lytree.github.io/vue-template/?view=-84-7#case/fenbi) | CompletenessPane | 批量校对预览、单题保护和撤销参照单独工作分支 `9040214`。此部分是先行案例，未把它列为 `85a1458` 的已发布界面。 |
+
+本轮未接入正式登录、云端、设备缓存或真实文件。可用 `fenbi-sync.test.ts` 复核分配、校验失败、两种恢复行为、暂停与解除、批量预览、格纸与演算。下方为此前版本的历史记录。
+
+## 历史基线 · 2026-12-31
 
 ## 来源与范围
 

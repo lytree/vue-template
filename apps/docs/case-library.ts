@@ -66,6 +66,12 @@ export function searchCases(query:string,product:CaseProduct|'all'='all',scope='
     &&words.every(word=>[row.title,row.platform,row.group,row.source,productNames[row.product],...row.keywords].join(' ').toLocaleLowerCase().includes(word)))
 }
 export const caseComponents = [
+  {title:'题库与同步',product:'fenbi' as const,view:'Android-41-8',source:'learning-sync.tsx · LearningSync / SettingsSyncFragment',kind:'业务组件',summary:'登录、题库全量下载、记录增量同步与离线资源。',interaction:'登录后可备份与恢复，恢复前先校验并生成安全副本。清理缓存仅影响公式和配图。',layout:'服务器与题库分组，窄屏自动换行，主操作保留触控空间。'},
+  {title:'离线补传与受控恢复',product:'fenbi' as const,view:'Web-68-22',source:'learning-sync.tsx · Recovery / OfflineSyncBadge',kind:'业务组件',summary:'待同步、失败、冲突和代际变化。',interaction:'检查待发、保护备份、回选校验、预览五类学习流、确认解除暂停。',layout:'状态按钮与备份版本列表，受控恢复使用共享弹窗。'},
+  {title:'学习端与备份迁移',product:'fenbi' as const,view:'-97-20',source:'learning-sync.tsx · createSyncDemo / LearningClientManager',kind:'共享状态模式',summary:'同一案例会话内跨端分配合成备份。',interaction:'排除源端，保留原件。切换到目标端的同步页，打开备份版本确认恢复。',layout:'设备、来源、目标、分配结果分区。'},
+  {title:'学科作答与作文格纸',product:'fenbi' as const,view:'subject-editor-0',source:'subject-fields.tsx · WritingArea / GridPaperTextarea',kind:'业务组件',summary:'卷级计数、单题覆盖与实时试答。',interaction:'选择大作文可以试用格纸、段首缩进、字数提醒和输入限制。',layout:'材料与答题区响应式排列，窄屏仅格纸内部横向滚动。'},
+  {title:'数学计算器与数值单位',product:'fenbi' as const,view:'subject-web-2',source:'exam-calculator.tsx · ExamCalculator',kind:'业务组件',summary:'独立演算、公式步骤与数值填空。',interaction:'卷级配置决定工具入口，演算不进入答案。',layout:'四列按键与独立输出。'},
+  {title:'批量校对与单题保护',product:'fenbi' as const,view:'-84-7',source:'batch-review.tsx · BatchReview',kind:'业务组件',summary:'分值或题型调整前预览跳过项与总分。',interaction:'默认保护单题设置，仅本次可覆盖，撤销保留后续手改。',layout:'筛选、题目、预览和批次历史。'},
   {title:'路径导航与紧凑工具栏',product:'openlist' as const,view:'files',source:'index.tsx · IconButton',kind:'组合模式',summary:'完整路径复制、返回上一级、刷新、列表与网格切换。',interaction:'相同动作固定位置；选择状态与浏览状态分离；图标保留可读名称和悬停说明。',layout:'桌面紧凑、窄屏换行；批量栏独立于列表，避免最后一行被遮挡。'},
   {title:'文件与媒体关联',product:'openlist' as const,view:'files',source:'index.tsx · assoc',kind:'组合模式',summary:'选定文件关联或解除媒体库展示。',interaction:'仅处理明确选择的媒体文件，取消关联不删除源文件；确认前不变更。',layout:'文件行状态与媒体墙展示独立；保留资源路径。'},
   {title:'媒体详情与沉浸预览',product:'openlist' as const,view:'media-item',source:'index.tsx · item',kind:'组合模式',summary:'封面、信息、来源、手动播放及列表选择。',interaction:'自然结束停留在当前项，不自动联播；上一项、下一项由用户明确触发。',layout:'详情区与播放区分离；宽屏并列，窄屏纵向排列。'},

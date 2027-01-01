@@ -27,3 +27,26 @@
 .ss select{width:100%}
 .ss-row label{min-width:0}
 .ss-grid>article:focus-visible{outline-offset:-3px}
+.ss input:not([type=checkbox]){border-radius:8px;padding:8px;background:var(--fb-well);color:inherit;font-size:16px;min-width:0;width:100%;border:1px solid var(--fb-line);min-height:42px}
+.ss .ss-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px;align-items:end;margin-block:12px}
+.ss .ss-check{display:flex;gap:6px;align-items:center;min-height:42px}
+.ss .ss-fields label{min-width:0}
+.ss .ss-row :is(label,button),.ss .ss-fields button{max-width:100%;white-space:normal}
+.ss .ss-grid>article{min-width:0}
+.ss .ss-writing>p{font-size:14px;line-height:1.6;margin:8px 0}
+.ss .ss-progress{display:grid;gap:5px;font-size:13px;line-height:1.6;margin:10px 0}
+.ss .ss-progress progress{width:100%;height:6px;accent-color:var(--fb-primary)}
+.ss .grid-paper-bar,.ss .le-calc-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;margin-block:10px}
+.ss .grid-paper-scroll{max-width:100%;overflow:auto;overscroll-behavior-inline:contain;padding:1px}
+.ss .grid-paper-input{box-sizing:content-box;width:calc(var(--grid-cols) * var(--grid-cell));max-width:none;height:calc(var(--grid-rows) * var(--grid-cell));padding:0;border:0;border-radius:0;resize:none;background-color:var(--fb-card);background-image:linear-gradient(to right,var(--fb-line) 1px,transparent 1px),linear-gradient(to bottom,var(--fb-line) 1px,transparent 1px);background-size:var(--grid-cell) var(--grid-cell);font:var(--grid-cell)/var(--grid-cell) "SimSun",monospace;letter-spacing:0;word-break:break-all;line-break:anywhere;box-shadow:0 0 0 1px var(--fb-line)}
+.ss .grid-paper-scroll:focus-within{outline:2px solid var(--fb-primary)}
+.ss .le-calc{background:var(--fb-card);border:1px solid var(--fb-line);border-radius:16px;padding:12px;width:min(100%,340px);justify-self:end}
+.ss .le-calc-head{justify-content:space-between;margin-top:0}
+.ss .le-calc-result{display:block;text-align:right;font-size:22px;font-variant-numeric:tabular-nums;min-height:38px}
+.ss .le-calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ss .le-calc-key{font-size:17px}
+.ss-grid.ss-solo>article:only-child{max-height:none}
+.ss .ss-grid label:has(input){display:grid;margin-block:10px}
+.ss .ss-grid .grid-paper-meta{font-size:13px}
+.ss-edit .ss-grid .grid-paper-input{font-size:var(--grid-cell)}
+.ss-edit .ss-grid .grid-paper-plain{min-height:12em}

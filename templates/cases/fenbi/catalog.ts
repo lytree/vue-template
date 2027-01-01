@@ -49,7 +49,7 @@ add(a,'申论与设置',[
 '设置|settings|SettingsFragment|外观、练习、数据、同步、服务、关于',
 '外观设置|settings|SettingsAppearanceFragment|浅色、深色、系统、字号',
 '练习设置|settings|SettingsPracticeFragment / ReviewSettingsFragment|自动下一题、左右分屏、解析设置',
-'服务与同步|settings|SettingsServerFragment / SettingsSyncFragment|服务地址、登录、同步状态',
+'服务与同步|settings|SettingsServerFragment / SettingsSyncFragment|服务地址、登录、同步状态、全量同步、题库与同步、学习记录备份、离线缓存',
 '数据与备份|settings|SettingsDataFragment / LocalBackupFragment|备份、恢复、导出、导入',
 '任务与关于|settings|SettingsTaskFragment / SettingsAboutFragment|任务、版本、开源许可',
 '私有记录迁移|dialog|PrivateMixedTransferActivity|导出、校验、导入、冲突处理',
@@ -77,7 +77,7 @@ add(w,'题库、作答及报告',[
 '图推图片工具|geometry|VisualImageReview|裁剪、旋转、对照、复位',
 '立体图形|geometry|VisualCubeReview|展开图、折叠、三视图、复位',
 '复杂静态模型|geometry|VisualMeshReview|主视图、俯视图、左视图、线框',
-'设置及同步|settings|OfflineSyncBadge / ControlledStudyRecovery|登录、同步、恢复文件、校验'])
+'设置及同步|settings|OfflineSyncBadge / ControlledStudyRecovery|登录、同步、恢复文件、校验、受控恢复、离线补传、学习流、备份版本'])
 add(w,'申论专项',[
 '申论目录|library|EssayCatalogPreview|材料、练习、严格计时、复习|能力门控：默认隐藏',
 '申论材料及作答|essay|EssayAttemptPreview / EssayStudyPreview|固定材料、答题文本、草稿、计时|能力门控：默认隐藏',
@@ -93,9 +93,9 @@ add(e,'题库编辑',[
 '共享材料编辑|editor|MaterialList / QTextField|格式、表格、公式、图片、预览、更新',
 '整卷单独预览|preview|PaperPreviewPage / PreviewPane|整卷、材料、题目、答案显示、打印',
 '导入试卷|editor|ImportPane / ImportReview|导入文件、校验、确认、问题列表',
-'试卷设置|settings|PaperConfig / SpecEditor|题型、分值、试卷配置、排序',
+'试卷设置|settings|PaperConfig / SpecEditor|题型、分值、试卷配置、计数单位、字数口径、计算器、草稿纸、排序',
 '试卷统计|report|PaperStatsPane / EditorStats|题型分布、完整度、题目数',
-'完整性检查|list|CompletenessPane / IssuePane|缺失答案、材料、解析、定位',
+'完整性检查|list|CompletenessPane / IssuePane|缺失答案、材料、解析、定位、批量设置、单题保护、预览、撤销',
 '查重|list|DedupePane|重复题目、相似度、对比',
 '材料分组|editor|GroupBoard / MaterialList|材料组、子题、调整',
 '资源文件|list|ResourcePane|资源、上传、筛选、引用',
@@ -108,7 +108,7 @@ add(e,'题库编辑',[
 '向量图与模型请求|geometry|VisualVectorPreview / VisualModelRequest|预览、校验、模型请求、状态',
 '申论配置|editor|EssayConfigurationPane / EssayDraftPagesPanel|材料、字数、参考答案、评分细则|能力门控：独立草稿与发布快照',
 '答题记录与统计|list|RecordsPane / LocalStats|用户、试卷、记录、统计',
-'学习客户端管理|list|LearningClientManager|设备、同步、状态、管理',
+'学习客户端管理|list|LearningClientManager|设备、同步、状态、管理、定向迁移备份、目标学习端',
 '评分管理|essay|GradingPane / GradingJobsPanel / GradingEvidence|待评分、证据、人工确认、原稿',
 '私有答卷交换|dialog|PrivateAnswerPackagePanel / PrivateAnswerTransferPanel|导入、签名、预检、冲突',
 '任务中心与版本|list|TaskCenter / VersionPane|任务、日志、版本、状态'])
@@ -136,7 +136,7 @@ const normalized=(s:Screen):Screen=>{
  return {...s,group,title,layout}
 }
 /** Retain the existing IDs of all remaining case views; retired standalone entries redirect to the shared library or review. */
-for(const [platform,prefix] of [[a,'android'],[w,'web'],[e,'editor']] as const) subjects.forEach(({name,tasks},i)=>rows.push({platform,id:'subject-'+prefix+'-'+i,group:'学科专练',title:name+' · '+(platform===e?'编辑预览':'专属作答'),layout:platform===e?'editor':'exam',source:'SubjectStudio',items:tasks}))
+for(const [platform,prefix] of [[a,'android'],[w,'web'],[e,'editor']] as const) subjects.forEach(({name,tasks},i)=>rows.push({platform,id:'subject-'+prefix+'-'+i,group:'学科专练',title:name+' · '+(platform===e?'编辑预览':'专属作答'),layout:platform===e?'editor':'exam',source:'SubjectStudio',items:[...tasks,...[['作文格纸','字数上限','GridPaperTextarea'],['作文格纸','段首缩进','GridPaperTextarea'],['计算器','单位','ExamCalculator'],['英文词','大小写','标点','englishInput']][i],platform===e?'SpecEditor':platform===a?'QuestionCardBinder':'LearningExam']}))
 const visible=rows.filter(s=>!hiddenTargets[s.title]).map(normalized)
 export const screens=[a,w,e,l,m].flatMap(platform=>{const subset=visible.filter(s=>s.platform===platform);return [...new Set(subset.map(s=>s.group))].flatMap(group=>subset.filter(s=>s.group===group))})
 export function resolveScreen(id:string|null|undefined):Screen{
